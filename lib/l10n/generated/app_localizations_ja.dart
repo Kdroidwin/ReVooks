@@ -21,6 +21,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get filesListTruncated => '件数が多いため、対応ファイルは先頭5,000件まで表示します。';
 
   @override
+  String get filesRefresh => 'フォルダを更新';
+
+  @override
+  String get filesPressRefreshToLoad => 'このフォルダを読み込むには、更新ボタンを押してください。';
+
+  @override
   String get foldersTitle => 'フォルダライブラリ';
 
   @override

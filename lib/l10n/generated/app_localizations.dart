@@ -129,6 +129,18 @@ abstract class AppLocalizations {
   /// **'This folder contains many items; showing up to 5,000 supported entries.'**
   String get filesListTruncated;
 
+  /// Button that reloads the current folder in the Files tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh folder'**
+  String get filesRefresh;
+
+  /// Hint shown when the current folder has no cached listing yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Press refresh to load this folder.'**
+  String get filesPressRefreshToLoad;
+
   /// Title for the folder import screen.
   ///
   /// In en, this message translates to:

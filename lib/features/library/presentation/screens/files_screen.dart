@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image/image.dart' as img;
 import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/core/database/database_provider.dart' show Book;
+import 'package:mekuru/features/library/data/services/file_browser_cache.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/library/presentation/providers/library_providers.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
@@ -33,34 +34,55 @@ const _fileBrowserArchiveExtensions = {
 const _maxFileBrowserEntries = 5000;
 
 Future<Map<String, Object?>> _scanFileBrowserDirectory(String path) async {
-  final directories = <String>[];
-  final files = <String>[];
+  final directories = <Map<String, Object>>[];
+  final files = <Map<String, Object>>[];
   var truncated = false;
   await for (final entity in Directory(path).list(followLinks: false)) {
     final name = p.basename(entity.path);
     if (name.startsWith('.')) continue;
-    if (entity is Directory) {
-      directories.add(entity.path);
-    } else if (entity is File) {
+    final isDirectory = entity is Directory;
+    final isFile = entity is File;
+    if (!isDirectory && !isFile) continue;
+    if (isFile) {
       final extension = p.extension(name).toLowerCase();
-      if (_fileBrowserBookExtensions.contains(extension) ||
-          _fileBrowserArchiveExtensions.contains(extension) ||
-          CbzParser.isImageFile(name)) {
-        files.add(entity.path);
+      if (!_fileBrowserBookExtensions.contains(extension) &&
+          !_fileBrowserArchiveExtensions.contains(extension) &&
+          !CbzParser.isImageFile(name)) {
+        continue;
       }
+    }
+    FileStat stat;
+    try {
+      stat = await entity.stat();
+    } catch (_) {
+      continue;
+    }
+    final metadata = <String, Object>{
+      'path': entity.path,
+      'isDirectory': isDirectory,
+      'length': isFile ? stat.size : 0,
+      'modifiedMs': stat.modified.millisecondsSinceEpoch,
+    };
+    if (entity is Directory) {
+      directories.add(metadata);
+    } else {
+      files.add(metadata);
     }
     if (directories.length + files.length > _maxFileBrowserEntries) {
       truncated = true;
       break;
     }
   }
-  int comparePaths(String a, String b) =>
-      p.basename(a).toLowerCase().compareTo(p.basename(b).toLowerCase());
-  directories.sort(comparePaths);
-  files.sort(comparePaths);
+  int compareEntries(Map<String, Object> a, Map<String, Object> b) => p
+      .basename(a['path']! as String)
+      .toLowerCase()
+      .compareTo(p.basename(b['path']! as String).toLowerCase());
+
+  directories.sort(compareEntries);
+  files.sort(compareEntries);
   final entries = [
-    ...directories.map((path) => 'd:$path'),
-    ...files.map((path) => 'f:$path'),
+    ...directories,
+    ...files,
   ].take(_maxFileBrowserEntries).toList(growable: false);
   return {'entries': entries, 'truncated': truncated};
 }
@@ -118,18 +140,29 @@ Uint8List? _makeCoverThumbnail(Uint8List bytes) {
   if (dimensions == null && bytes.length > 2 * 1024 * 1024) return null;
   final decoded = img.decodeImage(bytes);
   if (decoded == null) return null;
-  final longestEdge = decoded.width > decoded.height
-      ? decoded.width
-      : decoded.height;
-  final image = longestEdge > 512
-      ? img.copyResize(
-          decoded,
-          width: (decoded.width * 512 / longestEdge).round().clamp(1, 512),
-          height: (decoded.height * 512 / longestEdge).round().clamp(1, 512),
-          interpolation: img.Interpolation.average,
-        )
-      : decoded;
-  return Uint8List.fromList(img.encodeJpg(image, quality: 82));
+  final longestEdge =
+      decoded.width > decoded.height ? decoded.width : decoded.height;
+  final image =
+      longestEdge > 320
+          ? img.copyResize(
+            decoded,
+            width: (decoded.width * 320 / longestEdge).round().clamp(1, 320),
+            height: (decoded.height * 320 / longestEdge).round().clamp(1, 320),
+            interpolation: img.Interpolation.average,
+          )
+          : decoded;
+  final thumbnail = img.encodeJpg(image, quality: 72);
+  if (thumbnail.length <= 96 * 1024) return Uint8List.fromList(thumbnail);
+  final imageLongestEdge =
+      image.width > image.height ? image.width : image.height;
+  final smaller = img.copyResize(
+    image,
+    width: (image.width * 240 / imageLongestEdge).round().clamp(1, 240),
+    height: (image.height * 240 / imageLongestEdge).round().clamp(1, 240),
+    interpolation: img.Interpolation.average,
+  );
+  final compact = img.encodeJpg(smaller, quality: 68);
+  return compact.length <= 96 * 1024 ? Uint8List.fromList(compact) : null;
 }
 
 class _CoverScanBudget {
@@ -169,8 +202,12 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   String? _rootPath;
   String? _currentPath;
   List<FileSystemEntity> _entries = const [];
+  Map<String, FileBrowserEntryMetadata> _entryMetadata = const {};
   bool _loading = false;
+  bool _needsRefresh = true;
+  bool _sourceThumbReadsEnabled = false;
   int _folderGeneration = 0;
+  final _browserCache = FileBrowserCache();
   final _coverSemaphore = _CoverLoadSemaphore(1);
   final Map<String, Future<Uint8List?>> _coverLoads = {};
   final Set<String> _adding = {};
@@ -184,22 +221,21 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   Future<void> _restoreLocation() async {
     setState(() => _loading = true);
     try {
-      if (!await _ensureAndroidStorageAccess() || !mounted) return;
       final preferences = await SharedPreferences.getInstance();
       final savedRoot = preferences.getString(_rootPathPreference);
       final savedCurrent = preferences.getString(_currentPathPreference);
-      if (savedRoot != null && await Directory(savedRoot).exists()) {
+      String? restorePath;
+      if (savedRoot != null) {
         _rootPath = savedRoot;
-        final restorePath =
-            savedCurrent != null && await Directory(savedCurrent).exists()
-            ? savedCurrent
-            : savedRoot;
-        await _setDirectory(restorePath, persist: false);
+        restorePath = savedCurrent ?? savedRoot;
       } else if (Platform.isAndroid) {
         const storageRoot = '/storage/emulated/0';
-        if (await Directory(storageRoot).exists()) {
-          await _setDirectory(storageRoot, resetRoot: true);
-        }
+        _rootPath = storageRoot;
+        restorePath = storageRoot;
+      }
+      if (restorePath != null && mounted) {
+        _currentPath = restorePath;
+        await _loadCachedDirectory(restorePath);
       }
     } catch (error) {
       if (mounted) _showError(error);
@@ -261,55 +297,119 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     bool resetRoot = false,
     bool persist = true,
   }) async {
-    final directory = Directory(path);
-    if (!await directory.exists()) {
-      throw FileSystemException('The selected folder is unavailable.', path);
-    }
     if (!mounted) return;
-    if (resetRoot || _rootPath == null) _rootPath = directory.path;
+    final normalizedPath = Directory(path).path;
+    if (resetRoot || _rootPath == null) _rootPath = normalizedPath;
     final rootPath = _rootPath!;
     _folderGeneration++;
     _coverLoads.clear();
+    _sourceThumbReadsEnabled = false;
     setState(() {
-      _currentPath = directory.path;
+      _currentPath = normalizedPath;
       _entries = const [];
+      _entryMetadata = const {};
+      _needsRefresh = true;
       _loading = true;
     });
     if (persist) {
       try {
         final preferences = await SharedPreferences.getInstance();
         await preferences.setString(_rootPathPreference, rootPath);
-        await preferences.setString(_currentPathPreference, directory.path);
+        await preferences.setString(_currentPathPreference, normalizedPath);
       } catch (_) {
         // Folder browsing remains available if preference storage fails.
       }
     }
     if (!mounted) return;
-    await _readDirectory();
+    await _loadCachedDirectory(normalizedPath);
   }
 
-  Future<void> _readDirectory() async {
-    final path = _currentPath;
-    if (path == null) return;
+  Future<void> _loadCachedDirectory(String path) async {
     try {
-      final result = await compute(_scanFileBrowserDirectory, path);
+      final snapshot = await _browserCache.readDirectory(path);
       if (!mounted || path != _currentPath) return;
-      final encodedEntries = (result['entries'] as List).cast<String>();
-      final entries = [
-        for (final encoded in encodedEntries)
-          if (encoded.startsWith('d:'))
-            Directory(encoded.substring(2))
-          else
-            File(encoded.substring(2)),
-      ];
-      setState(() => _entries = entries);
-      if (result['truncated'] == true) {
+      final metadata = snapshot?.entries ?? const <FileBrowserEntryMetadata>[];
+      setState(() {
+        _entries = metadata
+            .map<FileSystemEntity>(
+              (entry) =>
+                  entry.isDirectory ? Directory(entry.path) : File(entry.path),
+            )
+            .toList(growable: false);
+        _entryMetadata = {for (final entry in metadata) entry.path: entry};
+        _needsRefresh = snapshot == null;
+        _loading = false;
+      });
+      if (snapshot?.truncated == true) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.filesListTruncated)),
         );
       }
     } catch (error) {
       if (mounted) _showError(error);
+    } finally {
+      if (mounted && path == _currentPath) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _refreshCurrentDirectory() async {
+    final path = _currentPath;
+    if (path == null || _loading) return;
+    if (!await _ensureAndroidStorageAccess() || !mounted) return;
+    final generation = ++_folderGeneration;
+    _coverLoads.clear();
+    setState(() {
+      _loading = true;
+      _sourceThumbReadsEnabled = false;
+    });
+    try {
+      final result = await compute(_scanFileBrowserDirectory, path);
+      if (!mounted || path != _currentPath || generation != _folderGeneration) {
+        return;
+      }
+      final values = (result['entries'] as List).cast<Map>();
+      final thumbnailRevision = DateTime.now().microsecondsSinceEpoch;
+      final metadata = values
+          .map(
+            (value) => FileBrowserEntryMetadata.fromJson(
+              Map<String, dynamic>.from(value),
+            ),
+          )
+          .map(
+            (entry) => entry.withThumbnailRevision(
+              entry.isDirectory ? thumbnailRevision : 0,
+            ),
+          )
+          .toList(growable: false);
+      final snapshot = FileBrowserDirectorySnapshot(
+        path: path,
+        entries: metadata,
+        truncated: result['truncated'] == true,
+        scannedAtMs: DateTime.now().millisecondsSinceEpoch,
+      );
+      await _browserCache.writeDirectory(snapshot);
+      if (!mounted || path != _currentPath || generation != _folderGeneration) {
+        return;
+      }
+      _coverLoads.clear();
+      _sourceThumbReadsEnabled = true;
+      setState(() {
+        _entries = metadata
+            .map<FileSystemEntity>(
+              (entry) =>
+                  entry.isDirectory ? Directory(entry.path) : File(entry.path),
+            )
+            .toList(growable: false);
+        _entryMetadata = {for (final entry in metadata) entry.path: entry};
+        _needsRefresh = false;
+      });
+      if (snapshot.truncated) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.filesListTruncated)),
+        );
+      }
+    } catch (error) {
+      if (mounted && path == _currentPath) _showError(error);
     } finally {
       if (mounted && path == _currentPath) setState(() => _loading = false);
     }
@@ -448,7 +548,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     return null;
   }
 
-  Future<Uint8List?> _coverForEntry(FileSystemEntity entry) {
+  Future<Uint8List?> _coverForEntry(FileSystemEntity entry) async {
     final existing = _coverLoads.remove(entry.path);
     if (existing != null) {
       _coverLoads[entry.path] = existing;
@@ -458,7 +558,21 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     final future = _coverSemaphore.withPermit(() async {
       if (!mounted || generation != _folderGeneration) return null;
       try {
-        return await _coverFor(entry, budget: _CoverScanBudget());
+        final metadata = _entryMetadata[entry.path];
+        if (metadata != null) {
+          final cached = await _browserCache.readThumbnail(metadata);
+          if (cached != null) return Uint8List.fromList(cached);
+        }
+        if (!_sourceThumbReadsEnabled) return null;
+        final thumbnail = await _coverFor(entry, budget: _CoverScanBudget());
+        if (thumbnail != null &&
+            metadata != null &&
+            mounted &&
+            generation == _folderGeneration &&
+            _sourceThumbReadsEnabled) {
+          await _browserCache.writeThumbnail(metadata, thumbnail);
+        }
+        return thumbnail;
       } catch (_) {
         return null;
       }
@@ -502,6 +616,13 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
           title: Text(context.l10n.navFiles),
           actions: [
             IconButton(
+              tooltip: context.l10n.filesRefresh,
+              onPressed: _loading || path == null
+                  ? null
+                  : _refreshCurrentDirectory,
+              icon: const Icon(Icons.refresh),
+            ),
+            IconButton(
               tooltip: context.l10n.foldersBrowseTitle,
               onPressed: _loading ? null : _chooseDirectory,
               icon: const Icon(Icons.folder_open),
@@ -534,7 +655,11 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                   if (_loading) const LinearProgressIndicator(),
                   Expanded(
                     child: _entries.isEmpty && !_loading
-                        ? Center(child: Text(context.l10n.foldersFolderEmpty))
+                        ? Center(
+                            child: _needsRefresh
+                                ? Text(context.l10n.filesPressRefreshToLoad)
+                                : Text(context.l10n.foldersFolderEmpty),
+                          )
                         : LayoutBuilder(
                             builder: (context, constraints) {
                               final columns = (constraints.maxWidth / 132)

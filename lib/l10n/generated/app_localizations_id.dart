@@ -22,6 +22,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Folder ini berisi banyak item; menampilkan hingga 5.000 berkas yang didukung.';
 
   @override
+  String get filesRefresh => 'Segarkan folder';
+
+  @override
+  String get filesPressRefreshToLoad =>
+      'Ketuk segarkan untuk memuat folder ini.';
+
+  @override
   String get foldersTitle => 'Pustaka folder';
 
   @override

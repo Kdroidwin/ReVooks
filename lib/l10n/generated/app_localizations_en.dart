@@ -22,6 +22,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'This folder contains many items; showing up to 5,000 supported entries.';
 
   @override
+  String get filesRefresh => 'Refresh folder';
+
+  @override
+  String get filesPressRefreshToLoad => 'Press refresh to load this folder.';
+
+  @override
   String get foldersTitle => 'Folder library';
 
   @override

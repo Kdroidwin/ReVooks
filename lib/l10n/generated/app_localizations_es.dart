@@ -22,6 +22,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta carpeta contiene muchos elementos; se muestran hasta 5.000 archivos compatibles.';
 
   @override
+  String get filesRefresh => 'Actualizar carpeta';
+
+  @override
+  String get filesPressRefreshToLoad =>
+      'Pulsa actualizar para cargar esta carpeta.';
+
+  @override
   String get foldersTitle => 'Biblioteca de carpetas';
 
   @override

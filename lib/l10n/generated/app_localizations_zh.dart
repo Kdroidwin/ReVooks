@@ -21,6 +21,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get filesListTruncated => '此文件夹项目较多，仅显示前 5,000 个受支持的文件。';
 
   @override
+  String get filesRefresh => '刷新文件夹';
+
+  @override
+  String get filesPressRefreshToLoad => '点击刷新以加载此文件夹。';
+
+  @override
   String get foldersTitle => '文件夹书库';
 
   @override
@@ -4828,6 +4834,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get filesListTruncated => '此文件夹项目较多，仅显示前 5,000 个受支持的文件。';
+
+  @override
+  String get filesRefresh => '刷新文件夹';
+
+  @override
+  String get filesPressRefreshToLoad => '点击刷新以加载此文件夹。';
 
   @override
   String get foldersTitle => '文件夹书库';
