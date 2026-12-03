@@ -86,17 +86,14 @@ class _EpubImageZoomViewState extends State<EpubImageZoomView> {
           ),
           if (widget.onBubbleMagnifier != null)
             Positioned(
-              top: MediaQuery.paddingOf(context).top + 8,
-              right: 12,
-              child: Material(
-                color: Colors.black54,
-                shape: const CircleBorder(),
-                child: IconButton(
-                  tooltip: context.l10n.readerEpubBubbleMagnifier,
-                  color: Colors.white,
-                  onPressed: widget.onBubbleMagnifier,
-                  icon: const Icon(Icons.chat_bubble_outline),
-                ),
+              right: 16,
+              bottom: MediaQuery.paddingOf(context).bottom + 20,
+              child: FloatingActionButton.extended(
+                heroTag: 'epub-bubble-magnifier',
+                tooltip: context.l10n.readerEpubBubbleMagnifier,
+                onPressed: widget.onBubbleMagnifier,
+                icon: const Icon(Icons.chat_bubble_outline),
+                label: Text(context.l10n.readerEpubBubbleMagnifier),
               ),
             ),
         ],
