@@ -323,8 +323,9 @@ class EpubParser {
   /// its chapters in the user's selected folder.
   static Future<List<int>?> extractCoverImageBytes(
     String epubPath,
-    String coverImageRelativePath,
-  ) async {
+    String coverImageRelativePath, {
+    int maxBytes = 16 * 1024 * 1024,
+  }) async {
     var entryPath = coverImageRelativePath.replaceAll('\\', '/');
     try {
       entryPath = Uri.decodeFull(entryPath);
@@ -342,7 +343,7 @@ class EpubParser {
     final input = InputFileStream(epubPath);
     try {
       final entry = _decodeOrThrow(input, epubPath).findFile(entryPath);
-      if (entry == null || !entry.isFile || entry.size > 16 * 1024 * 1024) {
+      if (entry == null || !entry.isFile || entry.size > maxBytes) {
         return null;
       }
       final bytes = List<int>.from(entry.content as List<int>);

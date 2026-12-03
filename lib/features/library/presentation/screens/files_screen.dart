@@ -125,6 +125,8 @@ class _CoverLoadSemaphore {
   }
 }
 
+const _thumbnailSourceMaxBytes = 48 * 1024 * 1024;
+
 Future<Uint8List?> _readEpubCoverBytes(String epubPath) async {
   try {
     final metadata = await EpubParser.parseMetadataOnly(epubPath);
@@ -134,24 +136,29 @@ Future<Uint8List?> _readEpubCoverBytes(String epubPath) async {
       final bytes = await EpubParser.extractCoverImageBytes(
         epubPath,
         relativePath,
+        maxBytes: _thumbnailSourceMaxBytes,
       );
       if (bytes != null) return Uint8List.fromList(bytes);
     }
   } catch (_) {
-    // Some EPUBs have incomplete metadata; try the first raster image below.
+    // Some EPUBs have incomplete metadata; the caller searches ZIP entries.
   }
-
-  // EPUB is a ZIP container. Use its first raster image when its OPF omits a
-  // cover or points to an SVG that this thumbnail pipeline cannot rasterize.
-  return CbzParser.readCoverImageBytes(epubPath);
+  return null;
 }
 
 Future<Map<String, Uint8List>?> _readArchiveCover(String archivePath) async {
   final paths = CbzParser.coverCandidates(
-    await CbzParser.listImageEntryPaths(archivePath),
+    (await CbzParser.listImageEntryPaths(archivePath)).where(
+      (path) =>
+          !path.split('/').any((part) => part.toLowerCase() == '__macosx'),
+    ),
   );
   for (final imagePath in paths.take(32)) {
-    final bytes = await CbzParser.readImageEntryBytes(archivePath, imagePath);
+    final bytes = await CbzParser.readImageEntryBytes(
+      archivePath,
+      imagePath,
+      maxBytes: _thumbnailSourceMaxBytes,
+    );
     if (bytes == null) continue;
     final thumbnail = _makeCoverThumbnail(bytes);
     if (thumbnail != null) return {'thumbnail': thumbnail};
@@ -262,7 +269,7 @@ Future<Uint8List?> _makeCoverThumbnailWithPlatformCodec(Uint8List bytes) async {
 }
 
 class _CoverScanBudget {
-  int remaining = 100;
+  int remaining = 256;
 
   bool take() {
     if (remaining <= 0) return false;
@@ -471,7 +478,6 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
         return;
       }
       final values = (result['entries'] as List).cast<Map>();
-      final thumbnailRevision = DateTime.now().microsecondsSinceEpoch;
       final metadata = values
           .map(
             (value) => FileBrowserEntryMetadata.fromJson(
@@ -479,8 +485,11 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
             ),
           )
           .map(
+            // Use the source directory's own mtime as a stable thumbnail
+            // revision. A timestamp generated on each scan made valid covers
+            // unreachable as soon as the folder was refreshed.
             (entry) => entry.withThumbnailRevision(
-              entry.isDirectory ? thumbnailRevision : 0,
+              entry.isDirectory ? entry.modifiedMs : 0,
             ),
           )
           .toList(growable: false);
@@ -581,12 +590,20 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     }
   }
 
+  Future<Uint8List?> _archiveCoverForPath(String path) async {
+    final result = await compute(_readArchiveCover, path);
+    final thumbnail = result?['thumbnail'];
+    if (thumbnail != null) return thumbnail;
+    final source = result?['source'];
+    return source == null ? null : _makeCoverThumbnailFromBytes(source);
+  }
+
   Future<Uint8List?> _coverFor(
     FileSystemEntity entity, {
     int depth = 0,
     required _CoverScanBudget budget,
   }) async {
-    if (depth > 4) return null;
+    if (depth > 8) return null;
     if (entity is Directory) {
       final files = <File>[];
       final directories = <Directory>[];
@@ -614,7 +631,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
         ...files.take(128),
         ...directories.take(128),
       ];
-      for (final child in children.take(120)) {
+      for (final child in children.take(256)) {
         if (!budget.take()) return null;
         final cover = await _coverFor(child, depth: depth + 1, budget: budget);
         if (cover != null) return cover;
@@ -625,21 +642,20 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     final ext = p.extension(entity.path).toLowerCase();
     try {
       if (CbzParser.isImageFile(entity.path)) {
-        if (await entity.length() > 16 * 1024 * 1024) return null;
+        if (await entity.length() > _thumbnailSourceMaxBytes) return null;
         return await _makeCoverThumbnailFromBytes(await entity.readAsBytes());
       }
       if (ext == '.epub') {
         final bytes = await compute(_readEpubCoverBytes, entity.path);
-        return bytes == null ? null : await _makeCoverThumbnailFromBytes(bytes);
+        if (bytes != null) {
+          final thumbnail = await _makeCoverThumbnailFromBytes(bytes);
+          if (thumbnail != null) return thumbnail;
+        }
+        // Some EPUBs do not declare a cover, or point to a broken cover asset.
+        return await _archiveCoverForPath(entity.path);
       }
       if (_archiveExtensions.contains(ext)) {
-        final result = await compute(_readArchiveCover, entity.path);
-        final thumbnail = result?['thumbnail'];
-        if (thumbnail != null) return thumbnail;
-        final source = result?['source'];
-        return source == null
-            ? null
-            : await _makeCoverThumbnailFromBytes(source);
+        return await _archiveCoverForPath(entity.path);
       }
       if (ext == '.pdf') {
         final pdf = await PdfPages.open(entity.path);

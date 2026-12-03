@@ -10,8 +10,8 @@ import 'package:path_provider/path_provider.dart';
 class FileBrowserCache {
   static const _maxDirectoryCacheBytes = 16 * 1024 * 1024;
   static const _maxDirectoryCacheFiles = 500;
-  static const _maxThumbnailCacheBytes = 24 * 1024 * 1024;
-  static const _maxThumbnailCacheFiles = 800;
+  static const _maxThumbnailCacheBytes = 96 * 1024 * 1024;
+  static const _maxThumbnailCacheFiles = 4000;
 
   Directory? _directory;
   int _thumbnailWritesSincePrune = 0;
@@ -54,8 +54,9 @@ class FileBrowserCache {
         path: path,
         entries: entries,
         truncated: decoded['truncated'] == true,
-        scannedAtMs:
-            decoded['scannedAtMs'] is int ? decoded['scannedAtMs'] as int : 0,
+        scannedAtMs: decoded['scannedAtMs'] is int
+            ? decoded['scannedAtMs'] as int
+            : 0,
       );
     } catch (_) {
       return null;
@@ -91,7 +92,23 @@ class FileBrowserCache {
       if (!await file.exists()) return null;
       final length = await file.length();
       if (length == 0 || length > 128 * 1024) return null;
-      return await file.readAsBytes();
+      final bytes = await file.readAsBytes();
+      if (bytes.length < 4 ||
+          bytes[0] != 0xff ||
+          bytes[1] != 0xd8 ||
+          bytes[bytes.length - 2] != 0xff ||
+          bytes[bytes.length - 1] != 0xd9) {
+        await file.delete().catchError((_) => file);
+        return null;
+      }
+      // Pruning uses modification time as LRU; touching a cache hit keeps
+      // frequently viewed covers available across folder navigation.
+      try {
+        await file.setLastModified(DateTime.now());
+      } catch (_) {
+        // The cached bytes are still usable if the touch fails.
+      }
+      return bytes;
     } catch (_) {
       return null;
     }
@@ -124,8 +141,17 @@ class FileBrowserCache {
   Future<void> _writeAtomically(File target, List<int> bytes) async {
     final temporary = File('${target.path}.tmp');
     await temporary.writeAsBytes(bytes, flush: true);
-    if (await target.exists()) await target.delete();
-    await temporary.rename(target.path);
+    try {
+      // On Android/Linux, rename-over-existing is atomic, so readers see
+      // either the old complete thumbnail or the new complete thumbnail.
+      await temporary.rename(target.path);
+    } on FileSystemException {
+      // Some platforms refuse replacement; preserve the previous behavior
+      // there while keeping the temp file in the same directory.
+      if (!Platform.isWindows || !await target.exists()) rethrow;
+      await target.delete();
+      await temporary.rename(target.path);
+    }
   }
 
   Future<void> _prune(Directory directory, int maxFiles, int maxBytes) async {
@@ -178,10 +204,9 @@ class FileBrowserEntryMetadata {
   final int thumbnailRevision;
 
   String get cacheKey {
-    final sourceVersion =
-        isDirectory
-            ? 'directory\n$thumbnailRevision'
-            : 'file\n$length\n$modifiedMs';
+    final sourceVersion = isDirectory
+        ? 'directory\n$thumbnailRevision'
+        : 'file\n$length\n$modifiedMs';
     return sha256.convert(utf8.encode('$path\n$sourceVersion')).toString();
   }
 
