@@ -77,12 +77,24 @@ class ReaderScreen extends ConsumerStatefulWidget {
   /// text-location tables can be too coarse for smooth progress reporting.
   final bool progressFromDisplayedPage;
 
+  /// When reading a fetched web novel, the temporary EPUB is one episode of
+  /// the whole work. These values map its page progress onto the book-wide
+  /// progress bar and allow the bar to jump between episodes.
+  final int? novelEpisodeIndex;
+  final int? novelEpisodeCount;
+  final double? initialDisplayedProgress;
+  final Future<void> Function(BuildContext, int, double)? onNovelProgressSeek;
+
   const ReaderScreen({
     super.key,
     required this.book,
     this.initialCfi,
     this.onShowNativeNovelEpisodes,
     this.progressFromDisplayedPage = false,
+    this.novelEpisodeIndex,
+    this.novelEpisodeCount,
+    this.initialDisplayedProgress,
+    this.onNovelProgressSeek,
   });
 
   @override
@@ -169,6 +181,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   // display call per slider tick (which froze the slider entirely).
   bool _seekInFlight = false;
   bool _displayedSeekInFlight = false;
+  bool _novelChapterSeekInFlight = false;
+  bool _initialDisplayedProgressApplied = false;
   double? _pendingSeek;
   Timer? _seekSettleFallback;
   static const _kSeekSettleTimeout = Duration(milliseconds: 400);
@@ -582,10 +596,30 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                               if (!mounted) return;
                               _locationsReady = true;
                               _maybeApplyRemoteProgress();
+                              final initialProgress =
+                                  widget.initialDisplayedProgress;
+                              if (initialProgress != null &&
+                                  !_initialDisplayedProgressApplied) {
+                                _initialDisplayedProgressApplied = true;
+                                _epubController.toDisplayedProgress(
+                                  initialProgress.clamp(0.0, 1.0).toDouble(),
+                                );
+                              }
                             },
-                            onDisplayedProgressSeekSettled: () {
+                            onDisplayedProgressSeekSettled: (actualProgress) {
                               if (!mounted || !_displayedSeekInFlight) return;
                               _displayedSeekInFlight = false;
+                              if (actualProgress != null &&
+                                  actualProgress.isFinite) {
+                                setState(() {
+                                  _progress = _novelOverallProgress(
+                                    actualProgress.clamp(0.0, 1.0),
+                                  );
+                                });
+                                unawaited(
+                                  _persistDisplayedSeekLocation(actualProgress),
+                                );
+                              }
                               _onSeekSettled();
                             },
                             // An old bookmark only matches once the section's
@@ -605,9 +639,10 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                       displayedPage >= 1 &&
                                       displayedTotal != null &&
                                       displayedTotal >= 1
-                                  ? (displayedTotal == 1
+                                  ? (displayedTotal <= 1
                                         ? 0.0
-                                        : ((displayedPage - 1) / displayedTotal)
+                                        : ((displayedPage - 1) /
+                                                  (displayedTotal - 1))
                                               .clamp(0.0, 1.0))
                                   : null;
                               final spineIndex = location.displayedSpineIndex;
@@ -620,15 +655,18 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                   ? ((spineIndex + pageProgress) / spineCount)
                                         .clamp(0.0, 1.0)
                                   : null;
-                              final normalizedProgress =
-                                  (widget.progressFromDisplayedPage &&
-                                      wholeBookPageProgress != null)
+                              final localProgress =
+                                  widget.progressFromDisplayedPage &&
+                                      wholeBookPageProgress != null
                                   ? wholeBookPageProgress
                                   : location.progress.clamp(0.0, 1.0);
+                              final normalizedProgress = _novelOverallProgress(
+                                localProgress,
+                              );
 
                               // Only trust progress values after epub.js has
                               // generated locations; before that, percentage is 0.
-                              if (_locationsReady) {
+                              if (_locationsReady && !_displayedSeekInFlight) {
                                 setState(() => _progress = normalizedProgress);
                               }
 
@@ -642,7 +680,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                 // A newer server position is about to be jumped
                                 // to; saving this (restore) location would write
                                 // stale progress over the applied remote state.
-                                if (_pendingRemoteProgress == null) {
+                                if (_pendingRemoteProgress == null &&
+                                    !_displayedSeekInFlight) {
                                   _progressPersistence.queueSave(
                                     cfi,
                                     _locationsReady
@@ -910,7 +949,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
             : (file: userFont, family: _nextUserFontFamily());
         _initialCfi = initialCfi;
         _progress = widget.progressFromDisplayedPage
-            ? 0.0
+            ? _novelOverallProgress(0.0)
             : latestBook?.readProgress ?? widget.book.readProgress;
         _viewerEpoch += 1;
       });
@@ -1817,10 +1856,88 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     ref.read(readerSettingsProvider.notifier).setFontSize(next);
   }
 
+  double _novelOverallProgress(double episodeProgress) {
+    final count = widget.novelEpisodeCount;
+    final index = widget.novelEpisodeIndex;
+    if (!widget.progressFromDisplayedPage ||
+        count == null ||
+        count <= 0 ||
+        index == null ||
+        index < 0) {
+      return episodeProgress.clamp(0.0, 1.0).toDouble();
+    }
+    return ((index + episodeProgress.clamp(0.0, 1.0)) / count)
+        .clamp(0.0, 1.0)
+        .toDouble();
+  }
+
+  Future<void> _persistDisplayedSeekLocation(double episodeProgress) async {
+    if (_pendingRemoteProgress != null || !_isEpubLoaded) return;
+    try {
+      final location = await _epubController.getCurrentLocation();
+      if (!mounted || !_isEpubCfi(location.startCfi)) return;
+      _currentCfi = location.startCfi;
+      _progressPersistence.queueSave(
+        location.startCfi,
+        _novelOverallProgress(episodeProgress.clamp(0.0, 1.0)),
+        href: location.href,
+        hrefProgression: location.hrefProgression,
+      );
+    } catch (_) {
+      // The visual seek is already complete; a failed location refresh must
+      // not interrupt reading.
+    }
+  }
+
+  ({int index, double progress})? _novelSeekTarget(double progress) {
+    final count = widget.novelEpisodeCount;
+    if (!widget.progressFromDisplayedPage || count == null || count <= 0) {
+      return null;
+    }
+    final target = progress.clamp(0.0, 1.0).toDouble();
+    final scaled = target * count;
+    final index = target >= 1
+        ? count - 1
+        : scaled.floor().clamp(0, count - 1).toInt();
+    final local = target >= 1
+        ? 1.0
+        : (scaled - index).clamp(0.0, 1.0).toDouble();
+    return (index: index, progress: local);
+  }
+
   void _seekToProgress(double value) {
     if (!_isEpubLoaded) return;
 
-    final target = value.clamp(0.0, 1.0);
+    final target = value.clamp(0.0, 1.0).toDouble();
+    final novelTarget = _novelSeekTarget(target);
+    if (novelTarget != null && widget.novelEpisodeIndex != null) {
+      if (novelTarget.index != widget.novelEpisodeIndex) {
+        if (_novelChapterSeekInFlight) return;
+        final onNovelProgressSeek = widget.onNovelProgressSeek;
+        if (onNovelProgressSeek == null) return;
+        _novelChapterSeekInFlight = true;
+        setState(() => _progress = target);
+        unawaited(
+          onNovelProgressSeek(context, novelTarget.index, novelTarget.progress),
+        );
+        return;
+      }
+
+      // Web-novel page turns are serialized in the JS bridge. Replacing the
+      // target while scrubbing lets it stop the old seek instead of allowing
+      // a stale page turn to pull the slider backwards.
+      _seekInFlight = true;
+      _displayedSeekInFlight = true;
+      setState(() => _progress = target);
+      _seekSettleFallback?.cancel();
+      _seekSettleFallback = Timer(const Duration(seconds: 90), () {
+        _displayedSeekInFlight = false;
+        _onSeekSettled();
+      });
+      _epubController.toDisplayedProgress(novelTarget.progress);
+      return;
+    }
+
     if (_seekInFlight) {
       _pendingSeek = target;
       return;
@@ -1828,7 +1945,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     _seekInFlight = true;
     if (widget.progressFromDisplayedPage) {
       _displayedSeekInFlight = true;
-      _seekSettleFallback = Timer(const Duration(seconds: 15), () {
+      _seekSettleFallback = Timer(const Duration(seconds: 90), () {
         _displayedSeekInFlight = false;
         _onSeekSettled();
       });

@@ -88,6 +88,7 @@ class _NativeNovelReaderScreenState
   String? _temporaryEpubPath;
   Book? _readerBook;
   int? _requestedChapterIndex;
+  double? _requestedChapterProgress;
 
   String? get _savedCfi {
     for (final value in [widget.initialCfi, widget.book.lastReadCfi]) {
@@ -268,7 +269,7 @@ class _NativeNovelReaderScreenState
           .updateProgress(
             widget.book.id,
             'novel:$index',
-            progress: _episodes.length > 1 ? index / (_episodes.length - 1) : 0,
+            progress: _episodes.isNotEmpty ? index / _episodes.length : 0,
           );
       if (!mounted) return;
       setState(() {
@@ -294,8 +295,12 @@ class _NativeNovelReaderScreenState
     }
   }
 
-  Future<void> _presentReader({String? initialCfi}) async {
+  Future<void> _presentReader({
+    String? initialCfi,
+    double? initialProgress,
+  }) async {
     var cfi = initialCfi;
+    var displayedProgress = initialProgress;
     final navigator = Navigator.of(context);
     while (mounted && _readerBook != null) {
       await navigator.push<void>(
@@ -306,10 +311,15 @@ class _NativeNovelReaderScreenState
             initialCfi: cfi,
             onShowNativeNovelEpisodes: _showEpisodeList,
             progressFromDisplayedPage: true,
+            novelEpisodeIndex: _chapterIndex,
+            novelEpisodeCount: _episodes.length,
+            initialDisplayedProgress: displayedProgress,
+            onNovelProgressSeek: _seekNovelProgress,
           ),
         ),
       );
       cfi = null;
+      displayedProgress = null;
       await _deleteTemporaryEpub();
       if (!mounted) return;
       final nextIndex = _requestedChapterIndex;
@@ -318,8 +328,24 @@ class _NativeNovelReaderScreenState
         navigator.pop();
         return;
       }
+      final targetProgress = _requestedChapterProgress;
+      _requestedChapterProgress = null;
       await _loadEpisode(nextIndex);
+      displayedProgress = targetProgress;
     }
+  }
+
+  Future<void> _seekNovelProgress(
+    BuildContext readerContext,
+    int episodeIndex,
+    double episodeProgress,
+  ) async {
+    if (!mounted || !readerContext.mounted || _episodes.isEmpty) return;
+    _requestedChapterIndex = episodeIndex
+        .clamp(0, _episodes.length - 1)
+        .toInt();
+    _requestedChapterProgress = episodeProgress.clamp(0.0, 1.0).toDouble();
+    Navigator.of(readerContext).pop();
   }
 
   Future<void> _showEpisodeList(BuildContext readerContext) async {

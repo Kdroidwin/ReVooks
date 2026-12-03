@@ -23,6 +23,9 @@ var _originalSvgImageViewBoxes = new WeakMap();
 var _scrollView = false;
 var _scrollCountedEnd = null;
 var _pageCharsRequestId = 0;
+var _displayedProgressSeekToken = 0;
+var _displayedProgressSeekRequest = null;
+var _displayedProgressSeekWorkerRunning = false;
 // When true, epub.js patches in epub.js will override the detected
 // writing-mode to horizontal-tb, forcing horizontal pagination.
 // Set as a window global so epub.js code can read it.
@@ -211,8 +214,8 @@ function progressForLocation(location) {
       var stableDisplayed = start.displayed || {};
       var stablePage = Number(stableDisplayed.page);
       var stableTotal = Number(stableDisplayed.total);
-      var stableWithin = stableTotal > 0 && Number.isFinite(stablePage)
-        ? Math.max(0, Math.min(1, (stablePage - 1) / stableTotal))
+      var stableWithin = stableTotal > 1 && Number.isFinite(stablePage)
+        ? Math.max(0, Math.min(1, (stablePage - 1) / (stableTotal - 1)))
         : 0;
       return Math.max(0, Math.min(1,
         (stablePosition.index + stableWithin) / stablePosition.count));
@@ -232,8 +235,8 @@ function progressForLocation(location) {
   var displayed = start.displayed || {};
   var page = Number(displayed.page);
   var totalPages = Number(displayed.total);
-  var withinItem = totalPages > 0 && Number.isFinite(page)
-    ? Math.max(0, Math.min(1, (page - 1) / totalPages))
+  var withinItem = totalPages > 1 && Number.isFinite(page)
+    ? Math.max(0, Math.min(1, (page - 1) / (totalPages - 1)))
     : 0;
   return Math.max(0, Math.min(1, (position.index + withinItem) / position.count));
 }
@@ -1018,71 +1021,101 @@ function _seekSpineProgress(progress) {
 // A rendition turn can move one or two displayed pages, depending on the
 // current spread. Stop when the target is reached or crossed instead of
 // assuming every `next()` changes the page number by exactly one.
-function _advanceDisplayedPageTo(targetPage, onSettled) {
-  var first = rendition.location && rendition.location.start &&
-    rendition.location.start.displayed || {};
-  var firstPage = Number(first.page);
-  if (!Number.isFinite(firstPage)) {
-    if (onSettled) onSettled();
-    return;
-  }
-  var direction = targetPage === firstPage ? 0 : (targetPage > firstPage ? 1 : -1);
-  var turns = 0;
-  function advance() {
-    var displayed = rendition.location && rendition.location.start &&
+function _advanceDisplayedPageTo(targetPage, seekToken) {
+  return new Promise(function (resolve) {
+    var first = rendition.location && rendition.location.start &&
       rendition.location.start.displayed || {};
-    var page = Number(displayed.page);
-    var reached = Number.isFinite(page) && (direction === 0 ||
-      (direction > 0 ? page >= targetPage : page <= targetPage));
-    if (reached || turns >= 5000) {
-      if (onSettled) onSettled();
+    var firstPage = Number(first.page);
+    if (!Number.isFinite(firstPage)) {
+      resolve(false);
       return;
     }
-    turns++;
-    Promise.resolve(direction > 0 ? rendition.next() : rendition.prev())
-      .then(advance)
-      .catch(function (err) {
-        console.warn('[EPUB_BRIDGE] displayed-page seek failed:', err);
-        if (onSettled) onSettled();
-      });
-  }
-  advance();
+    var direction = targetPage === firstPage ? 0 : (targetPage > firstPage ? 1 : -1);
+    var turns = 0;
+    function advance() {
+      if (seekToken != null && seekToken !== _displayedProgressSeekToken) {
+        resolve(false);
+        return;
+      }
+      var displayed = rendition.location && rendition.location.start &&
+        rendition.location.start.displayed || {};
+      var page = Number(displayed.page);
+      var reached = Number.isFinite(page) && (direction === 0 ||
+        (direction > 0 ? page >= targetPage : page <= targetPage));
+      if (reached || turns >= 5000) {
+        resolve(true);
+        return;
+      }
+      turns++;
+      Promise.resolve(direction > 0 ? rendition.next() : rendition.prev())
+        .then(advance)
+        .catch(function (err) {
+          console.warn('[EPUB_BRIDGE] displayed-page seek failed:', err);
+          resolve(false);
+        });
+    }
+    advance();
+  });
+}
+
+function _runDisplayedProgressSeekQueue() {
+  if (_displayedProgressSeekWorkerRunning) return;
+  _displayedProgressSeekWorkerRunning = true;
+
+  (async function () {
+    try {
+      while (_displayedProgressSeekRequest) {
+        var request = _displayedProgressSeekRequest;
+        _displayedProgressSeekRequest = null;
+        var items = _linearSpineItems();
+        if (!items.length) {
+          toProgress(request.progress);
+          continue;
+        }
+
+        var scaled = request.progress * items.length;
+        var index = Math.min(items.length - 1, Math.floor(scaled));
+        var withinItem = request.progress >= 1 ? 1 : scaled - index;
+        unpinScroll();
+        await rendition.display(items[index].href);
+        if (request.token !== _displayedProgressSeekToken) continue;
+
+        var displayed = rendition.location && rendition.location.start &&
+          rendition.location.start.displayed || {};
+        var total = Number(displayed.total);
+        var page = Number(displayed.page);
+        if (!(total > 0) || !Number.isFinite(page)) continue;
+        var targetPage = total <= 1
+          ? 1
+          : Math.round(withinItem * (total - 1)) + 1;
+        await _advanceDisplayedPageTo(targetPage, request.token);
+      }
+    } catch (err) {
+      console.warn('[EPUB_BRIDGE] displayed-spine seek failed:', err);
+    } finally {
+      _displayedProgressSeekWorkerRunning = false;
+      // A newer slider value can arrive as the last awaited navigation
+      // settles. Recheck after releasing the worker before reporting done.
+      if (_displayedProgressSeekRequest) {
+        _runDisplayedProgressSeekQueue();
+        return;
+      }
+      var currentLocation = rendition && rendition.location;
+      var actualProgress = currentLocation
+        ? progressForLocation(currentLocation)
+        : null;
+      callDart('displayedProgressSeekSettled', actualProgress);
+    }
+  })();
 }
 
 function toDisplayedProgress(progress) {
   progress = Number(progress);
   if (!Number.isFinite(progress) || !rendition || !book) return;
   progress = Math.max(0, Math.min(1, progress));
-  var items = _linearSpineItems();
-  if (!items.length) {
-    toProgress(progress);
-    callDart('displayedProgressSeekSettled');
-    return;
-  }
-
-  var scaled = progress * items.length;
-  var index = Math.min(items.length - 1, Math.floor(scaled));
-  var withinItem = progress >= 1 ? 1 : scaled - index;
-  var targetHref = items[index].href;
-  unpinScroll();
-  rendition.display(targetHref).then(function () {
-    var displayed = rendition.location && rendition.location.start &&
-      rendition.location.start.displayed || {};
-    var total = Number(displayed.total);
-    if (!(total > 0) || !Number.isFinite(Number(displayed.page))) {
-      callDart('displayedProgressSeekSettled');
-      return;
-    }
-    var targetPage = progress >= 1
-      ? total
-      : Math.min(total, Math.floor(withinItem * total) + 1);
-    _advanceDisplayedPageTo(targetPage, function () {
-      callDart('displayedProgressSeekSettled');
-    });
-  }).catch(function (err) {
-    console.warn('[EPUB_BRIDGE] displayed-spine seek failed:', err);
-    callDart('displayedProgressSeekSettled');
-  });
+  var token = ++_displayedProgressSeekToken;
+  _displayedProgressSeekRequest = { progress: progress, token: token };
+  _runDisplayedProgressSeekQueue();
 }
 
 function toProgress(progress) {

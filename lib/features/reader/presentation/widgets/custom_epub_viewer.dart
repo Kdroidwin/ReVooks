@@ -169,7 +169,7 @@ class CustomEpubViewer extends StatefulWidget {
   final ValueChanged<EpubSelectionData>? onSelection;
   final VoidCallback? onSelectionCleared;
   final VoidCallback? onLocationsReady;
-  final VoidCallback? onDisplayedProgressSeekSettled;
+  final ValueChanged<double?>? onDisplayedProgressSeekSettled;
 
   /// A displayed section's generated furigana has been added.
   final VoidCallback? onFuriganaApplied;
@@ -495,7 +495,12 @@ class _CustomEpubViewerState extends State<CustomEpubViewer> {
 
     controller.addJavaScriptHandler(
       handlerName: 'displayedProgressSeekSettled',
-      callback: (_) => widget.onDisplayedProgressSeekSettled?.call(),
+      callback: (data) {
+        final progress = data.isNotEmpty && data.first is num
+            ? (data.first as num).toDouble()
+            : null;
+        widget.onDisplayedProgressSeekSettled?.call(progress);
+      },
     );
 
     controller.addJavaScriptHandler(
