@@ -8,8 +8,6 @@
   "@filesListTruncated": {"description": "Notice that the file browser capped a very large folder listing."},
   "filesRefresh": "Refresh folder",
   "@filesRefresh": {"description": "Button that reloads the current folder in the Files tab."},
-  "filesPressRefreshToLoad": "Press refresh to load this folder.",
-  "@filesPressRefreshToLoad": {"description": "Hint shown when the current folder has no cached listing yet."},
   "foldersTitle": "Folder library",
   "foldersImageImportTitle": "Import image folders",
   "foldersImageImportSubtitle": "Each folder is added as one manga book.",

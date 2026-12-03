@@ -135,12 +135,6 @@ abstract class AppLocalizations {
   /// **'Refresh folder'**
   String get filesRefresh;
 
-  /// Hint shown when the current folder has no cached listing yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Press refresh to load this folder.'**
-  String get filesPressRefreshToLoad;
-
   /// Title for the folder import screen.
   ///
   /// In en, this message translates to:

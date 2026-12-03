@@ -8,8 +8,6 @@
   "@filesListTruncated": {"description": "Pemberitahuan bahwa daftar folder besar dibatasi."},
   "filesRefresh": "Segarkan folder",
   "@filesRefresh": {"description": "Button that reloads the current folder in the Files tab."},
-  "filesPressRefreshToLoad": "Ketuk segarkan untuk memuat folder ini.",
-  "@filesPressRefreshToLoad": {"description": "Hint shown when the current folder has no cached listing yet."},
   "foldersTitle": "Pustaka folder",
   "foldersImageImportTitle": "Impor folder gambar",
   "foldersImageImportSubtitle": "Setiap folder ditambahkan sebagai satu buku manga.",

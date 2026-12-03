@@ -140,21 +140,22 @@ Uint8List? _makeCoverThumbnail(Uint8List bytes) {
   if (dimensions == null && bytes.length > 2 * 1024 * 1024) return null;
   final decoded = img.decodeImage(bytes);
   if (decoded == null) return null;
-  final longestEdge =
-      decoded.width > decoded.height ? decoded.width : decoded.height;
-  final image =
-      longestEdge > 320
-          ? img.copyResize(
-            decoded,
-            width: (decoded.width * 320 / longestEdge).round().clamp(1, 320),
-            height: (decoded.height * 320 / longestEdge).round().clamp(1, 320),
-            interpolation: img.Interpolation.average,
-          )
-          : decoded;
+  final longestEdge = decoded.width > decoded.height
+      ? decoded.width
+      : decoded.height;
+  final image = longestEdge > 320
+      ? img.copyResize(
+          decoded,
+          width: (decoded.width * 320 / longestEdge).round().clamp(1, 320),
+          height: (decoded.height * 320 / longestEdge).round().clamp(1, 320),
+          interpolation: img.Interpolation.average,
+        )
+      : decoded;
   final thumbnail = img.encodeJpg(image, quality: 72);
   if (thumbnail.length <= 96 * 1024) return Uint8List.fromList(thumbnail);
-  final imageLongestEdge =
-      image.width > image.height ? image.width : image.height;
+  final imageLongestEdge = image.width > image.height
+      ? image.width
+      : image.height;
   final smaller = img.copyResize(
     image,
     width: (image.width * 240 / imageLongestEdge).round().clamp(1, 240),
@@ -204,8 +205,6 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   List<FileSystemEntity> _entries = const [];
   Map<String, FileBrowserEntryMetadata> _entryMetadata = const {};
   bool _loading = false;
-  bool _needsRefresh = true;
-  bool _sourceThumbReadsEnabled = false;
   int _folderGeneration = 0;
   final _browserCache = FileBrowserCache();
   final _coverSemaphore = _CoverLoadSemaphore(1);
@@ -303,12 +302,10 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     final rootPath = _rootPath!;
     _folderGeneration++;
     _coverLoads.clear();
-    _sourceThumbReadsEnabled = false;
     setState(() {
       _currentPath = normalizedPath;
       _entries = const [];
       _entryMetadata = const {};
-      _needsRefresh = true;
       _loading = true;
     });
     if (persist) {
@@ -325,10 +322,12 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   }
 
   Future<void> _loadCachedDirectory(String path) async {
+    var shouldLoadMissingDirectory = false;
     try {
       final snapshot = await _browserCache.readDirectory(path);
       if (!mounted || path != _currentPath) return;
       final metadata = snapshot?.entries ?? const <FileBrowserEntryMetadata>[];
+      shouldLoadMissingDirectory = snapshot == null;
       setState(() {
         _entries = metadata
             .map<FileSystemEntity>(
@@ -337,8 +336,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
             )
             .toList(growable: false);
         _entryMetadata = {for (final entry in metadata) entry.path: entry};
-        _needsRefresh = snapshot == null;
-        _loading = false;
+        _loading = shouldLoadMissingDirectory;
       });
       if (snapshot?.truncated == true) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -348,19 +346,29 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     } catch (error) {
       if (mounted) _showError(error);
     } finally {
-      if (mounted && path == _currentPath) setState(() => _loading = false);
+      if (mounted && path == _currentPath && !shouldLoadMissingDirectory) {
+        setState(() => _loading = false);
+      }
+    }
+    if (shouldLoadMissingDirectory && mounted && path == _currentPath) {
+      await _refreshCurrentDirectory(autoLoad: true);
     }
   }
 
-  Future<void> _refreshCurrentDirectory() async {
+  Future<void> _refreshCurrentDirectory({bool autoLoad = false}) async {
     final path = _currentPath;
-    if (path == null || _loading) return;
-    if (!await _ensureAndroidStorageAccess() || !mounted) return;
+    if (path == null || (_loading && !autoLoad)) return;
+    final hasAccess = await _ensureAndroidStorageAccess();
+    if (!mounted) return;
+    if (path != _currentPath) return;
+    if (!hasAccess) {
+      if (autoLoad) setState(() => _loading = false);
+      return;
+    }
     final generation = ++_folderGeneration;
     _coverLoads.clear();
     setState(() {
       _loading = true;
-      _sourceThumbReadsEnabled = false;
     });
     try {
       final result = await compute(_scanFileBrowserDirectory, path);
@@ -392,7 +400,6 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
         return;
       }
       _coverLoads.clear();
-      _sourceThumbReadsEnabled = true;
       setState(() {
         _entries = metadata
             .map<FileSystemEntity>(
@@ -401,7 +408,6 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
             )
             .toList(growable: false);
         _entryMetadata = {for (final entry in metadata) entry.path: entry};
-        _needsRefresh = false;
       });
       if (snapshot.truncated) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -563,13 +569,11 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
           final cached = await _browserCache.readThumbnail(metadata);
           if (cached != null) return Uint8List.fromList(cached);
         }
-        if (!_sourceThumbReadsEnabled) return null;
         final thumbnail = await _coverFor(entry, budget: _CoverScanBudget());
         if (thumbnail != null &&
             metadata != null &&
             mounted &&
-            generation == _folderGeneration &&
-            _sourceThumbReadsEnabled) {
+            generation == _folderGeneration) {
           await _browserCache.writeThumbnail(metadata, thumbnail);
         }
         return thumbnail;
@@ -655,11 +659,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                   if (_loading) const LinearProgressIndicator(),
                   Expanded(
                     child: _entries.isEmpty && !_loading
-                        ? Center(
-                            child: _needsRefresh
-                                ? Text(context.l10n.filesPressRefreshToLoad)
-                                : Text(context.l10n.foldersFolderEmpty),
-                          )
+                        ? Center(child: Text(context.l10n.foldersFolderEmpty))
                         : LayoutBuilder(
                             builder: (context, constraints) {
                               final columns = (constraints.maxWidth / 132)

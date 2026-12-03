@@ -25,10 +25,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get filesRefresh => 'Segarkan folder';
 
   @override
-  String get filesPressRefreshToLoad =>
-      'Ketuk segarkan untuk memuat folder ini.';
-
-  @override
   String get foldersTitle => 'Pustaka folder';
 
   @override

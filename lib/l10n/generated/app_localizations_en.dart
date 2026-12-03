@@ -25,9 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filesRefresh => 'Refresh folder';
 
   @override
-  String get filesPressRefreshToLoad => 'Press refresh to load this folder.';
-
-  @override
   String get foldersTitle => 'Folder library';
 
   @override

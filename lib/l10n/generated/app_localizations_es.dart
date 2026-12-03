@@ -25,10 +25,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get filesRefresh => 'Actualizar carpeta';
 
   @override
-  String get filesPressRefreshToLoad =>
-      'Pulsa actualizar para cargar esta carpeta.';
-
-  @override
   String get foldersTitle => 'Biblioteca de carpetas';
 
   @override

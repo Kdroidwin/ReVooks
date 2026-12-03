@@ -8,8 +8,6 @@
   "@filesListTruncated": {"description": "Aviso de que el explorador limitó una carpeta muy grande."},
   "filesRefresh": "Actualizar carpeta",
   "@filesRefresh": {"description": "Button that reloads the current folder in the Files tab."},
-  "filesPressRefreshToLoad": "Pulsa actualizar para cargar esta carpeta.",
-  "@filesPressRefreshToLoad": {"description": "Hint shown when the current folder has no cached listing yet."},
   "foldersTitle": "Biblioteca de carpetas",
   "foldersImageImportTitle": "Importar carpetas de imágenes",
   "foldersImageImportSubtitle": "Cada carpeta se añade como un solo libro de manga.",

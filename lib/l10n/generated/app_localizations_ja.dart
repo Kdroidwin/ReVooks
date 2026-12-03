@@ -24,9 +24,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get filesRefresh => 'フォルダを更新';
 
   @override
-  String get filesPressRefreshToLoad => 'このフォルダを読み込むには、更新ボタンを押してください。';
-
-  @override
   String get foldersTitle => 'フォルダライブラリ';
 
   @override

@@ -24,9 +24,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get filesRefresh => '刷新文件夹';
 
   @override
-  String get filesPressRefreshToLoad => '点击刷新以加载此文件夹。';
-
-  @override
   String get foldersTitle => '文件夹书库';
 
   @override
@@ -4837,9 +4834,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get filesRefresh => '刷新文件夹';
-
-  @override
-  String get filesPressRefreshToLoad => '点击刷新以加载此文件夹。';
 
   @override
   String get foldersTitle => '文件夹书库';
