@@ -1,0 +1,3356 @@
+{
+  "@@locale": "es",
+  "appTitle": "ReVooks",
+  "navFolders": "Carpetas",
+  "navFiles": "Archivos",
+  "@navFiles": {"description": "Etiqueta de navegación para el explorador de archivos local."},
+  "filesListTruncated": "Esta carpeta contiene muchos elementos; se muestran hasta 5.000 archivos compatibles.",
+  "@filesListTruncated": {"description": "Aviso de que el explorador limitó una carpeta muy grande."},
+  "foldersTitle": "Biblioteca de carpetas",
+  "foldersImageImportTitle": "Importar carpetas de imágenes",
+  "foldersImageImportSubtitle": "Cada carpeta se añade como un solo libro de manga.",
+  "foldersImageImportHint": "Elige las carpetas una por una. Cancela el selector para terminar.",
+  "foldersFileImportTitle": "Importar libros y archivos",
+  "foldersFileImportSubtitle": "Selecciona varios archivos EPUB, TXT, PDF, ZIP, CBZ, CBR o RAR.",
+  "foldersBooksFolderImportTitle": "Importar una carpeta de libros",
+  "foldersBooksFolderImportSubtitle": "Se acepta cualquier nombre de carpeta. Las subcarpetas que coincidan con bibliotecas existentes se importan allí. EPUB, TXT, archivos comprimidos y carpetas de imágenes se añaden como libros.",
+  "foldersLinkBooksFolderTitle": "Vincular carpeta a la biblioteca",
+  "foldersAllFilesAccessTitle": "Permitir acceso a todos los archivos",
+  "foldersAllFilesAccessBody": "Mekuru necesita acceso a todos los archivos para leer los libros desde su ubicación original sin copiarlos. Si lo rechazas, no se puede continuar con el enlace de carpetas.",
+  "foldersAllFilesAccessAllow": "Abrir ajustes",
+  "foldersLinkBooksFolderSubtitle": "Enlaza EPUB, TXT, PDF, ZIP/CBZ, RAR/CBR y carpetas de imágenes desde su ubicación original sin copiar los libros.",
+  "foldersLinkedBooks": "Se añadieron {count} libros. Los nuevos libros de esta carpeta aparecerán automáticamente.",
+  "foldersNoNewLinkedBooks": "Carpeta vinculada. Los libros nuevos aparecerán automáticamente al añadirlos.",
+  "foldersLinkedSourcesTitle": "Carpetas vinculadas",
+  "foldersLinkedSourcesSubtitle": "Las carpetas se vigilan mientras esté concedido el acceso a todos los archivos. Sin ese permiso, se revisan al abrir o reanudar la aplicación. Los libros existentes permanecen en la biblioteca al detener la sincronización.",
+  "foldersStopAutoSync": "Detener añadido automático",
+  "foldersAutoSyncStopped": "Se detuvo el añadido automático desde {folder}. Los libros existentes permanecen en la biblioteca.",
+  "foldersLinkAndroidOnly": "Los enlaces a carpetas sin copiar están disponibles actualmente en Android.",
+  "foldersBrowseTitle": "Explorar una carpeta",
+  "foldersBrowseSubtitle": "Ver su contenido y añadir libros compatibles.",
+  "foldersParentFolder": "Carpeta superior",
+  "foldersFolderEmpty": "Esta carpeta está vacía.",
+  "foldersLinkCurrentFolder": "Vincular esta carpeta a la biblioteca",
+  "foldersLinkFile": "Enlazar con la biblioteca",
+  "foldersAddCurrentFolder": "Copiar esta carpeta a la biblioteca",
+  "foldersNoImages": "No se encontraron imágenes de página compatibles en esta carpeta.",
+  "foldersNoBooks": "No se encontraron libros ni carpetas de imágenes compatibles.",
+  "settingsNavBarLabelsTitle": "Mostrar etiquetas de navegación",
+  "settingsNavBarLabelsSubtitle": "Muestra texto debajo de los iconos de las pestañas.",
+  "settingsHideContinueReadingTitle": "Ocultar Seguir leyendo",
+  "settingsHideContinueReadingSubtitle": "Oculta la tarjeta sobre la cuadrícula de la biblioteca.",
+  "readerExpandEpubImagesTitle": "Ampliar imágenes EPUB al ancho de la pantalla",
+  "readerExpandEpubImagesSubtitle": "Muestra la imagen completa al ancho de la pantalla, sin recortarla. Puede quedar espacio arriba o abajo por la diferencia de proporción.",
+  "librarySpaceDefault": "Biblioteca principal",
+  "librarySpaceCreate": "Añadir biblioteca",
+  "librarySpaceManage": "Administrar biblioteca",
+  "librarySpaceNameLabel": "Nombre de la biblioteca",
+  "librarySpaceNameExists": "Ya existe una biblioteca con ese nombre.",
+  "librarySpaceMoveAction": "Mover a otra biblioteca",
+  "librarySpaceRename": "Cambiar nombre de la biblioteca",
+  "librarySpaceDelete": "Eliminar biblioteca",
+  "librarySpaceDeleteBody": "Los libros de esta biblioteca volverán a la biblioteca principal.",
+  "@appTitle": {
+    "description": "Application title."
+  },
+  "navLibrary": "Biblioteca",
+  "@navLibrary": {
+    "description": "Bottom navigation label for the library tab."
+  },
+  "navDictionary": "Diccionario",
+  "@navDictionary": {
+    "description": "Bottom navigation label for the dictionary tab."
+  },
+  "navVocabulary": "Vocabulario",
+  "@navVocabulary": {
+    "description": "Bottom navigation label for the vocabulary tab."
+  },
+  "navYou": "Tú",
+  "@navYou": {
+    "description": "Bottom navigation label and title of the You tab: a hub with cards for Free books, Reading stats and Settings."
+  },
+  "navBrowse": "Explorar",
+  "@navBrowse": {
+    "description": "Bottom navigation label for browsing free books."
+  },
+  "commonHelp": "Ayuda",
+  "@commonHelp": {
+    "description": "Tooltip or button label for help."
+  },
+  "commonImport": "Importar",
+  "@commonImport": {
+    "description": "Generic import label."
+  },
+  "commonOpenNow": "Abrir ahora",
+  "@commonOpenNow": {
+    "description": "Action label to open imported content immediately."
+  },
+  "commonCancel": "Cancelar",
+  "@commonCancel": {
+    "description": "Generic cancel action."
+  },
+  "commonClose": "Cerrar",
+  "@commonClose": {
+    "description": "Generic close action."
+  },
+  "commonSave": "Guardar",
+  "@commonSave": {
+    "description": "Generic save action."
+  },
+  "commonDelete": "Eliminar",
+  "@commonDelete": {
+    "description": "Generic delete action."
+  },
+  "commonDownload": "Descargar",
+  "@commonDownload": {
+    "description": "Generic download action."
+  },
+  "commonOpenDictionary": "Abrir diccionario",
+  "@commonOpenDictionary": {
+    "description": "Button label to open the dictionary screen."
+  },
+  "commonManageDictionaries": "Administrar diccionarios",
+  "@commonManageDictionaries": {
+    "description": "Action label to manage installed dictionaries."
+  },
+  "commonClearAll": "Borrar todo",
+  "@commonClearAll": {
+    "description": "Action label to clear a list."
+  },
+  "commonClearSearch": "Borrar búsqueda",
+  "@commonClearSearch": {
+    "description": "Action label to clear the search query."
+  },
+  "commonSearch": "Buscar",
+  "@commonSearch": {
+    "description": "Generic search label."
+  },
+  "commonBack": "Atrás",
+  "@commonBack": {
+    "description": "Generic back action."
+  },
+  "commonRetry": "Reintentar",
+  "@commonRetry": {
+    "description": "Generic retry action."
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "description": "Generic confirmation action."
+  },
+  "commonDone": "Listo",
+  "@commonDone": {
+    "description": "Generic label for finishing a flow."
+  },
+  "commonUndo": "Deshacer",
+  "@commonUndo": {
+    "description": "Generic undo action."
+  },
+  "commonUnlock": "Desbloquear",
+  "@commonUnlock": {
+    "description": "Generic unlock action."
+  },
+  "commonOpenSettings": "Abrir configuración",
+  "@commonOpenSettings": {
+    "description": "Action label to open the settings screen."
+  },
+  "commonGotIt": "Entendido",
+  "@commonGotIt": {
+    "description": "Acknowledgement action label."
+  },
+  "commonErrorWithDetails": "Error: {details}",
+  "@commonErrorWithDetails": {
+    "description": "Generic error message with details.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidAlreadyInDeck": "Ya está en “{deck}”",
+  "@ankidroidAlreadyInDeck": {
+    "description": "Warning banner when a note with the same first field already exists in the selected deck.",
+    "placeholders": {
+      "deck": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryBatchImportProgress": "Importando {current} de {total}…",
+  "@libraryBatchImportProgress": {
+    "description": "Progress label shown while importing multiple files at once.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryImportedBooks": "{count, plural, one {Se importó {count} libro} other {Se importaron {count} libros}}",
+  "libraryImportPartial": "Se importaron {succeeded} de {total}.",
+  "libraryImportFailedFile": "No se pudo importar {file}: {reason}",
+  "libraryImportReasonPasswordProtected": "Este archivo está protegido con contraseña.",
+  "libraryImportReasonSolidRar": "Este archivo RAR usa la compresión sólida de una versión antigua de RAR, que Mekuru no puede abrir. Vuelve a empaquetar las páginas en un archivo CBZ (ZIP) e impórtalo.",
+  "libraryImportReasonDamaged": "El archivo está dañado o no tiene el formato esperado.",
+  "libraryImportReasonNoPages": "No se encontraron páginas ni imágenes.",
+  "libraryImportReasonUnsupported": "Este tipo de archivo no es compatible.",
+  "libraryImportReasonUnreadable": "No se pudo leer el archivo.",
+  "libraryImportReasonUnknown": "Algo salió mal.",
+  "librarySortTooltip": "Ordenar: {label}",
+  "@librarySortTooltip": {
+    "description": "Tooltip for the library sort button.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryEmptyTitle": "Tu biblioteca está lista para su primer libro",
+  "@libraryEmptyTitle": {
+    "description": "Title shown when the library has no books."
+  },
+  "libraryEmptySubtitle": "Importa algo para leer, instala un diccionario y podrás guardar palabras en unos minutos.",
+  "@libraryEmptySubtitle": {
+    "description": "Description shown when the library has no books."
+  },
+  "libraryFreeBooksLink": "Ver libros gratis",
+  "@libraryFreeBooksLink": {
+    "description": "Link button under the free-books tip that opens a website of free Japanese EPUBs."
+  },
+  "libraryImportEpub": "Añadir EPUB o TXT",
+  "@libraryImportEpub": {
+    "description": "Button label to import an EPUB file."
+  },
+  "libraryImportManga": "Importar Manga",
+  "@libraryImportManga": {
+    "description": "Button label to import manga content."
+  },
+  "libraryGetDictionaries": "Obtener diccionarios",
+  "@libraryGetDictionaries": {
+    "description": "Button label to open downloadable dictionaries."
+  },
+  "libraryContinueReading": "Seguir leyendo",
+  "@libraryContinueReading": {
+    "description": "Label on the card that reopens the most recently read book."
+  },
+  "libraryRestoreBackup": "Restaurar copia de seguridad",
+  "@libraryRestoreBackup": {
+    "description": "Button label to restore a backup."
+  },
+  "librarySupportedMediaTitle": "Medios compatibles",
+  "@librarySupportedMediaTitle": {
+    "description": "Title for the supported media help dialog."
+  },
+  "libraryEpubBooksTitle": "Libros EPUB",
+  "@libraryEpubBooksTitle": {
+    "description": "Heading for EPUB help information."
+  },
+  "libraryEpubBooksDescription": "Se admiten archivos .epub estándar y archivos de texto .txt. Toca el botón + y selecciona \"Añadir EPUB o TXT\" para añadirlos desde tu dispositivo.",
+  "@libraryEpubBooksDescription": {
+    "description": "Description of supported EPUB imports."
+  },
+  "libraryMokuroTitle": "Manga Mokuro",
+  "@libraryMokuroTitle": {
+    "description": "Heading for Mokuro import help."
+  },
+  "libraryMokuroDescription": "Importa manga seleccionando una carpeta y luego eligiendo un archivo .mokuro o .html. Las imágenes de las páginas se cargan desde otra carpeta con el mismo nombre.",
+  "@libraryMokuroDescription": {
+    "description": "Description of Mokuro manga imports."
+  },
+  "libraryMokuroFormatDescription": "El archivo .mokuro es generado por la herramienta mokuro, que realiza OCR en las páginas del manga para extraer texto japonés.",
+  "@libraryMokuroFormatDescription": {
+    "description": "Description of the Mokuro format."
+  },
+  "libraryLearnHowToCreateMokuroFiles": "Aprende a crear archivos .mokuro",
+  "@libraryLearnHowToCreateMokuroFiles": {
+    "description": "Button label to learn about Mokuro file creation."
+  },
+  "librarySortBy": "Ordenar por",
+  "@librarySortBy": {
+    "description": "Title for the library sort picker."
+  },
+  "librarySortDateImported": "Fecha de importación",
+  "@librarySortDateImported": {
+    "description": "Sort label for imported date."
+  },
+  "librarySortRecentlyRead": "Leído recientemente",
+  "@librarySortRecentlyRead": {
+    "description": "Sort label for recently read books."
+  },
+  "librarySortAlphabetical": "Alfabético",
+  "@librarySortAlphabetical": {
+    "description": "Sort label for alphabetical ordering."
+  },
+  "libraryImportTitle": "Importar",
+  "@libraryImportTitle": {
+    "description": "Title for the import picker."
+  },
+  "libraryImportEpubSubtitle": "Importar un archivo EPUB o de texto TXT",
+  "@libraryImportEpubSubtitle": {
+    "description": "Subtitle describing EPUB import."
+  },
+  "libraryLargeImportWarnTitle": "Libro grande",
+  "libraryLargeImportWarnBody": "El libro seleccionado más grande ocupa {sizeMb} MB. Este dispositivo tiene memoria limitada, por lo que los libros muy grandes podrían no abrirse en el lector. ¿Importar de todos modos?",
+  "libraryLargeImportWarnAction": "Importar de todos modos",
+  "libraryFileNameTooLong": "El nombre de un archivo es demasiado largo para abrirlo. Cámbiale el nombre por uno más corto e inténtalo de nuevo.",
+  "libraryImportMangaSubtitle": "Elegir un archivo de manga o una carpeta Mokuro",
+  "@libraryImportMangaSubtitle": {
+    "description": "Subtitle describing manga import."
+  },
+  "libraryImportFromServer": "Descargar de {serverName}",
+  "libraryImportMangaTitle": "Importar Manga",
+  "@libraryImportMangaTitle": {
+    "description": "Title for the manga import type picker."
+  },
+  "libraryImportMangaDescription": "Elige si quieres importar un archivo de manga (CBZ, CBR, ZIP o RAR) o una carpeta exportada por Mokuro.",
+  "@libraryImportMangaDescription": {
+    "description": "Description for the manga import type picker."
+  },
+  "libraryImportMokuroFolder": "Carpeta Mokuro",
+  "@libraryImportMokuroFolder": {
+    "description": "Title for the Mokuro folder import option."
+  },
+  "libraryImportMokuroFolderSubtitle": "Selecciona la carpeta que contiene un archivo .mokuro o .html junto con la carpeta de imágenes.",
+  "@libraryImportMokuroFolderSubtitle": {
+    "description": "Subtitle for the Mokuro folder import option."
+  },
+  "libraryWhatIsMokuro": "¿Qué es Mokuro?",
+  "@libraryWhatIsMokuro": {
+    "description": "Button label to learn what Mokuro is."
+  },
+  "libraryImportCbzArchive": "Archivo de manga",
+  "@libraryImportCbzArchive": {
+    "description": "Title for the CBZ import option."
+  },
+  "libraryImportCbzArchiveSubtitle": "Importar un archivo .cbz, .cbr, .zip o .rar con páginas de manga",
+  "@libraryImportCbzArchiveSubtitle": {
+    "description": "Subtitle for the CBZ import option."
+  },
+  "libraryImportedWithoutOcrMessage": "Importado sin OCR. Para obtener superposiciones de texto, importa una salida OCR externa (por ejemplo, .mokuro).",
+  "@libraryImportedWithoutOcrMessage": {
+    "description": "Snackbar shown after importing manga without OCR data."
+  },
+  "libraryCouldNotOpenMokuroProjectPage": "No se pudo abrir la página del proyecto Mokuro.",
+  "@libraryCouldNotOpenMokuroProjectPage": {
+    "description": "Snackbar shown when the Mokuro project link cannot be opened."
+  },
+  "libraryNoMangaManifestFound": "No se encontraron archivos .mokuro ni .html en la carpeta seleccionada.",
+  "@libraryNoMangaManifestFound": {
+    "description": "Error shown when no supported manga manifest file is found."
+  },
+  "librarySelectedFolder": "Carpeta seleccionada",
+  "@librarySelectedFolder": {
+    "description": "Fallback label for a selected folder."
+  },
+  "libraryMangaFilesFound": "{count, plural, one {{count} archivo de manga encontrado} other {{count} archivos de manga encontrados}}",
+  "@libraryMangaFilesFound": {
+    "description": "Subtitle showing how many manga manifest files were found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionarySearchHint": "Buscar en kanji, kana o romaji...",
+  "@dictionarySearchHint": {
+    "description": "Placeholder text for the dictionary search field."
+  },
+  "dictionaryNoDictionariesTitle": "No se han importado diccionarios",
+  "@dictionaryNoDictionariesTitle": {
+    "description": "Title shown when no dictionaries have been imported."
+  },
+  "dictionaryNoDictionariesSubtitle": "Instala el paquete inicial o importa tus propios diccionarios Yomitan para empezar a buscar.",
+  "@dictionaryNoDictionariesSubtitle": {
+    "description": "Description shown when no dictionaries have been imported."
+  },
+  "dictionaryRecommendedStarterPack": "Paquete inicial recomendado",
+  "@dictionaryRecommendedStarterPack": {
+    "description": "Button label for the recommended dictionary starter pack."
+  },
+  "dictionaryNoEnabledTitle": "Tus diccionarios están desactivados",
+  "@dictionaryNoEnabledTitle": {
+    "description": "Title shown when all dictionaries are disabled."
+  },
+  "dictionaryNoEnabledSubtitle": "Activa al menos un diccionario para poder hacer búsquedas, o instala el paquete inicial recomendado.",
+  "@dictionaryNoEnabledSubtitle": {
+    "description": "Description shown when all dictionaries are disabled."
+  },
+  "dictionaryEnableDictionaries": "Activar diccionarios",
+  "@dictionaryEnableDictionaries": {
+    "description": "Button label to enable dictionaries."
+  },
+  "dictionaryStarterPack": "Paquete inicial",
+  "@dictionaryStarterPack": {
+    "description": "Button label for the starter pack."
+  },
+  "dictionaryNoResultsFound": "No se encontraron resultados.",
+  "@dictionaryNoResultsFound": {
+    "description": "Message shown when a dictionary search returns no matches."
+  },
+  "dictionarySearchForAWord": "Buscar una palabra",
+  "@dictionarySearchForAWord": {
+    "description": "Title shown in the empty dictionary search state."
+  },
+  "dictionarySearchForAWordSubtitle": "Escribe en kanji, hiragana, katakana o romaji",
+  "@dictionarySearchForAWordSubtitle": {
+    "description": "Description shown in the empty dictionary search state."
+  },
+  "dictionaryRecent": "Reciente",
+  "@dictionaryRecent": {
+    "description": "Heading for recent dictionary searches."
+  },
+  "dictionarySavedWord": "\"{expression}\" guardada",
+  "@dictionarySavedWord": {
+    "description": "Snackbar shown after saving a word to vocabulary.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryWordAlreadyExistsInVocab": "La palabra ya existe en la lista de vocabulario",
+  "@dictionaryWordAlreadyExistsInVocab": {
+    "description": "Snackbar shown when a word is already saved in vocabulary."
+  },
+  "dictionaryCopiedWord": "Copiado \"{expression}\"",
+  "@dictionaryCopiedWord": {
+    "description": "Snackbar shown after copying a word.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryWordAlreadyExistsInAnki": "La palabra ya existe en el mazo predeterminado",
+  "@dictionaryWordAlreadyExistsInAnki": {
+    "description": "Snackbar shown when a word already exists in Anki."
+  },
+  "dictionaryAddedToAnki": "Añadido \"{expression}\" a Anki",
+  "@dictionaryAddedToAnki": {
+    "description": "Snackbar shown after adding a word to Anki.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionarySentToAnkiMobile": "Enviado \"{expression}\" a AnkiMobile",
+  "dictionaryCopyTooltip": "Copiar",
+  "@dictionaryCopyTooltip": {
+    "description": "Tooltip for copying a dictionary expression."
+  },
+  "dictionaryAlreadyInAnkiTooltip": "Ya está en el mazo predeterminado de Anki. Mantén pulsado para agregar de todas formas",
+  "@dictionaryAlreadyInAnkiTooltip": {
+    "description": "Tooltip shown when the word already exists in Anki."
+  },
+  "dictionaryCheckingAnkiTooltip": "Comprobando el mazo predeterminado de Anki",
+  "@dictionaryCheckingAnkiTooltip": {
+    "description": "Tooltip shown while checking for an existing Anki note."
+  },
+  "dictionarySendToAnkiTooltip": "Enviar a {app}",
+  "@dictionarySendToAnkiTooltip": {
+    "description": "Tooltip for sending a word to AnkiDroid.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryAlreadyInVocabTooltip": "Ya está en la lista de vocabulario",
+  "@dictionaryAlreadyInVocabTooltip": {
+    "description": "Tooltip shown when a word is already saved to vocabulary."
+  },
+  "dictionarySaveToVocabularyTooltip": "Guardar en Vocabulario",
+  "@dictionarySaveToVocabularyTooltip": {
+    "description": "Tooltip for saving a word to vocabulary."
+  },
+  "dictionaryVeryCommon": "Muy común",
+  "@dictionaryVeryCommon": {
+    "description": "Badge label for very common words."
+  },
+  "dictionaryCommon": "Común",
+  "dictionaryUncommon": "Poco común",
+  "dictionaryRare": "Infrecuente",
+  "dictionaryOnyomiLabel": "Onyomi: ",
+  "@dictionaryOnyomiLabel": {
+    "description": "Label for onyomi readings."
+  },
+  "dictionaryKunyomiLabel": "Kunyomi: ",
+  "@dictionaryKunyomiLabel": {
+    "description": "Label for kunyomi readings."
+  },
+  "dictionaryKanjiStrokeCount": "{count, plural, one {{count} trazo} other {{count} trazos}}",
+  "@dictionaryKanjiStrokeCount": {
+    "description": "Label showing how many strokes are in the current kanji stroke order diagram.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryAnimateStrokeOrderTooltip": "Animar el orden de los trazos",
+  "@dictionaryAnimateStrokeOrderTooltip": {
+    "description": "Tooltip for replaying the kanji stroke order animation."
+  },
+  "vocabularySearchSavedWordsHint": "Buscar palabras guardadas",
+  "@vocabularySearchSavedWordsHint": {
+    "description": "Placeholder text for searching saved vocabulary."
+  },
+  "vocabularyExportCsvTooltip": "Exportar CSV",
+  "@vocabularyExportCsvTooltip": {
+    "description": "Tooltip for exporting vocabulary as CSV."
+  },
+  "vocabularyEmptyTitle": "Aún no hay palabras guardadas",
+  "@vocabularyEmptyTitle": {
+    "description": "Title shown when there are no saved vocabulary entries."
+  },
+  "vocabularyEmptySubtitle": "Guarda palabras desde búsquedas en el diccionario o mientras lees, y aparecerán aquí junto con el contexto.",
+  "@vocabularyEmptySubtitle": {
+    "description": "Description shown when there are no saved vocabulary entries."
+  },
+  "vocabularyNoMatches": "No hay coincidencias para \"{query}\"",
+  "@vocabularyNoMatches": {
+    "description": "Title shown when no saved vocabulary matches the search query.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabularyNoMatchesSubtitle": "Prueba con la expresión, la lectura o parte de una definición.",
+  "@vocabularyNoMatchesSubtitle": {
+    "description": "Description shown when no vocabulary items match the search query."
+  },
+  "vocabularySelectedCount": "{count} seleccionadas",
+  "@vocabularySelectedCount": {
+    "description": "App bar title showing how many vocabulary items are selected.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabularyDeselectAllTooltip": "Deseleccionar todas",
+  "@vocabularyDeselectAllTooltip": {
+    "description": "Tooltip for deselecting all vocabulary items."
+  },
+  "vocabularySelectAllTooltip": "Seleccionar todas",
+  "@vocabularySelectAllTooltip": {
+    "description": "Tooltip for selecting all vocabulary items."
+  },
+  "vocabularyExportSelectedTooltip": "Exportar seleccionadas",
+  "@vocabularyExportSelectedTooltip": {
+    "description": "Tooltip for exporting selected vocabulary items."
+  },
+  "vocabularyCsvExported": "CSV exportado",
+  "vocabularyNoDefinition": "Sin definición",
+  "@vocabularyNoDefinition": {
+    "description": "Fallback text when a saved word has no definition."
+  },
+  "vocabularyContextLabel": "Contexto:",
+  "@vocabularyContextLabel": {
+    "description": "Label for the saved sentence context."
+  },
+  "vocabularyAddedOn": "Añadido: {date}",
+  "@vocabularyAddedOn": {
+    "description": "Date label shown for a saved vocabulary entry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabularyDeletedWord": "\"{expression}\" eliminado",
+  "@vocabularyDeletedWord": {
+    "description": "Snackbar shown after deleting a vocabulary entry.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPagesProgress": "{completed}/{total} páginas",
+  "@ocrPagesProgress": {
+    "description": "Progress label for OCR pages completed.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaSecondsRemaining": "~{seconds}s restantes",
+  "@ocrEtaSecondsRemaining": {
+    "description": "ETA label for OCR progress under one minute.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaMinutesRemaining": "~{minutes} min restantes",
+  "@ocrEtaMinutesRemaining": {
+    "description": "ETA label for OCR progress in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaHoursMinutesRemaining": "~{hours}h {minutes}m restantes",
+  "@ocrEtaHoursMinutesRemaining": {
+    "description": "ETA label for OCR progress in hours and minutes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrPaused": "OCR en pausa",
+  "@ocrPaused": {
+    "description": "Title shown when OCR work is paused."
+  },
+  "ocrComplete": "OCR completo",
+  "@ocrComplete": {
+    "description": "Title shown when OCR work is complete."
+  },
+  "ocrFailed": "Error de OCR",
+  "@ocrFailed": {
+    "description": "Title shown when OCR work fails."
+  },
+  "ocrTapForDetails": "Toca para más detalles",
+  "@ocrTapForDetails": {
+    "description": "Prompt shown when OCR errors have details."
+  },
+  "ocrCustomServerRequiredTitle": "Servidor OCR personalizado requerido",
+  "@ocrCustomServerRequiredTitle": {
+    "description": "Dialog title shown when OCR requires a custom server."
+  },
+  "ocrCustomServerRequiredBody": "El OCR remoto de manga ahora utiliza tu propio servidor. Ve a Configuración y añade la URL de tu servidor OCR personalizado junto con la clave compartida correspondiente.",
+  "@ocrCustomServerRequiredBody": {
+    "description": "Dialog body shown when OCR requires a custom server."
+  },
+  "ocrCustomServerKeyRequiredTitle": "Configuración de servidor personalizado requerida",
+  "@ocrCustomServerKeyRequiredTitle": {
+    "description": "Dialog title shown when a custom OCR server key is missing."
+  },
+  "ocrCustomServerKeyRequiredBody": "Los servidores OCR personalizados requieren una clave compartida. Abre la configuración del servidor OCR personalizado e introduce el mismo valor de AUTH_API_KEY configurado en tu servidor.",
+  "@ocrCustomServerKeyRequiredBody": {
+    "description": "Dialog body shown when a custom OCR server key is missing."
+  },
+  "proTitle": "Pro",
+  "@proTitle": {
+    "description": "Title for the Pro upgrade screen."
+  },
+  "proPurchaseConfirmed": "¡Tu compra ha sido confirmada!",
+  "@proPurchaseConfirmed": {
+    "description": "Snackbar shown after a purchase confirmation is received."
+  },
+  "proUnlockOnceTitle": "Desbloquear Pro una vez",
+  "@proUnlockOnceTitle": {
+    "description": "Heading for the Pro purchase card."
+  },
+  "proStatusUnlocked": "Desbloqueado",
+  "@proStatusUnlocked": {
+    "description": "Chip label when Pro is unlocked."
+  },
+  "proStatusLocked": "Bloqueado",
+  "@proStatusLocked": {
+    "description": "Chip label when Pro is locked."
+  },
+  "proUnlockDescription": "Compra única para funciones avanzadas de lectura.",
+  "@proUnlockDescription": {
+    "description": "Description of the Pro purchase."
+  },
+  "proRestorePurchase": "Restaurar compra",
+  "@proRestorePurchase": {
+    "description": "Button label to restore a Pro purchase."
+  },
+  "proFeatureAutoCropTitle": "Recorte automático",
+  "@proFeatureAutoCropTitle": {
+    "description": "Title of the auto-crop Pro feature."
+  },
+  "proFeatureAutoCropDescription": "Recorta los márgenes vacíos de las páginas de manga después de una configuración única por libro.",
+  "@proFeatureAutoCropDescription": {
+    "description": "Description of the auto-crop Pro feature."
+  },
+  "proFeatureHighlightsTitle": "Resaltados del libro",
+  "@proFeatureHighlightsTitle": {
+    "description": "Title of the book highlights Pro feature."
+  },
+  "proFeatureHighlightsDescription": "Guarda y revisa pasajes destacados mientras lees libros EPUB.",
+  "@proFeatureHighlightsDescription": {
+    "description": "Description of the book highlights Pro feature."
+  },
+  "proFeatureCustomOcrTitle": "Servidor OCR personalizado",
+  "@proFeatureCustomOcrTitle": {
+    "description": "Title of the custom OCR server Pro feature."
+  },
+  "proFeatureCustomOcrDescription": "Ejecuta OCR remoto de manga usando tu propio servidor y clave compartida.",
+  "@proFeatureCustomOcrDescription": {
+    "description": "Description of the custom OCR server Pro feature."
+  },
+  "proServerRepo": "Repositorio del servidor",
+  "@proServerRepo": {
+    "description": "Button label linking to the OCR server repository."
+  },
+  "proAlreadyUnlocked": "Ya desbloqueado",
+  "@proAlreadyUnlocked": {
+    "description": "Button label when Pro is already unlocked."
+  },
+  "proActiveTitle": "Tienes Mekuru Pro",
+  "@proActiveTitle": {
+    "description": "Headline of the banner shown when Pro is already owned."
+  },
+  "proActiveSubtitle": "Tu compra está activa en este dispositivo. Todas las funciones Pro están desbloqueadas.",
+  "@proActiveSubtitle": {
+    "description": "Supporting line of the banner shown when Pro is already owned."
+  },
+  "proUnlock": "Desbloquear Pro",
+  "@proUnlock": {
+    "description": "Button label to unlock Pro."
+  },
+  "proUnlockWithPrice": "Desbloquear Pro {price}",
+  "@proUnlockWithPrice": {
+    "description": "Button label to unlock Pro with the price included.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsTitle": "Descargas",
+  "@downloadsTitle": {
+    "description": "Title for the downloads screen."
+  },
+  "downloadsRecommendedStarterPackTitle": "Paquete inicial recomendado",
+  "@downloadsRecommendedStarterPackTitle": {
+    "description": "Heading for the recommended dictionary starter pack."
+  },
+  "downloadsRecommendedStarterPackSubtitle": "Instala Jitendex y datos de frecuencia de palabras juntos para una configuración más rápida.",
+  "@downloadsRecommendedStarterPackSubtitle": {
+    "description": "Description for the recommended starter pack."
+  },
+  "downloadsStarterPackJmdict": "JMdict English",
+  "@downloadsStarterPackJmdict": {
+    "description": "Starter pack row label for JMdict English."
+  },
+  "downloadsStarterPackWordFrequency": "Frecuencia de palabras",
+  "@downloadsStarterPackWordFrequency": {
+    "description": "Starter pack row label for word frequency data."
+  },
+  "downloadsStarterPackMobileDataBody": "Los diccionarios ocupan unos {size}. Estás usando datos móviles o un punto de acceso, así que descargarlos puede consumir tu plan de datos.",
+  "@downloadsStarterPackMobileDataBody": {
+    "description": "Body of the mobile-data prompt before the dictionary starter pack downloads.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "22 MB"
+      }
+    }
+  },
+  "downloadsInstallStarterPack": "Instalar paquete inicial",
+  "@downloadsInstallStarterPack": {
+    "description": "Button label to install the starter pack."
+  },
+  "downloadsSectionDictionaries": "Diccionarios",
+  "@downloadsSectionDictionaries": {
+    "description": "Section header for downloadable dictionaries."
+  },
+  "downloadsSectionAssets": "Recursos",
+  "@downloadsSectionAssets": {
+    "description": "Section header for downloadable assets."
+  },
+  "downloadsDownloadingPercent": "Descargando... {percent}%",
+  "@downloadsDownloadingPercent": {
+    "description": "Progress message shown while downloading data.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsImporting": "Importando...",
+  "@downloadsImporting": {
+    "description": "Progress message shown while importing downloaded data."
+  },
+  "downloadsExtractingFiles": "Extrayendo archivos...",
+  "@downloadsExtractingFiles": {
+    "description": "Progress message shown while extracting downloaded files."
+  },
+  "downloadsJpdbAttribution": "Datos de frecuencia de palabras de JPDB (jpdb.io), distribuidos por Kuuuube.",
+  "@downloadsJpdbAttribution": {
+    "description": "Attribution text for JPDB frequency data."
+  },
+  "commonListSeparator": ", ",
+  "downloadsEdrdgAttributionSuffix": " del Electronic Dictionary Research and Development Group (EDRDG), con licencia CC BY-SA 4.0.",
+  "downloadsKanjiVgAttributionPrefix": "Datos del orden de trazos de kanji de ",
+  "downloadsKanjiVgAttributionSuffix": " (Ulrich Apel), con licencia CC BY-SA 3.0.",
+  "downloadsUniDicAttributionPrefix": "Con la tecnología de ",
+  "downloadsUniDicAttributionSuffix": " (NINJAL), distribuido bajo la triple licencia BSD/GPL/LGPL.",
+  "downloadsKanjiStrokeOrderTitle": "Orden de los trazos de kanji",
+  "@downloadsKanjiStrokeOrderTitle": {
+    "description": "Title for the KanjiVG download tile."
+  },
+  "downloadsKanjiStrokeOrderDownloaded": "{count} archivos de orden de trazos descargados",
+  "@downloadsKanjiStrokeOrderDownloaded": {
+    "description": "Subtitle shown when KanjiVG data has been downloaded.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsKanjiStrokeOrderDescription": "Descargar datos del orden de trazos de kanji desde KanjiVG",
+  "@downloadsKanjiStrokeOrderDescription": {
+    "description": "Subtitle shown before KanjiVG data is downloaded."
+  },
+  "downloadsKanjiStrokeOrderMobileDataBody": "Los datos del orden de trazos ocupan unos {size}. Estás usando datos móviles o un punto de acceso, así que descargarlos puede consumir tu plan de datos.",
+  "downloadsDeleteKanjiDataTooltip": "Eliminar datos de kanji",
+  "@downloadsDeleteKanjiDataTooltip": {
+    "description": "Tooltip for deleting KanjiVG data."
+  },
+  "downloadsDeleteKanjiDataTitle": "Eliminar datos de kanji",
+  "@downloadsDeleteKanjiDataTitle": {
+    "description": "Dialog title for deleting KanjiVG data."
+  },
+  "downloadsDeleteKanjiDataBody": "¿Eliminar todos los archivos descargados del orden de trazos de kanji? Puedes volver a descargarlos más tarde.",
+  "@downloadsDeleteKanjiDataBody": {
+    "description": "Dialog body for deleting KanjiVG data."
+  },
+  "downloadsWordFrequencyDownloaded": "Datos de frecuencia descargados",
+  "@downloadsWordFrequencyDownloaded": {
+    "description": "Subtitle shown when word frequency data has been downloaded."
+  },
+  "downloadsWordFrequencyDescription": "Descargar datos de frecuencia de palabras para ordenar resultados de búsqueda",
+  "@downloadsWordFrequencyDescription": {
+    "description": "Subtitle shown before word frequency data is downloaded."
+  },
+  "downloadsDeleteFrequencyDataTooltip": "Eliminar datos de frecuencia",
+  "@downloadsDeleteFrequencyDataTooltip": {
+    "description": "Tooltip for deleting word frequency data."
+  },
+  "downloadsDeleteFrequencyDataTitle": "Eliminar datos de frecuencia",
+  "@downloadsDeleteFrequencyDataTitle": {
+    "description": "Dialog title for deleting word frequency data."
+  },
+  "downloadsDeleteFrequencyDataBody": "¿Eliminar los datos de frecuencia de palabras? Los resultados de búsqueda ya no se ordenarán por frecuencia. Puedes volver a descargarlos más tarde.",
+  "@downloadsDeleteFrequencyDataBody": {
+    "description": "Dialog body for deleting word frequency data."
+  },
+  "downloadsJmdictDownloaded": "Diccionario japonés-inglés descargado",
+  "@downloadsJmdictDownloaded": {
+    "description": "Subtitle shown when JMdict has been downloaded."
+  },
+  "downloadsJmdictDescription": "Descargar diccionario japonés-inglés",
+  "@downloadsJmdictDescription": {
+    "description": "Subtitle shown before JMdict has been downloaded."
+  },
+  "downloadsDeleteJmdictTooltip": "Eliminar JMdict",
+  "@downloadsDeleteJmdictTooltip": {
+    "description": "Tooltip for deleting JMdict data."
+  },
+  "downloadsChooseJmdictVariant": "Elegir variante de JMdict",
+  "@downloadsChooseJmdictVariant": {
+    "description": "Title for the JMdict variant picker."
+  },
+  "downloadsJmdictStandardSubtitle": "Diccionario estándar (~15 MB)",
+  "@downloadsJmdictStandardSubtitle": {
+    "description": "Subtitle for the standard JMdict variant."
+  },
+  "downloadsJmdictExamplesTitle": "JMdict inglés con ejemplos",
+  "@downloadsJmdictExamplesTitle": {
+    "description": "Title for the JMdict variant with example sentences."
+  },
+  "downloadsJmdictExamplesSubtitle": "Incluye oraciones de ejemplo (~18 MB)",
+  "@downloadsJmdictExamplesSubtitle": {
+    "description": "Subtitle for the JMdict variant with example sentences."
+  },
+  "downloadsDeleteJmdictTitle": "Eliminar JMdict",
+  "@downloadsDeleteJmdictTitle": {
+    "description": "Dialog title for deleting JMdict data."
+  },
+  "downloadsDeleteJmdictBody": "¿Eliminar JMdict y todas sus entradas? Puedes volver a descargarlo más tarde.",
+  "@downloadsDeleteJmdictBody": {
+    "description": "Dialog body for deleting JMdict data."
+  },
+  "downloadsKanjidicDownloaded": "Diccionario de kanji descargado",
+  "@downloadsKanjidicDownloaded": {
+    "description": "Subtitle shown when KANJIDIC has been downloaded."
+  },
+  "downloadsKanjidicDescription": "Descargar diccionario de kanji",
+  "@downloadsKanjidicDescription": {
+    "description": "Subtitle shown before KANJIDIC has been downloaded."
+  },
+  "downloadsDeleteKanjidicTooltip": "Eliminar KANJIDIC",
+  "@downloadsDeleteKanjidicTooltip": {
+    "description": "Tooltip for deleting KANJIDIC data."
+  },
+  "downloadsDeleteKanjidicTitle": "Eliminar KANJIDIC",
+  "@downloadsDeleteKanjidicTitle": {
+    "description": "Dialog title for deleting KANJIDIC data."
+  },
+  "downloadsDeleteKanjidicBody": "¿Eliminar KANJIDIC y todas sus entradas? Puedes volver a descargarlo más tarde.",
+  "@downloadsDeleteKanjidicBody": {
+    "description": "Dialog body for deleting KANJIDIC data."
+  },
+  "downloadsEnhancedFuriganaTitle": "Diccionario de furigana mejorado",
+  "@downloadsEnhancedFuriganaTitle": {
+    "description": "Title for the optional UniDic-lite enhanced furigana dictionary download tile."
+  },
+  "downloadsEnhancedFuriganaInstalled": "Activo. Reinicia la aplicación si los cambios no aparecen.",
+  "@downloadsEnhancedFuriganaInstalled": {
+    "description": "Subtitle shown when the enhanced furigana dictionary is installed."
+  },
+  "downloadsEnhancedFuriganaDescription": "Mejora la precisión de lectura del furigana generado y de las búsquedas de palabras (unas 10.000 palabras adicionales). No activa ni desactiva el furigana. 45 MB de descarga, 250 MB en el disco.",
+  "@downloadsEnhancedFuriganaDescription": {
+    "description": "Subtitle shown before the enhanced furigana dictionary is downloaded."
+  },
+  "downloadsEnhancedFuriganaRemoveTooltip": "Eliminar diccionario mejorado",
+  "@downloadsEnhancedFuriganaRemoveTooltip": {
+    "description": "Tooltip for removing the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaDownloadingPercent": "Descargando diccionario mejorado... {percent}%",
+  "@downloadsEnhancedFuriganaDownloadingPercent": {
+    "description": "Progress message while downloading the enhanced furigana dictionary.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsEnhancedFuriganaExtracting": "Extrayendo...",
+  "@downloadsEnhancedFuriganaExtracting": {
+    "description": "Progress message shown while extracting the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaConfirmRemoveTitle": "¿Eliminar diccionario mejorado?",
+  "@downloadsEnhancedFuriganaConfirmRemoveTitle": {
+    "description": "Dialog title confirming removal of the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaConfirmRemoveBody": "Esto libera unos 250 MB de almacenamiento. En el próximo inicio, la aplicación usará el diccionario incluido. Podrás volver a descargarlo más tarde desde esta pantalla.",
+  "@downloadsEnhancedFuriganaConfirmRemoveBody": {
+    "description": "Dialog body confirming removal of the enhanced furigana dictionary."
+  },
+  "commonClear": "Limpiar",
+  "@commonClear": {
+    "description": "Generic clear action."
+  },
+  "commonSubmit": "Enviar",
+  "@commonSubmit": {
+    "description": "Generic submit action."
+  },
+  "commonLoading": "Cargando...",
+  "@commonLoading": {
+    "description": "Generic loading label."
+  },
+  "commonError": "Error",
+  "@commonError": {
+    "description": "Generic error label."
+  },
+  "commonRestore": "Restaurar",
+  "@commonRestore": {
+    "description": "Generic restore action."
+  },
+  "settingsTitle": "Configuración",
+  "@settingsTitle": {
+    "description": "Title for the settings screen."
+  },
+  "settingsSectionGeneral": "General",
+  "@settingsSectionGeneral": {
+    "description": "Settings section header for general preferences."
+  },
+  "settingsAppLanguageTitle": "Idioma de la aplicación",
+  "@settingsAppLanguageTitle": {
+    "description": "Title for the app language setting."
+  },
+  "settingsAppLanguageSystemValue": "Predeterminado del sistema ({language})",
+  "@settingsAppLanguageSystemValue": {
+    "description": "Subtitle shown when the app language follows the system language.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAppLanguageEnglish": "English",
+  "@settingsAppLanguageEnglish": {
+    "description": "Language option label for English."
+  },
+  "settingsAppLanguageSpanish": "Español",
+  "@settingsAppLanguageSpanish": {
+    "description": "Language option label for Spanish."
+  },
+  "settingsAppLanguageIndonesian": "Bahasa Indonesia",
+  "@settingsAppLanguageIndonesian": {
+    "description": "Language option label for Indonesian."
+  },
+  "settingsAppLanguageJapanese": "日本語",
+  "settingsAppLanguageSimplifiedChinese": "简体中文",
+  "@settingsAppLanguageSimplifiedChinese": {
+    "description": "Language option label for Simplified Chinese."
+  },
+  "settingsSectionAppearance": "Apariencia",
+  "@settingsSectionAppearance": {
+    "description": "Settings section header for appearance preferences."
+  },
+  "settingsSectionDictionary": "Diccionario",
+  "@settingsSectionDictionary": {
+    "description": "Settings section header for dictionary settings."
+  },
+  "settingsSectionVocabularyExport": "Vocabulario y exportación",
+  "@settingsSectionVocabularyExport": {
+    "description": "Settings section header for vocabulary export settings."
+  },
+  "settingsSectionPro": "Pro",
+  "@settingsSectionPro": {
+    "description": "Settings section header for Pro settings."
+  },
+  "settingsSectionDownloads": "Descargas",
+  "@settingsSectionDownloads": {
+    "description": "Settings section header for downloads."
+  },
+  "settingsSectionBackupRestore": "Copia de seguridad y restauración",
+  "@settingsSectionBackupRestore": {
+    "description": "Settings section header for backup settings."
+  },
+  "settingsSectionAboutFeedback": "Acerca de y comentarios",
+  "@settingsSectionAboutFeedback": {
+    "description": "Settings section header for about and feedback links."
+  },
+  "settingsStartupScreenTitle": "Pantalla de inicio",
+  "@settingsStartupScreenTitle": {
+    "description": "Title for the startup screen setting."
+  },
+  "settingsStartupScreenLastRead": "Último libro leído",
+  "@settingsStartupScreenLastRead": {
+    "description": "Label for the last-read-book startup screen option."
+  },
+  "settingsThemeTitle": "Tema",
+  "@settingsThemeTitle": {
+    "description": "Title for the app theme setting."
+  },
+  "settingsThemeLight": "Claro",
+  "@settingsThemeLight": {
+    "description": "Label for the light theme option."
+  },
+  "settingsThemeDark": "Oscuro",
+  "@settingsThemeDark": {
+    "description": "Label for the dark theme option."
+  },
+  "settingsThemeSystemDefault": "Predeterminado del sistema",
+  "@settingsThemeSystemDefault": {
+    "description": "Label for the system theme option."
+  },
+  "settingsColorThemeTitle": "Color del tema",
+  "@settingsColorThemeTitle": {
+    "description": "Title for the color theme setting."
+  },
+  "settingsColorThemeMekuruRed": "Rojo Mekuru",
+  "@settingsColorThemeMekuruRed": {
+    "description": "Color theme label for Mekuru Red."
+  },
+  "settingsColorThemeIndigo": "Índigo",
+  "@settingsColorThemeIndigo": {
+    "description": "Color theme label for Indigo."
+  },
+  "settingsColorThemeTeal": "Verde azulado",
+  "@settingsColorThemeTeal": {
+    "description": "Color theme label for Teal."
+  },
+  "settingsColorThemeDeepPurple": "Púrpura intenso",
+  "@settingsColorThemeDeepPurple": {
+    "description": "Color theme label for Deep Purple."
+  },
+  "settingsColorThemeBlue": "Azul",
+  "@settingsColorThemeBlue": {
+    "description": "Color theme label for Blue."
+  },
+  "settingsColorThemeGreen": "Verde",
+  "@settingsColorThemeGreen": {
+    "description": "Color theme label for Green."
+  },
+  "settingsColorThemeOrange": "Naranja",
+  "@settingsColorThemeOrange": {
+    "description": "Color theme label for Orange."
+  },
+  "settingsColorThemePink": "Rosa",
+  "@settingsColorThemePink": {
+    "description": "Color theme label for Pink."
+  },
+  "settingsColorThemeBlueGrey": "Gris azul",
+  "@settingsColorThemeBlueGrey": {
+    "description": "Color theme label for Blue Grey."
+  },
+  "settingsColorThemeWhiteGrey": "Gris blanco",
+  "@settingsColorThemeWhiteGrey": {
+    "description": "Color theme label for White Grey."
+  },
+  "settingsColorThemeWhite": "Blanco",
+  "@settingsColorThemeWhite": {
+    "description": "Color theme label for White."
+  },
+  "settingsFontSizeTitle": "Tamaño de fuente",
+  "@settingsFontSizeTitle": {
+    "description": "Title for the reader font size setting."
+  },
+  "settingsPointsValue": "{points} pt",
+  "@settingsPointsValue": {
+    "description": "Value label showing a size in points.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsColorModeTitle": "Modo de color",
+  "@settingsColorModeTitle": {
+    "description": "Title for the reader color mode setting."
+  },
+  "settingsColorModeNormal": "Normal",
+  "@settingsColorModeNormal": {
+    "description": "Label for the normal reader color mode."
+  },
+  "settingsColorModeSepia": "Sepia",
+  "@settingsColorModeSepia": {
+    "description": "Label for the sepia reader color mode."
+  },
+  "settingsColorModeDark": "Oscuro",
+  "@settingsColorModeDark": {
+    "description": "Label for the dark reader color mode."
+  },
+  "settingsFontFamilyTitle": "Fuente",
+  "@settingsFontFamilyTitle": {
+    "description": "Title for the EPUB reader font (typeface) setting."
+  },
+  "settingsFontFamilyBook": "Del libro",
+  "@settingsFontFamilyBook": {
+    "description": "Font option: keep the fonts the EPUB itself specifies."
+  },
+  "settingsFontFamilyMincho": "Mincho",
+  "@settingsFontFamilyMincho": {
+    "description": "Font option: Japanese Mincho (serif) typeface."
+  },
+  "settingsFontFamilyGothic": "Gótica",
+  "@settingsFontFamilyGothic": {
+    "description": "Font option: Japanese Gothic (sans-serif) typeface."
+  },
+  "settingsFontAdd": "Añadir fuente…",
+  "@settingsFontAdd": {
+    "description": "Last row of the font picker: opens the file picker to add a font file."
+  },
+  "settingsFontAddNotAFont": "Este archivo no es una fuente.",
+  "@settingsFontAddNotAFont": {
+    "description": "Snackbar when the picked file is not a TTF, OTF, WOFF or WOFF2 font."
+  },
+  "settingsFontAddCollection": "No se admiten colecciones de fuentes (.ttc). Elige un archivo .ttf u .otf.",
+  "@settingsFontAddCollection": {
+    "description": "Snackbar when the picked file is a TrueType collection."
+  },
+  "settingsFontAddTooLarge": "Esta fuente es demasiado grande (más de 29,99 MB).",
+  "@settingsFontAddTooLarge": {
+    "description": "Shown when the picked font file is over 29.99 MB (WebView engines refuse web fonts of 30 MB or more)."
+  },
+  "settingsFontAddFailed": "No se pudo añadir esta fuente.",
+  "@settingsFontAddFailed": {
+    "description": "Snackbar when copying the picked font into Mekuru fails."
+  },
+  "settingsFontRemoveTooltip": "Quitar fuente",
+  "@settingsFontRemoveTooltip": {
+    "description": "Tooltip and screen-reader label of the remove button next to an added font."
+  },
+  "settingsFontRemoveTitle": "¿Quitar fuente?",
+  "@settingsFontRemoveTitle": {
+    "description": "Title of the dialog confirming removal of an added font."
+  },
+  "settingsFontRemoveBody": "“{name}” se quitará de Mekuru. El archivo desde el que la añadiste no se modifica.",
+  "@settingsFontRemoveBody": {
+    "description": "Body of the dialog confirming removal of an added font.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSepiaIntensityTitle": "Intensidad de sepia",
+  "@settingsSepiaIntensityTitle": {
+    "description": "Label for the sepia intensity slider."
+  },
+  "settingsKeepScreenOnTitle": "Mantener pantalla encendida",
+  "@settingsKeepScreenOnTitle": {
+    "description": "Title for the keep-screen-on setting."
+  },
+  "settingsKeepScreenOnSubtitle": "Evitar que la pantalla se apague mientras lees",
+  "@settingsKeepScreenOnSubtitle": {
+    "description": "Subtitle for the keep-screen-on setting."
+  },
+  "settingsHorizontalMarginValue": "Margen horizontal: {pixels}px",
+  "@settingsHorizontalMarginValue": {
+    "description": "Label showing the horizontal reader margin.",
+    "placeholders": {
+      "pixels": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsVerticalMarginValue": "Margen vertical: {pixels}px",
+  "@settingsVerticalMarginValue": {
+    "description": "Label showing the vertical reader margin.",
+    "placeholders": {
+      "pixels": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSwipeSensitivityTitle": "Sensibilidad del deslizamiento",
+  "@settingsSwipeSensitivityTitle": {
+    "description": "Title for the swipe sensitivity setting."
+  },
+  "settingsPercentValue": "{percent}%",
+  "@settingsPercentValue": {
+    "description": "Value label showing a percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSwipeSensitivityHint": "Más bajo = menos movimiento de dedo para deslizar",
+  "@settingsSwipeSensitivityHint": {
+    "description": "Help text for the swipe sensitivity setting."
+  },
+  "settingsManageDictionariesSubtitle": "Importar, reordenar, activar/desactivar",
+  "@settingsManageDictionariesSubtitle": {
+    "description": "Subtitle for managing dictionaries."
+  },
+  "settingsLookupFontSizeTitle": "Tamaño de fuente para búsquedas",
+  "@settingsLookupFontSizeTitle": {
+    "description": "Title for the lookup font size setting."
+  },
+  "settingsFilterRomanLetterEntriesTitle": "Filtrar entradas con letras romanas",
+  "@settingsFilterRomanLetterEntriesTitle": {
+    "description": "Title for the roman-letter dictionary filter setting."
+  },
+  "settingsFilterRomanLetterEntriesSubtitle": "Ocultar entradas que usan letras inglesas en la cabecera",
+  "@settingsFilterRomanLetterEntriesSubtitle": {
+    "description": "Subtitle for the roman-letter dictionary filter setting."
+  },
+  "settingsAutoFocusSearchTitle": "Búsqueda con autoenfoque",
+  "@settingsAutoFocusSearchTitle": {
+    "description": "Title for the auto-focus dictionary search setting."
+  },
+  "settingsAutoFocusSearchSubtitle": "Abrir el teclado al seleccionar la pestaña del diccionario",
+  "@settingsAutoFocusSearchSubtitle": {
+    "description": "Subtitle for the auto-focus dictionary search setting."
+  },
+  "settingsAnkiDroidIntegrationTitle": "Integración con {app}",
+  "@settingsAnkiDroidIntegrationTitle": {
+    "description": "Title for the AnkiDroid settings entry.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAnkiDroidIntegrationSubtitle": "Configura el tipo de nota, mazo y asignación de campos",
+  "@settingsAnkiDroidIntegrationSubtitle": {
+    "description": "Subtitle for the AnkiDroid settings entry."
+  },
+  "settingsProUnavailableSubtitle": "Los servicios Pro no están disponibles temporalmente.",
+  "@settingsProUnavailableSubtitle": {
+    "description": "Subtitle shown when Pro services are unavailable."
+  },
+  "settingsProSubtitle": "Desbloquea recorte automático, resaltados de libros y OCR de manga",
+  "@settingsProSubtitle": {
+    "description": "Subtitle describing the Pro upgrade."
+  },
+  "settingsWhiteThresholdTitle": "Umbral de blanco",
+  "@settingsWhiteThresholdTitle": {
+    "description": "Title for the manga auto-crop white threshold setting."
+  },
+  "settingsWhiteThresholdSubtitle": "{threshold} (valores más bajos ignoran más artefactos casi blancos)",
+  "@settingsWhiteThresholdSubtitle": {
+    "description": "Subtitle for the manga auto-crop white threshold setting.",
+    "placeholders": {
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCustomOcrServerTitle": "Servidor OCR personalizado",
+  "@settingsCustomOcrServerTitle": {
+    "description": "Title for the custom OCR server setting and dialog."
+  },
+  "settingsCustomOcrServerUnavailableSubtitle": "Los servicios de OCR no están disponibles temporalmente.",
+  "@settingsCustomOcrServerUnavailableSubtitle": {
+    "description": "Subtitle shown when OCR services are unavailable."
+  },
+  "settingsCustomOcrServerNotConfigured": "No configurado. Añade la URL de tu servidor y la clave compartida.",
+  "@settingsCustomOcrServerNotConfigured": {
+    "description": "Subtitle shown when a custom OCR server has not been configured."
+  },
+  "settingsCustomOcrServerConfigured": "{url}\nUsa la misma clave compartida configurada en tu servidor.",
+  "@settingsCustomOcrServerConfigured": {
+    "description": "Subtitle shown when a custom OCR server has been configured.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomOcrServerUrlLabel": "URL del servidor",
+  "@settingsCustomOcrServerUrlLabel": {
+    "description": "Label for the custom OCR server URL field."
+  },
+  "settingsCustomOcrServerUrlHint": "http://192.168.1.100:8000",
+  "@settingsCustomOcrServerUrlHint": {
+    "description": "Hint for the custom OCR server URL field."
+  },
+  "settingsCustomOcrServerLearnHow": "Aprende cómo ejecutar tu propio servidor",
+  "@settingsCustomOcrServerLearnHow": {
+    "description": "Button label linking to custom OCR server setup instructions."
+  },
+  "settingsCustomOcrServerTestAction": "Probar conexión",
+  "@settingsCustomOcrServerTestAction": {
+    "description": "Button label to test the custom OCR server health endpoint."
+  },
+  "settingsCustomOcrServerTesting": "Probando conexión...",
+  "@settingsCustomOcrServerTesting": {
+    "description": "Status text shown while testing the custom OCR server connection."
+  },
+  "settingsCustomOcrServerHealthy": "Conectado. /health devolvió el estado: {status}.",
+  "@settingsCustomOcrServerHealthy": {
+    "description": "Status text shown when the custom OCR server health check succeeds.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomOcrServerKeyLabel": "Clave compartida personalizada",
+  "@settingsCustomOcrServerKeyLabel": {
+    "description": "Label for the custom OCR shared key field."
+  },
+  "settingsCustomOcrServerKeyHint": "AUTH_API_KEY requerido",
+  "@settingsCustomOcrServerKeyHint": {
+    "description": "Hint for the custom OCR shared key field."
+  },
+  "settingsCustomOcrServerDescription": "Introduce el mismo AUTH_API_KEY compartido que utiliza tu servidor OCR. Mekuru lo envía como Authorization: Bearer <key> para solicitudes de OCR remoto de manga.",
+  "@settingsCustomOcrServerDescription": {
+    "description": "Description shown in the custom OCR server dialog."
+  },
+  "settingsCustomOcrServerUrlRequired": "Introduce la URL de tu servidor.",
+  "@settingsCustomOcrServerUrlRequired": {
+    "description": "Validation error shown when the custom OCR server URL is empty."
+  },
+  "settingsCustomOcrServerUrlInvalid": "Introduce una URL completa del servidor http:// o https://.",
+  "settingsCustomOcrServerUrlSpacesOrSymbols": "Quita los espacios y símbolos como < > de la dirección del servidor.",
+  "settingsCustomOcrServerAllowSelfSigned": "Aceptar certificado autofirmado",
+  "settingsCustomOcrServerAllowSelfSignedSubtitle": "Para un servidor https:// con su propio certificado. Mekuru aceptará cualquier certificado que presente este servidor.",
+  "@settingsCustomOcrServerUrlInvalid": {
+    "description": "Validation error shown when the custom OCR server URL is invalid."
+  },
+  "settingsCustomOcrServerKeyRequired": "Se requiere una clave compartida para servidores personalizados.",
+  "@settingsCustomOcrServerKeyRequired": {
+    "description": "Validation error shown when the custom OCR server key is empty."
+  },
+  "settingsDownloadsSubtitle": "Diccionarios, datos de kanji y más",
+  "@settingsDownloadsSubtitle": {
+    "description": "Subtitle for the downloads settings entry."
+  },
+  "settingsBackupRestoreTitle": "Copia de seguridad y restaurar",
+  "@settingsBackupRestoreTitle": {
+    "description": "Title for the backup settings entry."
+  },
+  "settingsBackupRestoreSubtitle": "Haz copias de seguridad y restaura tus datos",
+  "@settingsBackupRestoreSubtitle": {
+    "description": "Subtitle for the backup settings entry."
+  },
+  "settingsSendFeedbackSubtitle": "Informa de un error o sugiere una función",
+  "@settingsSendFeedbackSubtitle": {
+    "description": "Subtitle for the feedback settings entry."
+  },
+  "settingsFeedbackThanks": "¡Gracias por tu comentario!",
+  "@settingsFeedbackThanks": {
+    "description": "Snackbar shown after feedback is submitted successfully."
+  },
+  "settingsFeedbackFailed": "Error al enviar el comentario. Por favor, inténtalo de nuevo.",
+  "@settingsFeedbackFailed": {
+    "description": "Snackbar shown when feedback submission fails."
+  },
+  "settingsRateMekuruTitle": "Valorar Mekuru",
+  "@settingsRateMekuruTitle": {
+    "description": "Title for the settings entry that opens the app store listing to rate Mekuru."
+  },
+  "settingsRateMekuruSubtitle": "¿Te gusta Mekuru? Deja una reseña",
+  "@settingsRateMekuruSubtitle": {
+    "description": "Subtitle for the rate Mekuru settings entry."
+  },
+  "settingsDocumentationTitle": "Documentación",
+  "@settingsDocumentationTitle": {
+    "description": "Title for the documentation settings entry."
+  },
+  "settingsDocumentationSubtitle": "Guías y artículos explicativos",
+  "@settingsDocumentationSubtitle": {
+    "description": "Subtitle for the documentation settings entry."
+  },
+  "settingsAboutMekuruTitle": "Acerca de ReVooks",
+  "@settingsAboutMekuruTitle": {
+    "description": "Title for the about screen settings entry."
+  },
+  "settingsAboutMekuruSubtitle": "Versión, licencias y más",
+  "@settingsAboutMekuruSubtitle": {
+    "description": "Subtitle for the about screen settings entry."
+  },
+  "feedbackTitle": "Enviar comentarios",
+  "@feedbackTitle": {
+    "description": "Title for the feedback screen."
+  },
+  "feedbackNameLabel": "Nombre",
+  "@feedbackNameLabel": {
+    "description": "Label for the feedback name field."
+  },
+  "feedbackNameHint": "Tu nombre",
+  "@feedbackNameHint": {
+    "description": "Hint for the feedback name field."
+  },
+  "feedbackEmailLabel": "Correo electrónico",
+  "@feedbackEmailLabel": {
+    "description": "Label for the feedback email field."
+  },
+  "feedbackEmailHint": "tu@email.com",
+  "@feedbackEmailHint": {
+    "description": "Hint for the feedback email field."
+  },
+  "feedbackMessageLabel": "Mensaje",
+  "@feedbackMessageLabel": {
+    "description": "Label for the feedback message field."
+  },
+  "feedbackRequired": "(obligatorio)",
+  "@feedbackRequired": {
+    "description": "Label shown next to a required field."
+  },
+  "feedbackMessageHint": "Describe tu error o sugerencia...",
+  "@feedbackMessageHint": {
+    "description": "Hint for the feedback message field."
+  },
+  "feedbackMessageRequiredError": "Por favor, introduce un mensaje",
+  "@feedbackMessageRequiredError": {
+    "description": "Validation error shown when the feedback message is empty."
+  },
+  "backupTitle": "Copia de seguridad y restauración",
+  "@backupTitle": {
+    "description": "Title for the backup screen."
+  },
+  "backupSectionBackup": "Copia de datos de lectura",
+  "@backupSectionBackup": {
+    "description": "Section header for backup actions."
+  },
+  "backupCreateNowTitle": "Crear copia de datos de lectura",
+  "@backupCreateNowTitle": {
+    "description": "Title for the create-backup action."
+  },
+  "backupCreateNowSubtitle": "Guarda tu configuración, progreso de lectura, marcadores, resaltados, vocabulario y estadísticas en un pequeño archivo .mekuru. No incluye libros, manga ni diccionarios.",
+  "@backupCreateNowSubtitle": {
+    "description": "Subtitle for the create-backup action."
+  },
+  "backupExportTitle": "Exportar copia de datos de lectura (.mekuru)",
+  "@backupExportTitle": {
+    "description": "Title for the export-backup action."
+  },
+  "backupExportSubtitle": "Guarda la copia de datos de lectura más reciente en el archivo que elijas.",
+  "@backupExportSubtitle": {
+    "description": "Subtitle for the export-backup action."
+  },
+  "backupSaveFileDialogTitle": "Guardar copia de datos de lectura",
+  "@backupSaveFileDialogTitle": {
+    "description": "Native file picker title when exporting a backup."
+  },
+  "backupScopeNoteTitle": "Dos tipos de copia de seguridad",
+  "@backupScopeNoteTitle": {
+    "description": "Title for the informational note explaining backup scope."
+  },
+  "backupScopeNoteBody": "Copia de datos de lectura (.mekuru): un archivo pequeño con tu configuración, el orden de los diccionarios, marcadores, resaltados, vocabulario y estadísticas de lectura. Al importarla, se fusiona con lo que ya hay en Mekuru. Copia completa (.zip): todo, incluidos tus libros, manga y diccionarios. Al restaurarla, se reemplaza todo lo que hay en Mekuru en este dispositivo.",
+  "@backupScopeNoteBody": {
+    "description": "Body text for the informational note explaining backup scope."
+  },
+  "backupScopeNoteRestore": "Después de importar los datos de lectura, vuelve a importar el mismo contenido EPUB o manga y su historial volverá. El historial de tiempo de lectura solo se restaura si este dispositivo aún no tiene ninguno; las estadísticas de vocabulario se fusionan con las existentes. La configuración de diccionarios coincidente se puede aplicar más tarde desde el Gestor de diccionarios.",
+  "@backupScopeNoteRestore": {
+    "description": "Follow-up text for the informational note explaining how restored history is reapplied."
+  },
+  "backupSectionAutoBackup": "Copia automática de datos de lectura",
+  "@backupSectionAutoBackup": {
+    "description": "Section header for auto-backup settings."
+  },
+  "backupAutoBackupIntervalTitle": "Intervalo de copia automática",
+  "@backupAutoBackupIntervalTitle": {
+    "description": "Title for the auto-backup interval setting."
+  },
+  "backupIntervalOff": "Desactivado",
+  "@backupIntervalOff": {
+    "description": "Label for turning auto-backup off."
+  },
+  "backupIntervalDaily": "Diario",
+  "@backupIntervalDaily": {
+    "description": "Label for daily auto-backups."
+  },
+  "backupIntervalWeekly": "Semanal",
+  "@backupIntervalWeekly": {
+    "description": "Label for weekly auto-backups."
+  },
+  "backupSectionRestore": "Restaurar datos de lectura",
+  "@backupSectionRestore": {
+    "description": "Section header for restore actions."
+  },
+  "backupImportFileTitle": "Importar datos de lectura (.mekuru)",
+  "@backupImportFileTitle": {
+    "description": "Title for the import-backup action."
+  },
+  "backupImportFileSubtitle": "Fusiona la configuración, el progreso, los marcadores, los resaltados y el vocabulario de un archivo .mekuru con los de Mekuru. Vuelve a importar el mismo contenido EPUB o manga para recuperar su historial.",
+  "@backupImportFileSubtitle": {
+    "description": "Subtitle for the import-backup action."
+  },
+  "backupSectionHistory": "Historial de copias de datos de lectura",
+  "@backupSectionHistory": {
+    "description": "Section header for the backup history list."
+  },
+  "backupNoBackupsYet": "Aún no hay copias de datos de lectura",
+  "@backupNoBackupsYet": {
+    "description": "Message shown when there are no backups."
+  },
+  "backupErrorLoadingHistory": "Error al cargar las copias de seguridad: {details}",
+  "@backupErrorLoadingHistory": {
+    "description": "Message shown when backup history fails to load.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedSuccess": "Copia de datos de lectura creada",
+  "@backupCreatedSuccess": {
+    "description": "Snackbar shown after a backup is created."
+  },
+  "backupFailed": "Error de copia de seguridad: {details}",
+  "@backupFailed": {
+    "description": "Snackbar shown when backup creation fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNoBackupsToExport": "No hay copias de datos de lectura para exportar. Crea una primero.",
+  "@backupNoBackupsToExport": {
+    "description": "Snackbar shown when there are no backups to export."
+  },
+  "backupExportedSuccess": "Copia de datos de lectura exportada",
+  "@backupExportedSuccess": {
+    "description": "Snackbar shown after exporting a backup."
+  },
+  "backupExportFailed": "Error al exportar: {details}",
+  "@backupExportFailed": {
+    "description": "Snackbar shown when exporting a backup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInvalidFile": "Selecciona un archivo de copia de datos de lectura .mekuru.",
+  "@backupInvalidFile": {
+    "description": "Snackbar shown when the selected restore file has the wrong extension."
+  },
+  "backupCouldNotOpenFile": "No se pudo abrir el archivo: {details}",
+  "@backupCouldNotOpenFile": {
+    "description": "Snackbar shown when the backup file picker fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoreFailed": "Error al restaurar: {details}",
+  "@backupRestoreFailed": {
+    "description": "Snackbar shown when restoring a backup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupBooksUpdatedFromBackup": "{count, plural, one {{count} libro actualizado desde la copia de seguridad} other {{count} libros actualizados desde la copia de seguridad}}",
+  "@backupBooksUpdatedFromBackup": {
+    "description": "Snackbar shown after applying conflict selections during restore.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupApplyBookDataFailed": "No se pudieron aplicar los datos del libro: {details}",
+  "@backupApplyBookDataFailed": {
+    "description": "Snackbar shown when applying restored book data fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupConflictDialogTitle": "Libros en conflicto",
+  "@backupConflictDialogTitle": {
+    "description": "Title for the restore dialog that lists books with conflicting reading data."
+  },
+  "backupConflictDialogBody": "Los siguientes libros ya tienen datos de lectura. Selecciona cuáles sobrescribir con los datos de la copia de seguridad:",
+  "@backupConflictDialogBody": {
+    "description": "Body text for the restore dialog that lists books with conflicting reading data."
+  },
+  "backupConflictEntrySubtitle": "{bookType} - {progress}% en la copia de seguridad",
+  "@backupConflictEntrySubtitle": {
+    "description": "Subtitle for a conflicting book in the restore dialog, showing the book type and backup progress.",
+    "placeholders": {
+      "bookType": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "int"
+      }
+    }
+  },
+  "backupConflictSkipAll": "Omitir todo",
+  "@backupConflictSkipAll": {
+    "description": "Button label to skip applying all conflicting backup entries."
+  },
+  "backupConflictOverwriteSelected": "{count, plural, one {Sobrescribir {count}} other {Sobrescribir {count}}}",
+  "@backupConflictOverwriteSelected": {
+    "description": "Button label to overwrite the selected conflicting backup entries.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupBookTypeEpub": "EPUB",
+  "@backupBookTypeEpub": {
+    "description": "Book type label for EPUB items in backup conflict UI."
+  },
+  "backupBookTypeManga": "Manga",
+  "@backupBookTypeManga": {
+    "description": "Book type label for manga items in backup conflict UI."
+  },
+  "backupRestoreSummarySettingsRestored": "Ajustes restaurados",
+  "@backupRestoreSummarySettingsRestored": {
+    "description": "Part of the restore summary message when settings are restored."
+  },
+  "backupRestoreSummarySettingsPartial": "Algunos ajustes no se pudieron restaurar",
+  "@backupRestoreSummarySettingsPartial": {
+    "description": "Part of the restore summary message when some settings could not be restored."
+  },
+  "backupRestoreSummaryWords": "{added} palabras añadidas, {skipped} omitidas",
+  "@backupRestoreSummaryWords": {
+    "description": "Part of the restore summary message for restored words.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreSummaryBooksRestored": "{count, plural, one {{count} libro restaurado} other {{count} libros restaurados}}",
+  "@backupRestoreSummaryBooksRestored": {
+    "description": "Part of the restore summary message for restored books.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreSummaryBooksPending": "{count, plural, one {{count} libro está esperando que se vuelva a importar el mismo contenido EPUB o manga} other {{count} libros están esperando que se vuelva a importar el mismo contenido EPUB o manga}}",
+  "@backupRestoreSummaryBooksPending": {
+    "description": "Part of the restore summary message for pending book data.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreComplete": "Restauración completada",
+  "@backupRestoreComplete": {
+    "description": "Fallback restore summary when there is nothing else to report."
+  },
+  "backupRestoreDialogTitle": "¿Importar datos de lectura?",
+  "@backupRestoreDialogTitle": {
+    "description": "Title for the restore backup confirmation dialog."
+  },
+  "backupRestoreDialogBody": "Esto fusiona la configuración y los datos de lectura de {fileName} con los de Mekuru: marcadores, resaltados, listas de vocabulario y progreso. No restaura archivos de libros, manga ni diccionarios. Después de importar, vuelve a importar el mismo contenido EPUB o manga para recuperar su historial. El historial de tiempo de lectura solo se restaura si este dispositivo aún no tiene ninguno; las estadísticas de vocabulario se fusionan con las existentes. Tu configuración actual será sobrescrita.",
+  "@backupRestoreDialogBody": {
+    "description": "Body for the restore backup confirmation dialog.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDeleteDialogTitle": "¿Eliminar copia de seguridad?",
+  "@backupDeleteDialogTitle": {
+    "description": "Title for the delete backup confirmation dialog."
+  },
+  "backupDeleteDialogBody": "¿Eliminar {fileName}? Esta acción no se puede deshacer.",
+  "@backupDeleteDialogBody": {
+    "description": "Body for the delete backup confirmation dialog.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupHistoryTypeAuto": "Copia de seguridad automática",
+  "@backupHistoryTypeAuto": {
+    "description": "Label for an automatic backup in backup history."
+  },
+  "backupHistoryTypeManual": "Copia de seguridad manual",
+  "@backupHistoryTypeManual": {
+    "description": "Label for a manual backup in backup history."
+  },
+  "readerDismiss": "Cerrar",
+  "@readerDismiss": {
+    "description": "Barrier label for dismissing reader overlays."
+  },
+  "readerFailedToLoadContent": "No se pudo cargar el contenido EPUB.\n{details}",
+  "@readerFailedToLoadContent": {
+    "description": "Reader error shown when the EPUB viewer reports a content-loading failure.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "readerFailedToLoad": "No se pudo cargar el EPUB.\n{details}",
+  "@readerFailedToLoad": {
+    "description": "Reader error shown when the EPUB file fails to load.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "readerLoadTimeout": "El lector tardó demasiado en cargar. Toca reintentar para volver a intentarlo.",
+  "@readerLoadTimeout": {
+    "description": "Shown when the reader's load watchdog trips before the EPUB finishes opening."
+  },
+  "readerUserFontFailed": "No se pudo cargar esta fuente; se muestra la fuente del libro.",
+  "@readerUserFontFailed": {
+    "description": "Snackbar in the reader when the font the user added cannot be read by the reader; the text falls back to the book's fonts."
+  },
+  "readerVerticalTextNonNativeWarning": "Este libro no fue originalmente formateado para texto vertical. Puede haber problemas de visualización.",
+  "@readerVerticalTextNonNativeWarning": {
+    "description": "Warning shown when vertical text is forced for a non-vertical book."
+  },
+  "readerHorizontalTextNonNativeWarning": "Este libro fue originalmente formateado para texto vertical. Puede haber problemas de visualización en modo horizontal.",
+  "@readerHorizontalTextNonNativeWarning": {
+    "description": "Warning shown when horizontal text is forced for a vertical book."
+  },
+  "readerBookmarkRemoved": "Marcador eliminado",
+  "@readerBookmarkRemoved": {
+    "description": "Snackbar shown after removing a bookmark."
+  },
+  "readerPageBookmarked": "Página marcada",
+  "@readerPageBookmarked": {
+    "description": "Snackbar shown after bookmarking the current page."
+  },
+  "readerTableOfContents": "Tabla de contenido",
+  "@readerTableOfContents": {
+    "description": "Title or tooltip for the reader table of contents."
+  },
+  "readerRemoveBookmarkTooltip": "Eliminar marcador",
+  "@readerRemoveBookmarkTooltip": {
+    "description": "Tooltip for removing the current page bookmark."
+  },
+  "readerBookmarkPageTooltip": "Marcar página",
+  "@readerBookmarkPageTooltip": {
+    "description": "Tooltip for bookmarking the current page."
+  },
+  "readerViewBookmarksTooltip": "Ver marcadores",
+  "@readerViewBookmarksTooltip": {
+    "description": "Tooltip for opening the bookmarks sheet."
+  },
+  "readerHighlightsTooltip": "Destacados",
+  "@readerHighlightsTooltip": {
+    "description": "Tooltip for opening the highlights sheet."
+  },
+  "readerUnknownError": "Error de lector desconocido.",
+  "@readerUnknownError": {
+    "description": "Fallback error shown in the reader when no specific error is available."
+  },
+  "readerQuickSettings": "Ajustes rápidos",
+  "@readerQuickSettings": {
+    "description": "Title for the reader quick settings sheet."
+  },
+  "readerBrightnessFollowSystem": "Seguir el brillo del sistema",
+  "@readerBrightnessFollowSystem": {
+    "description": "Tooltip for the button that clears the manual brightness override so the reader follows the device's system brightness again."
+  },
+  "readerBrightnessTitle": "Brillo",
+  "@readerBrightnessTitle": {
+    "description": "Label for the screen brightness slider in the reader quick settings sheets."
+  },
+  "readerSettingsSectionDisplay": "Pantalla",
+  "@readerSettingsSectionDisplay": {
+    "description": "Section header in the reader quick settings sheets for visual settings (font size, brightness, colors)."
+  },
+  "readerSettingsSectionBehavior": "Comportamiento",
+  "@readerSettingsSectionBehavior": {
+    "description": "Section header in the EPUB quick settings sheet for behavioral settings (text splitting, links)."
+  },
+  "readerFuriganaTitle": "Furigana",
+  "@readerFuriganaTitle": {
+    "description": "Label for the furigana display mode control in the EPUB quick settings sheet."
+  },
+  "readerFuriganaOff": "Desactivado",
+  "@readerFuriganaOff": {
+    "description": "Furigana mode option that hides all furigana, including furigana included in the book."
+  },
+  "readerFuriganaBook": "Libro",
+  "@readerFuriganaBook": {
+    "description": "Furigana mode option that shows only the furigana included in the book, without generating any."
+  },
+  "readerFuriganaAllKanji": "Todos los kanji",
+  "readerFuriganaAboveLevel": "JLPT",
+  "readerFuriganaJlptLevelTitle": "Furigana para kanji superiores a",
+  "@readerFuriganaAllKanji": {
+    "description": "Furigana mode option that shows furigana above every kanji."
+  },
+  "readerAllSettingsTooltip": "Todos los ajustes",
+  "@readerAllSettingsTooltip": {
+    "description": "Tooltip for the button in the reader quick settings sheets that opens the full reading settings screen."
+  },
+  "mangaSettingsSectionReading": "Lectura",
+  "@mangaSettingsSectionReading": {
+    "description": "Section header in the manga quick settings sheet for reading behavior (direction, page-turn zones)."
+  },
+  "mangaSettingsSectionImage": "Imagen",
+  "@mangaSettingsSectionImage": {
+    "description": "Section header in the manga quick settings sheet for image processing settings (auto-crop)."
+  },
+  "mangaSettingsSectionLookup": "Búsqueda",
+  "@mangaSettingsSectionLookup": {
+    "description": "Section header in the manga quick settings sheet for dictionary lookup settings."
+  },
+  "mangaViewModeTitle": "Modo de visualización",
+  "@mangaViewModeTitle": {
+    "description": "Label for the manga page layout control (single page, spread, or scroll)."
+  },
+  "readerAnimationsTitle": "Animaciones",
+  "@readerAnimationsTitle": {
+    "description": "Toggle for reader transitions: manga page turns and the dictionary lookup sheet in both readers."
+  },
+  "readerAnimationsSubtitle": "Desactívalas en pantallas de tinta electrónica",
+  "@readerAnimationsSubtitle": {
+    "description": "Explains that disabling reader animations suits e-ink e-reader screens."
+  },
+  "settingsReadingTitle": "Ajustes del lector",
+  "@settingsReadingTitle": {
+    "description": "Title of the reader settings subpage and its entry tile on the main settings screen."
+  },
+  "settingsSectionReading": "Lectura",
+  "@settingsSectionReading": {
+    "description": "Section header on the main settings screen above the reader settings entry tile."
+  },
+  "settingsReadingSubtitle": "Tamaño del texto, colores, márgenes y ajustes predeterminados de manga",
+  "@settingsReadingSubtitle": {
+    "description": "Subtitle of the reading settings tile on the main settings screen."
+  },
+  "settingsReadingSectionShared": "Todos los libros",
+  "@settingsReadingSectionShared": {
+    "description": "Section header on the reading settings screen for settings shared by both EPUB and manga readers."
+  },
+  "settingsReadingSectionEpub": "EPUB",
+  "@settingsReadingSectionEpub": {
+    "description": "Section header on the reading settings screen for EPUB-only settings."
+  },
+  "settingsReadingSectionManga": "Manga",
+  "@settingsReadingSectionManga": {
+    "description": "Section header on the reading settings screen for manga-only settings."
+  },
+  "readerVerticalTextTitle": "Texto vertical",
+  "@readerVerticalTextTitle": {
+    "description": "Title for the per-book vertical text setting."
+  },
+  "readerSplitVerticalTextTitle": "Dividir texto vertical",
+  "@readerSplitVerticalTextTitle": {
+    "description": "Title for the setting that splits vertical text into two stacked blocks per page."
+  },
+  "readerSplitVerticalTextSubtitle": "Mostrar dos bloques de texto apilados por página",
+  "@readerSplitVerticalTextSubtitle": {
+    "description": "Subtitle for the split vertical text setting."
+  },
+  "readerThisBook": "Este libro",
+  "@readerThisBook": {
+    "description": "Label indicating a reader setting applies to the current book."
+  },
+  "readerVerticalTextUnavailable": "No disponible para el idioma de este libro",
+  "@readerVerticalTextUnavailable": {
+    "description": "Subtitle shown when vertical text is unavailable for the current book."
+  },
+  "readerReadingDirectionTitle": "Dirección de lectura",
+  "@readerReadingDirectionTitle": {
+    "description": "Title for the per-book reading direction setting."
+  },
+  "readerReadingDirectionRtl": "De derecha a izquierda",
+  "@readerReadingDirectionRtl": {
+    "description": "Label for right-to-left reading direction."
+  },
+  "readerReadingDirectionLtr": "De izquierda a derecha",
+  "@readerReadingDirectionLtr": {
+    "description": "Label for left-to-right reading direction."
+  },
+  "readerDisableLinksTitle": "Desactivar enlaces",
+  "@readerDisableLinksTitle": {
+    "description": "Title for the disable-links reader setting."
+  },
+  "readerDisableLinksSubtitle": "Toca el texto enlazado para buscar palabras en lugar de navegar",
+  "@readerDisableLinksSubtitle": {
+    "description": "Subtitle for the disable-links reader setting."
+  },
+  "readerHighlightSelectionTooltip": "Resaltar selección",
+  "@readerHighlightSelectionTooltip": {
+    "description": "Tooltip for the highlight-selection action."
+  },
+  "commonCopy": "Copiar",
+  "@commonCopy": {
+    "description": "Generic copy action."
+  },
+  "commonShare": "Compartir",
+  "@commonShare": {
+    "description": "Generic share action."
+  },
+  "commonContinue": "Continuar",
+  "@commonContinue": {
+    "description": "Generic continue action."
+  },
+  "commonNotSelected": "No seleccionado",
+  "@commonNotSelected": {
+    "description": "Fallback label when no option has been selected."
+  },
+  "commonUnknown": "Desconocido",
+  "@commonUnknown": {
+    "description": "Fallback label when a value is unknown."
+  },
+  "commonRename": "Renombrar",
+  "@commonRename": {
+    "description": "Generic rename action."
+  },
+  "commonTitleLabel": "Título",
+  "@commonTitleLabel": {
+    "description": "Generic title field label."
+  },
+  "libraryCouldNotReadFolder": "No se pudo leer la carpeta:\n{details}",
+  "@libraryCouldNotReadFolder": {
+    "description": "Snackbar shown when the selected manga folder cannot be read.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryBookmarksTitle": "Marcadores",
+  "@libraryBookmarksTitle": {
+    "description": "Title for the book bookmarks action in library options."
+  },
+  "libraryChangeCoverAction": "Cambiar portada",
+  "libraryFolderEmpty": "Aún no hay libros aquí. Mantén pulsado un libro de tu biblioteca y elige \"Añadir a colección\".",
+  "libraryAddToCollectionAction": "Añadir a colección",
+  "libraryAddToFavorites": "Añadir a favoritos",
+  "libraryRemoveFromFavorites": "Quitar de favoritos",
+  "libraryFavoriteBadge": "Favorito",
+  "libraryNewCollectionAction": "Nueva colección",
+  "libraryCollectionNameLabel": "Nombre",
+  "librarySelectTooltip": "Seleccionar",
+  "librarySelectedCount": "{count} seleccionados",
+  "librarySelectAllTooltip": "Seleccionar todos",
+  "libraryDeselectAllTooltip": "Deseleccionar todos",
+  "libraryRemoveFromFolderAction": "Quitar de esta colección",
+  "commonAdd": "Añadir",
+  "libraryRenameCollectionTitle": "Renombrar colección",
+  "libraryDeleteCollectionConfirmTitle": "¿Eliminar colección?",
+  "libraryDeleteCollectionConfirmBody": "Se eliminará \"{name}\". Los libros permanecerán en tu biblioteca.",
+  "libraryRemoveFromFolderConfirmTitle": "¿Quitar {count} libros de esta colección?",
+  "libraryRemoveFromFolderConfirmBody": "Los libros permanecerán en tu biblioteca.",
+  "commonRemove": "Quitar",
+  "libraryExportFuriganaTitle": "Exportar como EPUB",
+  "libraryExportFuriganaDialogTitle": "Furigana en el libro exportado",
+  "libraryExportFuriganaMatchBook": "Como en el original",
+  "libraryExportFuriganaAboveLevel": "Kanji por encima del nivel JLPT",
+  "libraryExportFuriganaNone": "Ninguno (eliminar el existente)",
+  "libraryExportFuriganaAction": "Exportar",
+  "libraryExportFuriganaProgress": "Preparando EPUB…",
+  "libraryExportFuriganaSaveTitle": "Guardar EPUB",
+  "libraryExportFuriganaDone": "EPUB exportado",
+  "libraryExportFuriganaUnavailable": "El motor de furigana no está disponible: inténtalo de nuevo en un momento",
+  "libraryConvertToMangaTitle": "Convertir a manga",
+  "libraryConvertToMangaSubtitle": "Para EPUB de manga donde cada página es una imagen",
+  "libraryConvertToMangaConfirmTitle": "¿Convertir a manga?",
+  "libraryConvertToMangaConfirmBody": "Después, el libro se abre en el lector de manga, pero las consultas al tocar no funcionarán hasta que sus páginas tengan OCR: ejecuta el OCR desde el menú del libro con el servidor autoalojado de Mekuru Pro, o exporta el libro como CBZ y procésalo con mokuro. La copia EPUB guardada en la app se elimina y la posición de lectura se restablece. Para deshacerlo, vuelve a importar el archivo original.",
+  "libraryConvertToMangaAction": "Convertir",
+  "libraryConvertToMangaProgress": "Convirtiendo…",
+  "libraryConvertToMangaDone": "Convertido a manga",
+  "libraryConvertToMangaNotEligible": "Este EPUB no parece un manga: sus páginas no son imágenes individuales",
+  "libraryExportCbzTitle": "Exportar como CBZ",
+  "libraryExportCbzSubtitle": "Comparte las imágenes de las páginas como un archivo de cómic",
+  "libraryExportCbzProgress": "Preparando CBZ…",
+  "libraryExportCbzDone": "CBZ exportado",
+  "libraryExportCbzEmpty": "No hay páginas que exportar",
+  "libraryExportCbzSafUnsupported": "Las imágenes de este libro están guardadas fuera de la app, así que no se puede exportar",
+  "@libraryChangeCoverAction": {
+    "description": "Action label to change a book cover image."
+  },
+  "libraryRenameBookTitle": "Renombrar libro",
+  "@libraryRenameBookTitle": {
+    "description": "Title for the rename book dialog."
+  },
+  "libraryDeleteBookTitle": "Eliminar libro",
+  "@libraryDeleteBookTitle": {
+    "description": "Title for deleting a book from the library."
+  },
+  "libraryDeleteBookBody": "¿Eliminar \"{title}\" de tu biblioteca?",
+  "@libraryDeleteBookBody": {
+    "description": "Confirmation body for deleting a book from the library.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryChangeCoverFailed": "No se pudo cambiar la portada: {details}",
+  "@libraryChangeCoverFailed": {
+    "description": "Snackbar shown when changing the cover image fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryManagerTitle": "Gestor de diccionarios",
+  "@dictionaryManagerTitle": {
+    "description": "Title for the dictionary manager screen and help dialog."
+  },
+  "dictionaryManagerImportTooltip": "Importar diccionario",
+  "@dictionaryManagerImportTooltip": {
+    "description": "Tooltip for importing a dictionary from the manager screen."
+  },
+  "dictionaryManagerEmptySubtitle": "Toca + para importar un diccionario Yomitan (.zip)\no una colección (.json)",
+  "@dictionaryManagerEmptySubtitle": {
+    "description": "Subtitle shown when no dictionaries are installed in the manager screen."
+  },
+  "dictionaryManagerBrowseDownloads": "Explorar descargas",
+  "@dictionaryManagerBrowseDownloads": {
+    "description": "Button label that opens the downloads screen from the dictionary manager."
+  },
+  "dictionaryManagerBrowseDownloadsCaption": "Descarga diccionarios y otros recursos",
+  "@dictionaryManagerBrowseDownloadsCaption": {
+    "description": "Caption under the browse downloads button in the dictionary manager empty state."
+  },
+  "dictionaryManagerImportedOn": "Importado el {date}",
+  "@dictionaryManagerImportedOn": {
+    "description": "Subtitle showing when a dictionary was imported.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryManagerSupportedFormatsTitle": "Formatos compatibles",
+  "@dictionaryManagerSupportedFormatsTitle": {
+    "description": "Heading for supported dictionary formats in the dictionary manager help dialog."
+  },
+  "dictionaryManagerSupportedFormatsYomitan": "Diccionario Yomitan (.zip)\nSe admite cualquier diccionario que pueda importarse en Yomitan. Estos son archivos .zip que contienen archivos JSON de bancos de términos.",
+  "@dictionaryManagerSupportedFormatsYomitan": {
+    "description": "Help text describing supported Yomitan zip dictionaries."
+  },
+  "dictionaryManagerSupportedFormatsCollection": "Colección Yomitan (.json)\nUna exportación de base de datos Dexie que contiene varios diccionarios en un solo archivo. Puedes exportarlo desde la configuración de Yomitan en Copia de seguridad.",
+  "@dictionaryManagerSupportedFormatsCollection": {
+    "description": "Help text describing supported Yomitan collection backups."
+  },
+  "dictionaryManagerOrderTitle": "Orden de los diccionarios",
+  "@dictionaryManagerOrderTitle": {
+    "description": "Heading for dictionary ordering help."
+  },
+  "dictionaryManagerOrderBody": "Arrastra los diccionarios usando el asa a la izquierda para reordenarlos. El orden aquí controla cómo aparecen las definiciones al pulsar una palabra mientras lees.",
+  "@dictionaryManagerOrderBody": {
+    "description": "Help text explaining dictionary ordering."
+  },
+  "dictionaryManagerEnablingTitle": "Activar y desactivar",
+  "@dictionaryManagerEnablingTitle": {
+    "description": "Heading for dictionary enable and disable help."
+  },
+  "dictionaryManagerEnablingBody": "Usa el interruptor para activar o desactivar un diccionario. Los diccionarios desactivados no se buscarán al consultar palabras.",
+  "@dictionaryManagerEnablingBody": {
+    "description": "Help text explaining dictionary enable and disable behavior."
+  },
+  "dictionaryManagerFindingTitle": "Encontrar diccionarios",
+  "@dictionaryManagerFindingTitle": {
+    "description": "Heading for dictionary discovery help."
+  },
+  "dictionaryManagerFindingPrefix": "Explora diccionarios compatibles en ",
+  "@dictionaryManagerFindingPrefix": {
+    "description": "Lead-in text before the dictionary website link in the help dialog."
+  },
+  "dictionaryManagerDeleteTitle": "Eliminar diccionario",
+  "@dictionaryManagerDeleteTitle": {
+    "description": "Title for deleting a dictionary."
+  },
+  "dictionaryManagerDeleteBody": "¿Eliminar \"{name}\" y todas sus entradas?\nEsta acción no se puede deshacer.",
+  "@dictionaryManagerDeleteBody": {
+    "description": "Confirmation body for deleting a dictionary and its entries.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidDataSourceExpression": "Expresión",
+  "@ankidroidDataSourceExpression": {
+    "description": "Anki mapping source label for the expression field."
+  },
+  "ankidroidDataSourceReading": "Lectura",
+  "@ankidroidDataSourceReading": {
+    "description": "Anki mapping source label for the reading field."
+  },
+  "ankidroidDataSourceFurigana": "Furigana (formato Anki)",
+  "@ankidroidDataSourceFurigana": {
+    "description": "Anki mapping source label for furigana-formatted text."
+  },
+  "ankidroidDataSourceGlossary": "Glosario / Significado",
+  "@ankidroidDataSourceGlossary": {
+    "description": "Anki mapping source label for glossary content."
+  },
+  "ankidroidDataSourceSentenceContext": "Contexto de la frase",
+  "@ankidroidDataSourceSentenceContext": {
+    "description": "Anki mapping source label for sentence context."
+  },
+  "ankidroidDataSourceFrequency": "Rango de frecuencia",
+  "@ankidroidDataSourceFrequency": {
+    "description": "Anki mapping source label for frequency rank."
+  },
+  "ankidroidDataSourceDictionaryName": "Nombre del diccionario",
+  "@ankidroidDataSourceDictionaryName": {
+    "description": "Anki mapping source label for the source dictionary name."
+  },
+  "ankidroidDataSourcePitchAccent": "Acento de tono",
+  "@ankidroidDataSourcePitchAccent": {
+    "description": "Anki mapping source label for pitch accent information."
+  },
+  "ankidroidDataSourceEmpty": "(Vacío)",
+  "@ankidroidDataSourceEmpty": {
+    "description": "Anki mapping source label for an empty field."
+  },
+  "ankidroidPermissionNotGrantedLong": "No se ha concedido el permiso de AnkiDroid. Asegúrate de que AnkiDroid esté instalado e inténtalo de nuevo.",
+  "@ankidroidPermissionNotGrantedLong": {
+    "description": "Detailed error shown when AnkiDroid permission is not granted in settings."
+  },
+  "ankidroidCouldNotConnectLong": "No se pudo conectar con AnkiDroid. Asegúrate de que AnkiDroid esté instalado y en funcionamiento.",
+  "@ankidroidCouldNotConnectLong": {
+    "description": "Detailed error shown when the app cannot connect to AnkiDroid in settings."
+  },
+  "ankidroidPermissionNotGrantedShort": "Permiso de AnkiDroid no concedido.",
+  "@ankidroidPermissionNotGrantedShort": {
+    "description": "Short error shown when AnkiDroid permission is not granted in the create-card flow."
+  },
+  "ankidroidCouldNotConnectShort": "No se pudo conectar con {app}.",
+  "@ankidroidCouldNotConnectShort": {
+    "description": "Short error shown when the app cannot connect to AnkiDroid in the create-card flow.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidFailedToAddNote": "No se pudo añadir la nota. Asegúrate de que {app} esté en funcionamiento y que el tipo de nota y baraja seleccionados sigan existiendo.",
+  "@ankidroidFailedToAddNote": {
+    "description": "Error shown when sending a note to AnkiDroid fails.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsNoteTypeSection": "Tipo de nota",
+  "@ankidroidSettingsNoteTypeSection": {
+    "description": "Section heading for Anki note type settings."
+  },
+  "ankidroidSettingsNoteTypeTitle": "Tipo de nota de Anki",
+  "@ankidroidSettingsNoteTypeTitle": {
+    "description": "Title for the selected Anki note type row."
+  },
+  "ankidroidSettingsDefaultDeckSection": "Baraja predeterminada",
+  "@ankidroidSettingsDefaultDeckSection": {
+    "description": "Section heading for the default Anki deck."
+  },
+  "ankidroidSettingsTargetDeckTitle": "Baraja objetivo",
+  "@ankidroidSettingsTargetDeckTitle": {
+    "description": "Title for the selected Anki target deck row."
+  },
+  "ankidroidSettingsFieldMappingSection": "Asignación de campos",
+  "@ankidroidSettingsFieldMappingSection": {
+    "description": "Section heading for Anki field mapping."
+  },
+  "ankidroidSettingsFieldMappingHelp": "Estos son los campos de tu tipo de nota de Anki. Toca uno para elegir con qué lo rellena Mekuru.",
+  "@ankidroidSettingsFieldMappingHelp": {
+    "description": "Help text describing how Anki field mapping works."
+  },
+  "ankidroidSettingsDefaultTagsSection": "Etiquetas predeterminadas",
+  "@ankidroidSettingsDefaultTagsSection": {
+    "description": "Section heading for default Anki tags."
+  },
+  "ankidroidSettingsDefaultTagsHelp": "Etiquetas separadas por comas que se aplican a cada nota exportada.",
+  "@ankidroidSettingsDefaultTagsHelp": {
+    "description": "Help text describing default Anki tags."
+  },
+  "ankidroidTagsHint": "mekuru, japanese",
+  "@ankidroidTagsHint": {
+    "description": "Hint text for comma-separated Anki tags."
+  },
+  "ankidroidSettingsSelectNoteType": "Seleccionar tipo de nota",
+  "@ankidroidSettingsSelectNoteType": {
+    "description": "Title for the Anki note type picker sheet."
+  },
+  "ankidroidSettingsSelectDeck": "Seleccionar baraja",
+  "@ankidroidSettingsSelectDeck": {
+    "description": "Title for the Anki deck picker sheet."
+  },
+  "ankidroidSettingsMapFieldTo": "Asignar \"{ankiFieldName}\" a:",
+  "@ankidroidSettingsMapFieldTo": {
+    "description": "Title for the field mapping picker sheet.",
+    "placeholders": {
+      "ankiFieldName": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsMapPreviewLookedUp": "Las vistas previas usan \"{word}\", la palabra que buscaste.",
+  "@ankidroidSettingsMapPreviewLookedUp": {
+    "description": "Caption under the field mapping sheet title when the previews show the word the user came from.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsMapPreviewExample": "Las vistas previas usan la palabra de ejemplo \"{word}\".",
+  "@ankidroidSettingsMapPreviewExample": {
+    "description": "Caption under the field mapping sheet title when the previews show an example word.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidCardSettingsTooltip": "Ajustes de {app} en Mekuru",
+  "@ankidroidCardSettingsTooltip": {
+    "description": "Tooltip for opening AnkiDroid settings from the create-card flow.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidCardDeckTitle": "Baraja",
+  "@ankidroidCardDeckTitle": {
+    "description": "Label for the selected Anki deck in the create-card flow."
+  },
+  "ankidroidCardTagsTitle": "Etiquetas",
+  "@ankidroidCardTagsTitle": {
+    "description": "Label for the tags field in the create-card flow."
+  },
+  "ankidroidCardAddToAnki": "Añadir a Anki",
+  "@ankidroidCardAddToAnki": {
+    "description": "Button label to submit a note to AnkiDroid."
+  },
+  "ankidroidNoteTypeMissing": "El tipo de nota configurado ya no existe en Anki. Elige uno nuevo en los ajustes de {app} de Mekuru.",
+  "@ankidroidNoteTypeMissing": {
+    "description": "Error shown in the create-card flow when the configured Anki note type has been deleted in AnkiDroid.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidStaleMappingBanner": "Algunos campos asignados ya no existen en Anki: {fields}. Toca para corregir la asignación de campos.",
+  "@ankidroidStaleMappingBanner": {
+    "description": "Warning banner in the create-card flow listing mapped fields that were renamed or deleted in AnkiDroid.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidMissingInAnki": "{name} — ya no existe en Anki",
+  "@ankidroidMissingInAnki": {
+    "description": "Subtitle for a configured note type or deck that has been deleted in AnkiDroid.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidStaleFieldSubtitle": "Ya no existe en Anki — asignado a {source}",
+  "@ankidroidStaleFieldSubtitle": {
+    "description": "Subtitle for a mapped field that has been renamed or deleted in AnkiDroid.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidReassignFieldTo": "Mover \"{source}\" a:",
+  "@ankidroidReassignFieldTo": {
+    "description": "Title of the picker that moves an orphaned data source to an existing Anki field.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mangaReaderSettingsTitle": "Ajustes del lector",
+  "@mangaReaderSettingsTitle": {
+    "description": "Title for the manga reader settings sheet."
+  },
+  "mangaViewModeSingle": "Página única",
+  "@mangaViewModeSingle": {
+    "description": "Label for the single-page manga view mode."
+  },
+  "mangaViewModeSpread": "Dos páginas",
+  "@mangaViewModeSpread": {
+    "description": "Label for the two-page spread manga view mode."
+  },
+  "mangaViewModeScroll": "Desplazamiento",
+  "@mangaViewModeScroll": {
+    "description": "Label for the scrolling manga view mode."
+  },
+  "mangaAutoCropSubtitle": "Eliminar márgenes vacíos",
+  "@mangaAutoCropSubtitle": {
+    "description": "Subtitle for the manga auto-crop setting."
+  },
+  "mangaAutoCropRerunTitle": "Volver a ejecutar Auto-Recorte",
+  "@mangaAutoCropRerunTitle": {
+    "description": "Title for re-running manga auto-crop."
+  },
+  "mangaAutoCropRerunSubtitle": "Volver a escanear todas las páginas de este libro",
+  "@mangaAutoCropRerunSubtitle": {
+    "description": "Subtitle for re-running manga auto-crop."
+  },
+  "mangaTransparentLookupTitle": "Búsqueda Transparente",
+  "@mangaTransparentLookupTitle": {
+    "description": "Title for the transparent lookup setting in the manga reader."
+  },
+  "mangaTransparentLookupSubtitle": "Hoja de diccionario translúcida",
+  "@mangaTransparentLookupSubtitle": {
+    "description": "Subtitle for the transparent lookup setting in the manga reader."
+  },
+  "mangaPageTurnEdgeZoneTitle": "Zona lateral para pasar página",
+  "@mangaPageTurnEdgeZoneTitle": {
+    "description": "Title for the page-turn edge zone width setting in the manga reader."
+  },
+  "mangaPageTurnEdgeZoneSubtitle": "Cuánto de cada borde del dispositivo se reserva para pasar de página.",
+  "@mangaPageTurnEdgeZoneSubtitle": {
+    "description": "Subtitle for the page-turn edge zone width setting in the manga reader."
+  },
+  "mangaDebugWordOverlayTitle": "Depurar Superposición de Palabras",
+  "@mangaDebugWordOverlayTitle": {
+    "description": "Title for the debug word overlay setting in the manga reader."
+  },
+  "mangaDebugWordOverlaySubtitle": "Mostrar cajas delimitadoras de palabras",
+  "@mangaDebugWordOverlaySubtitle": {
+    "description": "Subtitle for the debug word overlay setting in the manga reader."
+  },
+  "mangaAutoCropComputeTitle": "¿Calcular Auto-Recorte?",
+  "@mangaAutoCropComputeTitle": {
+    "description": "Dialog title shown before computing auto-crop for the first time."
+  },
+  "mangaAutoCropComputeBody": "El auto-recorte necesita escanear todas las páginas de este libro antes de poder activarse. Esto puede tomar un minuto.",
+  "@mangaAutoCropComputeBody": {
+    "description": "Dialog body shown before computing auto-crop for the first time."
+  },
+  "mangaAutoCropRerunDialogTitle": "¿Volver a ejecutar Auto-Recorte?",
+  "@mangaAutoCropRerunDialogTitle": {
+    "description": "Dialog title shown before recomputing auto-crop."
+  },
+  "mangaAutoCropRerunDialogBody": "El auto-recorte volverá a escanear todas las páginas de este libro y reemplazará los límites recortados guardados. Esto puede tomar un minuto.",
+  "@mangaAutoCropRerunDialogBody": {
+    "description": "Dialog body shown before recomputing auto-crop."
+  },
+  "mangaAutoCropComputingProgress": "Calculando límites del auto-recorte. Esto puede tomar un minuto.",
+  "@mangaAutoCropComputingProgress": {
+    "description": "Progress message shown while computing auto-crop bounds."
+  },
+  "mangaAutoCropRecomputingProgress": "Recalculando límites del auto-recorte. Esto puede tomar un minuto.",
+  "@mangaAutoCropRecomputingProgress": {
+    "description": "Progress message shown while recomputing auto-crop bounds."
+  },
+  "mangaAutoCropBoundsRefreshed": "Límites del auto-recorte actualizados.",
+  "@mangaAutoCropBoundsRefreshed": {
+    "description": "Snackbar shown after auto-crop bounds are refreshed."
+  },
+  "mangaAutoCropSetupFailed": "Error al configurar el auto-recorte: {details}",
+  "@mangaAutoCropSetupFailed": {
+    "description": "Snackbar shown when auto-crop setup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNoPagesCacheFound": "No se encontró caché de páginas para este libro",
+  "@ocrNoPagesCacheFound": {
+    "description": "Snackbar shown when OCR cannot start because the pages cache is missing."
+  },
+  "ocrAlreadyCompleteResetHint": "El OCR ya está completo. Usa \"Eliminar OCR\" para reiniciar.",
+  "@ocrAlreadyCompleteResetHint": {
+    "description": "Snackbar shown when OCR is already complete for a manga book."
+  },
+  "ocrMangaImageDirectoryNotFound": "Directorio de imágenes de manga no encontrado",
+  "@ocrMangaImageDirectoryNotFound": {
+    "description": "Snackbar shown when the manga image directory is missing."
+  },
+  "ocrBuildWordOverlaysTitle": "Crear Superposiciones de Palabras",
+  "@ocrBuildWordOverlaysTitle": {
+    "description": "Dialog title for rebuilding word overlays from existing OCR."
+  },
+  "ocrBuildWordOverlaysBody": "El texto OCR ya existe. Esto volverá a crear las áreas táctiles de palabras para que las superposiciones del diccionario funcionen correctamente.",
+  "@ocrBuildWordOverlaysBody": {
+    "description": "Dialog body for rebuilding word overlays from existing OCR."
+  },
+  "ocrRunActionTitle": "Ejecutar OCR",
+  "@ocrRunActionTitle": {
+    "description": "Action title for starting OCR."
+  },
+  "ocrProcessPagesBody": "Esto procesará {count} páginas. El OCR se ejecutará en segundo plano y continuará incluso si cierras la app.",
+  "@ocrProcessPagesBody": {
+    "description": "Dialog body shown before OCR begins processing pages.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrProcessAction": "Procesar",
+  "@ocrProcessAction": {
+    "description": "Button label for processing existing OCR into word overlays."
+  },
+  "ocrStartAction": "Iniciar",
+  "@ocrStartAction": {
+    "description": "Button label for starting OCR."
+  },
+  "ocrPrepareFailed": "No se pudo preparar el OCR: {details}",
+  "@ocrPrepareFailed": {
+    "description": "Snackbar shown when OCR setup fails before processing starts.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrStartFailed": "No se pudo iniciar el OCR: {details}",
+  "@ocrStartFailed": {
+    "description": "Snackbar shown when OCR background work fails to start.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrWordOverlayStartedBackground": "Procesamiento de la superposición de palabras iniciado en segundo plano",
+  "@ocrWordOverlayStartedBackground": {
+    "description": "Snackbar shown when rebuilding word overlays starts in the background."
+  },
+  "ocrStartedBackground": "OCR iniciado en segundo plano",
+  "@ocrStartedBackground": {
+    "description": "Snackbar shown when OCR starts in the background."
+  },
+  "ocrCancelActionTitle": "Pausar OCR",
+  "@ocrCancelActionTitle": {
+    "description": "Action title for cancelling OCR."
+  },
+  "ocrCancelSavedProgress": "OCR en pausa. Progreso guardado.",
+  "@ocrCancelSavedProgress": {
+    "description": "Snackbar shown when OCR is cancelled and progress is preserved."
+  },
+  "ocrReplaceActionTitle": "Reemplazar OCR",
+  "@ocrReplaceActionTitle": {
+    "description": "Action title for replacing imported OCR with custom OCR."
+  },
+  "ocrReplaceMokuroBody": "Esto sobrescribirá los datos de OCR importados del archivo Mokuro/HTML y volverá a ejecutar el OCR en TODAS las páginas usando tu propio servidor.\n\nDespués podrás usar Eliminar OCR para restaurar el OCR original.",
+  "@ocrReplaceMokuroBody": {
+    "description": "Confirmation dialog body for replacing Mokuro OCR with custom OCR."
+  },
+  "ocrReplaceStartedBackground": "Reemplazo de OCR iniciado en segundo plano",
+  "@ocrReplaceStartedBackground": {
+    "description": "Snackbar shown when replacing OCR starts in the background."
+  },
+  "ocrRemoveActionTitle": "Eliminar OCR",
+  "@ocrRemoveActionTitle": {
+    "description": "Action title for removing OCR."
+  },
+  "ocrRemoveBody": "¿Eliminar todo el texto OCR y las superposiciones de palabras de este manga? Puedes ejecutar OCR de nuevo más tarde.",
+  "@ocrRemoveBody": {
+    "description": "Confirmation dialog body for removing OCR from a manga book."
+  },
+  "ocrRemoveSubtitle": "Eliminar todo el texto OCR de este libro",
+  "@ocrRemoveSubtitle": {
+    "description": "Subtitle for removing OCR from all manga pages."
+  },
+  "ocrRemovedFromBook": "OCR eliminado de este libro",
+  "@ocrRemovedFromBook": {
+    "description": "Snackbar shown after OCR has been removed from a book."
+  },
+  "ocrRemoveFailed": "No se pudo eliminar el OCR: {details}",
+  "@ocrRemoveFailed": {
+    "description": "Snackbar shown when removing OCR fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrUnlockProSubtitle": "Desbloquea Pro para usar tu propio servidor OCR",
+  "@ocrUnlockProSubtitle": {
+    "description": "Subtitle shown when OCR requires a Pro unlock."
+  },
+  "ocrStopAndSaveProgressSubtitle": "Pausar el procesamiento y guardar el progreso",
+  "@ocrStopAndSaveProgressSubtitle": {
+    "description": "Subtitle shown for the OCR cancel action."
+  },
+  "ocrReplaceMokuroSubtitle": "Reemplaza el OCR de Mokuro con tu propio servidor OCR",
+  "@ocrReplaceMokuroSubtitle": {
+    "description": "Subtitle shown when replacing OCR imported from Mokuro."
+  },
+  "ocrRestoreOriginalMokuroBody": "¿Eliminar el OCR actual y restaurar el OCR original importado desde el archivo Mokuro/HTML?",
+  "@ocrRestoreOriginalMokuroBody": {
+    "description": "Confirmation dialog body for deleting custom OCR and restoring the original Mokuro or HTML OCR."
+  },
+  "ocrRestoreOriginalMokuroSubtitle": "Eliminar el OCR actual y restaurar el OCR original de Mokuro/HTML",
+  "@ocrRestoreOriginalMokuroSubtitle": {
+    "description": "Subtitle shown when deleting OCR will restore the original Mokuro or HTML OCR."
+  },
+  "ocrRemovePdfSubtitle": "Eliminar el texto OCR añadido a este PDF; su propio texto se conserva",
+  "@ocrRemovePdfSubtitle": {
+    "description": "Subtitle of Delete OCR for a PDF book after an OCR run: deleting restores the text the PDF came with."
+  },
+  "ocrRemovePdfBody": "¿Eliminar el texto OCR añadido a este PDF? El texto que trae el PDF se conserva.",
+  "@ocrRemovePdfBody": {
+    "description": "Confirmation dialog body for deleting OCR from a PDF book; the text the PDF came with is restored."
+  },
+  "ocrOriginalMokuroRestored": "Se restauró el OCR original de Mokuro/HTML",
+  "@ocrOriginalMokuroRestored": {
+    "description": "Snackbar shown after the original Mokuro or HTML OCR has been restored."
+  },
+  "ocrBuildWordTargetsSubtitle": "Generar zonas táctiles desde el OCR guardado",
+  "@ocrBuildWordTargetsSubtitle": {
+    "description": "Subtitle shown when only word overlay generation is needed."
+  },
+  "ocrResumeSubtitle": "Reanudar OCR ({completed}/{total} completados)",
+  "@ocrResumeSubtitle": {
+    "description": "Subtitle shown when OCR can resume partially completed work.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrRecognizeAllPagesSubtitle": "Reconocer texto en todas las páginas",
+  "@ocrRecognizeAllPagesSubtitle": {
+    "description": "Subtitle shown when OCR will run on all pages."
+  },
+  "readerEditNoteTitle": "Editar nota",
+  "@readerEditNoteTitle": {
+    "description": "Title for editing a highlight note."
+  },
+  "readerAddNoteHint": "Añadir una nota...",
+  "@readerAddNoteHint": {
+    "description": "Hint text for adding or editing a highlight note."
+  },
+  "readerCopiedToClipboard": "Copiado al portapapeles",
+  "@readerCopiedToClipboard": {
+    "description": "Snackbar shown after copying text from the reader."
+  },
+  "aboutPrivacyPolicyTitle": "Política de privacidad",
+  "@aboutPrivacyPolicyTitle": {
+    "description": "Title for the privacy policy link on the about screen."
+  },
+  "aboutPrivacyPolicySubtitle": "Consulta cómo ReVooks gestiona los datos y las solicitudes en línea",
+  "@aboutPrivacyPolicySubtitle": {
+    "description": "Subtitle for the privacy policy link on the about screen."
+  },
+  "aboutOpenSourceLicensesTitle": "Licencias de código abierto",
+  "@aboutOpenSourceLicensesTitle": {
+    "description": "Title for the open source licenses row on the about screen."
+  },
+  "aboutOpenSourceLicensesSubtitle": "Ver licencias de dependencias",
+  "@aboutOpenSourceLicensesSubtitle": {
+    "description": "Subtitle for the open source licenses row on the about screen."
+  },
+  "aboutTagline": "\"pasar páginas\"",
+  "@aboutTagline": {
+    "description": "Tagline shown at the bottom of the about screen."
+  },
+  "aboutEpubJsLicenseTitle": "Licencia de epub.js",
+  "@aboutEpubJsLicenseTitle": {
+    "description": "Title for the epub.js license dialog."
+  },
+  "downloadsKanjidicTitle": "KANJIDIC",
+  "@downloadsKanjidicTitle": {
+    "description": "Title for the KANJIDIC download tile."
+  },
+  "readerBookmarksTitle": "Marcadores",
+  "@readerBookmarksTitle": {
+    "description": "Title for the bookmarks bottom sheet."
+  },
+  "readerNoBookmarksYet": "Aún no hay marcadores.\nToca el icono de marcador mientras lees para añadir uno.",
+  "@readerNoBookmarksYet": {
+    "description": "Empty state message shown when a book has no bookmarks."
+  },
+  "readerNoHighlightsYet": "Aún no hay destacados.\nSelecciona texto mientras lees para añadir uno.",
+  "readerBookmarkProgressDate": "{progress} - {date}",
+  "@readerBookmarkProgressDate": {
+    "description": "Title format for a bookmark row showing reading progress and added date.",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersion": "Versión {version}",
+  "@aboutVersion": {
+    "description": "Version label on the about screen.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDescription": "Un lector EPUB enfocado en japonés con texto vertical, diccionario sin conexión y gestión de vocabulario.",
+  "@aboutDescription": {
+    "description": "Short description shown near the top of the about screen."
+  },
+  "attributionsTitle": "Atribuciones",
+  "@attributionsTitle": {
+    "description": "App bar title for the Attributions screen."
+  },
+  "aboutAttributionsTitle": "Atribuciones",
+  "@aboutAttributionsTitle": {
+    "description": "Title for the ListTile on the About screen that opens the Attributions screen."
+  },
+  "aboutAttributionsSubtitle": "Fuentes de datos, licencias y créditos",
+  "@aboutAttributionsSubtitle": {
+    "description": "Subtitle for the ListTile on the About screen that opens the Attributions screen."
+  },
+  "attributionUniDicTitle": "UniDic",
+  "@attributionUniDicTitle": {
+    "description": "Title for the UniDic attribution card."
+  },
+  "attributionUniDicDescription": "El análisis morfológico mejorado del furigana se realiza con UniDic, un diccionario de corpus mantenido por el Instituto Nacional de Lengua y Lingüística Japonesa (NINJAL).",
+  "@attributionUniDicDescription": {
+    "description": "Description text for the UniDic attribution card."
+  },
+  "attributionUniDicLicense": "Distribuido bajo la triple licencia BSD/GPL/LGPL.",
+  "@attributionUniDicLicense": {
+    "description": "License sentence shown in the UniDic attribution card."
+  },
+  "aboutKanjiVgTitle": "KanjiVG",
+  "@aboutKanjiVgTitle": {
+    "description": "Title for the KanjiVG attribution card."
+  },
+  "aboutKanjiVgDescription": "Los datos de orden de trazos kanji son proporcionados por el proyecto KanjiVG, creado por Ulrich Apel.",
+  "@aboutKanjiVgDescription": {
+    "description": "Description text for the KanjiVG attribution card."
+  },
+  "aboutLicensedUnderPrefix": "Licenciado bajo la ",
+  "@aboutLicensedUnderPrefix": {
+    "description": "Prefix before a linked license name in attribution text."
+  },
+  "aboutLicenseSuffix": " licencia.",
+  "@aboutLicenseSuffix": {
+    "description": "Suffix after a linked license name in attribution text."
+  },
+  "aboutProjectLabel": "Proyecto: ",
+  "@aboutProjectLabel": {
+    "description": "Label before a linked project URL in attribution text."
+  },
+  "aboutSourceLabel": "Fuente: ",
+  "@aboutSourceLabel": {
+    "description": "Label before a linked source URL in attribution text."
+  },
+  "aboutJpdbTitle": "Diccionario de Frecuencias JPDB",
+  "@aboutJpdbTitle": {
+    "description": "Title for the JPDB attribution card."
+  },
+  "aboutJpdbDescription": "Los datos de frecuencia de palabras provienen del diccionario de frecuencias JPDB, distribuidos a través de yomitan-dictionaries por Kuuuube.",
+  "@aboutJpdbDescription": {
+    "description": "Description text for the JPDB attribution card."
+  },
+  "aboutDataSourceLabel": "Fuente de datos: ",
+  "@aboutDataSourceLabel": {
+    "description": "Label before a linked data source URL in attribution text."
+  },
+  "aboutDictionaryLabel": "Diccionario: ",
+  "@aboutDictionaryLabel": {
+    "description": "Label before a linked dictionary URL in attribution text."
+  },
+  "aboutJmdictKanjidicTitle": "JMdict, JMnedict & KANJIDIC",
+  "@aboutJmdictKanjidicTitle": {
+    "description": "Title for the JMdict and KANJIDIC attribution card."
+  },
+  "aboutJmdictKanjidicDescriptionPrefix": "Los datos del diccionario japonés multilingüe provienen del proyecto JMdict/EDICT y los datos de kanji del proyecto KANJIDIC, ambos creados por Jim Breen y el ",
+  "@aboutJmdictKanjidicDescriptionPrefix": {
+    "description": "Prefix text before the linked EDRDG name in the JMdict and KANJIDIC attribution card."
+  },
+  "aboutJmdictLabel": "JMdict: ",
+  "@aboutJmdictLabel": {
+    "description": "Label before a linked JMdict project URL in attribution text."
+  },
+  "aboutKanjidicLabel": "KANJIDIC: ",
+  "@aboutKanjidicLabel": {
+    "description": "Label before a linked KANJIDIC project URL in attribution text."
+  },
+  "aboutEpubJsTitle": "epub.js",
+  "@aboutEpubJsTitle": {
+    "description": "Title for the epub.js attribution card."
+  },
+  "aboutEpubJsDescription": "La visualización de EPUB funciona con epub.js, una biblioteca EPUB de JavaScript de código abierto.",
+  "@aboutEpubJsDescription": {
+    "description": "Description text for the epub.js attribution card."
+  },
+  "dictionaryPartOfSpeechNoun": "Sustantivo",
+  "dictionaryPartOfSpeechPronoun": "Pronombre",
+  "dictionaryPartOfSpeechPrefix": "Prefijo",
+  "dictionaryPartOfSpeechSuffix": "Sufijo",
+  "dictionaryPartOfSpeechCounter": "Contador",
+  "dictionaryPartOfSpeechNumeric": "Numeral",
+  "dictionaryPartOfSpeechExpression": "Expresión",
+  "dictionaryPartOfSpeechInterjection": "Interjección",
+  "dictionaryPartOfSpeechConjunction": "Conjunción",
+  "dictionaryPartOfSpeechParticle": "Partícula",
+  "dictionaryPartOfSpeechCopula": "Cópula",
+  "dictionaryPartOfSpeechAuxiliary": "Auxiliar",
+  "dictionaryPartOfSpeechAuxiliaryVerb": "Verbo auxiliar",
+  "dictionaryPartOfSpeechAuxiliaryAdjective": "Adjetivo auxiliar",
+  "dictionaryPartOfSpeechIAdjective": "Adjetivo -i",
+  "dictionaryPartOfSpeechNaAdjective": "Adjetivo -na",
+  "dictionaryPartOfSpeechNoAdjective": "Adjetivo -no",
+  "dictionaryPartOfSpeechPreNounAdjectival": "Adjetivo prenominal",
+  "dictionaryPartOfSpeechAdverb": "Adverbio",
+  "dictionaryPartOfSpeechToAdverb": "Adverbio -to",
+  "dictionaryPartOfSpeechAdverbialNoun": "Sustantivo adverbial",
+  "dictionaryPartOfSpeechSuruVerb": "Verbo suru",
+  "dictionaryPartOfSpeechKuruVerb": "Verbo kuru",
+  "dictionaryPartOfSpeechIchidanVerb": "Verbo ichidan",
+  "dictionaryPartOfSpeechGodanVerb": "Verbo godan",
+  "dictionaryPartOfSpeechZuruVerb": "Verbo zuru",
+  "dictionaryPartOfSpeechIntransitiveVerb": "Verbo intransitivo",
+  "dictionaryPartOfSpeechTransitiveVerb": "Verbo transitivo",
+  "statsHeroReadingTime": "Tiempo de lectura",
+  "statsHeroCharactersRead": "Caracteres leídos",
+  "statsHeroWordsAdded": "Palabras añadidas",
+  "statsFormatAll": "Todos",
+  "statsFormatEpub": "EPUB",
+  "statsFormatManga": "Manga",
+  "statsPeriodWeek": "Semana",
+  "statsPeriodMonth": "Mes",
+  "statsPeriodYear": "Año",
+  "statsPeriodAll": "Todo",
+  "statsUnavailable": "Las estadísticas de lectura no están disponibles en este momento.",
+  "statsHeatmapTitle": "Actividad de lectura",
+  "statsHeatmapLegendLess": "Menos",
+  "statsHeatmapLegendMore": "Más",
+  "statsHeatmapLookups": "Consultas",
+  "statsBestDayMarker": "Mejor día",
+  "statsVolumePageCount": "{count, plural, one {{count} página} other {{count} páginas}}",
+  "statsLookupRateTitle": "Frecuencia de consultas",
+  "statsLookupRateSubtitle": "Consultas por cada 1000 caracteres",
+  "statsVocabGrowthTitle": "Crecimiento del vocabulario",
+  "statsVocabWordCount": "{count, plural, one {{count} palabra} other {{count} palabras}}",
+  "statsDurationHoursMinutes": "{hours} h {minutes} min",
+  "statsDurationMinutes": "{minutes} min",
+  "mangaReaderFailedToLoad": "No se pudo cargar el manga",
+  "mangaReaderNoPages": "No se encontraron páginas",
+  "downloadsEnhancedFuriganaUseTitle": "Usar diccionario mejorado",
+  "downloadsEnhancedFuriganaUseSubtitle": "Esto solo afecta a la precisión de las lecturas: no muestra ni oculta el furigana. Desactívalo si dejan de funcionar los toques en las palabras; la descarga se conserva y puedes volver a activarlo cuando quieras. Reinicia la aplicación para aplicarlo.",
+  "backupQueueDictionaryPreferencesTitle": "Poner en cola los ajustes de diccionarios de esta copia",
+  "backupQueueDictionaryPreferencesBody": "Podrás aplicar más tarde el orden y el estado de activación de los diccionarios coincidentes desde el Gestor de diccionarios.",
+  "backupRestoreSummaryDictionaryPreferencesQueued": "Ajustes de diccionarios en cola: {matching} listos para aplicar, {missing} no encontrados y se omitirán",
+  "backupRestoreSummaryDictionaryPreferencesSkipped": "Los ajustes de diccionarios no se pusieron en cola",
+  "readerDictionaryLoading": "El diccionario aún se está cargando: inténtalo de nuevo en un momento.",
+  "readerDictionaryUnavailable": "No se pudo cargar el diccionario. Reinicia la aplicación para volver a intentarlo.",
+  "dictionaryManagerPendingBackupTitle": "Ajustes de diccionarios de la copia listos",
+  "dictionaryManagerPendingBackupBody": "Aplica el orden y el estado de activación de los diccionarios guardados en la copia restaurada. Los diccionarios que falten se omitirán.",
+  "dictionaryManagerPendingBackupMatching": "{count, plural, =0 {0 diccionarios coincidentes instalados} =1 {1 diccionario coincidente instalado} other {{count} diccionarios coincidentes instalados}}",
+  "dictionaryManagerPendingBackupMissing": "{count, plural, =0 {0 diccionarios no encontrados} =1 {1 diccionario no encontrado y se omitirá} other {{count} diccionarios no encontrados y se omitirán}}",
+  "dictionaryManagerPendingBackupNoMatches": "Instala al menos un diccionario coincidente para aplicar estos ajustes de la copia.",
+  "dictionaryManagerPendingBackupApplyButton": "Aplicar ajustes de la copia",
+  "dictionaryManagerPendingBackupWarningTitle": "¿Sobrescribir los ajustes actuales de diccionarios?",
+  "dictionaryManagerPendingBackupWarningBody": "Esto sobrescribirá el orden actual y el estado activado o desactivado de los diccionarios coincidentes. Los diccionarios que falten se omitirán.",
+  "dictionaryManagerPendingBackupApplied": "Se aplicaron los ajustes de la copia a {applied} diccionarios. Se omitieron {missing} diccionarios no encontrados.",
+  "settingsSectionServerSync": "Sincronización con servidores",
+  "settingsServerSyncTitle": "Servidores de libros",
+  "settingsServerSyncSubtitle": "Explora y sincroniza con Komga o Kavita",
+  "serverSettingsSyncNow": "Sincronizar ahora",
+  "serverSettingsConnectionSubtitle": "{serverType} · {baseUrl}",
+  "serverSettingsDisabled": "desactivado",
+  "serverSettingsLinkExisting": "Vincular libros existentes",
+  "serverSettingsEdit": "Editar",
+  "serverSettingsEmptyHint": "Conecta un servidor Komga o Kavita autoalojado para explorar y descargar sus libros y mantener el progreso de lectura sincronizado.",
+  "serverSettingsAddServer": "Añadir servidor",
+  "serverSettingsMatching": "Buscando coincidencias en tu biblioteca…",
+  "serverSettingsNoMatches": "No se encontraron coincidencias nuevas; los libros también se pueden vincular desde el explorador del servidor",
+  "serverSettingsLinkedCount": "{count, plural, one {Se vinculó 1 libro y se sincronizó su progreso} other {Se vincularon {count} libros y se sincronizó su progreso}}",
+  "serverSettingsLinkFailed": "Error al vincular: {error}",
+  "serverSettingsSyncing": "Sincronizando…",
+  "serverSettingsSyncedWithFailures": "Se sincronizaron {pushed} libros, {failed} fallaron",
+  "serverSettingsSynced": "{count, plural, one {Se sincronizó 1 libro} other {Se sincronizaron {count} libros}}",
+  "serverSettingsAlreadyInSync": "Todo ya está sincronizado",
+  "serverDialogEditTitle": "Editar servidor",
+  "serverDialogNameLabel": "Nombre",
+  "serverDialogNameHint": "Mi servidor",
+  "serverDialogUrlLabel": "URL del servidor",
+  "serverDialogUrlHint": "https://servidor:puerto",
+  "serverDialogSecretLabel": "Clave de API",
+  "serverDialogSecretLabelKomga": "Clave de API (o usuario:contraseña)",
+  "serverDialogSecretKeepHint": "Déjalo en blanco para conservar la actual",
+  "serverDialogEnabled": "Activado",
+  "serverDialogAllowSelfSigned": "Aceptar certificado autofirmado",
+  "serverDialogAllowSelfSignedSubtitle": "Para un servidor https:// con su propio certificado. Mekuru aceptará cualquier certificado que presente este servidor.",
+  "serverDialogConnectionOk": "Conexión correcta",
+  "serverDialogConnectionFailed": "Error: {error}",
+  "serverDialogTest": "Probar",
+  "serverDialogRemoveTitle": "¿Quitar el servidor?",
+  "serverDialogRemoveBody": "Los libros descargados y el progreso de lectura se conservan en este dispositivo; solo se elimina el vínculo con el servidor.",
+  "serverBrowseNoLibraries": "Este servidor no tiene bibliotecas",
+  "serverBrowseSearchHint": "Buscar en este servidor",
+  "serverBrowseNoSeries": "No se encontraron series",
+  "serverBrowseBookCount": "{count, plural, one {{count} libro} other {{count} libros}}",
+  "serverBrowseAlreadyInLibraryTitle": "Este libro ya está en tu dispositivo",
+  "serverBrowseAlreadyInLibraryBody": "Vincula \"{title}\" para sincronizar su progreso de lectura con el servidor, o descarga una copia aparte.",
+  "serverBrowseDownloadAnyway": "Descargar de todos modos",
+  "serverBrowseLinkExistingCopy": "Vincular copia existente",
+  "serverBrowseLinked": "Se vinculó \"{title}\"",
+  "serverBrowseAddedToLibrary": "\"{title}\" se añadió a la biblioteca",
+  "serverBrowseDownloadFailed": "Error al descargar: {error}",
+  "serverBrowseDownloadStopped": "Descarga detenida",
+  "serverCertificateUntrusted": "El certificado del servidor no es de confianza. Si usa su propio certificado (autofirmado), activa «Aceptar certificado autofirmado».",
+  "serverErrorSignInRejected": "El servidor rechazó la clave de API o la contraseña.",
+  "serverErrorUnreachable": "No se pudo conectar con el servidor. Comprueba la URL y tu conexión.",
+  "serverErrorStatus": "El servidor devolvió el error {status}.",
+  "backgroundWorkDownloading": "{count, plural, =1{Descargando 1 libro} other{Descargando {count} libros}}",
+  "backgroundWorkScanning": "{count, plural, =1{Reconociendo texto en 1 libro} other{Reconociendo texto en {count} libros}}",
+  "backgroundWorkPercent": "{percent} % completado",
+  "serverBrowseBookGone": "El libro ya no está en este dispositivo",
+  "serverLinkDropped": "\"{title}\" ya no está en el servidor, así que dejó de sincronizarse. Vuelve a vincularlo desde la lista de libros del servidor.",
+  "serverBrowseNoBooks": "Esta serie no tiene libros",
+  "serverBrowsePageCount": "{count, plural, one {{count} página} other {{count} páginas}}",
+  "backupReadingDataBadge": ".mekuru",
+  "backupFullBadge": ".zip",
+  "backupWrongKindFullBackup": "Este es un archivo .zip, no una copia de datos de lectura. Si es una copia completa de Mekuru, usa Restaurar copia completa.",
+  "backupWrongKindReadingData": "Esta es una copia de datos de lectura (.mekuru), no una copia completa. Usa Importar datos de lectura.",
+  "backupFullSectionTitle": "Copia completa",
+  "backupFullScopeBody": "Todo en un único archivo .zip de gran tamaño: libros, manga, diccionarios, fuentes, configuración y datos de lectura. Al restaurarla, se reemplaza todo lo que hay en Mekuru en este dispositivo; las demás apps y archivos no se tocan. Solo manual.",
+  "backupFullNotIncluded": "No incluye: los datos de orden de trazos de KanjiVG, los modelos de OCR y de traducción descargados (vuelve a descargarlos desde los ajustes) ni el historial de copias de datos de lectura.",
+  "backupFullNotIncludedIos": "No incluye: los datos de orden de trazos de KanjiVG y los modelos de OCR descargados (vuelve a descargarlos desde los ajustes) ni el historial de copias de datos de lectura.",
+  "backupFullExportTitle": "Exportar copia completa (.zip)…",
+  "backupFullExportSubtitle": "Elige una carpeta. El archivo puede ocupar varios gigabytes; la copia sigue en segundo plano y muestra su progreso en una notificación.",
+  "backupFullRestoreTitle": "Restaurar copia completa (.zip)…",
+  "backupFullRestoreSubtitle": "Reemplaza todo lo que hay en Mekuru en este dispositivo con el contenido de una copia completa. Se ejecuta en segundo plano; Mekuru se cierra cuando termina de copiar los archivos.",
+  "backupFullReplacesChip": "Reemplaza los datos de Mekuru",
+  "backupFullProgressPreparing": "Preparando…",
+  "backupFullProgressBytes": "{done} de {total}",
+  "backupFullExported": "Copia completa guardada ({size})",
+  "backupFullExportedWithSkipped": "{count, plural, one {Copia completa guardada; {count} archivo no se pudo leer y se omitió} other {Copia completa guardada; {count} archivos no se pudieron leer y se omitieron}}",
+  "backupFullCancelled": "Cancelado. No se cambió nada.",
+  "backupFullBusy": "Todavía se está importando un libro. Espera a que termine y vuelve a intentarlo.",
+  "backupFullNotEnoughSpace": "No hay suficiente espacio libre en este dispositivo. Se necesitan unos {size} más.",
+  "backupFullTooNew": "Esta copia completa se creó con Mekuru {version}. Actualiza Mekuru y vuelve a intentarlo.",
+  "backupFullInvalid": "Este archivo no es una copia completa de Mekuru.",
+  "backupFullPendingRestore": "Una restauración completa anterior aún está pendiente de terminar. Cierra Mekuru por completo y vuelve a abrirlo primero.",
+  "backupFullFailed": "Error de copia completa: {details}",
+  "backupFullRestoreFailed": "Error de restauración completa: {details}",
+  "backupFullReviewTitle": "Revisar copia completa",
+  "backupFullReviewInFile": "En este archivo",
+  "backupFullReviewCreated": "Creada el {date} con Mekuru {version}",
+  "backupFullCountBooks": "{count, plural, one {{count} libro} other {{count} libros}}",
+  "backupFullCountDictionaries": "{count, plural, one {{count} diccionario} other {{count} diccionarios}}",
+  "backupFullReviewExternalManga": "{count, plural, one {{count} manga estaba vinculado desde una carpeta fuera de Mekuru. Sus páginas están en esta copia y se guardarán dentro de Mekuru.} other {{count} manga estaban vinculados desde carpetas fuera de Mekuru. Sus páginas están en esta copia y se guardarán dentro de Mekuru.}}",
+  "backupFullReviewOnDevice": "Ahora en Mekuru en este dispositivo",
+  "backupFullReviewContinue": "Continuar",
+  "backupFullReplaceTitle": "¿Eliminar los datos de Mekuru y reemplazarlos?",
+  "backupFullReplaceBody": "Se eliminará todo lo que hay actualmente en Mekuru en este dispositivo: {books}, {dictionaries} y toda la configuración y los datos de lectura de Mekuru. No se toca nada fuera de Mekuru. Esto no se puede deshacer. Mekuru se cerrará; vuelve a abrirlo para terminar.",
+  "backupFullReplaceAcknowledge": "Entiendo que se eliminarán los datos de Mekuru en este dispositivo",
+  "backupFullReplaceConfirm": "Eliminar datos de Mekuru y reemplazar",
+  "backupFullRestartTitle": "Mekuru se cerrará ahora",
+  "backupFullRestartBody": "La copia completa está lista. Mekuru se cierra para terminar la restauración; ábrelo de nuevo para continuar con tu biblioteca restaurada.",
+  "backupFullRestartButton": "Cerrar Mekuru",
+  "backupFullExportSubtitleIos": "El archivo puede ocupar varios gigabytes. Mantén Mekuru abierto mientras se escribe; al final eliges dónde guardarlo.",
+  "backupFullRestoreSubtitleIos": "Reemplaza todo lo que hay en Mekuru en este dispositivo con el contenido de una copia completa. Mantén Mekuru abierto mientras se copian los archivos; al final se recarga.",
+  "backupFullReplaceBodyIos": "Se eliminará todo lo que hay actualmente en Mekuru en este dispositivo: {books}, {dictionaries} y toda la configuración y los datos de lectura de Mekuru. No se toca nada fuera de Mekuru. Esto no se puede deshacer. Mekuru se recarga al final para terminar.",
+  "backupFullReloadTitle": "Mekuru se recargará ahora",
+  "backupFullReloadBody": "La copia completa está lista. Mekuru se recarga para terminar la restauración y luego abre tu biblioteca restaurada.",
+  "backupFullReloadButton": "Recargar Mekuru",
+  "backupFullRestoreComplete": "Restauración completa finalizada",
+  "backupFullRestoreBootFailed": "No se pudo completar la restauración completa y se conservaron tus datos anteriores. ({details})",
+  "backupFullJobExportTitle": "Creando copia",
+  "backupFullJobRestoreTitle": "Restaurando",
+  "backupFullJobPhaseWriting": "Escribiendo la copia…",
+  "backupFullJobPhaseChecking": "Comprobando los archivos ya copiados…",
+  "backupFullJobPhaseExtracting": "Copiando archivos…",
+  "backupFullJobPhaseFinishing": "Finalizando…",
+  "backupFullJobPhaseResuming": "Reanudando…",
+  "backupFullJobPaused": "En pausa: {details}. Mekuru lo volverá a intentar cuando lo abras de nuevo.",
+  "backupFullJobBackgroundHint": "Esto sigue en marcha aunque salgas de Mekuru. El progreso también se muestra en tus notificaciones.",
+  "backupFullJobBackgroundHintIos": "Mantén Mekuru abierto en pantalla hasta que termine. La pantalla se mantiene encendida mientras tanto.",
+  "backupFullJobCancelConfirmExport": "¿Detener la copia? Se eliminará lo que se haya escrito hasta ahora.",
+  "backupFullJobCancelConfirmRestore": "¿Detener la restauración? Todavía no ha cambiado nada en Mekuru; los archivos copiados se eliminarán.",
+  "backupFullJobKeepGoing": "Continuar",
+  "backupFullJobStop": "Detener",
+  "backupFullJobDone": "Listo",
+  "backupFullSaveButton": "Guardar copia…",
+  "backupFullJobClose": "Cerrar",
+  "backupFullJobRenameFailed": "El archivo se guardó con un nombre temporal que termina en .partial. Cámbiale el nombre para que termine en .zip antes de restaurar desde él.",
+  "backupFullIncomplete": "Este archivo está incompleto o dañado. Vuelve a copiarlo desde donde se guardó.",
+  "readerFuriganaWanikani": "WaniKani",
+  "readerFuriganaWanikaniStageTitle": "Ocultar furigana a partir de",
+  "wanikaniStageApprentice": "Apprentice en adelante",
+  "wanikaniStageGuru": "Guru en adelante",
+  "wanikaniStageMaster": "Master en adelante",
+  "wanikaniStageEnlightened": "Enlightened en adelante",
+  "wanikaniStageBurned": "Burned",
+  "readerFuriganaWanikaniLinkPrompt": "Vincular tu cuenta de WaniKani",
+  "settingsWanikaniSubtitle": "Oculta el furigana de los kanji que ya conoces",
+  "settingsWanikaniLinkedAs": "Vinculado como {username}",
+  "wanikaniSettingsIntro": "Pega un token de API de WaniKani (basta con uno de solo lectura). Mekuru descarga la etapa SRS de cada kanji y oculta el furigana de las palabras formadas solo por kanji que conoces.",
+  "wanikaniSettingsTokenLabel": "Token de API",
+  "wanikaniSettingsGetToken": "Obtener un token de API",
+  "wanikaniSettingsLink": "Vincular cuenta",
+  "wanikaniSettingsUnlink": "Desvincular",
+  "wanikaniSettingsUnlinkConfirm": "¿Desvincular WaniKani? Mekuru olvidará el token y la lista de kanji.",
+  "wanikaniSettingsSyncNow": "Sincronizar ahora",
+  "wanikaniSettingsStatus": "Nivel {level} · {count} kanji sincronizados",
+  "wanikaniSettingsLastSynced": "Última sincronización: {time}",
+  "wanikaniSettingsRestoredNoToken": "Lista de kanji restaurada desde una copia de seguridad. Vuelve a vincular para mantenerla actualizada.",
+  "wanikaniSettingsThresholdCaption": "Elige WaniKani en Furigana dentro de los ajustes del lector para decidir qué kanji se ocultan.",
+  "wanikaniSettingsSyncDone": "{count} kanji sincronizados",
+  "wanikaniErrorTokenInvalid": "WaniKani rechazó este token. Crea uno nuevo e inténtalo de nuevo.",
+  "wanikaniErrorNetwork": "No se pudo conectar con WaniKani. Comprueba tu conexión.",
+  "wanikaniErrorRateLimited": "WaniKani está limitando las solicitudes. Inténtalo de nuevo en un minuto.",
+  "wanikaniErrorGeneric": "La sincronización con WaniKani falló. Inténtalo más tarde.",
+  "libraryExportFuriganaWanikani": "Kanji que aún no conoces en WaniKani",
+  "readerFuriganaWanikaniStagePickerTitle": "Ocultar furigana de kanji a partir de",
+  "localOcrRecognizeQuick": "Reconocer esta página. Mantén pulsado para ver más opciones",
+  "localOcrQuickStartedOnDevice": "{count, plural, one{Reconociendo la página {pages} en el dispositivo} other{Reconociendo las páginas {pages} en el dispositivo}}",
+  "localOcrQuickStartedRemote": "{count, plural, one{Reconociendo la página {pages} en tu servidor OCR} other{Reconociendo las páginas {pages} en tu servidor OCR}}",
+  "localOcrOptions": "Opciones",
+  "localOcrAlreadyDone": "Esta página ya tiene OCR",
+  "proFeatureLocalOcrTitle": "OCR en el dispositivo",
+  "proFeatureLocalOcrDescription": "Reconoce el texto del manga sin conexión, en tu teléfono, con el modelo manga-ocr de kha-white y Comic Text Detector. Es un trabajo pesado: la velocidad varía mucho de un teléfono a otro, y consume batería. Prueba tu dispositivo antes de comprar.",
+  "proFeatureLocalOcrDescriptionIos": "Reconoce el texto del manga sin conexión, en tu dispositivo, con el reconocimiento de texto de Apple. El escaneo sigue en marcha aunque salgas de Mekuru y queda en pausa si iOS lo detiene.",
+  "localOcrSpeedTest": "Probar velocidad del dispositivo",
+  "localOcrSpeedTestRunning": "Probando la velocidad del OCR en el dispositivo…",
+  "localOcrSpeedTestResult": "Unos {pageSeconds} s por página · un tomo de 200 páginas tarda unos {minutes} min",
+  "localOcrSpeedTestCancelled": "Prueba de velocidad cancelada",
+  "localOcrRecognize": "Reconocer texto",
+  "localOcrOnDevice": "En el dispositivo",
+  "localOcrOnDeviceSubtitle": "Sin conexión tras descargar los modelos",
+  "localOcrOnDeviceSubtitleIos": "Sin conexión, con el reconocimiento de texto de Apple. El escaneo sigue en marcha aunque salgas de Mekuru y queda en pausa si iOS lo detiene.",
+  "localOcrRemote": "Remoto",
+  "localOcrRemoteSubtitle": "Usa tu servidor OCR y sus requisitos de acceso actuales",
+  "localOcrEntireManga": "Todo el manga",
+  "localOcrThisPage": "Página {page}",
+  "localOcrCoverage": "{done} de {total} páginas ya tienen OCR",
+  "localOcrMissingOnly": "Solo las páginas sin OCR",
+  "localOcrReplace": "Reemplazar el OCR existente",
+  "localOcrReplaceDescription": "Los resultados existentes se conservan hasta que cada reemplazo termina con éxito. Si cancelas, los reemplazos completados se mantienen.",
+  "localOcrChargingOnly": "Solo mientras se carga",
+  "localOcrStartPages": "{count, plural, one{Reconocer 1 página} other{Reconocer {count} páginas}}",
+  "localOcrNothingToDo": "Las páginas seleccionadas ya tienen OCR. Elige Reemplazar el OCR existente para volver a escanearlas.",
+  "localOcrModelTitle": "OCR de manga japonés — manga-ocr",
+  "localOcrModelDescription": "Reconoce manga japonés sin conexión. Las imágenes de las páginas no salen de tu dispositivo. Usarlo requiere Mekuru Pro, pero cualquiera puede descargar los modelos para probar antes su dispositivo.",
+  "localOcrModelDescriptionIos": "Opcional. El reconocimiento de texto de Apple encuentra y lee el texto del manga sin él; con él, manga-ocr lee el texto con más precisión. Las imágenes no salen de tu dispositivo.",
+  "localOcrDownloadSize": "{done} / {total} descargados",
+  "localOcrDownloadRequired": "Descarga los modelos de OCR en Configuración → Descargas y vuelve aquí para empezar.",
+  "localOcrModelReady": "Modelos instalados · funciona sin conexión",
+  "localOcrModelMissing": "Requiere una descarga adicional",
+  "localOcrModelVerifying": "Verificando los archivos del modelo…",
+  "localOcrModelDownloading": "Descargando modelos…",
+  "localOcrUnsupported": "El OCR en el dispositivo requiere un dispositivo Android ARM de 64 bits compatible. El OCR remoto sigue disponible.",
+  "localOcrPause": "Pausar",
+  "localOcrResume": "Reanudar",
+  "localOcrCancelJob": "Cancelar escaneo",
+  "localOcrCancelDescription": "¿Detener este escaneo y descartar el trabajo pendiente? El OCR completado se conservará.",
+  "localOcrPaused": "En pausa",
+  "localOcrQueued": "En cola",
+  "localOcrPreparing": "Preparando modelos…",
+  "localOcrDetecting": "Buscando texto…",
+  "localOcrRecognizing": "Reconociendo texto…",
+  "localOcrPausing": "Pausando…",
+  "localOcrCancelling": "Cancelando…",
+  "localOcrCancelled": "Escaneo cancelado · OCR completado conservado",
+  "localOcrCompleted": "OCR completado",
+  "localOcrCompletedErrors": "Terminado con errores en algunas páginas",
+  "localOcrFailed": "El OCR se detuvo tras errores repetidos en las páginas",
+  "localOcrProgress": "{processed} / {total} páginas procesadas",
+  "localOcrOutcomeCounts": "{succeeded} guardadas · {skipped} omitidas · {failed} con error",
+  "localOcrRetryFailed": "Reintentar páginas con error",
+  "localOcrDismiss": "Cerrar",
+  "localOcrError": "El OCR no pudo continuar: {details}",
+  "localOcrInterrupted": "El escaneo se interrumpió. Reanuda para continuar desde el progreso guardado.",
+  "localOcrLowMemory": "En pausa porque el dispositivo tiene poca memoria. Cierra otras aplicaciones antes de reanudar.",
+  "localOcrTooHot": "En pausa porque el dispositivo está demasiado caliente. Deja que se enfríe antes de reanudar.",
+  "localOcrLowBattery": "En pausa porque la batería está por debajo del 15 %. Carga el dispositivo antes de reanudar.",
+  "localOcrChargingRequired": "Conecta un cargador antes de reanudar este escaneo.",
+  "localOcrBackgroundLimit": "Android detuvo el procesamiento en segundo plano. Abre Mekuru y reanuda el escaneo.",
+  "localOcrRuntimeError": "El motor de OCR no pudo continuar en este dispositivo. El progreso está guardado.",
+  "localOcrAccessLost": "No se pudo leer una imagen del manga. Restaura el acceso a la carpeta antes de reintentar.",
+  "localOcrStorageFull": "No hay suficiente espacio libre para continuar.",
+  "localOcrBusy": "Este manga ya tiene un trabajo de OCR. Páusalo o cancélalo antes de iniciar otro.",
+  "localOcrModelBusy": "Detén el OCR y las descargas activas antes de cambiar los modelos instalados.",
+  "localOcrLicenseTitle": "Modelos y motor de OCR de manga",
+  "localOcrLicenseRecognizer": "manga-ocr de kha-white. Se usa para el reconocimiento de texto. Apache-2.0.",
+  "localOcrLicenseDetector": "Comic Text Detector de dmMaze y colaboradores. Se usa para detectar el texto del manga. Proyecto GPL-3.0; consulta la procedencia de los artefactos y los avisos de código fuente.",
+  "localOcrLicenseRuntime": "ONNX Runtime de Microsoft y colaboradores; OpenCV de los colaboradores de OpenCV. Se usan para la inferencia local y el procesamiento de imágenes.",
+  "localOcrLicenseOpen": "Ver licencias y avisos de código fuente",
+  "localOcrPageErrors": "Errores de página",
+  "localOcrPageError": "Página {page}: {details}",
+  "localOcrNotificationsOff": "El OCR puede continuar con las notificaciones desactivadas. Usa el panel de reconocimiento del manga para pausar o cancelar.",
+  "localOcrModelCorrupt": "Los archivos del modelo no superaron la verificación. Quita los modelos de OCR y descárgalos de nuevo.",
+  "localOcrMobileDownloadTitle": "¿Descargar con datos móviles?",
+  "mobileDataVpnTitle": "¿Descargar a través de tu VPN?",
+  "mobileDataVpnBody": "Estás conectado a través de una VPN, así que Mekuru no puede saber si esta descarga ({size}) usaría datos móviles.",
+  "localOcrMobileDownloadBody": "El modelo de OCR ocupa {size}. Estás usando datos móviles o un punto de acceso, así que descargarlo puede consumir tu plan de datos. Se reutilizará el progreso de descarga guardado.",
+  "localOcrWifiLostIos": "La descarga se detuvo porque se desconectó el Wi-Fi. Los archivos terminados se conservan. Toca Descargar para continuar.",
+  "localOcrWaitingWifi": "Esperando Wi-Fi. Cancela y reanuda para usar datos móviles.",
+  "localOcrDownloadQueued": "Esperando para descargar…",
+  "localOcrEstimating": "Calculando el tiempo restante…",
+  "localOcrReadingRegions": "{done} / {total} regiones de texto leídas",
+  "localOcrCurrentPage": "Reconociendo la página {page}",
+  "localOcrCopyDiagnostics": "Copiar diagnóstico de OCR",
+  "localOcrDiagnosticsCopied": "Diagnóstico de OCR copiado",
+  "localOcrModelsMissingBody": "El OCR en el dispositivo necesita descargar sus modelos primero. Abre Descargas para obtenerlos y luego vuelve y toca OCR de nuevo.",
+  "commonOpenDownloads": "Abrir Descargas",
+  "ankiConnectAddressLabel": "Dirección de AnkiConnect",
+  "ankiConnectSetupHelp": "En Anki en tu ordenador, instala el complemento AnkiConnect (código 2055492159), pon \"webBindAddress\": \"0.0.0.0\" en su configuración y reinicia Anki. Mantén este dispositivo y el ordenador en la misma red y permite el acceso a la red local cuando se solicite. Luego introduce la dirección del ordenador, p. ej. http://192.168.1.20:8765.",
+  "ankiConnectInvalidAddress": "Introduce una dirección como http://192.168.1.20:8765",
+  "ankiConnectConnect": "Conectar",
+  "ankiConnectCouldNotConnect": "No se pudo conectar con Anki. Comprueba la dirección y que Anki esté abierto en tu ordenador.",
+  "ankiBackendLabel": "Enviar tarjetas a",
+  "ankiBackendAnkiMobile": "AnkiMobile (este dispositivo)",
+  "ankiBackendAnkiConnect": "Anki en un ordenador (AnkiConnect)",
+  "ankiMobileSetupHelp": "AnkiMobile no puede indicar a otras apps sus tipos de nota, barajas ni campos, así que escríbelos aquí. Los nombres deben coincidir exactamente con los de AnkiMobile.",
+  "ankiMobileNoteTypeLabel": "Tipo de nota",
+  "ankiMobileDeckLabel": "Baraja",
+  "ankiMobileFieldNamesLabel": "Nombres de los campos, separados por comas",
+  "ankiMobileNamesRequired": "Introduce un tipo de nota, una baraja y al menos un nombre de campo.",
+  "ankiMobileCouldNotOpen": "No se pudo abrir AnkiMobile. Comprueba que esté instalado en este dispositivo.",
+  "readerScrollViewTitle": "Vista de desplazamiento",
+  "readerScrollViewSubtitle": "Desliza por cada capítulo en lugar de pasar páginas",
+  "catalogTitle": "Más diccionarios",
+  "catalogEntrySubtitle": "Nombres, japonés–japonés, otros idiomas y más",
+  "catalogSectionJapaneseEnglish": "Japonés–inglés",
+  "catalogSectionJapaneseJapanese": "Japonés–japonés",
+  "catalogSectionNames": "Nombres",
+  "catalogSectionOtherLanguages": "Otros idiomas",
+  "catalogJitendexDescription": "Diccionario japonés–inglés moderno basado en JMdict, con oraciones de ejemplo y una presentación más clara.",
+  "catalogWiktionaryEnglishDescription": "Palabras japonesas del Wiktionary en inglés, con etimología, notas gramaticales y ejemplos.",
+  "catalogWiktionaryJapaneseDescription": "Diccionario japonés–japonés del Wiktionary en japonés. Las definiciones están en japonés.",
+  "catalogWiktionaryChineseDescription": "Palabras japonesas del Wiktionary en chino, con definiciones en chino.",
+  "catalogJmnedictDescription": "Lecturas de nombres japoneses: personas, lugares, empresas y más.",
+  "catalogJmdictLanguageDescription": "JMdict con definiciones en este idioma.",
+  "catalogKanjidicLanguageDescription": "Significados de kanji en este idioma, con lecturas on y kun.",
+  "catalogSizes": "Descarga de {download} · unos {installed} en el dispositivo",
+  "catalogMobileDataBody": "Este diccionario ocupa unos {size}. Estás usando datos móviles o un punto de acceso, así que descargarlo puede consumir tu plan de datos.",
+  "catalogFindMoreTitle": "Encontrar más diccionarios",
+  "catalogFindMoreBody": "Estos sitios enumeran muchos más diccionarios Yomitan, incluidos algunos que Mekuru no puede descargar por ti. Descarga el archivo .zip de un diccionario y luego impórtalo en el Gestor de diccionarios con el botón +.",
+  "dictionaryManagerMoreDictionariesTooltip": "Más diccionarios",
+  "aboutCatalogDictionariesTitle": "Jitendex & Wiktionary",
+  "aboutCatalogDictionariesDescription": "Jitendex, de Stephen Kraus, se basa en JMdict y en oraciones de ejemplo del proyecto Tatoeba (CC BY 2.0 FR). Los diccionarios de Wiktionary se crean a partir de Wiktionary con los proyectos wiktextract, Kaikki.org y Wiktionary to Yomitan.",
+  "aboutJmnedictLabel": "JMnedict: ",
+  "dictionaryManagerImportedOnVersion": "Importado el {date} · versión {version}",
+  "dictionaryImportParsingCollection": "Leyendo la colección…",
+  "dictionaryImportImportingCollection": "Importando {name}… ({current}/{total} diccionarios)",
+  "dictionaryImportImportingEntries": "Importando… {processed}/{total}",
+  "dictionaryImportFinishing": "Terminando… puede tardar un minuto",
+  "dictionaryImportEntriesProgress": "{processed}/{total} entradas",
+  "dictionaryImportedEntries": "{count, plural, =1{¡Se importó 1 entrada correctamente!} other{¡Se importaron {count} entradas correctamente!}}",
+  "dictionaryImportedCollection": "{dictionaries, plural, =1{Se importó 1 diccionario ({entries} entradas)} other{Se importaron {dictionaries} diccionarios ({entries} entradas)}}",
+  "dictionaryImportNoneInCollection": "No se encontraron diccionarios en la colección",
+  "backgroundWorkDictionaries": "{count, plural, =1{Descargando 1 diccionario} other{Descargando {count} diccionarios}}",
+  "dictionaryDownloadWifiLost": "La descarga se detuvo porque se desconectó el Wi-Fi. Toca Descargar para intentarlo de nuevo.",
+  "downloadStoppedInBackground": "La descarga se detuvo porque Mekuru estaba en segundo plano. Toca Descargar para reanudarla.",
+  "catalogJmdictInstalledTitle": "You already have JMdict",
+  "catalogJmdictInstalledBody": "Jitendex is built on JMdict, so with both installed you'll see most definitions twice. Jitendex has a clearer layout and example sentences.\n\nReplace JMdict deletes JMdict once Jitendex has finished installing. You can download JMdict again anytime from More Dictionaries.",
+  "catalogReplaceJmdict": "Replace JMdict",
+  "libraryImportPdf": "Importar PDF",
+  "libraryImportPdfSubtitle": "Importar un archivo PDF",
+  "pdfScannedTitle": "Este PDF parece escaneado",
+  "pdfScannedBody": "Mekuru no encuentra texto que leer en \"{title}\": sus páginas son imágenes, como en un escaneo, así que todavía no puedes tocar sus palabras. Aun así, puedes leerlo página a página.\n\nLos PDF hechos con texto, como la mayoría de los libros electrónicos, funcionan directamente. En los escaneados, el OCR (una función Pro) puede reconocer el texto para que puedas tocar las palabras.",
+  "youFreeBooksSubtitle": "Más de {classics} clásicos y {readers} lecturas graduadas",
+  "youStatsSubtitle": "{duration} esta semana",
+  "youSettingsSubtitle": "Lector, diccionarios, copia de seguridad y más",
+  "statsScreenTitle": "Estadísticas de lectura",
+  "libraryFreeBooksTipInApp": "Consejo: consigue libros japoneses gratuitos, desde lecturas graduadas hasta clásicos, aquí mismo en la app.",
+  "freeBooksTitle": "Libros gratuitos",
+  "freeBooksTabWebNovels": "Novelas web",
+  "freeBooksNovelSiteNarou": "Narou",
+  "freeBooksNovelSiteKakuyomu": "Kakuyomu",
+  "freeBooksNovelSearchHint": "Buscar en Narou o Kakuyomu",
+  "freeBooksNovelSearch": "Buscar",
+  "freeBooksNovelSearchPrompt": "Busca novelas públicas en Narou o Kakuyomu.",
+  "freeBooksNovelNoResults": "No se encontraron obras.",
+  "freeBooksNovelNetworkError": "No se pudo conectar. Comprueba la conexión e inténtalo de nuevo.",
+  "freeBooksNovelResponseError": "El sitio devolvió datos que ReVooks no pudo leer.",
+  "freeBooksNovelOpenFailed": "No se pudo abrir la obra en el navegador.",
+  "freeBooksSearchHint": "Buscar títulos o autores",
+  "freeBooksNoResults": "Ningún libro coincide. Prueba a quitar algunos filtros.",
+  "freeBooksCatalogFailed": "No se pudo cargar la lista de libros.",
+  "freeBooksSortPopular": "Más populares",
+  "freeBooksSortEasiest": "Más fáciles primero",
+  "freeBooksSortHardest": "Más difíciles primero",
+  "freeBooksSortShortest": "Más cortos primero",
+  "freeBooksSortLongest": "Más largos primero",
+  "freeBooksSortByTitle": "Título (orden kana)",
+  "freeBooksSortByAuthor": "Autor (orden kana)",
+  "freeBooksLevel": "Nivel",
+  "freeBooksLevelEstimate": "~N{level}",
+  "freeBooksLevelBeyondN1": "Más allá de N1",
+  "freeBooksLevelEstimateNote": "Los niveles son estimaciones basadas en los kanji y la longitud de las frases de cada libro, no clasificaciones oficiales del JLPT.",
+  "freeBooksEstimatedLevel": "Nivel estimado",
+  "freeBooksLength": "Duración",
+  "freeBooksLengthNote": "Los tiempos de lectura usan la velocidad de un estudiante típico.",
+  "freeBooksLengthUnder10Minutes": "Menos de 10 min",
+  "freeBooksLengthUnder30Minutes": "10–30 min",
+  "freeBooksLengthUnder1Hour": "30–60 min",
+  "freeBooksLengthUnder3Hours": "1–3 horas",
+  "freeBooksLengthLonger": "Más de 3 horas",
+  "freeBooksLengthAtLearnerPace": "Unos {time} al ritmo de un estudiante típico · {characters} caracteres",
+  "freeBooksGenre": "Género",
+  "freeBooksGenreFiction": "Ficción",
+  "freeBooksGenreChildren": "Cuentos infantiles",
+  "freeBooksGenrePoetry": "Poesía",
+  "freeBooksGenrePlays": "Teatro",
+  "freeBooksGenreEssays": "Ensayos",
+  "freeBooksGenreDiaries": "Diarios y viajes",
+  "freeBooksGenreHistory": "Historia y biografía",
+  "freeBooksGenrePhilosophy": "Filosofía y religión",
+  "freeBooksGenreNonfiction": "Otra no ficción",
+  "freeBooksGenreOther": "Otros",
+  "freeBooksSpelling": "Ortografía",
+  "freeBooksSpellingNote": "La ortografía de antes de la guerra usa kana o formas de kanji antiguas, mucho más difíciles para quien aprende.",
+  "freeBooksSpellingModern": "Moderna",
+  "freeBooksSpellingOldKana": "Kana de antes de la guerra",
+  "freeBooksSpellingOldKanji": "Kanji y kana de antes de la guerra",
+  "freeBooksSpellingOther": "Otra",
+  "freeBooksHideInLibrary": "Ocultar libros de mi biblioteca",
+  "freeBooksResultCount": "{count, plural, one {{count} libro} other {{count} libros}}",
+  "freeBooksClearFilters": "Quitar filtros",
+  "freeBooksEasyPicks": "Lecturas fáciles",
+  "freeBooksInLibrary": "En tu biblioteca",
+  "freeBooksViewOnAozora": "Ver en Aozora Bunko",
+  "freeBooksDownloading": "Descargando…",
+  "freeBooksRead": "Leer",
+  "freeBooksDownloadFailed": "No se pudo descargar el libro. Puede que el sitio esté saturado o que se haya cortado la conexión; inténtalo de nuevo.",
+  "freeBooksImportFailed": "Mekuru no pudo añadir este libro a tu biblioteca.",
+  "freeBooksAozoraAttribution": "De Aozora Bunko, una biblioteca gratuita de libros japoneses transcritos por voluntarios. Cada libro conserva sus créditos en la última página.",
+  "freeBooksTabGradedReaders": "Lecturas graduadas",
+  "freeBooksTabAozora": "Aozora Bunko",
+  "freeBooksTadokuSearchHint": "Buscar lecturas graduadas",
+  "freeBooksTadokuLevelStart": "Inicio",
+  "freeBooksTadokuPagesOnly": "Solo páginas",
+  "freeBooksTadokuPagesOnlyNote": "El PDF de este libro son imágenes de páginas, así que no puedes tocar sus palabras. El OCR (una función Pro) puede hacer que se puedan tocar.",
+  "freeBooksTadokuAudio": "Su audio se puede escuchar en tadoku.org.",
+  "freeBooksViewOnTadoku": "Ver en tadoku.org",
+  "freeBooksTadokuLicense": "Licencia: CC BY-NC-ND 4.0",
+  "freeBooksTadokuLevel": "L{level}",
+  "freeBooksTadokuLevelJlpt": "L{level} · {jlpt}",
+  "freeBooksTadokuCharacters": "{characters} caracteres",
+  "freeBooksTadokuAttribution": "Lectura graduada de NPO Tadoku Supporters ({publisher}), gratuita bajo CC BY-NC-ND 4.0. Mekuru la descarga de tadoku.org sin cambios.",
+  "attributionFreeBooksTitle": "Libros gratuitos",
+  "attributionFreeBooksDescription": "Los clásicos vienen de Aozora Bunko, cuyo catálogo se comparte bajo CC BY 4.0. Sus niveles de lectura y su duración se estiman con el conjunto de datos aozorabunko-clean (CC BY 4.0). Las lecturas graduadas son de NPO Tadoku Supporters, se comparten bajo CC BY-NC-ND 4.0 y se descargan sin cambios de tadoku.org.",
+  "commonShow": "Mostrar",
+  "commonHide": "Ocultar",
+  "readingProgressPercent": "{percent} % leído",
+  "libraryBookOptions": "Opciones del libro",
+  "highlightColorYellow": "Amarillo",
+  "readerSelectSentence": "Seleccionar oración",
+  "readerPageOf": "Página {page} de {total}",
+  "readerNextPage": "Página siguiente",
+  "readerPreviousPage": "Página anterior",
+  "readerShowHideControls": "mostrar u ocultar los controles",
+  "readerSeekBarLabel": "Posición de lectura",
+  "readerVolumeKeysTitle": "Pasar página con los botones de volumen",
+  "readerVolumeKeysDownNext": "Bajar: siguiente",
+  "readerVolumeKeysUpNext": "Subir: siguiente",
+  "ndlTextModelTitle": "Lector de libros escaneados — NDLOCR-Lite",
+  "ndlTextModelDescription": "El OCR en el dispositivo lo usa para los libros importados de PDF, cuyas líneas largas de texto lee con mucha más precisión. Las lecturas graduadas escaneadas de Libros gratuitos lo necesitan. Las imágenes no salen de tu dispositivo.",
+  "ndlTextModelPromptTitle": "Se necesita el lector de libros escaneados",
+  "ndlTextModelPromptBody": "Este libro gratuito son páginas de texto escaneadas. El OCR en el dispositivo las lee con el lector de libros escaneados, una descarga de {size} en Descargas.",
+  "localOcrLicenseNdl": "Modelo de reconocimiento de texto NDLOCR-Lite © Biblioteca Nacional de la Dieta, Japón (国立国会図書館). Se usa sin modificaciones para leer libros escaneados. CC BY 4.0.",
+  "lookupTabDictionary": "Diccionario",
+  "lookupTabSentence": "Frase",
+  "sentenceTranslationTapToShow": "Toca para ver la traducción",
+  "sentenceTranslationDownload": "Descarga la traducción del japonés ({size}) para traducir frases sin conexión.",
+  "sentenceTranslationDownloadIos": "Para traducir hace falta el paquete de idioma japonés de Apple.",
+  "sentenceTranslationUnsupported": "La traducción de frases no está disponible en este dispositivo.",
+  "sentenceTranslationFailed": "No se pudo traducir esta frase.",
+  "sentenceTranslationEngine": "Traducción automática",
+  "sentenceTranslationEngineIos": "Traducido por Apple",
+  "sentenceTranslationEdit": "Editar frase",
+  "settingsSentenceTranslationTitle": "Traducción de frases",
+  "settingsSentenceTranslationShown": "Mostrar la traducción",
+  "settingsSentenceTranslationHidden": "Ocultar hasta tocar",
+  "settingsSentenceTranslationOff": "Desactivado",
+  "downloadsSentenceTranslationTitle": "Traducción del japonés",
+  "downloadsSentenceTranslationSubtitle": "Traduce sin conexión la frase de la palabra que consultas.",
+  "downloadsDeleteTranslationTitle": "¿Eliminar el modelo de traducción?",
+  "downloadsDeleteTranslationMessage": "¿Eliminar de este dispositivo el modelo estándar de traducción ({size})? Puedes descargarlo de nuevo más adelante.",
+  "ankidroidDataSourceSentenceTranslation": "Traducción de la frase",
+  "attributionFirefoxTranslationsTitle": "Firefox Translations",
+  "attributionFirefoxTranslationsDescription": "En Android, la traducción de frases usa el motor y los modelos Firefox Translations de Mozilla en tu dispositivo.",
+  "sentenceTranslationLowMemoryTitle": "Puede que este teléfono no dé abasto",
+  "sentenceTranslationLowMemoryBody": "La traducción de frases necesita unos 250 MB de memoria. En este teléfono puede ir lenta o cerrar Mekuru. Si pasa, desactívala en Configuración › Traducción de frases.",
+  "sentenceTranslationTurnOff": "Desactivar",
+  "settingsTranslationModelTitle": "Modelo de traducción",
+  "translationModelStandard": "Estándar",
+  "translationModelHigh": "Alta calidad",
+  "translationModelStandardOption": "Estándar ({size})",
+  "translationModelHighOption": "Alta calidad ({size})",
+  "translationHighQualityDownloading": "Alta calidad: descargando {percent} %",
+  "translationModelHighDownloadFirst": "Aún no se ha descargado. Toca para descargar ({size}).",
+  "translationHighQualityNotReady": "La alta calidad aún no está lista; se usa la estándar.",
+  "translationHighQualityCouldNotLoad": "La alta calidad no se pudo cargar; se usa la estándar.",
+  "translationHighQualityTooSlow": "La alta calidad está tardando demasiado; por ahora se usa la estándar.",
+  "translationHighQualityStarting": "Iniciando la alta calidad. La primera traducción puede tardar un poco.",
+  "translationHighQualityDownloadFailedTitle": "Falló la descarga de la alta calidad",
+  "translationHighQualityDownloadFailedBody": "Vuelve a intentarlo desde Descargas en Mekuru.",
+  "translationHighQualityNeedsStandard": "La alta calidad no se pudo cargar. Descarga la estándar para traducir esta frase.",
+  "translationHighQualityLowMemoryBody": "El modelo de alta calidad necesita unos 2 GB de memoria. En este teléfono puede ir lento o cerrar Mekuru. Si pasa, vuelve al estándar en Configuración › Modelo de traducción.",
+  "translationHighQualityUseStandard": "Usar la estándar",
+  "downloadsHighQualityTitle": "Traducción de alta calidad (Gemma 4)",
+  "downloadsHighQualitySubtitle": "Un modelo más grande para traducir mejor las frases, para teléfonos con bastante memoria.",
+  "attributionGemmaTitle": "Gemma 4",
+  "attributionGemmaDescription": "En Android, el modelo de traducción de alta calidad es Gemma 4 de Google, que se ejecuta en tu dispositivo con LiteRT-LM.",
+  "translationMobileDataBody": "El modelo de traducción ocupa unos {size}. Estás usando datos móviles o un punto de acceso, así que descargarlo puede consumir tu plan de datos.",
+  "serverBrowseDownloadInterrupted": "La descarga se interrumpió. Vuelve a descargar el libro.",
+  "serverErrorConnectionGone": "Se eliminó o desactivó la conexión con el servidor.",
+  "ocrErrorCertificateUntrusted": "El certificado del servidor OCR no es de confianza. Si usa su propio certificado (autofirmado), activa «Aceptar certificado autofirmado» en la configuración del servidor OCR personalizado.",
+  "ocrErrorAuthFailed": "Error de autenticación. Comprueba la clave compartida en la configuración del servidor OCR personalizado.",
+  "ocrErrorJobForbidden": "Este trabajo de OCR pertenece a otra cuenta. Inicia un nuevo OCR.",
+  "ocrErrorNoCredits": "No tienes suficientes créditos de OCR.",
+  "ocrErrorJobNotFound": "No se encontró el trabajo de OCR. Inicia un nuevo OCR.",
+  "ocrErrorJobInactive": "El trabajo de OCR ya no está activo. Inicia un nuevo OCR.",
+  "ocrErrorRejected": "El servidor OCR rechazó la solicitud: {details}",
+  "ocrErrorServer": "Error del servidor OCR ({status}). Puede que el servidor no esté funcionando o esté mal configurado.",
+  "ocrErrorConnectFailed": "No se pudo conectar con el servidor OCR. Comprueba la URL y que el servidor esté en marcha.",
+  "ocrErrorTimedOut": "El servidor OCR no responde (se agotó el tiempo de espera).",
+  "ocrErrorHostNotFound": "No se encontró la dirección del servidor OCR. Comprueba la URL.",
+  "ocrErrorNetwork": "Error de red: {details}",
+  "ocrErrorStatus": "El servidor OCR devolvió el error {status}: {details}",
+  "ocrErrorMalformedResponse": "El servidor OCR envió una respuesta que Mekuru no puede leer. Asegúrate de que la URL apunte a un servidor OCR compatible.",
+  "ocrErrorServerUrlInvalid": "La URL del servidor OCR no es válida. Usa una URL completa que empiece por http:// o https://.",
+  "ocrErrorSignInFailed": "No se pudo iniciar sesión en el servicio de OCR.",
+  "ocrErrorPageImageMissing": "No se pudo leer la imagen del manga «{path}». Comprueba que la carpeta de imágenes del manga siga disponible.",
+  "ocrErrorPageImageAccessLost": "No se pudo leer la imagen del manga «{path}» desde la carpeta que elegiste. Si cambió el acceso a la carpeta, vuelve a importar el manga.",
+  "ocrErrorRecognitionFailed": "No se pudo reconocer el texto.",
+  "localOcrImageUnsupported": "El formato o el tamaño de la imagen de la página no se puede leer para el OCR.",
+  "localOcrTooManyFailures": "Fallaron varias páginas seguidas, así que el escaneo se detuvo. El progreso está guardado.",
+  "localOcrBookChanged": "El manga cambió o faltan sus archivos. Inicia un nuevo escaneo.",
+  "localOcrStillRunning": "El OCR todavía se está ejecutando o deteniendo. Espera un momento y vuelve a intentarlo.",
+  "localOcrJobEnded": "Este escaneo ya se detuvo o terminó.",
+  "localOcrDownloadNetwork": "La descarga no pudo conectarse. Comprueba tu conexión a internet y vuelve a intentarlo.",
+  "localOcrDownloadDamaged": "El archivo descargado estaba dañado. Vuelve a descargarlo.",
+  "localOcrModelInstallFailed": "No se pudieron instalar los modelos descargados. Vuelve a intentarlo.",
+  "proErrorLoadBilling": "No se pudo conectar con {store}: {details}",
+  "proErrorLoadAccess": "No se pudo comprobar tu acceso a Pro: {details}",
+  "proErrorLoadPrice": "No se pudo cargar el precio de {store}: {details}",
+  "proErrorOffline": "No hay conexión a internet. Comprueba tu conexión y vuelve a intentarlo.",
+  "proErrorSignInRequired": "Inicia sesión con Google antes de usar las funciones de pago del OCR.",
+  "proErrorAppCheck": "Mekuru no pudo verificarse con el servidor. Espera unos minutos y vuelve a intentarlo.",
+  "proErrorStore": "No se pudo conectar con {store}. Vuelve a intentarlo más tarde.",
+  "proErrorPurchasesUnavailable": "Las compras no están disponibles en este dispositivo.",
+  "proErrorPurchaseNotStarted": "La compra no se inició. Vuelve a intentarlo.",
+  "proErrorPurchaseTimeout": "{store} no terminó la compra a tiempo. Si se te cobró, toca Restaurar compra.",
+  "proPurchasePending": "Tu pago se está procesando. Pro se desbloqueará automáticamente cuando se confirme.",
+  "proErrorPaymentDeclined": "No se pudo procesar tu pago. Prueba con otro método de pago.",
+  "proErrorPurchaseCancelled": "Se canceló la compra.",
+  "proErrorPurchaseNotConfirmed": "No se pudo confirmar la compra. Toca Restaurar compra para volver a intentarlo.",
+  "proRestoreNothingFound": "No se encontró ninguna compra de Pro en la cuenta de Google con la que iniciaste sesión en Google Play.",
+  "proRestoreNothingFoundIos": "No se encontró ninguna compra de Pro en la cuenta de Apple con la que iniciaste sesión en el App Store.",
+  "proErrorSignInCancelled": "Se canceló el inicio de sesión con Google.",
+  "proErrorTooManySignIns": "Demasiados intentos recientes de inicio de sesión. Espera unos minutos y vuelve a intentarlo.",
+  "settingsCustomOcrServerUnhealthy": "Conectado, pero /health devolvió el estado «{status}» en lugar de «ok».",
+  "downloadInterrupted": "La descarga se interrumpió. Toca Descargar para volver a intentarlo.",
+  "settingsLowRamModeTitle": "Modo de poca RAM",
+  "settingsLowRamModeSubtitle": "Para lectores de tinta electrónica y dispositivos con 4 GB de RAM o menos",
+  "lowRamModeHintTitle": "¿Activar el modo de poca RAM?",
+  "lowRamModeHintBody": "Este dispositivo tiene 4 GB de RAM o menos. El modo de poca RAM hace que Mekuru use menos memoria, así que es menos probable que Android lo cierre cuando cambies de app. Desactiva la traducción de frases, el OCR en el dispositivo, el diccionario de furigana mejorado y las animaciones. Puedes cambiarlo en Configuración › Modo de poca RAM.",
+  "lowRamModeHintDontShowAgain": "No volver a mostrar",
+  "lowRamModeTurnOn": "Activar",
+  "lowRamModeNotNow": "Ahora no",
+  "lowRamModeCloseBody": "El diccionario de furigana mejorado ocupa unos 250 MB de memoria hasta que Mekuru se cierra. Cierra Mekuru ahora para liberarla y vuelve a abrirlo.",
+  "lowRamModeCloseNow": "Cerrar Mekuru ahora",
+  "lowRamModeOffHere": "Desactivado en el modo de poca RAM",
+  "readerSearchTooltip": "Buscar en el libro",
+  "readerSearchHint": "Buscar en este libro",
+  "readerSearchNoResults": "No hay coincidencias en este libro",
+  "readerSearchResultCount": "{count, plural, =1{1 coincidencia} other{{count} coincidencias}}",
+  "readerSearchResultsCapped": "Se muestran las primeras {count} coincidencias",
+  "mangaDetectSpreadsTitle": "Detectar páginas dobles",
+  "mangaDetectSpreadsSubtitle": "Muestra solas las páginas anchas en la vista de dos páginas",
+  "mangaShiftSpreadsTitle": "Desplazar las parejas una página",
+  "mangaShiftSpreadsSubtitle": "Para libros cuyas páginas se emparejan mal",
+  "navRecent": "Recientes",
+  "navStats": "Estadísticas",
+  "navFreeBooks": "Libros gratis",
+  "recentlyReadTitle": "Leídos recientemente",
+  "recentlyReadEmpty": "Los libros que abras aparecerán aquí.",
+  "recentlyReadDaysAgo": "{count, plural, =0{Hoy} =1{Ayer} other{Hace {count} días}}",
+  "settingsNavBarTitle": "Barra de navegación",
+  "navBarEditorHint": "Arrastra para cambiar el orden. Hasta 5 pestañas. Biblioteca siempre se muestra. Las pestañas ocultas se abren desde Configuración.",
+  "navBarLibraryNote": "Siempre visible",
+  "navBarYouNote": "Si ocultas Tú y Configuración, Configuración aparece en la barra superior de Biblioteca.",
+  "settingsSectionHiddenTabs": "Pestañas ocultas",
+  "settingsPureBlackTitle": "Tema oscuro negro puro",
+  "settingsPureBlackSubtitle": "Para pantallas AMOLED: fondos negros en el modo oscuro y en las páginas oscuras del lector",
+  "settingsLibraryColumnsTitle": "Columnas de la biblioteca",
+  "settingsLibraryColumnsAuto": "Automático",
+  "wordAudioPlayTooltip": "Reproducir el audio de la palabra",
+  "wordAudioFailed": "No se pudo reproducir el audio de esta palabra.",
+  "wordAudioMobileBody": "El audio de palabras necesita una lista de palabras de {size}. Estás usando datos móviles o un punto de acceso, así que descargarla puede consumir tu plan de datos.",
+  "wordAudioTitle": "Audio de palabras",
+  "wordAudioDescription": "Una voz de IA lee en voz alta las palabras del diccionario. Esta lista de palabras se necesita una sola vez; el sonido de cada palabra se descarga luego al tocar su altavoz. El acento tonal es del dialecto de Tokio y puede fallar en las palabras menos comunes.",
+  "wordAudioReady": "Lista de palabras instalada. Toca el altavoz en una consulta.",
+  "aboutWordAudioTitle": "Audio de palabras",
+  "aboutWordAudioDescription": "El audio de palabras se genera con IA usando Google Cloud Text-to-Speech. No es la grabación de una persona. El acento tonal es del dialecto de Tokio y puede fallar en las palabras menos comunes.",
+  "aboutWordAudioVoiceLabel": "Voz: ",
+  "aboutWordAudioAccentsLabel": "Acento tonal: ",
+  "aboutWordAudioOtherAccentsLabel": "Acento de otras palabras: ",
+  "aboutWordAudioWordsLabel": "Lista de palabras: ",
+  "ankidroidDataSourceWordAudio": "Audio de la palabra",
+  "ankidroidWordAudioPreview": "Audio de esta palabra",
+  "wordAudioAnkiFailed": "La tarjeta se envió sin audio porque no se pudo añadir el audio de la palabra.",
+  "wordAudioPackTitle": "Paquete sin conexión de audio de palabras",
+  "wordAudioPackDescription": "El audio de todas las palabras en este dispositivo, para que el altavoz y las tarjetas de Anki funcionen sin conexión.",
+  "wordAudioPackReady": "Instalado. El audio de palabras funciona sin conexión.",
+  "wordAudioPackWarning": "Esta descarga ocupa {size} y se queda en tu dispositivo. El audio de palabras funciona sin ella: cada palabra se descarga entonces al tocar su altavoz.",
+  "wordAudioPackMobileBody": "El paquete sin conexión ocupa {size}. Estás usando datos móviles o un punto de acceso, así que descargarlo puede consumir tu plan de datos.",
+  "wordAudioPackFailedTitle": "Falló la descarga del audio de palabras",
+  "backgroundWorkWordAudio": "Descargando audio de palabras"
+}

@@ -1,0 +1,311 @@
+import 'package:flutter/material.dart';
+import 'package:mekuru/shared/utils/haptics.dart';
+
+/// Section header shared by the settings screens and reader settings sheets.
+class SettingsSectionHeader extends StatelessWidget {
+  const SettingsSectionHeader({
+    super.key,
+    required this.title,
+    this.padding = const EdgeInsets.fromLTRB(16, 16, 16, 8),
+  });
+
+  /// Variant for the reader quick-settings sheets, whose scaffold already
+  /// insets its content by 24px — no extra horizontal padding.
+  const SettingsSectionHeader.sheet({super.key, required this.title})
+    : padding = const EdgeInsets.fromLTRB(0, 16, 0, 8);
+
+  final String title;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: padding,
+      child: Text(
+        title,
+        style: theme.textTheme.titleSmall?.copyWith(
+          color: theme.colorScheme.primary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
+
+/// A slider with an optional label row above it, optional icons flanking the
+/// track, and optional helper text below. Fires a light haptic per change.
+class SettingsSliderRow extends StatelessWidget {
+  const SettingsSliderRow({
+    super.key,
+    this.icon,
+    this.label,
+    this.valueLabel,
+    required this.value,
+    required this.min,
+    required this.max,
+    this.divisions,
+    this.sliderLabel,
+    this.leadingSliderIcon,
+    this.trailingSliderIcon,
+    this.helperText,
+    this.trailing,
+    required this.onChanged,
+    this.onChangeEnd,
+  });
+
+  /// Icon shown before [label] in the label row.
+  final IconData? icon;
+
+  /// Optional label row text; omit for a bare slider row.
+  final String? label;
+
+  /// Current value rendered at the end of the label row.
+  final String? valueLabel;
+
+  final double value;
+  final double min;
+  final double max;
+  final int? divisions;
+
+  /// Label shown on the slider thumb while dragging; defaults to
+  /// [valueLabel].
+  final String? sliderLabel;
+
+  /// Icons flanking the slider track (e.g. brightness low/high).
+  final IconData? leadingSliderIcon;
+  final IconData? trailingSliderIcon;
+
+  /// Explanatory text below the slider.
+  final String? helperText;
+
+  /// Widget after the slider track (e.g. a follow-system button).
+  final Widget? trailing;
+
+  final ValueChanged<double> onChanged;
+  final ValueChanged<double>? onChangeEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final slider = Slider(
+      value: value,
+      min: min,
+      max: max,
+      divisions: divisions,
+      label: sliderLabel ?? valueLabel,
+      onChanged: (newValue) {
+        AppHaptics.light();
+        onChanged(newValue);
+      },
+      onChangeEnd: onChangeEnd,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label != null)
+          Row(
+            children: [
+              if (icon != null) ...[Icon(icon), const SizedBox(width: 8)],
+              Text(label!),
+              const Spacer(),
+              if (valueLabel != null) Text(valueLabel!),
+            ],
+          ),
+        if (leadingSliderIcon != null ||
+            trailingSliderIcon != null ||
+            trailing != null)
+          Row(
+            children: [
+              if (leadingSliderIcon != null) Icon(leadingSliderIcon),
+              Expanded(child: slider),
+              if (trailingSliderIcon != null) Icon(trailingSliderIcon),
+              ?trailing,
+            ],
+          )
+        else
+          slider,
+        if (helperText != null)
+          Text(
+            helperText!,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A full-width segmented control with an optional label above and helper
+/// text below. Fires a medium haptic per selection.
+class SettingsSegmentedRow<T> extends StatelessWidget {
+  const SettingsSegmentedRow({
+    super.key,
+    this.label,
+    this.helperText,
+    required this.segments,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String? label;
+  final String? helperText;
+  final List<ButtonSegment<T>> segments;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(label!, style: theme.textTheme.titleMedium),
+          ),
+        SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<T>(
+            segments: segments,
+            selected: {selected},
+            showSelectedIcon: false,
+            onSelectionChanged: (selection) {
+              AppHaptics.medium();
+              onSelected(selection.first);
+            },
+          ),
+        ),
+        if (helperText != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              helperText!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A [SwitchListTile] that fires a medium haptic on toggle. Pass a null
+/// [onChanged] to render it disabled.
+class SettingsSwitchRow extends StatelessWidget {
+  const SettingsSwitchRow({
+    super.key,
+    this.icon,
+    required this.title,
+    this.subtitle,
+    required this.value,
+    this.onChanged,
+  });
+
+  final IconData? icon;
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final callback = onChanged;
+    return SwitchListTile(
+      secondary: icon != null ? Icon(icon) : null,
+      title: Text(title),
+      subtitle: subtitle != null ? Text(subtitle!) : null,
+      value: value,
+      onChanged: callback == null
+          ? null
+          : (newValue) {
+              AppHaptics.medium();
+              callback(newValue);
+            },
+    );
+  }
+}
+
+/// Shows a modal bottom sheet listing one tappable row per value, with a
+/// check mark on the selected one. Tapping a row fires a medium haptic,
+/// applies [onSelected], and closes the sheet. A row [enabledOf] turns off
+/// can't be tapped.
+Future<void> showSettingsOptionPickerSheet<T>({
+  required BuildContext context,
+  required String title,
+  String? subtitle,
+  required List<T> values,
+  T? selected,
+  required String Function(T value) labelOf,
+  String? Function(T value)? subtitleOf,
+  IconData Function(T value)? iconOf,
+  bool Function(T value)? enabledOf,
+  required ValueChanged<T> onSelected,
+}) {
+  return showModalBottomSheet(
+    context: context,
+    builder: (sheetContext) {
+      final theme = Theme.of(sheetContext);
+      return SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(title, style: theme.textTheme.titleMedium),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final value in values)
+                    ListTile(
+                      enabled: enabledOf?.call(value) ?? true,
+                      leading: iconOf != null ? Icon(iconOf(value)) : null,
+                      title: Text(labelOf(value)),
+                      subtitle: switch (subtitleOf?.call(value)) {
+                        final String text => Text(
+                          text,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        null => null,
+                      },
+                      trailing: value == selected
+                          ? Icon(Icons.check, color: theme.colorScheme.primary)
+                          : null,
+                      onTap: () {
+                        AppHaptics.medium();
+                        onSelected(value);
+                        Navigator.of(sheetContext).pop();
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}

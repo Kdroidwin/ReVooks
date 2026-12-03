@@ -1,0 +1,3356 @@
+{
+  "@@locale": "zh_Hans",
+  "appTitle": "ReVooks",
+  "navFolders": "文件夹",
+  "navFiles": "文件",
+  "@navFiles": {"description": "本地文件浏览器的导航标签。"},
+  "filesListTruncated": "此文件夹项目较多，仅显示前 5,000 个受支持的文件。",
+  "@filesListTruncated": {"description": "提示文件浏览器限制了超大文件夹的列表。"},
+  "foldersTitle": "文件夹书库",
+  "foldersImageImportTitle": "导入图片文件夹",
+  "foldersImageImportSubtitle": "每个文件夹会作为一本漫画添加。",
+  "foldersImageImportHint": "依次选择文件夹；完成后取消选择器。",
+  "foldersFileImportTitle": "导入书籍和压缩包",
+  "foldersFileImportSubtitle": "可多选 EPUB、TXT、PDF、ZIP、CBZ、CBR 或 RAR 文件。",
+  "foldersBooksFolderImportTitle": "批量导入书籍文件夹",
+  "foldersBooksFolderImportSubtitle": "可以选择任意名称的文件夹。与现有书库同名的子文件夹会导入到对应书库。EPUB、TXT、压缩包和图片文件夹会作为书籍添加。",
+  "foldersLinkBooksFolderTitle": "将文件夹关联到书库",
+  "foldersAllFilesAccessTitle": "允许访问所有文件",
+  "foldersAllFilesAccessBody": "Mekuru 需要访问所有文件，才能从原位置直接读取书籍而不复制。拒绝后无法继续链接文件夹。",
+  "foldersAllFilesAccessAllow": "打开设置",
+  "foldersLinkBooksFolderSubtitle": "从原位置链接 EPUB、TXT、PDF、ZIP/CBZ、RAR/CBR 和图片文件夹，不复制书籍文件。",
+  "foldersLinkedBooks": "已添加 {count} 本书。此文件夹中的新书会自动显示。",
+  "foldersNoNewLinkedBooks": "文件夹已关联。之后添加的新书会自动显示。",
+  "foldersLinkedSourcesTitle": "已关联的文件夹",
+  "foldersLinkedSourcesSubtitle": "获得所有文件访问权限时会在应用打开期间监视文件夹；没有该权限时，会在应用启动或恢复时检查。停止同步后，已有书籍仍保留在书库中。",
+  "foldersStopAutoSync": "停止自动添加",
+  "foldersAutoSyncStopped": "已停止从“{folder}”自动添加。已有书籍仍保留在书库中。",
+  "foldersLinkAndroidOnly": "目前只有 Android 支持不复制文件的文件夹链接。",
+  "foldersBrowseTitle": "浏览文件夹",
+  "foldersBrowseSubtitle": "查看文件夹内容并添加支持的书籍。",
+  "foldersParentFolder": "上级文件夹",
+  "foldersFolderEmpty": "此文件夹为空。",
+  "foldersLinkCurrentFolder": "将此文件夹链接到书架",
+  "foldersLinkFile": "链接到书架",
+  "foldersAddCurrentFolder": "复制此文件夹到书架",
+  "foldersNoImages": "此文件夹中没有找到支持的页面图片。",
+  "foldersNoBooks": "未找到支持的书籍或图片文件夹。",
+  "settingsNavBarLabelsTitle": "显示导航标签",
+  "settingsNavBarLabelsSubtitle": "在标签图标下显示文字。",
+  "settingsHideContinueReadingTitle": "隐藏继续阅读",
+  "settingsHideContinueReadingSubtitle": "隐藏书库网格上方的卡片。",
+  "readerExpandEpubImagesTitle": "将 EPUB 图片扩展至屏幕宽度",
+  "readerExpandEpubImagesSubtitle": "不裁切图片，并将其扩展至屏幕宽度。宽高比不同时上下可能仍有留白。",
+  "librarySpaceDefault": "主书库",
+  "librarySpaceCreate": "添加书库",
+  "librarySpaceManage": "管理书库",
+  "librarySpaceNameLabel": "书库名称",
+  "librarySpaceNameExists": "已存在同名书库。",
+  "librarySpaceMoveAction": "移动到书库",
+  "librarySpaceRename": "重命名书库",
+  "librarySpaceDelete": "删除书库",
+  "librarySpaceDeleteBody": "此书库中的书籍将返回主书库。",
+  "@appTitle": {
+    "description": "Application title."
+  },
+  "navLibrary": "书库",
+  "@navLibrary": {
+    "description": "Bottom navigation label for the library tab."
+  },
+  "navDictionary": "词典",
+  "@navDictionary": {
+    "description": "Bottom navigation label for the dictionary tab."
+  },
+  "navVocabulary": "生词本",
+  "@navVocabulary": {
+    "description": "Bottom navigation label for the vocabulary tab."
+  },
+  "navYou": "我的",
+  "@navYou": {
+    "description": "Bottom navigation label and title of the You tab: a hub with cards for Free books, Reading stats and Settings."
+  },
+  "navBrowse": "浏览",
+  "@navBrowse": {
+    "description": "Bottom navigation label for browsing free books."
+  },
+  "commonHelp": "帮助",
+  "@commonHelp": {
+    "description": "Tooltip or button label for help."
+  },
+  "commonImport": "导入",
+  "@commonImport": {
+    "description": "Generic import label."
+  },
+  "commonOpenNow": "立即打开",
+  "@commonOpenNow": {
+    "description": "Action label to open imported content immediately."
+  },
+  "commonCancel": "取消",
+  "@commonCancel": {
+    "description": "Generic cancel action."
+  },
+  "commonClose": "关闭",
+  "@commonClose": {
+    "description": "Generic close action."
+  },
+  "commonSave": "保存",
+  "@commonSave": {
+    "description": "Generic save action."
+  },
+  "commonDelete": "删除",
+  "@commonDelete": {
+    "description": "Generic delete action."
+  },
+  "commonDownload": "下载",
+  "@commonDownload": {
+    "description": "Generic download action."
+  },
+  "commonOpenDictionary": "打开词典",
+  "@commonOpenDictionary": {
+    "description": "Button label to open the dictionary screen."
+  },
+  "commonManageDictionaries": "管理词典",
+  "@commonManageDictionaries": {
+    "description": "Action label to manage installed dictionaries."
+  },
+  "commonClearAll": "全部清除",
+  "@commonClearAll": {
+    "description": "Action label to clear a list."
+  },
+  "commonClearSearch": "清除搜索",
+  "@commonClearSearch": {
+    "description": "Action label to clear the search query."
+  },
+  "commonSearch": "搜索",
+  "@commonSearch": {
+    "description": "Generic search label."
+  },
+  "commonBack": "返回",
+  "@commonBack": {
+    "description": "Generic back action."
+  },
+  "commonRetry": "重试",
+  "@commonRetry": {
+    "description": "Generic retry action."
+  },
+  "commonOk": "确定",
+  "@commonOk": {
+    "description": "Generic confirmation action."
+  },
+  "commonDone": "完成",
+  "@commonDone": {
+    "description": "Generic label for finishing a flow."
+  },
+  "commonUndo": "撤销",
+  "@commonUndo": {
+    "description": "Generic undo action."
+  },
+  "commonUnlock": "解锁",
+  "@commonUnlock": {
+    "description": "Generic unlock action."
+  },
+  "commonOpenSettings": "打开设置",
+  "@commonOpenSettings": {
+    "description": "Action label to open the settings screen."
+  },
+  "commonGotIt": "知道了",
+  "@commonGotIt": {
+    "description": "Acknowledgement action label."
+  },
+  "commonErrorWithDetails": "错误：{details}",
+  "@commonErrorWithDetails": {
+    "description": "Generic error message with details.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidAlreadyInDeck": "已存在于“{deck}”",
+  "@ankidroidAlreadyInDeck": {
+    "description": "Warning banner when a note with the same first field already exists in the selected deck.",
+    "placeholders": {
+      "deck": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryBatchImportProgress": "正在导入第 {current} 个，共 {total} 个…",
+  "@libraryBatchImportProgress": {
+    "description": "Progress label shown while importing multiple files at once.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryImportedBooks": "{count, plural, one {已导入 {count} 本书} other {已导入 {count} 本书}}",
+  "libraryImportPartial": "已导入 {succeeded} 个，共 {total} 个。",
+  "libraryImportFailedFile": "无法导入 {file}：{reason}",
+  "libraryImportReasonPasswordProtected": "此文件受密码保护。",
+  "libraryImportReasonSolidRar": "此 RAR 文件使用旧版 RAR 的固实压缩，Mekuru 无法打开。请将页面重新打包为 CBZ（ZIP）文件后再导入。",
+  "libraryImportReasonDamaged": "文件已损坏或格式不正确。",
+  "libraryImportReasonNoPages": "未找到任何页面或图片。",
+  "libraryImportReasonUnsupported": "不支持此文件类型。",
+  "libraryImportReasonUnreadable": "无法读取该文件。",
+  "libraryImportReasonUnknown": "出了点问题。",
+  "librarySortTooltip": "排序：{label}",
+  "@librarySortTooltip": {
+    "description": "Tooltip for the library sort button.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryEmptyTitle": "你的书库已准备好迎接第一本书",
+  "@libraryEmptyTitle": {
+    "description": "Title shown when the library has no books."
+  },
+  "libraryEmptySubtitle": "导入一些可阅读的内容，安装词典，几分钟内就可以开始保存单词。",
+  "@libraryEmptySubtitle": {
+    "description": "Description shown when the library has no books."
+  },
+  "libraryFreeBooksLink": "浏览免费书籍",
+  "@libraryFreeBooksLink": {
+    "description": "Link button under the free-books tip that opens a website of free Japanese EPUBs."
+  },
+  "libraryImportEpub": "添加 EPUB 或 TXT",
+  "@libraryImportEpub": {
+    "description": "Button label to import an EPUB file."
+  },
+  "libraryImportManga": "导入漫画",
+  "@libraryImportManga": {
+    "description": "Button label to import manga content."
+  },
+  "libraryGetDictionaries": "获取词典",
+  "@libraryGetDictionaries": {
+    "description": "Button label to open downloadable dictionaries."
+  },
+  "libraryContinueReading": "继续阅读",
+  "@libraryContinueReading": {
+    "description": "Label on the card that reopens the most recently read book."
+  },
+  "libraryRestoreBackup": "恢复备份",
+  "@libraryRestoreBackup": {
+    "description": "Button label to restore a backup."
+  },
+  "librarySupportedMediaTitle": "支持的媒体格式",
+  "@librarySupportedMediaTitle": {
+    "description": "Title for the supported media help dialog."
+  },
+  "libraryEpubBooksTitle": "EPUB电子书",
+  "@libraryEpubBooksTitle": {
+    "description": "Heading for EPUB help information."
+  },
+  "libraryEpubBooksDescription": "支持标准EPUB和纯文本TXT文件。点击“+”按钮并选择“添加EPUB或TXT”即可从设备添加。",
+  "@libraryEpubBooksDescription": {
+    "description": "Description of supported EPUB imports."
+  },
+  "libraryMokuroTitle": "Mokuro漫画",
+  "@libraryMokuroTitle": {
+    "description": "Heading for Mokuro import help."
+  },
+  "libraryMokuroDescription": "通过选择文件夹，然后选择.mokuro或.html文件来导入漫画。页面图片将从同名的相邻文件夹加载。",
+  "@libraryMokuroDescription": {
+    "description": "Description of Mokuro manga imports."
+  },
+  "libraryMokuroFormatDescription": ".mokuro文件由mokuro工具生成，该工具对漫画页面进行OCR以提取日文文本。",
+  "@libraryMokuroFormatDescription": {
+    "description": "Description of the Mokuro format."
+  },
+  "libraryLearnHowToCreateMokuroFiles": "了解如何创建.mokuro文件",
+  "@libraryLearnHowToCreateMokuroFiles": {
+    "description": "Button label to learn about Mokuro file creation."
+  },
+  "librarySortBy": "排序方式",
+  "@librarySortBy": {
+    "description": "Title for the library sort picker."
+  },
+  "librarySortDateImported": "导入日期",
+  "@librarySortDateImported": {
+    "description": "Sort label for imported date."
+  },
+  "librarySortRecentlyRead": "最近阅读",
+  "@librarySortRecentlyRead": {
+    "description": "Sort label for recently read books."
+  },
+  "librarySortAlphabetical": "按字母顺序",
+  "@librarySortAlphabetical": {
+    "description": "Sort label for alphabetical ordering."
+  },
+  "libraryImportTitle": "导入",
+  "@libraryImportTitle": {
+    "description": "Title for the import picker."
+  },
+  "libraryImportEpubSubtitle": "导入EPUB或TXT纯文本文件",
+  "@libraryImportEpubSubtitle": {
+    "description": "Subtitle describing EPUB import."
+  },
+  "libraryLargeImportWarnTitle": "书籍较大",
+  "libraryLargeImportWarnBody": "所选的最大书籍为 {sizeMb} MB。此设备内存有限，过大的书籍可能无法在阅读器中打开。仍要导入吗？",
+  "libraryLargeImportWarnAction": "仍然导入",
+  "libraryFileNameTooLong": "文件名过长，无法打开。请将文件重命名为较短的名称，然后重试。",
+  "libraryImportMangaSubtitle": "选择漫画压缩包或 Mokuro 文件夹",
+  "@libraryImportMangaSubtitle": {
+    "description": "Subtitle describing manga import."
+  },
+  "libraryImportFromServer": "从 {serverName} 下载",
+  "libraryImportMangaTitle": "导入漫画",
+  "@libraryImportMangaTitle": {
+    "description": "Title for the manga import type picker."
+  },
+  "libraryImportMangaDescription": "请选择要导入漫画压缩包（CBZ、CBR、ZIP 或 RAR）还是 Mokuro 导出的文件夹。",
+  "@libraryImportMangaDescription": {
+    "description": "Description for the manga import type picker."
+  },
+  "libraryImportMokuroFolder": "Mokuro 文件夹",
+  "@libraryImportMokuroFolder": {
+    "description": "Title for the Mokuro folder import option."
+  },
+  "libraryImportMokuroFolderSubtitle": "请选择包含 .mokuro 或 .html 文件及图片文件夹的文件夹。",
+  "@libraryImportMokuroFolderSubtitle": {
+    "description": "Subtitle for the Mokuro folder import option."
+  },
+  "libraryWhatIsMokuro": "什么是 Mokuro？",
+  "@libraryWhatIsMokuro": {
+    "description": "Button label to learn what Mokuro is."
+  },
+  "libraryImportCbzArchive": "漫画压缩包",
+  "@libraryImportCbzArchive": {
+    "description": "Title for the CBZ import option."
+  },
+  "libraryImportCbzArchiveSubtitle": "导入包含漫画页面的 .cbz、.cbr、.zip 或 .rar 文件",
+  "@libraryImportCbzArchiveSubtitle": {
+    "description": "Subtitle for the CBZ import option."
+  },
+  "libraryImportedWithoutOcrMessage": "已导入，但未包含 OCR。要获得文本覆盖层，请导入外部 OCR 输出（如 .mokuro）。",
+  "@libraryImportedWithoutOcrMessage": {
+    "description": "Snackbar shown after importing manga without OCR data."
+  },
+  "libraryCouldNotOpenMokuroProjectPage": "无法打开 Mokuro 项目页面。",
+  "@libraryCouldNotOpenMokuroProjectPage": {
+    "description": "Snackbar shown when the Mokuro project link cannot be opened."
+  },
+  "libraryNoMangaManifestFound": "在选定的文件夹中未找到 .mokuro 或 .html 文件。",
+  "@libraryNoMangaManifestFound": {
+    "description": "Error shown when no supported manga manifest file is found."
+  },
+  "librarySelectedFolder": "已选择文件夹",
+  "@librarySelectedFolder": {
+    "description": "Fallback label for a selected folder."
+  },
+  "libraryMangaFilesFound": "{count, plural, one {找到{count}个漫画文件} other {找到{count}个漫画文件}}",
+  "@libraryMangaFilesFound": {
+    "description": "Subtitle showing how many manga manifest files were found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionarySearchHint": "可用汉字、假名或罗马音搜索...",
+  "@dictionarySearchHint": {
+    "description": "Placeholder text for the dictionary search field."
+  },
+  "dictionaryNoDictionariesTitle": "尚未导入词典",
+  "@dictionaryNoDictionariesTitle": {
+    "description": "Title shown when no dictionaries have been imported."
+  },
+  "dictionaryNoDictionariesSubtitle": "安装入门词包或导入你自己的 Yomitan 词典后即可开始搜索。",
+  "@dictionaryNoDictionariesSubtitle": {
+    "description": "Description shown when no dictionaries have been imported."
+  },
+  "dictionaryRecommendedStarterPack": "推荐入门词包",
+  "@dictionaryRecommendedStarterPack": {
+    "description": "Button label for the recommended dictionary starter pack."
+  },
+  "dictionaryNoEnabledTitle": "你的词典已关闭",
+  "@dictionaryNoEnabledTitle": {
+    "description": "Title shown when all dictionaries are disabled."
+  },
+  "dictionaryNoEnabledSubtitle": "至少启用一个词典以完成查词，或安装推荐入门词包。",
+  "@dictionaryNoEnabledSubtitle": {
+    "description": "Description shown when all dictionaries are disabled."
+  },
+  "dictionaryEnableDictionaries": "启用词典",
+  "@dictionaryEnableDictionaries": {
+    "description": "Button label to enable dictionaries."
+  },
+  "dictionaryStarterPack": "入门词包",
+  "@dictionaryStarterPack": {
+    "description": "Button label for the starter pack."
+  },
+  "dictionaryNoResultsFound": "未找到结果。",
+  "@dictionaryNoResultsFound": {
+    "description": "Message shown when a dictionary search returns no matches."
+  },
+  "dictionarySearchForAWord": "查找单词",
+  "@dictionarySearchForAWord": {
+    "description": "Title shown in the empty dictionary search state."
+  },
+  "dictionarySearchForAWordSubtitle": "可输入汉字、平假名、片假名或罗马音",
+  "@dictionarySearchForAWordSubtitle": {
+    "description": "Description shown in the empty dictionary search state."
+  },
+  "dictionaryRecent": "最近",
+  "@dictionaryRecent": {
+    "description": "Heading for recent dictionary searches."
+  },
+  "dictionarySavedWord": "已保存“{expression}”",
+  "@dictionarySavedWord": {
+    "description": "Snackbar shown after saving a word to vocabulary.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryWordAlreadyExistsInVocab": "单词已存在于词汇列表",
+  "@dictionaryWordAlreadyExistsInVocab": {
+    "description": "Snackbar shown when a word is already saved in vocabulary."
+  },
+  "dictionaryCopiedWord": "已复制“{expression}”",
+  "@dictionaryCopiedWord": {
+    "description": "Snackbar shown after copying a word.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryWordAlreadyExistsInAnki": "单词已存在于默认牌组",
+  "@dictionaryWordAlreadyExistsInAnki": {
+    "description": "Snackbar shown when a word already exists in Anki."
+  },
+  "dictionaryAddedToAnki": "已将“{expression}”添加到Anki",
+  "@dictionaryAddedToAnki": {
+    "description": "Snackbar shown after adding a word to Anki.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionarySentToAnkiMobile": "已将“{expression}”发送到AnkiMobile",
+  "dictionaryCopyTooltip": "复制",
+  "@dictionaryCopyTooltip": {
+    "description": "Tooltip for copying a dictionary expression."
+  },
+  "dictionaryAlreadyInAnkiTooltip": "已在默认Anki牌组。长按可强制添加",
+  "@dictionaryAlreadyInAnkiTooltip": {
+    "description": "Tooltip shown when the word already exists in Anki."
+  },
+  "dictionaryCheckingAnkiTooltip": "正在检查默认Anki牌组",
+  "@dictionaryCheckingAnkiTooltip": {
+    "description": "Tooltip shown while checking for an existing Anki note."
+  },
+  "dictionarySendToAnkiTooltip": "发送到{app}",
+  "@dictionarySendToAnkiTooltip": {
+    "description": "Tooltip for sending a word to AnkiDroid.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryAlreadyInVocabTooltip": "已在单词本",
+  "@dictionaryAlreadyInVocabTooltip": {
+    "description": "Tooltip shown when a word is already saved to vocabulary."
+  },
+  "dictionarySaveToVocabularyTooltip": "保存到单词本",
+  "@dictionarySaveToVocabularyTooltip": {
+    "description": "Tooltip for saving a word to vocabulary."
+  },
+  "dictionaryVeryCommon": "非常常见",
+  "@dictionaryVeryCommon": {
+    "description": "Badge label for very common words."
+  },
+  "dictionaryCommon": "常见",
+  "dictionaryUncommon": "不常见",
+  "dictionaryRare": "罕见",
+  "dictionaryOnyomiLabel": "音读：",
+  "@dictionaryOnyomiLabel": {
+    "description": "Label for onyomi readings."
+  },
+  "dictionaryKunyomiLabel": "训读：",
+  "@dictionaryKunyomiLabel": {
+    "description": "Label for kunyomi readings."
+  },
+  "dictionaryKanjiStrokeCount": "{count, plural, one {{count}画} other {{count}画}}",
+  "@dictionaryKanjiStrokeCount": {
+    "description": "Label showing how many strokes are in the current kanji stroke order diagram.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryAnimateStrokeOrderTooltip": "演示笔顺",
+  "@dictionaryAnimateStrokeOrderTooltip": {
+    "description": "Tooltip for replaying the kanji stroke order animation."
+  },
+  "vocabularySearchSavedWordsHint": "搜索已保存单词",
+  "@vocabularySearchSavedWordsHint": {
+    "description": "Placeholder text for searching saved vocabulary."
+  },
+  "vocabularyExportCsvTooltip": "导出CSV",
+  "@vocabularyExportCsvTooltip": {
+    "description": "Tooltip for exporting vocabulary as CSV."
+  },
+  "vocabularyEmptyTitle": "还没有已保存的单词",
+  "@vocabularyEmptyTitle": {
+    "description": "Title shown when there are no saved vocabulary entries."
+  },
+  "vocabularyEmptySubtitle": "通过词典查询或阅读时保存单词，它们会带有上下文显示在这里。",
+  "@vocabularyEmptySubtitle": {
+    "description": "Description shown when there are no saved vocabulary entries."
+  },
+  "vocabularyNoMatches": "未找到与“{query}”匹配的内容",
+  "@vocabularyNoMatches": {
+    "description": "Title shown when no saved vocabulary matches the search query.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabularyNoMatchesSubtitle": "请尝试表达、读音或释义片段。",
+  "@vocabularyNoMatchesSubtitle": {
+    "description": "Description shown when no vocabulary items match the search query."
+  },
+  "vocabularySelectedCount": "已选{count}个",
+  "@vocabularySelectedCount": {
+    "description": "App bar title showing how many vocabulary items are selected.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabularyDeselectAllTooltip": "取消全选",
+  "@vocabularyDeselectAllTooltip": {
+    "description": "Tooltip for deselecting all vocabulary items."
+  },
+  "vocabularySelectAllTooltip": "全选",
+  "@vocabularySelectAllTooltip": {
+    "description": "Tooltip for selecting all vocabulary items."
+  },
+  "vocabularyExportSelectedTooltip": "导出已选",
+  "@vocabularyExportSelectedTooltip": {
+    "description": "Tooltip for exporting selected vocabulary items."
+  },
+  "vocabularyCsvExported": "CSV 已导出",
+  "vocabularyNoDefinition": "暂无释义",
+  "@vocabularyNoDefinition": {
+    "description": "Fallback text when a saved word has no definition."
+  },
+  "vocabularyContextLabel": "上下文：",
+  "@vocabularyContextLabel": {
+    "description": "Label for the saved sentence context."
+  },
+  "vocabularyAddedOn": "添加时间：{date}",
+  "@vocabularyAddedOn": {
+    "description": "Date label shown for a saved vocabulary entry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabularyDeletedWord": "已删除“{expression}”",
+  "@vocabularyDeletedWord": {
+    "description": "Snackbar shown after deleting a vocabulary entry.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPagesProgress": "{completed}/{total} 页",
+  "@ocrPagesProgress": {
+    "description": "Progress label for OCR pages completed.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaSecondsRemaining": "约剩余 {seconds} 秒",
+  "@ocrEtaSecondsRemaining": {
+    "description": "ETA label for OCR progress under one minute.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaMinutesRemaining": "约剩余 {minutes} 分钟",
+  "@ocrEtaMinutesRemaining": {
+    "description": "ETA label for OCR progress in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaHoursMinutesRemaining": "约剩余 {hours} 小时 {minutes} 分钟",
+  "@ocrEtaHoursMinutesRemaining": {
+    "description": "ETA label for OCR progress in hours and minutes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrPaused": "OCR 已暂停",
+  "@ocrPaused": {
+    "description": "Title shown when OCR work is paused."
+  },
+  "ocrComplete": "OCR 完成",
+  "@ocrComplete": {
+    "description": "Title shown when OCR work is complete."
+  },
+  "ocrFailed": "OCR 失败",
+  "@ocrFailed": {
+    "description": "Title shown when OCR work fails."
+  },
+  "ocrTapForDetails": "点击查看详情",
+  "@ocrTapForDetails": {
+    "description": "Prompt shown when OCR errors have details."
+  },
+  "ocrCustomServerRequiredTitle": "需要自定义 OCR 服务器",
+  "@ocrCustomServerRequiredTitle": {
+    "description": "Dialog title shown when OCR requires a custom server."
+  },
+  "ocrCustomServerRequiredBody": "远程漫画 OCR 现在需要使用您自己的服务器。请在设置中添加自定义 OCR 服务器地址和匹配的共享密钥。",
+  "@ocrCustomServerRequiredBody": {
+    "description": "Dialog body shown when OCR requires a custom server."
+  },
+  "ocrCustomServerKeyRequiredTitle": "需要自定义服务器设置",
+  "@ocrCustomServerKeyRequiredTitle": {
+    "description": "Dialog title shown when a custom OCR server key is missing."
+  },
+  "ocrCustomServerKeyRequiredBody": "自定义 OCR 服务器需要共享密钥。请在自定义 OCR 服务器设置中输入与您的服务器一致的 AUTH_API_KEY。",
+  "@ocrCustomServerKeyRequiredBody": {
+    "description": "Dialog body shown when a custom OCR server key is missing."
+  },
+  "proTitle": "专业版",
+  "@proTitle": {
+    "description": "Title for the Pro upgrade screen."
+  },
+  "proPurchaseConfirmed": "您的购买已确认！",
+  "@proPurchaseConfirmed": {
+    "description": "Snackbar shown after a purchase confirmation is received."
+  },
+  "proUnlockOnceTitle": "一次性解锁专业版",
+  "@proUnlockOnceTitle": {
+    "description": "Heading for the Pro purchase card."
+  },
+  "proStatusUnlocked": "已解锁",
+  "@proStatusUnlocked": {
+    "description": "Chip label when Pro is unlocked."
+  },
+  "proStatusLocked": "未解锁",
+  "@proStatusLocked": {
+    "description": "Chip label when Pro is locked."
+  },
+  "proUnlockDescription": "一次性购买，解锁阅读增强功能。",
+  "@proUnlockDescription": {
+    "description": "Description of the Pro purchase."
+  },
+  "proRestorePurchase": "恢复购买",
+  "@proRestorePurchase": {
+    "description": "Button label to restore a Pro purchase."
+  },
+  "proFeatureAutoCropTitle": "自动裁边",
+  "@proFeatureAutoCropTitle": {
+    "description": "Title of the auto-crop Pro feature."
+  },
+  "proFeatureAutoCropDescription": "每本书设置一次后，自动裁剪漫画页面的空白边缘。",
+  "@proFeatureAutoCropDescription": {
+    "description": "Description of the auto-crop Pro feature."
+  },
+  "proFeatureHighlightsTitle": "书籍高亮",
+  "@proFeatureHighlightsTitle": {
+    "description": "Title of the book highlights Pro feature."
+  },
+  "proFeatureHighlightsDescription": "在阅读 EPUB 书籍时保存并回顾高亮内容。",
+  "@proFeatureHighlightsDescription": {
+    "description": "Description of the book highlights Pro feature."
+  },
+  "proFeatureCustomOcrTitle": "自定义 OCR 服务器",
+  "@proFeatureCustomOcrTitle": {
+    "description": "Title of the custom OCR server Pro feature."
+  },
+  "proFeatureCustomOcrDescription": "使用你自己的服务器和共享密钥进行远程漫画 OCR。",
+  "@proFeatureCustomOcrDescription": {
+    "description": "Description of the custom OCR server Pro feature."
+  },
+  "proServerRepo": "服务器仓库",
+  "@proServerRepo": {
+    "description": "Button label linking to the OCR server repository."
+  },
+  "proAlreadyUnlocked": "已解锁",
+  "@proAlreadyUnlocked": {
+    "description": "Button label when Pro is already unlocked."
+  },
+  "proActiveTitle": "您已拥有 Mekuru Pro",
+  "@proActiveTitle": {
+    "description": "Headline of the banner shown when Pro is already owned."
+  },
+  "proActiveSubtitle": "您的购买已在此设备上生效，所有 Pro 功能均已解锁。",
+  "@proActiveSubtitle": {
+    "description": "Supporting line of the banner shown when Pro is already owned."
+  },
+  "proUnlock": "解锁 Pro 版",
+  "@proUnlock": {
+    "description": "Button label to unlock Pro."
+  },
+  "proUnlockWithPrice": "解锁 Pro 版 {price}",
+  "@proUnlockWithPrice": {
+    "description": "Button label to unlock Pro with the price included.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsTitle": "下载",
+  "@downloadsTitle": {
+    "description": "Title for the downloads screen."
+  },
+  "downloadsRecommendedStarterPackTitle": "推荐入门包",
+  "@downloadsRecommendedStarterPackTitle": {
+    "description": "Heading for the recommended dictionary starter pack."
+  },
+  "downloadsRecommendedStarterPackSubtitle": "一起安装 Jitendex 和词频数据，实现最快速设置。",
+  "@downloadsRecommendedStarterPackSubtitle": {
+    "description": "Description for the recommended starter pack."
+  },
+  "downloadsStarterPackJmdict": "JMdict 英文版",
+  "@downloadsStarterPackJmdict": {
+    "description": "Starter pack row label for JMdict English."
+  },
+  "downloadsStarterPackWordFrequency": "词频",
+  "@downloadsStarterPackWordFrequency": {
+    "description": "Starter pack row label for word frequency data."
+  },
+  "downloadsStarterPackMobileDataBody": "这些词典大小约为 {size}。你正在使用移动数据或热点，下载可能会消耗你的流量。",
+  "@downloadsStarterPackMobileDataBody": {
+    "description": "Body of the mobile-data prompt before the dictionary starter pack downloads.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "22 MB"
+      }
+    }
+  },
+  "downloadsInstallStarterPack": "安装入门包",
+  "@downloadsInstallStarterPack": {
+    "description": "Button label to install the starter pack."
+  },
+  "downloadsSectionDictionaries": "词典",
+  "@downloadsSectionDictionaries": {
+    "description": "Section header for downloadable dictionaries."
+  },
+  "downloadsSectionAssets": "资源",
+  "@downloadsSectionAssets": {
+    "description": "Section header for downloadable assets."
+  },
+  "downloadsDownloadingPercent": "正在下载…{percent}%",
+  "@downloadsDownloadingPercent": {
+    "description": "Progress message shown while downloading data.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsImporting": "正在导入…",
+  "@downloadsImporting": {
+    "description": "Progress message shown while importing downloaded data."
+  },
+  "downloadsExtractingFiles": "正在解压文件…",
+  "@downloadsExtractingFiles": {
+    "description": "Progress message shown while extracting downloaded files."
+  },
+  "downloadsJpdbAttribution": "词频数据来自 JPDB（jpdb.io），由 Kuuuube 分发。",
+  "@downloadsJpdbAttribution": {
+    "description": "Attribution text for JPDB frequency data."
+  },
+  "commonListSeparator": "、",
+  "downloadsEdrdgAttributionSuffix": " 由电子词典研究开发组（EDRDG）制作，采用 CC BY-SA 4.0 许可。",
+  "downloadsKanjiVgAttributionPrefix": "汉字笔顺数据来自 ",
+  "downloadsKanjiVgAttributionSuffix": "（Ulrich Apel），采用 CC BY-SA 3.0 许可。",
+  "downloadsUniDicAttributionPrefix": "由 ",
+  "downloadsUniDicAttributionSuffix": "（NINJAL）提供支持，以 BSD/GPL/LGPL 三重许可发布。",
+  "downloadsKanjiStrokeOrderTitle": "汉字笔顺",
+  "@downloadsKanjiStrokeOrderTitle": {
+    "description": "Title for the KanjiVG download tile."
+  },
+  "downloadsKanjiStrokeOrderDownloaded": "已下载 {count} 个笔顺文件",
+  "@downloadsKanjiStrokeOrderDownloaded": {
+    "description": "Subtitle shown when KanjiVG data has been downloaded.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsKanjiStrokeOrderDescription": "从 KanjiVG 下载汉字笔顺数据",
+  "@downloadsKanjiStrokeOrderDescription": {
+    "description": "Subtitle shown before KanjiVG data is downloaded."
+  },
+  "downloadsKanjiStrokeOrderMobileDataBody": "笔顺数据大小约为 {size}。你正在使用移动数据或热点，下载可能会消耗你的流量。",
+  "downloadsDeleteKanjiDataTooltip": "删除汉字数据",
+  "@downloadsDeleteKanjiDataTooltip": {
+    "description": "Tooltip for deleting KanjiVG data."
+  },
+  "downloadsDeleteKanjiDataTitle": "删除汉字数据",
+  "@downloadsDeleteKanjiDataTitle": {
+    "description": "Dialog title for deleting KanjiVG data."
+  },
+  "downloadsDeleteKanjiDataBody": "删除所有已下载的汉字笔顺文件？您可以稍后重新下载。",
+  "@downloadsDeleteKanjiDataBody": {
+    "description": "Dialog body for deleting KanjiVG data."
+  },
+  "downloadsWordFrequencyDownloaded": "词频数据已下载",
+  "@downloadsWordFrequencyDownloaded": {
+    "description": "Subtitle shown when word frequency data has been downloaded."
+  },
+  "downloadsWordFrequencyDescription": "下载词频数据，用于搜索排名",
+  "@downloadsWordFrequencyDescription": {
+    "description": "Subtitle shown before word frequency data is downloaded."
+  },
+  "downloadsDeleteFrequencyDataTooltip": "删除词频数据",
+  "@downloadsDeleteFrequencyDataTooltip": {
+    "description": "Tooltip for deleting word frequency data."
+  },
+  "downloadsDeleteFrequencyDataTitle": "删除词频数据",
+  "@downloadsDeleteFrequencyDataTitle": {
+    "description": "Dialog title for deleting word frequency data."
+  },
+  "downloadsDeleteFrequencyDataBody": "删除词频数据？搜索结果将不再按词频排序。您可以稍后重新下载。",
+  "@downloadsDeleteFrequencyDataBody": {
+    "description": "Dialog body for deleting word frequency data."
+  },
+  "downloadsJmdictDownloaded": "日英词典已下载",
+  "@downloadsJmdictDownloaded": {
+    "description": "Subtitle shown when JMdict has been downloaded."
+  },
+  "downloadsJmdictDescription": "下载日英词典",
+  "@downloadsJmdictDescription": {
+    "description": "Subtitle shown before JMdict has been downloaded."
+  },
+  "downloadsDeleteJmdictTooltip": "删除 JMdict",
+  "@downloadsDeleteJmdictTooltip": {
+    "description": "Tooltip for deleting JMdict data."
+  },
+  "downloadsChooseJmdictVariant": "选择 JMdict 版本",
+  "@downloadsChooseJmdictVariant": {
+    "description": "Title for the JMdict variant picker."
+  },
+  "downloadsJmdictStandardSubtitle": "标准词典（约 15 MB）",
+  "@downloadsJmdictStandardSubtitle": {
+    "description": "Subtitle for the standard JMdict variant."
+  },
+  "downloadsJmdictExamplesTitle": "JMdict 英文带例句",
+  "@downloadsJmdictExamplesTitle": {
+    "description": "Title for the JMdict variant with example sentences."
+  },
+  "downloadsJmdictExamplesSubtitle": "包含例句（约 18 MB）",
+  "@downloadsJmdictExamplesSubtitle": {
+    "description": "Subtitle for the JMdict variant with example sentences."
+  },
+  "downloadsDeleteJmdictTitle": "删除 JMdict",
+  "@downloadsDeleteJmdictTitle": {
+    "description": "Dialog title for deleting JMdict data."
+  },
+  "downloadsDeleteJmdictBody": "删除 JMdict 及其所有词条？您可以稍后重新下载。",
+  "@downloadsDeleteJmdictBody": {
+    "description": "Dialog body for deleting JMdict data."
+  },
+  "downloadsKanjidicDownloaded": "汉字字典已下载",
+  "@downloadsKanjidicDownloaded": {
+    "description": "Subtitle shown when KANJIDIC has been downloaded."
+  },
+  "downloadsKanjidicDescription": "下载汉字字典",
+  "@downloadsKanjidicDescription": {
+    "description": "Subtitle shown before KANJIDIC has been downloaded."
+  },
+  "downloadsDeleteKanjidicTooltip": "删除 KANJIDIC",
+  "@downloadsDeleteKanjidicTooltip": {
+    "description": "Tooltip for deleting KANJIDIC data."
+  },
+  "downloadsDeleteKanjidicTitle": "删除 KANJIDIC",
+  "@downloadsDeleteKanjidicTitle": {
+    "description": "Dialog title for deleting KANJIDIC data."
+  },
+  "downloadsDeleteKanjidicBody": "删除 KANJIDIC 及其所有词条？您可以稍后重新下载。",
+  "@downloadsDeleteKanjidicBody": {
+    "description": "Dialog body for deleting KANJIDIC data."
+  },
+  "downloadsEnhancedFuriganaTitle": "增强振假名词典",
+  "@downloadsEnhancedFuriganaTitle": {
+    "description": "Title for the optional UniDic-lite enhanced furigana dictionary download tile."
+  },
+  "downloadsEnhancedFuriganaInstalled": "已启用。如果更改尚未生效，请重启应用。",
+  "@downloadsEnhancedFuriganaInstalled": {
+    "description": "Subtitle shown when the enhanced furigana dictionary is installed."
+  },
+  "downloadsEnhancedFuriganaDescription": "提高生成振假名和查词的读音准确度（约 10,000 个额外词条）。不会开启或关闭振假名显示。下载 45 MB，占用 250 MB 存储空间。",
+  "@downloadsEnhancedFuriganaDescription": {
+    "description": "Subtitle shown before the enhanced furigana dictionary is downloaded."
+  },
+  "downloadsEnhancedFuriganaRemoveTooltip": "移除增强词典",
+  "@downloadsEnhancedFuriganaRemoveTooltip": {
+    "description": "Tooltip for removing the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaDownloadingPercent": "正在下载增强词典... {percent}%",
+  "@downloadsEnhancedFuriganaDownloadingPercent": {
+    "description": "Progress message while downloading the enhanced furigana dictionary.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsEnhancedFuriganaExtracting": "正在解压...",
+  "@downloadsEnhancedFuriganaExtracting": {
+    "description": "Progress message shown while extracting the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaConfirmRemoveTitle": "移除增强词典？",
+  "@downloadsEnhancedFuriganaConfirmRemoveTitle": {
+    "description": "Dialog title confirming removal of the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaConfirmRemoveBody": "此操作将释放约 250 MB 存储空间。下次启动时，应用将回退至内置词典。您可以稍后从此页面重新下载。",
+  "@downloadsEnhancedFuriganaConfirmRemoveBody": {
+    "description": "Dialog body confirming removal of the enhanced furigana dictionary."
+  },
+  "commonClear": "清除",
+  "@commonClear": {
+    "description": "Generic clear action."
+  },
+  "commonSubmit": "提交",
+  "@commonSubmit": {
+    "description": "Generic submit action."
+  },
+  "commonLoading": "加载中...",
+  "@commonLoading": {
+    "description": "Generic loading label."
+  },
+  "commonError": "错误",
+  "@commonError": {
+    "description": "Generic error label."
+  },
+  "commonRestore": "恢复",
+  "@commonRestore": {
+    "description": "Generic restore action."
+  },
+  "settingsTitle": "设置",
+  "@settingsTitle": {
+    "description": "Title for the settings screen."
+  },
+  "settingsSectionGeneral": "通用",
+  "@settingsSectionGeneral": {
+    "description": "Settings section header for general preferences."
+  },
+  "settingsAppLanguageTitle": "应用语言",
+  "@settingsAppLanguageTitle": {
+    "description": "Title for the app language setting."
+  },
+  "settingsAppLanguageSystemValue": "系统默认（{language}）",
+  "@settingsAppLanguageSystemValue": {
+    "description": "Subtitle shown when the app language follows the system language.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAppLanguageEnglish": "English",
+  "@settingsAppLanguageEnglish": {
+    "description": "Language option label for English."
+  },
+  "settingsAppLanguageSpanish": "Español",
+  "@settingsAppLanguageSpanish": {
+    "description": "Language option label for Spanish."
+  },
+  "settingsAppLanguageIndonesian": "Bahasa Indonesia",
+  "@settingsAppLanguageIndonesian": {
+    "description": "Language option label for Indonesian."
+  },
+  "settingsAppLanguageJapanese": "日本語",
+  "settingsAppLanguageSimplifiedChinese": "简体中文",
+  "@settingsAppLanguageSimplifiedChinese": {
+    "description": "Language option label for Simplified Chinese."
+  },
+  "settingsSectionAppearance": "外观",
+  "@settingsSectionAppearance": {
+    "description": "Settings section header for appearance preferences."
+  },
+  "settingsSectionDictionary": "词典",
+  "@settingsSectionDictionary": {
+    "description": "Settings section header for dictionary settings."
+  },
+  "settingsSectionVocabularyExport": "词汇与导出",
+  "@settingsSectionVocabularyExport": {
+    "description": "Settings section header for vocabulary export settings."
+  },
+  "settingsSectionPro": "专业版",
+  "@settingsSectionPro": {
+    "description": "Settings section header for Pro settings."
+  },
+  "settingsSectionDownloads": "下载",
+  "@settingsSectionDownloads": {
+    "description": "Settings section header for downloads."
+  },
+  "settingsSectionBackupRestore": "备份与恢复",
+  "@settingsSectionBackupRestore": {
+    "description": "Settings section header for backup settings."
+  },
+  "settingsSectionAboutFeedback": "关于与反馈",
+  "@settingsSectionAboutFeedback": {
+    "description": "Settings section header for about and feedback links."
+  },
+  "settingsStartupScreenTitle": "启动界面",
+  "@settingsStartupScreenTitle": {
+    "description": "Title for the startup screen setting."
+  },
+  "settingsStartupScreenLastRead": "上次阅读",
+  "@settingsStartupScreenLastRead": {
+    "description": "Label for the last-read-book startup screen option."
+  },
+  "settingsThemeTitle": "主题",
+  "@settingsThemeTitle": {
+    "description": "Title for the app theme setting."
+  },
+  "settingsThemeLight": "浅色",
+  "@settingsThemeLight": {
+    "description": "Label for the light theme option."
+  },
+  "settingsThemeDark": "深色",
+  "@settingsThemeDark": {
+    "description": "Label for the dark theme option."
+  },
+  "settingsThemeSystemDefault": "系统默认",
+  "@settingsThemeSystemDefault": {
+    "description": "Label for the system theme option."
+  },
+  "settingsColorThemeTitle": "配色主题",
+  "@settingsColorThemeTitle": {
+    "description": "Title for the color theme setting."
+  },
+  "settingsColorThemeMekuruRed": "Mekuru红",
+  "@settingsColorThemeMekuruRed": {
+    "description": "Color theme label for Mekuru Red."
+  },
+  "settingsColorThemeIndigo": "靛蓝",
+  "@settingsColorThemeIndigo": {
+    "description": "Color theme label for Indigo."
+  },
+  "settingsColorThemeTeal": "青色",
+  "@settingsColorThemeTeal": {
+    "description": "Color theme label for Teal."
+  },
+  "settingsColorThemeDeepPurple": "深紫色",
+  "@settingsColorThemeDeepPurple": {
+    "description": "Color theme label for Deep Purple."
+  },
+  "settingsColorThemeBlue": "蓝色",
+  "@settingsColorThemeBlue": {
+    "description": "Color theme label for Blue."
+  },
+  "settingsColorThemeGreen": "绿色",
+  "@settingsColorThemeGreen": {
+    "description": "Color theme label for Green."
+  },
+  "settingsColorThemeOrange": "橙色",
+  "@settingsColorThemeOrange": {
+    "description": "Color theme label for Orange."
+  },
+  "settingsColorThemePink": "粉色",
+  "@settingsColorThemePink": {
+    "description": "Color theme label for Pink."
+  },
+  "settingsColorThemeBlueGrey": "蓝灰色",
+  "@settingsColorThemeBlueGrey": {
+    "description": "Color theme label for Blue Grey."
+  },
+  "settingsColorThemeWhiteGrey": "白灰色",
+  "@settingsColorThemeWhiteGrey": {
+    "description": "Color theme label for White Grey."
+  },
+  "settingsColorThemeWhite": "白色",
+  "@settingsColorThemeWhite": {
+    "description": "Color theme label for White."
+  },
+  "settingsFontSizeTitle": "字体大小",
+  "@settingsFontSizeTitle": {
+    "description": "Title for the reader font size setting."
+  },
+  "settingsPointsValue": "{points} 磅",
+  "@settingsPointsValue": {
+    "description": "Value label showing a size in points.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsColorModeTitle": "色彩模式",
+  "@settingsColorModeTitle": {
+    "description": "Title for the reader color mode setting."
+  },
+  "settingsColorModeNormal": "正常",
+  "@settingsColorModeNormal": {
+    "description": "Label for the normal reader color mode."
+  },
+  "settingsColorModeSepia": "仿古色",
+  "@settingsColorModeSepia": {
+    "description": "Label for the sepia reader color mode."
+  },
+  "settingsColorModeDark": "深色",
+  "@settingsColorModeDark": {
+    "description": "Label for the dark reader color mode."
+  },
+  "settingsFontFamilyTitle": "字体",
+  "@settingsFontFamilyTitle": {
+    "description": "Title for the EPUB reader font (typeface) setting."
+  },
+  "settingsFontFamilyBook": "书籍默认",
+  "@settingsFontFamilyBook": {
+    "description": "Font option: keep the fonts the EPUB itself specifies."
+  },
+  "settingsFontFamilyMincho": "明朝体",
+  "@settingsFontFamilyMincho": {
+    "description": "Font option: Japanese Mincho (serif) typeface."
+  },
+  "settingsFontFamilyGothic": "黑体",
+  "@settingsFontFamilyGothic": {
+    "description": "Font option: Japanese Gothic (sans-serif) typeface."
+  },
+  "settingsFontAdd": "添加字体…",
+  "@settingsFontAdd": {
+    "description": "Last row of the font picker: opens the file picker to add a font file."
+  },
+  "settingsFontAddNotAFont": "此文件不是字体。",
+  "@settingsFontAddNotAFont": {
+    "description": "Snackbar when the picked file is not a TTF, OTF, WOFF or WOFF2 font."
+  },
+  "settingsFontAddCollection": "不支持字体集（.ttc）。请选择 .ttf 或 .otf 文件。",
+  "@settingsFontAddCollection": {
+    "description": "Snackbar when the picked file is a TrueType collection."
+  },
+  "settingsFontAddTooLarge": "此字体太大（超过 29.99 MB）。",
+  "@settingsFontAddTooLarge": {
+    "description": "Shown when the picked font file is over 29.99 MB (WebView engines refuse web fonts of 30 MB or more)."
+  },
+  "settingsFontAddFailed": "无法添加此字体。",
+  "@settingsFontAddFailed": {
+    "description": "Snackbar when copying the picked font into Mekuru fails."
+  },
+  "settingsFontRemoveTooltip": "移除字体",
+  "@settingsFontRemoveTooltip": {
+    "description": "Tooltip and screen-reader label of the remove button next to an added font."
+  },
+  "settingsFontRemoveTitle": "移除字体？",
+  "@settingsFontRemoveTitle": {
+    "description": "Title of the dialog confirming removal of an added font."
+  },
+  "settingsFontRemoveBody": "“{name}”将从 Mekuru 中移除。你添加它时所用的文件不受影响。",
+  "@settingsFontRemoveBody": {
+    "description": "Body of the dialog confirming removal of an added font.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSepiaIntensityTitle": "仿古色强度",
+  "@settingsSepiaIntensityTitle": {
+    "description": "Label for the sepia intensity slider."
+  },
+  "settingsKeepScreenOnTitle": "保持屏幕常亮",
+  "@settingsKeepScreenOnTitle": {
+    "description": "Title for the keep-screen-on setting."
+  },
+  "settingsKeepScreenOnSubtitle": "阅读时防止屏幕休眠",
+  "@settingsKeepScreenOnSubtitle": {
+    "description": "Subtitle for the keep-screen-on setting."
+  },
+  "settingsHorizontalMarginValue": "左右边距：{pixels}px",
+  "@settingsHorizontalMarginValue": {
+    "description": "Label showing the horizontal reader margin.",
+    "placeholders": {
+      "pixels": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsVerticalMarginValue": "上下边距：{pixels}px",
+  "@settingsVerticalMarginValue": {
+    "description": "Label showing the vertical reader margin.",
+    "placeholders": {
+      "pixels": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSwipeSensitivityTitle": "滑动灵敏度",
+  "@settingsSwipeSensitivityTitle": {
+    "description": "Title for the swipe sensitivity setting."
+  },
+  "settingsPercentValue": "{percent}%",
+  "@settingsPercentValue": {
+    "description": "Value label showing a percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSwipeSensitivityHint": "数值越低滑动所需手指移动越小",
+  "@settingsSwipeSensitivityHint": {
+    "description": "Help text for the swipe sensitivity setting."
+  },
+  "settingsManageDictionariesSubtitle": "导入、排序、启用/禁用",
+  "@settingsManageDictionariesSubtitle": {
+    "description": "Subtitle for managing dictionaries."
+  },
+  "settingsLookupFontSizeTitle": "查词字体大小",
+  "@settingsLookupFontSizeTitle": {
+    "description": "Title for the lookup font size setting."
+  },
+  "settingsFilterRomanLetterEntriesTitle": "过滤西文词条",
+  "@settingsFilterRomanLetterEntriesTitle": {
+    "description": "Title for the roman-letter dictionary filter setting."
+  },
+  "settingsFilterRomanLetterEntriesSubtitle": "隐藏使用英文字符作为词头的词条",
+  "@settingsFilterRomanLetterEntriesSubtitle": {
+    "description": "Subtitle for the roman-letter dictionary filter setting."
+  },
+  "settingsAutoFocusSearchTitle": "自动聚焦搜索框",
+  "@settingsAutoFocusSearchTitle": {
+    "description": "Title for the auto-focus dictionary search setting."
+  },
+  "settingsAutoFocusSearchSubtitle": "切换到词典页时自动打开键盘",
+  "@settingsAutoFocusSearchSubtitle": {
+    "description": "Subtitle for the auto-focus dictionary search setting."
+  },
+  "settingsAnkiDroidIntegrationTitle": "{app} 集成",
+  "@settingsAnkiDroidIntegrationTitle": {
+    "description": "Title for the AnkiDroid settings entry.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAnkiDroidIntegrationSubtitle": "配置笔记类型、牌组和字段映射",
+  "@settingsAnkiDroidIntegrationSubtitle": {
+    "description": "Subtitle for the AnkiDroid settings entry."
+  },
+  "settingsProUnavailableSubtitle": "专业版服务暂时不可用。",
+  "@settingsProUnavailableSubtitle": {
+    "description": "Subtitle shown when Pro services are unavailable."
+  },
+  "settingsProSubtitle": "解锁自动裁边、书籍高亮和漫画 OCR",
+  "@settingsProSubtitle": {
+    "description": "Subtitle describing the Pro upgrade."
+  },
+  "settingsWhiteThresholdTitle": "白色阈值",
+  "@settingsWhiteThresholdTitle": {
+    "description": "Title for the manga auto-crop white threshold setting."
+  },
+  "settingsWhiteThresholdSubtitle": "{threshold}（值越低，忽略更多近白杂质）",
+  "@settingsWhiteThresholdSubtitle": {
+    "description": "Subtitle for the manga auto-crop white threshold setting.",
+    "placeholders": {
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCustomOcrServerTitle": "自定义 OCR 服务器",
+  "@settingsCustomOcrServerTitle": {
+    "description": "Title for the custom OCR server setting and dialog."
+  },
+  "settingsCustomOcrServerUnavailableSubtitle": "OCR 服务暂时不可用。",
+  "@settingsCustomOcrServerUnavailableSubtitle": {
+    "description": "Subtitle shown when OCR services are unavailable."
+  },
+  "settingsCustomOcrServerNotConfigured": "未配置。请添加您的服务器 URL 和共享密钥。",
+  "@settingsCustomOcrServerNotConfigured": {
+    "description": "Subtitle shown when a custom OCR server has not been configured."
+  },
+  "settingsCustomOcrServerConfigured": "{url}\n请使用您服务器配置的相同共享密钥。",
+  "@settingsCustomOcrServerConfigured": {
+    "description": "Subtitle shown when a custom OCR server has been configured.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomOcrServerUrlLabel": "服务器 URL",
+  "@settingsCustomOcrServerUrlLabel": {
+    "description": "Label for the custom OCR server URL field."
+  },
+  "settingsCustomOcrServerUrlHint": "http://192.168.1.100:8000",
+  "@settingsCustomOcrServerUrlHint": {
+    "description": "Hint for the custom OCR server URL field."
+  },
+  "settingsCustomOcrServerLearnHow": "了解如何运行自有服务器",
+  "@settingsCustomOcrServerLearnHow": {
+    "description": "Button label linking to custom OCR server setup instructions."
+  },
+  "settingsCustomOcrServerTestAction": "测试连接",
+  "@settingsCustomOcrServerTestAction": {
+    "description": "Button label to test the custom OCR server health endpoint."
+  },
+  "settingsCustomOcrServerTesting": "正在测试连接...",
+  "@settingsCustomOcrServerTesting": {
+    "description": "Status text shown while testing the custom OCR server connection."
+  },
+  "settingsCustomOcrServerHealthy": "已连接。/health 返回状态：{status}。",
+  "@settingsCustomOcrServerHealthy": {
+    "description": "Status text shown when the custom OCR server health check succeeds.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomOcrServerKeyLabel": "自定义共享密钥",
+  "@settingsCustomOcrServerKeyLabel": {
+    "description": "Label for the custom OCR shared key field."
+  },
+  "settingsCustomOcrServerKeyHint": "需要 AUTH_API_KEY",
+  "@settingsCustomOcrServerKeyHint": {
+    "description": "Hint for the custom OCR shared key field."
+  },
+  "settingsCustomOcrServerDescription": "请填写与您的 OCR 服务器相同的 AUTH_API_KEY。Mekuru 会以 Authorization: Bearer <key> 的形式发送远程漫画 OCR 请求。",
+  "@settingsCustomOcrServerDescription": {
+    "description": "Description shown in the custom OCR server dialog."
+  },
+  "settingsCustomOcrServerUrlRequired": "请输入服务器 URL。",
+  "@settingsCustomOcrServerUrlRequired": {
+    "description": "Validation error shown when the custom OCR server URL is empty."
+  },
+  "settingsCustomOcrServerUrlInvalid": "请输入完整的 http:// 或 https:// 服务器 URL。",
+  "settingsCustomOcrServerUrlSpacesOrSymbols": "请删除服务器地址中的空格和 < > 等符号。",
+  "settingsCustomOcrServerAllowSelfSigned": "接受自签名证书",
+  "settingsCustomOcrServerAllowSelfSignedSubtitle": "适用于使用自有证书的 https:// 服务器。Mekuru 将接受该服务器出示的任何证书。",
+  "@settingsCustomOcrServerUrlInvalid": {
+    "description": "Validation error shown when the custom OCR server URL is invalid."
+  },
+  "settingsCustomOcrServerKeyRequired": "自定义服务器需要共享密钥。",
+  "@settingsCustomOcrServerKeyRequired": {
+    "description": "Validation error shown when the custom OCR server key is empty."
+  },
+  "settingsDownloadsSubtitle": "词典、汉字数据等",
+  "@settingsDownloadsSubtitle": {
+    "description": "Subtitle for the downloads settings entry."
+  },
+  "settingsBackupRestoreTitle": "备份与恢复",
+  "@settingsBackupRestoreTitle": {
+    "description": "Title for the backup settings entry."
+  },
+  "settingsBackupRestoreSubtitle": "备份和恢复您的数据",
+  "@settingsBackupRestoreSubtitle": {
+    "description": "Subtitle for the backup settings entry."
+  },
+  "settingsSendFeedbackSubtitle": "报告错误或建议新功能",
+  "@settingsSendFeedbackSubtitle": {
+    "description": "Subtitle for the feedback settings entry."
+  },
+  "settingsFeedbackThanks": "感谢您的反馈！",
+  "@settingsFeedbackThanks": {
+    "description": "Snackbar shown after feedback is submitted successfully."
+  },
+  "settingsFeedbackFailed": "反馈发送失败，请重试。",
+  "@settingsFeedbackFailed": {
+    "description": "Snackbar shown when feedback submission fails."
+  },
+  "settingsRateMekuruTitle": "为 Mekuru 评分",
+  "@settingsRateMekuruTitle": {
+    "description": "Title for the settings entry that opens the app store listing to rate Mekuru."
+  },
+  "settingsRateMekuruSubtitle": "喜欢 Mekuru？写条评价吧",
+  "@settingsRateMekuruSubtitle": {
+    "description": "Subtitle for the rate Mekuru settings entry."
+  },
+  "settingsDocumentationTitle": "文档",
+  "@settingsDocumentationTitle": {
+    "description": "Title for the documentation settings entry."
+  },
+  "settingsDocumentationSubtitle": "指南和操作文章",
+  "@settingsDocumentationSubtitle": {
+    "description": "Subtitle for the documentation settings entry."
+  },
+  "settingsAboutMekuruTitle": "关于ReVooks",
+  "@settingsAboutMekuruTitle": {
+    "description": "Title for the about screen settings entry."
+  },
+  "settingsAboutMekuruSubtitle": "版本、许可证等信息",
+  "@settingsAboutMekuruSubtitle": {
+    "description": "Subtitle for the about screen settings entry."
+  },
+  "feedbackTitle": "发送反馈",
+  "@feedbackTitle": {
+    "description": "Title for the feedback screen."
+  },
+  "feedbackNameLabel": "姓名",
+  "@feedbackNameLabel": {
+    "description": "Label for the feedback name field."
+  },
+  "feedbackNameHint": "你的名字",
+  "@feedbackNameHint": {
+    "description": "Hint for the feedback name field."
+  },
+  "feedbackEmailLabel": "邮箱",
+  "@feedbackEmailLabel": {
+    "description": "Label for the feedback email field."
+  },
+  "feedbackEmailHint": "your@email.com",
+  "@feedbackEmailHint": {
+    "description": "Hint for the feedback email field."
+  },
+  "feedbackMessageLabel": "留言",
+  "@feedbackMessageLabel": {
+    "description": "Label for the feedback message field."
+  },
+  "feedbackRequired": "（必填）",
+  "@feedbackRequired": {
+    "description": "Label shown next to a required field."
+  },
+  "feedbackMessageHint": "请描述你的问题或功能建议...",
+  "@feedbackMessageHint": {
+    "description": "Hint for the feedback message field."
+  },
+  "feedbackMessageRequiredError": "请输入留言内容",
+  "@feedbackMessageRequiredError": {
+    "description": "Validation error shown when the feedback message is empty."
+  },
+  "backupTitle": "备份与恢复",
+  "@backupTitle": {
+    "description": "Title for the backup screen."
+  },
+  "backupSectionBackup": "阅读数据备份",
+  "@backupSectionBackup": {
+    "description": "Section header for backup actions."
+  },
+  "backupCreateNowTitle": "创建阅读数据备份",
+  "@backupCreateNowTitle": {
+    "description": "Title for the create-backup action."
+  },
+  "backupCreateNowSubtitle": "将您的设置、阅读进度、书签、高亮、词汇和统计保存到一个小巧的 .mekuru 文件中。不包含书籍、漫画和词典。",
+  "@backupCreateNowSubtitle": {
+    "description": "Subtitle for the create-backup action."
+  },
+  "backupExportTitle": "导出阅读数据备份（.mekuru）",
+  "@backupExportTitle": {
+    "description": "Title for the export-backup action."
+  },
+  "backupExportSubtitle": "将最新的阅读数据备份保存到您选择的文件。",
+  "@backupExportSubtitle": {
+    "description": "Subtitle for the export-backup action."
+  },
+  "backupSaveFileDialogTitle": "保存阅读数据备份",
+  "@backupSaveFileDialogTitle": {
+    "description": "Native file picker title when exporting a backup."
+  },
+  "backupScopeNoteTitle": "两种备份",
+  "@backupScopeNoteTitle": {
+    "description": "Title for the informational note explaining backup scope."
+  },
+  "backupScopeNoteBody": "阅读数据备份（.mekuru）：一个小文件，包含您的设置、词典排序、书签、高亮、词汇和阅读统计。导入时会与 Mekuru 中已有的数据合并。完整备份（.zip）：包含全部内容，包括您的书籍、漫画和词典。恢复时会替换此设备上 Mekuru 中的所有内容。",
+  "@backupScopeNoteBody": {
+    "description": "Body text for the informational note explaining backup scope."
+  },
+  "backupScopeNoteRestore": "导入阅读数据后，重新导入相同的 EPUB 或漫画内容，其记录就会恢复。阅读时长记录仅在此设备尚无记录时才会恢复；词汇统计则会与现有数据合并。匹配的词典设置可稍后在“词典管理”中应用。",
+  "@backupScopeNoteRestore": {
+    "description": "Follow-up text for the informational note explaining how restored history is reapplied."
+  },
+  "backupSectionAutoBackup": "自动阅读数据备份",
+  "@backupSectionAutoBackup": {
+    "description": "Section header for auto-backup settings."
+  },
+  "backupAutoBackupIntervalTitle": "自动备份间隔",
+  "@backupAutoBackupIntervalTitle": {
+    "description": "Title for the auto-backup interval setting."
+  },
+  "backupIntervalOff": "关闭",
+  "@backupIntervalOff": {
+    "description": "Label for turning auto-backup off."
+  },
+  "backupIntervalDaily": "每日",
+  "@backupIntervalDaily": {
+    "description": "Label for daily auto-backups."
+  },
+  "backupIntervalWeekly": "每周",
+  "@backupIntervalWeekly": {
+    "description": "Label for weekly auto-backups."
+  },
+  "backupSectionRestore": "恢复阅读数据",
+  "@backupSectionRestore": {
+    "description": "Section header for restore actions."
+  },
+  "backupImportFileTitle": "导入阅读数据（.mekuru）",
+  "@backupImportFileTitle": {
+    "description": "Title for the import-backup action."
+  },
+  "backupImportFileSubtitle": "将 .mekuru 文件中的设置、进度、书签、高亮和词汇合并到 Mekuru 中。重新导入相同的 EPUB 或漫画内容即可恢复其记录。",
+  "@backupImportFileSubtitle": {
+    "description": "Subtitle for the import-backup action."
+  },
+  "backupSectionHistory": "阅读数据备份历史",
+  "@backupSectionHistory": {
+    "description": "Section header for the backup history list."
+  },
+  "backupNoBackupsYet": "暂无阅读数据备份",
+  "@backupNoBackupsYet": {
+    "description": "Message shown when there are no backups."
+  },
+  "backupErrorLoadingHistory": "加载备份时出错：{details}",
+  "@backupErrorLoadingHistory": {
+    "description": "Message shown when backup history fails to load.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedSuccess": "阅读数据备份已创建",
+  "@backupCreatedSuccess": {
+    "description": "Snackbar shown after a backup is created."
+  },
+  "backupFailed": "备份失败：{details}",
+  "@backupFailed": {
+    "description": "Snackbar shown when backup creation fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNoBackupsToExport": "没有可导出的阅读数据备份，请先创建。",
+  "@backupNoBackupsToExport": {
+    "description": "Snackbar shown when there are no backups to export."
+  },
+  "backupExportedSuccess": "阅读数据备份已导出",
+  "@backupExportedSuccess": {
+    "description": "Snackbar shown after exporting a backup."
+  },
+  "backupExportFailed": "导出失败：{details}",
+  "@backupExportFailed": {
+    "description": "Snackbar shown when exporting a backup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInvalidFile": "请选择一个 .mekuru 阅读数据备份文件。",
+  "@backupInvalidFile": {
+    "description": "Snackbar shown when the selected restore file has the wrong extension."
+  },
+  "backupCouldNotOpenFile": "无法打开文件：{details}",
+  "@backupCouldNotOpenFile": {
+    "description": "Snackbar shown when the backup file picker fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoreFailed": "恢复失败：{details}",
+  "@backupRestoreFailed": {
+    "description": "Snackbar shown when restoring a backup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupBooksUpdatedFromBackup": "{count, plural, one {{count} 本书已通过备份更新} other {{count} 本书已通过备份更新}}",
+  "@backupBooksUpdatedFromBackup": {
+    "description": "Snackbar shown after applying conflict selections during restore.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupApplyBookDataFailed": "应用书籍数据失败：{details}",
+  "@backupApplyBookDataFailed": {
+    "description": "Snackbar shown when applying restored book data fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupConflictDialogTitle": "书籍冲突",
+  "@backupConflictDialogTitle": {
+    "description": "Title for the restore dialog that lists books with conflicting reading data."
+  },
+  "backupConflictDialogBody": "以下书籍已存在阅读数据。请选择要用备份数据覆盖的书籍：",
+  "@backupConflictDialogBody": {
+    "description": "Body text for the restore dialog that lists books with conflicting reading data."
+  },
+  "backupConflictEntrySubtitle": "{bookType} - 备份进度 {progress}%",
+  "@backupConflictEntrySubtitle": {
+    "description": "Subtitle for a conflicting book in the restore dialog, showing the book type and backup progress.",
+    "placeholders": {
+      "bookType": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "int"
+      }
+    }
+  },
+  "backupConflictSkipAll": "全部跳过",
+  "@backupConflictSkipAll": {
+    "description": "Button label to skip applying all conflicting backup entries."
+  },
+  "backupConflictOverwriteSelected": "{count, plural, one {覆盖 {count} 本} other {覆盖 {count} 本}}",
+  "@backupConflictOverwriteSelected": {
+    "description": "Button label to overwrite the selected conflicting backup entries.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupBookTypeEpub": "EPUB",
+  "@backupBookTypeEpub": {
+    "description": "Book type label for EPUB items in backup conflict UI."
+  },
+  "backupBookTypeManga": "漫画",
+  "@backupBookTypeManga": {
+    "description": "Book type label for manga items in backup conflict UI."
+  },
+  "backupRestoreSummarySettingsRestored": "设置已恢复",
+  "@backupRestoreSummarySettingsRestored": {
+    "description": "Part of the restore summary message when settings are restored."
+  },
+  "backupRestoreSummarySettingsPartial": "部分设置无法恢复",
+  "@backupRestoreSummarySettingsPartial": {
+    "description": "Part of the restore summary message when some settings could not be restored."
+  },
+  "backupRestoreSummaryWords": "已添加 {added} 个单词，跳过 {skipped} 个",
+  "@backupRestoreSummaryWords": {
+    "description": "Part of the restore summary message for restored words.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreSummaryBooksRestored": "{count, plural, one {{count} 本书已恢复} other {{count} 本书已恢复}}",
+  "@backupRestoreSummaryBooksRestored": {
+    "description": "Part of the restore summary message for restored books.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreSummaryBooksPending": "{count, plural, one {{count} 本书正在等待重新导入相同的 EPUB 或漫画内容} other {{count} 本书正在等待重新导入相同的 EPUB 或漫画内容}}",
+  "@backupRestoreSummaryBooksPending": {
+    "description": "Part of the restore summary message for pending book data.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreComplete": "恢复完成",
+  "@backupRestoreComplete": {
+    "description": "Fallback restore summary when there is nothing else to report."
+  },
+  "backupRestoreDialogTitle": "导入阅读数据？",
+  "@backupRestoreDialogTitle": {
+    "description": "Title for the restore backup confirmation dialog."
+  },
+  "backupRestoreDialogBody": "这会将 {fileName} 中的设置和阅读数据合并到 Mekuru 中：书签、高亮、词汇表和进度。它不会恢复书籍、漫画或词典文件。导入后，请重新导入相同的 EPUB 或漫画内容以找回其记录。阅读时长记录仅在此设备尚无记录时才会恢复；词汇统计则会与现有数据合并。您当前的设置将被覆盖。",
+  "@backupRestoreDialogBody": {
+    "description": "Body for the restore backup confirmation dialog.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDeleteDialogTitle": "删除备份？",
+  "@backupDeleteDialogTitle": {
+    "description": "Title for the delete backup confirmation dialog."
+  },
+  "backupDeleteDialogBody": "删除 {fileName}？此操作无法撤销。",
+  "@backupDeleteDialogBody": {
+    "description": "Body for the delete backup confirmation dialog.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupHistoryTypeAuto": "自动备份",
+  "@backupHistoryTypeAuto": {
+    "description": "Label for an automatic backup in backup history."
+  },
+  "backupHistoryTypeManual": "手动备份",
+  "@backupHistoryTypeManual": {
+    "description": "Label for a manual backup in backup history."
+  },
+  "readerDismiss": "关闭",
+  "@readerDismiss": {
+    "description": "Barrier label for dismissing reader overlays."
+  },
+  "readerFailedToLoadContent": "无法加载 EPUB 内容。\n{details}",
+  "@readerFailedToLoadContent": {
+    "description": "Reader error shown when the EPUB viewer reports a content-loading failure.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "readerFailedToLoad": "无法加载 EPUB 文件。\n{details}",
+  "@readerFailedToLoad": {
+    "description": "Reader error shown when the EPUB file fails to load.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "readerLoadTimeout": "阅读器加载时间过长。点击重试。",
+  "@readerLoadTimeout": {
+    "description": "Shown when the reader's load watchdog trips before the EPUB finishes opening."
+  },
+  "readerUserFontFailed": "无法加载此字体，正在显示书籍自带的字体。",
+  "@readerUserFontFailed": {
+    "description": "Snackbar in the reader when the font the user added cannot be read by the reader; the text falls back to the book's fonts."
+  },
+  "readerVerticalTextNonNativeWarning": "此书最初未为竖排文本设计，可能会出现显示问题。",
+  "@readerVerticalTextNonNativeWarning": {
+    "description": "Warning shown when vertical text is forced for a non-vertical book."
+  },
+  "readerHorizontalTextNonNativeWarning": "此书最初为竖排文本设计，横排模式下可能会出现显示问题。",
+  "@readerHorizontalTextNonNativeWarning": {
+    "description": "Warning shown when horizontal text is forced for a vertical book."
+  },
+  "readerBookmarkRemoved": "书签已移除",
+  "@readerBookmarkRemoved": {
+    "description": "Snackbar shown after removing a bookmark."
+  },
+  "readerPageBookmarked": "已添加书签",
+  "@readerPageBookmarked": {
+    "description": "Snackbar shown after bookmarking the current page."
+  },
+  "readerTableOfContents": "目录",
+  "@readerTableOfContents": {
+    "description": "Title or tooltip for the reader table of contents."
+  },
+  "readerRemoveBookmarkTooltip": "移除书签",
+  "@readerRemoveBookmarkTooltip": {
+    "description": "Tooltip for removing the current page bookmark."
+  },
+  "readerBookmarkPageTooltip": "添加书签",
+  "@readerBookmarkPageTooltip": {
+    "description": "Tooltip for bookmarking the current page."
+  },
+  "readerViewBookmarksTooltip": "查看书签",
+  "@readerViewBookmarksTooltip": {
+    "description": "Tooltip for opening the bookmarks sheet."
+  },
+  "readerHighlightsTooltip": "高亮",
+  "@readerHighlightsTooltip": {
+    "description": "Tooltip for opening the highlights sheet."
+  },
+  "readerUnknownError": "未知阅读器错误。",
+  "@readerUnknownError": {
+    "description": "Fallback error shown in the reader when no specific error is available."
+  },
+  "readerQuickSettings": "快速设置",
+  "@readerQuickSettings": {
+    "description": "Title for the reader quick settings sheet."
+  },
+  "readerBrightnessFollowSystem": "跟随系统亮度",
+  "@readerBrightnessFollowSystem": {
+    "description": "Tooltip for the button that clears the manual brightness override so the reader follows the device's system brightness again."
+  },
+  "readerBrightnessTitle": "亮度",
+  "@readerBrightnessTitle": {
+    "description": "Label for the screen brightness slider in the reader quick settings sheets."
+  },
+  "readerSettingsSectionDisplay": "显示",
+  "@readerSettingsSectionDisplay": {
+    "description": "Section header in the reader quick settings sheets for visual settings (font size, brightness, colors)."
+  },
+  "readerSettingsSectionBehavior": "行为",
+  "@readerSettingsSectionBehavior": {
+    "description": "Section header in the EPUB quick settings sheet for behavioral settings (text splitting, links)."
+  },
+  "readerFuriganaTitle": "振假名",
+  "@readerFuriganaTitle": {
+    "description": "Label for the furigana display mode control in the EPUB quick settings sheet."
+  },
+  "readerFuriganaOff": "关闭",
+  "@readerFuriganaOff": {
+    "description": "Furigana mode option that hides all furigana, including furigana included in the book."
+  },
+  "readerFuriganaBook": "原书",
+  "@readerFuriganaBook": {
+    "description": "Furigana mode option that shows only the furigana included in the book, without generating any."
+  },
+  "readerFuriganaAllKanji": "所有汉字",
+  "readerFuriganaAboveLevel": "JLPT",
+  "readerFuriganaJlptLevelTitle": "为高于此等级的汉字注音",
+  "@readerFuriganaAllKanji": {
+    "description": "Furigana mode option that shows furigana above every kanji."
+  },
+  "readerAllSettingsTooltip": "所有设置",
+  "@readerAllSettingsTooltip": {
+    "description": "Tooltip for the button in the reader quick settings sheets that opens the full reading settings screen."
+  },
+  "mangaSettingsSectionReading": "阅读",
+  "@mangaSettingsSectionReading": {
+    "description": "Section header in the manga quick settings sheet for reading behavior (direction, page-turn zones)."
+  },
+  "mangaSettingsSectionImage": "图像",
+  "@mangaSettingsSectionImage": {
+    "description": "Section header in the manga quick settings sheet for image processing settings (auto-crop)."
+  },
+  "mangaSettingsSectionLookup": "查词",
+  "@mangaSettingsSectionLookup": {
+    "description": "Section header in the manga quick settings sheet for dictionary lookup settings."
+  },
+  "mangaViewModeTitle": "浏览模式",
+  "@mangaViewModeTitle": {
+    "description": "Label for the manga page layout control (single page, spread, or scroll)."
+  },
+  "readerAnimationsTitle": "动画效果",
+  "@readerAnimationsTitle": {
+    "description": "Toggle for reader transitions: manga page turns and the dictionary lookup sheet in both readers."
+  },
+  "readerAnimationsSubtitle": "电子墨水屏建议关闭",
+  "@readerAnimationsSubtitle": {
+    "description": "Explains that disabling reader animations suits e-ink e-reader screens."
+  },
+  "settingsReadingTitle": "阅读器设置",
+  "@settingsReadingTitle": {
+    "description": "Title of the reader settings subpage and its entry tile on the main settings screen."
+  },
+  "settingsSectionReading": "阅读",
+  "@settingsSectionReading": {
+    "description": "Section header on the main settings screen above the reader settings entry tile."
+  },
+  "settingsReadingSubtitle": "字号、颜色、页边距及漫画默认设置",
+  "@settingsReadingSubtitle": {
+    "description": "Subtitle of the reading settings tile on the main settings screen."
+  },
+  "settingsReadingSectionShared": "所有书籍",
+  "@settingsReadingSectionShared": {
+    "description": "Section header on the reading settings screen for settings shared by both EPUB and manga readers."
+  },
+  "settingsReadingSectionEpub": "EPUB",
+  "@settingsReadingSectionEpub": {
+    "description": "Section header on the reading settings screen for EPUB-only settings."
+  },
+  "settingsReadingSectionManga": "漫画",
+  "@settingsReadingSectionManga": {
+    "description": "Section header on the reading settings screen for manga-only settings."
+  },
+  "readerVerticalTextTitle": "竖排文本",
+  "@readerVerticalTextTitle": {
+    "description": "Title for the per-book vertical text setting."
+  },
+  "readerSplitVerticalTextTitle": "分栏竖排",
+  "@readerSplitVerticalTextTitle": {
+    "description": "Title for the setting that splits vertical text into two stacked blocks per page."
+  },
+  "readerSplitVerticalTextSubtitle": "每页显示上下两栏文本",
+  "@readerSplitVerticalTextSubtitle": {
+    "description": "Subtitle for the split vertical text setting."
+  },
+  "readerThisBook": "本书",
+  "@readerThisBook": {
+    "description": "Label indicating a reader setting applies to the current book."
+  },
+  "readerVerticalTextUnavailable": "本书的语言暂不支持竖排显示",
+  "@readerVerticalTextUnavailable": {
+    "description": "Subtitle shown when vertical text is unavailable for the current book."
+  },
+  "readerReadingDirectionTitle": "阅读方向",
+  "@readerReadingDirectionTitle": {
+    "description": "Title for the per-book reading direction setting."
+  },
+  "readerReadingDirectionRtl": "从右到左",
+  "@readerReadingDirectionRtl": {
+    "description": "Label for right-to-left reading direction."
+  },
+  "readerReadingDirectionLtr": "从左到右",
+  "@readerReadingDirectionLtr": {
+    "description": "Label for left-to-right reading direction."
+  },
+  "readerDisableLinksTitle": "禁用链接",
+  "@readerDisableLinksTitle": {
+    "description": "Title for the disable-links reader setting."
+  },
+  "readerDisableLinksSubtitle": "点击已链接的文本以查词，而不是跳转",
+  "@readerDisableLinksSubtitle": {
+    "description": "Subtitle for the disable-links reader setting."
+  },
+  "readerHighlightSelectionTooltip": "高亮所选内容",
+  "@readerHighlightSelectionTooltip": {
+    "description": "Tooltip for the highlight-selection action."
+  },
+  "commonCopy": "复制",
+  "@commonCopy": {
+    "description": "Generic copy action."
+  },
+  "commonShare": "分享",
+  "@commonShare": {
+    "description": "Generic share action."
+  },
+  "commonContinue": "继续",
+  "@commonContinue": {
+    "description": "Generic continue action."
+  },
+  "commonNotSelected": "未选择",
+  "@commonNotSelected": {
+    "description": "Fallback label when no option has been selected."
+  },
+  "commonUnknown": "未知",
+  "@commonUnknown": {
+    "description": "Fallback label when a value is unknown."
+  },
+  "commonRename": "重命名",
+  "@commonRename": {
+    "description": "Generic rename action."
+  },
+  "commonTitleLabel": "标题",
+  "@commonTitleLabel": {
+    "description": "Generic title field label."
+  },
+  "libraryCouldNotReadFolder": "无法读取文件夹：\n{details}",
+  "@libraryCouldNotReadFolder": {
+    "description": "Snackbar shown when the selected manga folder cannot be read.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryBookmarksTitle": "书签",
+  "@libraryBookmarksTitle": {
+    "description": "Title for the book bookmarks action in library options."
+  },
+  "libraryChangeCoverAction": "更换封面",
+  "libraryFolderEmpty": "这里还没有图书。长按书库中的图书，然后选择“添加到收藏集”。",
+  "librarySelectTooltip": "选择",
+  "librarySelectedCount": "已选 {count} 本",
+  "librarySelectAllTooltip": "全选",
+  "libraryDeselectAllTooltip": "取消全选",
+  "libraryRemoveFromFolderAction": "从此收藏集中移除",
+  "commonAdd": "添加",
+  "libraryAddToCollectionAction": "添加到收藏集",
+  "libraryAddToFavorites": "设为星标",
+  "libraryRemoveFromFavorites": "取消星标",
+  "libraryFavoriteBadge": "星标",
+  "libraryNewCollectionAction": "新建收藏集",
+  "libraryCollectionNameLabel": "名称",
+  "libraryRenameCollectionTitle": "重命名收藏集",
+  "libraryDeleteCollectionConfirmTitle": "删除收藏集？",
+  "libraryDeleteCollectionConfirmBody": "将删除“{name}”。图书仍会保留在书库中。",
+  "libraryRemoveFromFolderConfirmTitle": "从此收藏集中移除 {count} 本书？",
+  "libraryRemoveFromFolderConfirmBody": "图书仍会保留在书库中。",
+  "commonRemove": "移除",
+  "libraryExportFuriganaTitle": "导出为 EPUB",
+  "libraryExportFuriganaDialogTitle": "导出图书中的振假名",
+  "libraryExportFuriganaMatchBook": "与原书一致",
+  "libraryExportFuriganaAboveLevel": "高于 JLPT 等级的汉字",
+  "libraryExportFuriganaNone": "不添加（并移除原有）",
+  "libraryExportFuriganaAction": "导出",
+  "libraryExportFuriganaProgress": "正在准备 EPUB…",
+  "libraryExportFuriganaSaveTitle": "保存 EPUB",
+  "libraryExportFuriganaDone": "已导出 EPUB",
+  "libraryExportFuriganaUnavailable": "振假名引擎不可用，请稍后再试",
+  "libraryConvertToMangaTitle": "转换为漫画",
+  "libraryConvertToMangaSubtitle": "适用于每页都是一张图片的漫画 EPUB",
+  "libraryConvertToMangaConfirmTitle": "转换为漫画？",
+  "libraryConvertToMangaConfirmBody": "转换后书籍会在漫画阅读器中打开，但在页面获得 OCR 数据之前，点按查词无法使用——可使用 Mekuru Pro 的自托管服务器从书籍菜单运行 OCR，或将书籍导出为 CBZ 并用 mokuro 处理。应用中存储的 EPUB 副本会被删除，阅读位置会重置。如需撤销，请重新导入原始文件。",
+  "libraryConvertToMangaAction": "转换",
+  "libraryConvertToMangaProgress": "正在转换…",
+  "libraryConvertToMangaDone": "已转换为漫画",
+  "libraryConvertToMangaNotEligible": "这个 EPUB 看起来不是漫画——它的页面不是单张图片",
+  "libraryExportCbzTitle": "导出为 CBZ",
+  "libraryExportCbzSubtitle": "将页面图片分享为漫画压缩包",
+  "libraryExportCbzProgress": "正在准备 CBZ…",
+  "libraryExportCbzDone": "CBZ 已导出",
+  "libraryExportCbzEmpty": "没有可导出的页面",
+  "libraryExportCbzSafUnsupported": "这本书的图片存储在应用之外，因此无法导出",
+  "@libraryChangeCoverAction": {
+    "description": "Action label to change a book cover image."
+  },
+  "libraryRenameBookTitle": "重命名图书",
+  "@libraryRenameBookTitle": {
+    "description": "Title for the rename book dialog."
+  },
+  "libraryDeleteBookTitle": "删除图书",
+  "@libraryDeleteBookTitle": {
+    "description": "Title for deleting a book from the library."
+  },
+  "libraryDeleteBookBody": "从您的书库中删除“{title}”？",
+  "@libraryDeleteBookBody": {
+    "description": "Confirmation body for deleting a book from the library.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryChangeCoverFailed": "更换封面失败：{details}",
+  "@libraryChangeCoverFailed": {
+    "description": "Snackbar shown when changing the cover image fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryManagerTitle": "词典管理",
+  "@dictionaryManagerTitle": {
+    "description": "Title for the dictionary manager screen and help dialog."
+  },
+  "dictionaryManagerImportTooltip": "导入词典",
+  "@dictionaryManagerImportTooltip": {
+    "description": "Tooltip for importing a dictionary from the manager screen."
+  },
+  "dictionaryManagerEmptySubtitle": "点击 + 导入一个 Yomitan 词典（.zip）\n或词典集合（.json）",
+  "@dictionaryManagerEmptySubtitle": {
+    "description": "Subtitle shown when no dictionaries are installed in the manager screen."
+  },
+  "dictionaryManagerBrowseDownloads": "浏览下载",
+  "@dictionaryManagerBrowseDownloads": {
+    "description": "Button label that opens the downloads screen from the dictionary manager."
+  },
+  "dictionaryManagerBrowseDownloadsCaption": "下载词典和其他资源",
+  "@dictionaryManagerBrowseDownloadsCaption": {
+    "description": "Caption under the browse downloads button in the dictionary manager empty state."
+  },
+  "dictionaryManagerImportedOn": "已导入 {date}",
+  "@dictionaryManagerImportedOn": {
+    "description": "Subtitle showing when a dictionary was imported.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryManagerSupportedFormatsTitle": "支持的格式",
+  "@dictionaryManagerSupportedFormatsTitle": {
+    "description": "Heading for supported dictionary formats in the dictionary manager help dialog."
+  },
+  "dictionaryManagerSupportedFormatsYomitan": "Yomitan 词典（.zip）\n支持可导入到 Yomitan 的所有词典。这些是包含词库 JSON 文件的 .zip 文件。",
+  "@dictionaryManagerSupportedFormatsYomitan": {
+    "description": "Help text describing supported Yomitan zip dictionaries."
+  },
+  "dictionaryManagerSupportedFormatsCollection": "Yomitan 集合（.json）\n包含多个词典的 Dexie 数据库导出文件。你可以在 Yomitan 的设置中通过“备份”导出此文件。",
+  "@dictionaryManagerSupportedFormatsCollection": {
+    "description": "Help text describing supported Yomitan collection backups."
+  },
+  "dictionaryManagerOrderTitle": "词典顺序",
+  "@dictionaryManagerOrderTitle": {
+    "description": "Heading for dictionary ordering help."
+  },
+  "dictionaryManagerOrderBody": "使用左侧的拖动柄拖动词典进行排序。这里的顺序决定你阅读时点击单词时词典释义的显示顺序。",
+  "@dictionaryManagerOrderBody": {
+    "description": "Help text explaining dictionary ordering."
+  },
+  "dictionaryManagerEnablingTitle": "启用与禁用",
+  "@dictionaryManagerEnablingTitle": {
+    "description": "Heading for dictionary enable and disable help."
+  },
+  "dictionaryManagerEnablingBody": "使用开关按钮启用或禁用词典。禁用的词典不会在查词时被检索。",
+  "@dictionaryManagerEnablingBody": {
+    "description": "Help text explaining dictionary enable and disable behavior."
+  },
+  "dictionaryManagerFindingTitle": "查找词典",
+  "@dictionaryManagerFindingTitle": {
+    "description": "Heading for dictionary discovery help."
+  },
+  "dictionaryManagerFindingPrefix": "在此处浏览兼容词典 ",
+  "@dictionaryManagerFindingPrefix": {
+    "description": "Lead-in text before the dictionary website link in the help dialog."
+  },
+  "dictionaryManagerDeleteTitle": "删除词典",
+  "@dictionaryManagerDeleteTitle": {
+    "description": "Title for deleting a dictionary."
+  },
+  "dictionaryManagerDeleteBody": "删除“{name}”及其所有词条？\n此操作不可撤销。",
+  "@dictionaryManagerDeleteBody": {
+    "description": "Confirmation body for deleting a dictionary and its entries.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidDataSourceExpression": "表达式",
+  "@ankidroidDataSourceExpression": {
+    "description": "Anki mapping source label for the expression field."
+  },
+  "ankidroidDataSourceReading": "读音",
+  "@ankidroidDataSourceReading": {
+    "description": "Anki mapping source label for the reading field."
+  },
+  "ankidroidDataSourceFurigana": "振假名（Anki 格式）",
+  "@ankidroidDataSourceFurigana": {
+    "description": "Anki mapping source label for furigana-formatted text."
+  },
+  "ankidroidDataSourceGlossary": "释义/含义",
+  "@ankidroidDataSourceGlossary": {
+    "description": "Anki mapping source label for glossary content."
+  },
+  "ankidroidDataSourceSentenceContext": "例句上下文",
+  "@ankidroidDataSourceSentenceContext": {
+    "description": "Anki mapping source label for sentence context."
+  },
+  "ankidroidDataSourceFrequency": "频率排名",
+  "@ankidroidDataSourceFrequency": {
+    "description": "Anki mapping source label for frequency rank."
+  },
+  "ankidroidDataSourceDictionaryName": "词典名称",
+  "@ankidroidDataSourceDictionaryName": {
+    "description": "Anki mapping source label for the source dictionary name."
+  },
+  "ankidroidDataSourcePitchAccent": "音调",
+  "@ankidroidDataSourcePitchAccent": {
+    "description": "Anki mapping source label for pitch accent information."
+  },
+  "ankidroidDataSourceEmpty": "（空）",
+  "@ankidroidDataSourceEmpty": {
+    "description": "Anki mapping source label for an empty field."
+  },
+  "ankidroidPermissionNotGrantedLong": "未授予 AnkiDroid 权限。请确保已安装 AnkiDroid 后重试。",
+  "@ankidroidPermissionNotGrantedLong": {
+    "description": "Detailed error shown when AnkiDroid permission is not granted in settings."
+  },
+  "ankidroidCouldNotConnectLong": "无法连接到 AnkiDroid。请确保已安装并正在运行 AnkiDroid。",
+  "@ankidroidCouldNotConnectLong": {
+    "description": "Detailed error shown when the app cannot connect to AnkiDroid in settings."
+  },
+  "ankidroidPermissionNotGrantedShort": "未授予 AnkiDroid 权限。",
+  "@ankidroidPermissionNotGrantedShort": {
+    "description": "Short error shown when AnkiDroid permission is not granted in the create-card flow."
+  },
+  "ankidroidCouldNotConnectShort": "无法连接到 {app}。",
+  "@ankidroidCouldNotConnectShort": {
+    "description": "Short error shown when the app cannot connect to AnkiDroid in the create-card flow.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidFailedToAddNote": "添加笔记失败。请确认 {app} 正在运行，所选笔记类型和牌组仍然存在。",
+  "@ankidroidFailedToAddNote": {
+    "description": "Error shown when sending a note to AnkiDroid fails.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsNoteTypeSection": "笔记类型",
+  "@ankidroidSettingsNoteTypeSection": {
+    "description": "Section heading for Anki note type settings."
+  },
+  "ankidroidSettingsNoteTypeTitle": "Anki 笔记类型",
+  "@ankidroidSettingsNoteTypeTitle": {
+    "description": "Title for the selected Anki note type row."
+  },
+  "ankidroidSettingsDefaultDeckSection": "默认牌组",
+  "@ankidroidSettingsDefaultDeckSection": {
+    "description": "Section heading for the default Anki deck."
+  },
+  "ankidroidSettingsTargetDeckTitle": "目标牌组",
+  "@ankidroidSettingsTargetDeckTitle": {
+    "description": "Title for the selected Anki target deck row."
+  },
+  "ankidroidSettingsFieldMappingSection": "字段映射",
+  "@ankidroidSettingsFieldMappingSection": {
+    "description": "Section heading for Anki field mapping."
+  },
+  "ankidroidSettingsFieldMappingHelp": "这些是你的 Anki 笔记类型中的字段。点按一个字段，选择 Mekuru 要填入的内容。",
+  "@ankidroidSettingsFieldMappingHelp": {
+    "description": "Help text describing how Anki field mapping works."
+  },
+  "ankidroidSettingsDefaultTagsSection": "默认标签",
+  "@ankidroidSettingsDefaultTagsSection": {
+    "description": "Section heading for default Anki tags."
+  },
+  "ankidroidSettingsDefaultTagsHelp": "每条导出笔记都会添加以逗号分隔的标签。",
+  "@ankidroidSettingsDefaultTagsHelp": {
+    "description": "Help text describing default Anki tags."
+  },
+  "ankidroidTagsHint": "mekuru, japanese",
+  "@ankidroidTagsHint": {
+    "description": "Hint text for comma-separated Anki tags."
+  },
+  "ankidroidSettingsSelectNoteType": "选择笔记类型",
+  "@ankidroidSettingsSelectNoteType": {
+    "description": "Title for the Anki note type picker sheet."
+  },
+  "ankidroidSettingsSelectDeck": "选择牌组",
+  "@ankidroidSettingsSelectDeck": {
+    "description": "Title for the Anki deck picker sheet."
+  },
+  "ankidroidSettingsMapFieldTo": "将“{ankiFieldName}”映射为：",
+  "@ankidroidSettingsMapFieldTo": {
+    "description": "Title for the field mapping picker sheet.",
+    "placeholders": {
+      "ankiFieldName": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsMapPreviewLookedUp": "预览使用你查询的词“{word}”。",
+  "@ankidroidSettingsMapPreviewLookedUp": {
+    "description": "Caption under the field mapping sheet title when the previews show the word the user came from.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsMapPreviewExample": "预览使用示例词“{word}”。",
+  "@ankidroidSettingsMapPreviewExample": {
+    "description": "Caption under the field mapping sheet title when the previews show an example word.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidCardSettingsTooltip": "Mekuru 的 {app} 设置",
+  "@ankidroidCardSettingsTooltip": {
+    "description": "Tooltip for opening AnkiDroid settings from the create-card flow.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidCardDeckTitle": "牌组",
+  "@ankidroidCardDeckTitle": {
+    "description": "Label for the selected Anki deck in the create-card flow."
+  },
+  "ankidroidCardTagsTitle": "标签",
+  "@ankidroidCardTagsTitle": {
+    "description": "Label for the tags field in the create-card flow."
+  },
+  "ankidroidCardAddToAnki": "添加到 Anki",
+  "@ankidroidCardAddToAnki": {
+    "description": "Button label to submit a note to AnkiDroid."
+  },
+  "ankidroidNoteTypeMissing": "配置的笔记类型在 Anki 中已不存在。请在 Mekuru 的 {app} 设置中重新选择。",
+  "@ankidroidNoteTypeMissing": {
+    "description": "Error shown in the create-card flow when the configured Anki note type has been deleted in AnkiDroid.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidStaleMappingBanner": "部分已映射的字段在 Anki 中已不存在：{fields}。点按以修复字段映射。",
+  "@ankidroidStaleMappingBanner": {
+    "description": "Warning banner in the create-card flow listing mapped fields that were renamed or deleted in AnkiDroid.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidMissingInAnki": "{name} — 在 Anki 中已不存在",
+  "@ankidroidMissingInAnki": {
+    "description": "Subtitle for a configured note type or deck that has been deleted in AnkiDroid.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidStaleFieldSubtitle": "在 Anki 中已不存在 — 映射到 {source}",
+  "@ankidroidStaleFieldSubtitle": {
+    "description": "Subtitle for a mapped field that has been renamed or deleted in AnkiDroid.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidReassignFieldTo": "将“{source}”移至：",
+  "@ankidroidReassignFieldTo": {
+    "description": "Title of the picker that moves an orphaned data source to an existing Anki field.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mangaReaderSettingsTitle": "阅读器设置",
+  "@mangaReaderSettingsTitle": {
+    "description": "Title for the manga reader settings sheet."
+  },
+  "mangaViewModeSingle": "单页",
+  "@mangaViewModeSingle": {
+    "description": "Label for the single-page manga view mode."
+  },
+  "mangaViewModeSpread": "双页",
+  "@mangaViewModeSpread": {
+    "description": "Label for the two-page spread manga view mode."
+  },
+  "mangaViewModeScroll": "滚动",
+  "@mangaViewModeScroll": {
+    "description": "Label for the scrolling manga view mode."
+  },
+  "mangaAutoCropSubtitle": "移除空白边距",
+  "@mangaAutoCropSubtitle": {
+    "description": "Subtitle for the manga auto-crop setting."
+  },
+  "mangaAutoCropRerunTitle": "重新执行自动裁边",
+  "@mangaAutoCropRerunTitle": {
+    "description": "Title for re-running manga auto-crop."
+  },
+  "mangaAutoCropRerunSubtitle": "重新扫描本书的每一页图片",
+  "@mangaAutoCropRerunSubtitle": {
+    "description": "Subtitle for re-running manga auto-crop."
+  },
+  "mangaTransparentLookupTitle": "透明查词",
+  "@mangaTransparentLookupTitle": {
+    "description": "Title for the transparent lookup setting in the manga reader."
+  },
+  "mangaTransparentLookupSubtitle": "半透明字典面板",
+  "@mangaTransparentLookupSubtitle": {
+    "description": "Subtitle for the transparent lookup setting in the manga reader."
+  },
+  "mangaPageTurnEdgeZoneTitle": "翻页边缘区域",
+  "@mangaPageTurnEdgeZoneTitle": {
+    "description": "Title for the page-turn edge zone width setting in the manga reader."
+  },
+  "mangaPageTurnEdgeZoneSubtitle": "控制设备两侧边缘各有多少区域用于翻页。",
+  "@mangaPageTurnEdgeZoneSubtitle": {
+    "description": "Subtitle for the page-turn edge zone width setting in the manga reader."
+  },
+  "mangaDebugWordOverlayTitle": "调试词语覆盖层",
+  "@mangaDebugWordOverlayTitle": {
+    "description": "Title for the debug word overlay setting in the manga reader."
+  },
+  "mangaDebugWordOverlaySubtitle": "显示单词边框",
+  "@mangaDebugWordOverlaySubtitle": {
+    "description": "Subtitle for the debug word overlay setting in the manga reader."
+  },
+  "mangaAutoCropComputeTitle": "计算自动裁边？",
+  "@mangaAutoCropComputeTitle": {
+    "description": "Dialog title shown before computing auto-crop for the first time."
+  },
+  "mangaAutoCropComputeBody": "自动裁边需要先扫描本书的所有页面图片，才能启用。可能需要几分钟。",
+  "@mangaAutoCropComputeBody": {
+    "description": "Dialog body shown before computing auto-crop for the first time."
+  },
+  "mangaAutoCropRerunDialogTitle": "重新执行自动裁边？",
+  "@mangaAutoCropRerunDialogTitle": {
+    "description": "Dialog title shown before recomputing auto-crop."
+  },
+  "mangaAutoCropRerunDialogBody": "自动裁边将重新扫描本书的每一页图片，并替换已保存的裁切范围。可能需要几分钟。",
+  "@mangaAutoCropRerunDialogBody": {
+    "description": "Dialog body shown before recomputing auto-crop."
+  },
+  "mangaAutoCropComputingProgress": "正在计算自动裁边范围，可能需要几分钟。",
+  "@mangaAutoCropComputingProgress": {
+    "description": "Progress message shown while computing auto-crop bounds."
+  },
+  "mangaAutoCropRecomputingProgress": "正在重新计算自动裁边范围，可能需要几分钟。",
+  "@mangaAutoCropRecomputingProgress": {
+    "description": "Progress message shown while recomputing auto-crop bounds."
+  },
+  "mangaAutoCropBoundsRefreshed": "自动裁边范围已刷新。",
+  "@mangaAutoCropBoundsRefreshed": {
+    "description": "Snackbar shown after auto-crop bounds are refreshed."
+  },
+  "mangaAutoCropSetupFailed": "自动裁边设置失败：{details}",
+  "@mangaAutoCropSetupFailed": {
+    "description": "Snackbar shown when auto-crop setup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNoPagesCacheFound": "未找到本书的页面缓存",
+  "@ocrNoPagesCacheFound": {
+    "description": "Snackbar shown when OCR cannot start because the pages cache is missing."
+  },
+  "ocrAlreadyCompleteResetHint": "OCR 已完成。使用“移除 OCR”可重置。",
+  "@ocrAlreadyCompleteResetHint": {
+    "description": "Snackbar shown when OCR is already complete for a manga book."
+  },
+  "ocrMangaImageDirectoryNotFound": "未找到漫画图片目录",
+  "@ocrMangaImageDirectoryNotFound": {
+    "description": "Snackbar shown when the manga image directory is missing."
+  },
+  "ocrBuildWordOverlaysTitle": "生成单词覆盖层",
+  "@ocrBuildWordOverlaysTitle": {
+    "description": "Dialog title for rebuilding word overlays from existing OCR."
+  },
+  "ocrBuildWordOverlaysBody": "OCR 文本已存在。这会重新生成单词点击目标，使查词覆盖层正确显示。",
+  "@ocrBuildWordOverlaysBody": {
+    "description": "Dialog body for rebuilding word overlays from existing OCR."
+  },
+  "ocrRunActionTitle": "运行 OCR",
+  "@ocrRunActionTitle": {
+    "description": "Action title for starting OCR."
+  },
+  "ocrProcessPagesBody": "将处理 {count} 页。OCR 会在后台运行，即使关闭应用也会继续。",
+  "@ocrProcessPagesBody": {
+    "description": "Dialog body shown before OCR begins processing pages.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrProcessAction": "处理",
+  "@ocrProcessAction": {
+    "description": "Button label for processing existing OCR into word overlays."
+  },
+  "ocrStartAction": "开始",
+  "@ocrStartAction": {
+    "description": "Button label for starting OCR."
+  },
+  "ocrPrepareFailed": "无法准备 OCR：{details}",
+  "@ocrPrepareFailed": {
+    "description": "Snackbar shown when OCR setup fails before processing starts.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrStartFailed": "启动 OCR 失败：{details}",
+  "@ocrStartFailed": {
+    "description": "Snackbar shown when OCR background work fails to start.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrWordOverlayStartedBackground": "词语遮罩处理已在后台开始",
+  "@ocrWordOverlayStartedBackground": {
+    "description": "Snackbar shown when rebuilding word overlays starts in the background."
+  },
+  "ocrStartedBackground": "OCR 已在后台启动",
+  "@ocrStartedBackground": {
+    "description": "Snackbar shown when OCR starts in the background."
+  },
+  "ocrCancelActionTitle": "暂停 OCR",
+  "@ocrCancelActionTitle": {
+    "description": "Action title for cancelling OCR."
+  },
+  "ocrCancelSavedProgress": "OCR 已暂停。进度已保存。",
+  "@ocrCancelSavedProgress": {
+    "description": "Snackbar shown when OCR is cancelled and progress is preserved."
+  },
+  "ocrReplaceActionTitle": "替换 OCR",
+  "@ocrReplaceActionTitle": {
+    "description": "Action title for replacing imported OCR with custom OCR."
+  },
+  "ocrReplaceMokuroBody": "这将覆盖从 Mokuro/HTML 文件导入的 OCR 数据，并使用您的自定义服务器对所有页面重新执行 OCR。\n\n之后您可以使用“删除 OCR”来恢复原始 OCR。",
+  "@ocrReplaceMokuroBody": {
+    "description": "Confirmation dialog body for replacing Mokuro OCR with custom OCR."
+  },
+  "ocrReplaceStartedBackground": "OCR 替换已在后台开始",
+  "@ocrReplaceStartedBackground": {
+    "description": "Snackbar shown when replacing OCR starts in the background."
+  },
+  "ocrRemoveActionTitle": "删除 OCR",
+  "@ocrRemoveActionTitle": {
+    "description": "Action title for removing OCR."
+  },
+  "ocrRemoveBody": "要删除这本漫画中的全部 OCR 文本和词语遮罩吗？您以后可以再次运行 OCR。",
+  "@ocrRemoveBody": {
+    "description": "Confirmation dialog body for removing OCR from a manga book."
+  },
+  "ocrRemoveSubtitle": "删除这本书中的全部 OCR 文本",
+  "@ocrRemoveSubtitle": {
+    "description": "Subtitle for removing OCR from all manga pages."
+  },
+  "ocrRemovedFromBook": "已从本书删除 OCR",
+  "@ocrRemovedFromBook": {
+    "description": "Snackbar shown after OCR has been removed from a book."
+  },
+  "ocrRemoveFailed": "移除 OCR 失败：{details}",
+  "@ocrRemoveFailed": {
+    "description": "Snackbar shown when removing OCR fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrUnlockProSubtitle": "解锁 Pro 以使用自定义 OCR 服务器",
+  "@ocrUnlockProSubtitle": {
+    "description": "Subtitle shown when OCR requires a Pro unlock."
+  },
+  "ocrStopAndSaveProgressSubtitle": "暂停处理并保存进度",
+  "@ocrStopAndSaveProgressSubtitle": {
+    "description": "Subtitle shown for the OCR cancel action."
+  },
+  "ocrReplaceMokuroSubtitle": "用自定义 OCR 服务器替换 Mokuro 的 OCR",
+  "@ocrReplaceMokuroSubtitle": {
+    "description": "Subtitle shown when replacing OCR imported from Mokuro."
+  },
+  "ocrRestoreOriginalMokuroBody": "要删除当前 OCR，并恢复从 Mokuro/HTML 文件导入的原始 OCR 吗？",
+  "@ocrRestoreOriginalMokuroBody": {
+    "description": "Confirmation dialog body for deleting custom OCR and restoring the original Mokuro or HTML OCR."
+  },
+  "ocrRestoreOriginalMokuroSubtitle": "删除当前 OCR 并恢复原始 Mokuro/HTML OCR",
+  "@ocrRestoreOriginalMokuroSubtitle": {
+    "description": "Subtitle shown when deleting OCR will restore the original Mokuro or HTML OCR."
+  },
+  "ocrRemovePdfSubtitle": "删除添加到这个 PDF 的 OCR 文本；PDF 自带的文本会保留",
+  "@ocrRemovePdfSubtitle": {
+    "description": "Subtitle of Delete OCR for a PDF book after an OCR run: deleting restores the text the PDF came with."
+  },
+  "ocrRemovePdfBody": "要删除添加到这个 PDF 的 OCR 文本吗？PDF 自带的文本会保留。",
+  "@ocrRemovePdfBody": {
+    "description": "Confirmation dialog body for deleting OCR from a PDF book; the text the PDF came with is restored."
+  },
+  "ocrOriginalMokuroRestored": "已恢复原始 Mokuro/HTML OCR",
+  "@ocrOriginalMokuroRestored": {
+    "description": "Snackbar shown after the original Mokuro or HTML OCR has been restored."
+  },
+  "ocrBuildWordTargetsSubtitle": "根据已保存的 OCR 构建词语点击区域",
+  "@ocrBuildWordTargetsSubtitle": {
+    "description": "Subtitle shown when only word overlay generation is needed."
+  },
+  "ocrResumeSubtitle": "继续 OCR（已完成 {completed}/{total}）",
+  "@ocrResumeSubtitle": {
+    "description": "Subtitle shown when OCR can resume partially completed work.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrRecognizeAllPagesSubtitle": "识别所有页面中的文本",
+  "@ocrRecognizeAllPagesSubtitle": {
+    "description": "Subtitle shown when OCR will run on all pages."
+  },
+  "readerEditNoteTitle": "编辑笔记",
+  "@readerEditNoteTitle": {
+    "description": "Title for editing a highlight note."
+  },
+  "readerAddNoteHint": "添加笔记...",
+  "@readerAddNoteHint": {
+    "description": "Hint text for adding or editing a highlight note."
+  },
+  "readerCopiedToClipboard": "已复制到剪贴板",
+  "@readerCopiedToClipboard": {
+    "description": "Snackbar shown after copying text from the reader."
+  },
+  "aboutPrivacyPolicyTitle": "隐私政策",
+  "@aboutPrivacyPolicyTitle": {
+    "description": "Title for the privacy policy link on the about screen."
+  },
+  "aboutPrivacyPolicySubtitle": "查看 ReVooks 如何处理数据和在线请求",
+  "@aboutPrivacyPolicySubtitle": {
+    "description": "Subtitle for the privacy policy link on the about screen."
+  },
+  "aboutOpenSourceLicensesTitle": "开源许可证",
+  "@aboutOpenSourceLicensesTitle": {
+    "description": "Title for the open source licenses row on the about screen."
+  },
+  "aboutOpenSourceLicensesSubtitle": "查看依赖项的许可证",
+  "@aboutOpenSourceLicensesSubtitle": {
+    "description": "Subtitle for the open source licenses row on the about screen."
+  },
+  "aboutTagline": "“翻页”",
+  "@aboutTagline": {
+    "description": "Tagline shown at the bottom of the about screen."
+  },
+  "aboutEpubJsLicenseTitle": "epub.js 许可证",
+  "@aboutEpubJsLicenseTitle": {
+    "description": "Title for the epub.js license dialog."
+  },
+  "downloadsKanjidicTitle": "KANJIDIC",
+  "@downloadsKanjidicTitle": {
+    "description": "Title for the KANJIDIC download tile."
+  },
+  "readerBookmarksTitle": "书签",
+  "@readerBookmarksTitle": {
+    "description": "Title for the bookmarks bottom sheet."
+  },
+  "readerNoBookmarksYet": "还没有书签。\n阅读时点击书签图标即可添加。",
+  "@readerNoBookmarksYet": {
+    "description": "Empty state message shown when a book has no bookmarks."
+  },
+  "readerNoHighlightsYet": "还没有高亮。\n阅读时选择文字即可添加。",
+  "readerBookmarkProgressDate": "{progress} - {date}",
+  "@readerBookmarkProgressDate": {
+    "description": "Title format for a bookmark row showing reading progress and added date.",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersion": "版本 {version}",
+  "@aboutVersion": {
+    "description": "Version label on the about screen.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDescription": "一款以日语为主的EPUB阅读器，支持竖排、离线词典和词汇管理。",
+  "@aboutDescription": {
+    "description": "Short description shown near the top of the about screen."
+  },
+  "attributionsTitle": "致谢",
+  "@attributionsTitle": {
+    "description": "App bar title for the Attributions screen."
+  },
+  "aboutAttributionsTitle": "致谢",
+  "@aboutAttributionsTitle": {
+    "description": "Title for the ListTile on the About screen that opens the Attributions screen."
+  },
+  "aboutAttributionsSubtitle": "数据来源、许可证与致谢",
+  "@aboutAttributionsSubtitle": {
+    "description": "Subtitle for the ListTile on the About screen that opens the Attributions screen."
+  },
+  "attributionUniDicTitle": "UniDic",
+  "@attributionUniDicTitle": {
+    "description": "Title for the UniDic attribution card."
+  },
+  "attributionUniDicDescription": "增强振假名形态素分析由 UniDic 提供，该语料库词典由日本国立国语研究所（NINJAL）维护。",
+  "@attributionUniDicDescription": {
+    "description": "Description text for the UniDic attribution card."
+  },
+  "attributionUniDicLicense": "依 BSD/GPL/LGPL 三重许可证分发。",
+  "@attributionUniDicLicense": {
+    "description": "License sentence shown in the UniDic attribution card."
+  },
+  "aboutKanjiVgTitle": "KanjiVG",
+  "@aboutKanjiVgTitle": {
+    "description": "Title for the KanjiVG attribution card."
+  },
+  "aboutKanjiVgDescription": "汉字笔顺数据由Ulrich Apel创建的KanjiVG项目提供。",
+  "@aboutKanjiVgDescription": {
+    "description": "Description text for the KanjiVG attribution card."
+  },
+  "aboutLicensedUnderPrefix": "授权协议：",
+  "@aboutLicensedUnderPrefix": {
+    "description": "Prefix before a linked license name in attribution text."
+  },
+  "aboutLicenseSuffix": " 协议。",
+  "@aboutLicenseSuffix": {
+    "description": "Suffix after a linked license name in attribution text."
+  },
+  "aboutProjectLabel": "项目：",
+  "@aboutProjectLabel": {
+    "description": "Label before a linked project URL in attribution text."
+  },
+  "aboutSourceLabel": "来源：",
+  "@aboutSourceLabel": {
+    "description": "Label before a linked source URL in attribution text."
+  },
+  "aboutJpdbTitle": "JPDB 词频词典",
+  "@aboutJpdbTitle": {
+    "description": "Title for the JPDB attribution card."
+  },
+  "aboutJpdbDescription": "词频数据由JPDB词频词典提供，通过Kuuuube的yomitan-dictionaries分发。",
+  "@aboutJpdbDescription": {
+    "description": "Description text for the JPDB attribution card."
+  },
+  "aboutDataSourceLabel": "数据来源：",
+  "@aboutDataSourceLabel": {
+    "description": "Label before a linked data source URL in attribution text."
+  },
+  "aboutDictionaryLabel": "词典：",
+  "@aboutDictionaryLabel": {
+    "description": "Label before a linked dictionary URL in attribution text."
+  },
+  "aboutJmdictKanjidicTitle": "JMdict, JMnedict & KANJIDIC",
+  "@aboutJmdictKanjidicTitle": {
+    "description": "Title for the JMdict and KANJIDIC attribution card."
+  },
+  "aboutJmdictKanjidicDescriptionPrefix": "日语多语种词典数据由JMdict/EDICT项目提供，汉字词典数据由KANJIDIC项目提供，二者均由Jim Breen和",
+  "@aboutJmdictKanjidicDescriptionPrefix": {
+    "description": "Prefix text before the linked EDRDG name in the JMdict and KANJIDIC attribution card."
+  },
+  "aboutJmdictLabel": "JMdict：",
+  "@aboutJmdictLabel": {
+    "description": "Label before a linked JMdict project URL in attribution text."
+  },
+  "aboutKanjidicLabel": "KANJIDIC：",
+  "@aboutKanjidicLabel": {
+    "description": "Label before a linked KANJIDIC project URL in attribution text."
+  },
+  "aboutEpubJsTitle": "epub.js",
+  "@aboutEpubJsTitle": {
+    "description": "Title for the epub.js attribution card."
+  },
+  "aboutEpubJsDescription": "EPUB渲染由epub.js驱动，这是一款开源的JavaScript EPUB阅读库。",
+  "@aboutEpubJsDescription": {
+    "description": "Description text for the epub.js attribution card."
+  },
+  "dictionaryPartOfSpeechNoun": "名词",
+  "dictionaryPartOfSpeechPronoun": "代词",
+  "dictionaryPartOfSpeechPrefix": "前缀",
+  "dictionaryPartOfSpeechSuffix": "后缀",
+  "dictionaryPartOfSpeechCounter": "量词",
+  "dictionaryPartOfSpeechNumeric": "数词",
+  "dictionaryPartOfSpeechExpression": "惯用语",
+  "dictionaryPartOfSpeechInterjection": "感叹词",
+  "dictionaryPartOfSpeechConjunction": "连词",
+  "dictionaryPartOfSpeechParticle": "助词",
+  "dictionaryPartOfSpeechCopula": "系词",
+  "dictionaryPartOfSpeechAuxiliary": "辅助词",
+  "dictionaryPartOfSpeechAuxiliaryVerb": "助动词",
+  "dictionaryPartOfSpeechAuxiliaryAdjective": "补助形容词",
+  "dictionaryPartOfSpeechIAdjective": "い形容词",
+  "dictionaryPartOfSpeechNaAdjective": "な形容词",
+  "dictionaryPartOfSpeechNoAdjective": "の形容词",
+  "dictionaryPartOfSpeechPreNounAdjectival": "连体词",
+  "dictionaryPartOfSpeechAdverb": "副词",
+  "dictionaryPartOfSpeechToAdverb": "と副词",
+  "dictionaryPartOfSpeechAdverbialNoun": "副词性名词",
+  "dictionaryPartOfSpeechSuruVerb": "サ变动词",
+  "dictionaryPartOfSpeechKuruVerb": "カ变动词",
+  "dictionaryPartOfSpeechIchidanVerb": "一段动词",
+  "dictionaryPartOfSpeechGodanVerb": "五段动词",
+  "dictionaryPartOfSpeechZuruVerb": "ザ变动词",
+  "dictionaryPartOfSpeechIntransitiveVerb": "自动词",
+  "dictionaryPartOfSpeechTransitiveVerb": "他动词",
+  "statsHeroReadingTime": "阅读时长",
+  "statsHeroCharactersRead": "阅读字数",
+  "statsHeroWordsAdded": "新增单词",
+  "statsFormatAll": "全部",
+  "statsFormatEpub": "EPUB",
+  "statsFormatManga": "漫画",
+  "statsPeriodWeek": "周",
+  "statsPeriodMonth": "月",
+  "statsPeriodYear": "年",
+  "statsPeriodAll": "全部",
+  "statsUnavailable": "阅读统计目前不可用。",
+  "statsHeatmapTitle": "阅读活动",
+  "statsHeatmapLegendLess": "少",
+  "statsHeatmapLegendMore": "多",
+  "statsHeatmapLookups": "查词次数",
+  "statsBestDayMarker": "最佳日",
+  "statsVolumePageCount": "{count, plural, one {{count} 页} other {{count} 页}}",
+  "statsLookupRateTitle": "查词频率",
+  "statsLookupRateSubtitle": "每 1000 字的查词次数",
+  "statsVocabGrowthTitle": "词汇增长",
+  "statsVocabWordCount": "{count, plural, one {{count} 个单词} other {{count} 个单词}}",
+  "statsDurationHoursMinutes": "{hours} 小时 {minutes} 分钟",
+  "statsDurationMinutes": "{minutes} 分钟",
+  "mangaReaderFailedToLoad": "无法加载漫画",
+  "mangaReaderNoPages": "未找到页面",
+  "downloadsEnhancedFuriganaUseTitle": "使用增强词典",
+  "downloadsEnhancedFuriganaUseSubtitle": "这只影响读音的准确度，不会显示或隐藏振假名。如果点按单词失效，请将其关闭；下载的词典会保留，可随时重新启用。重启应用后生效。",
+  "backupQueueDictionaryPreferencesTitle": "将此备份中的词典设置加入队列",
+  "backupQueueDictionaryPreferencesBody": "之后可在词典管理中应用匹配词典的排序和启用状态。",
+  "backupRestoreSummaryDictionaryPreferencesQueued": "词典设置已加入队列：{matching} 项可应用，{missing} 项缺失并将跳过",
+  "backupRestoreSummaryDictionaryPreferencesSkipped": "词典设置未加入队列",
+  "readerDictionaryLoading": "词典仍在加载中，请稍后再试。",
+  "readerDictionaryUnavailable": "词典加载失败。请重启应用后重试。",
+  "dictionaryManagerPendingBackupTitle": "备份的词典设置已就绪",
+  "dictionaryManagerPendingBackupBody": "应用已恢复备份中保存的词典排序和启用状态。缺失的词典将被跳过。",
+  "dictionaryManagerPendingBackupMatching": "{count, plural, =0 {已安装 0 个匹配的词典} =1 {已安装 1 个匹配的词典} other {已安装 {count} 个匹配的词典}}",
+  "dictionaryManagerPendingBackupMissing": "{count, plural, =0 {缺失 0 个词典} =1 {缺失 1 个词典，将被跳过} other {缺失 {count} 个词典，将被跳过}}",
+  "dictionaryManagerPendingBackupNoMatches": "请至少安装一个匹配的词典，才能应用这些备份设置。",
+  "dictionaryManagerPendingBackupApplyButton": "应用备份设置",
+  "dictionaryManagerPendingBackupWarningTitle": "覆盖当前的词典设置？",
+  "dictionaryManagerPendingBackupWarningBody": "这将覆盖匹配词典当前的排序及启用或禁用状态。缺失的词典将被跳过。",
+  "dictionaryManagerPendingBackupApplied": "已将备份设置应用到 {applied} 个词典，跳过 {missing} 个缺失的词典。",
+  "settingsSectionServerSync": "服务器同步",
+  "settingsServerSyncTitle": "图书服务器",
+  "settingsServerSyncSubtitle": "浏览并同步 Komga 或 Kavita",
+  "serverSettingsSyncNow": "立即同步",
+  "serverSettingsConnectionSubtitle": "{serverType} · {baseUrl}",
+  "serverSettingsDisabled": "已禁用",
+  "serverSettingsLinkExisting": "关联已有图书",
+  "serverSettingsEdit": "编辑",
+  "serverSettingsEmptyHint": "连接自托管的 Komga 或 Kavita 服务器，即可浏览并下载其中的图书，并保持阅读进度同步。",
+  "serverSettingsAddServer": "添加服务器",
+  "serverSettingsMatching": "正在匹配你的书库…",
+  "serverSettingsNoMatches": "未找到新的匹配项；也可以在服务器浏览器中关联图书",
+  "serverSettingsLinkedCount": "{count, plural, one {已关联 {count} 本书并同步了阅读进度} other {已关联 {count} 本书并同步了阅读进度}}",
+  "serverSettingsLinkFailed": "关联失败：{error}",
+  "serverSettingsSyncing": "正在同步…",
+  "serverSettingsSyncedWithFailures": "已同步 {pushed} 本书，{failed} 本失败",
+  "serverSettingsSynced": "{count, plural, one {已同步 {count} 本书} other {已同步 {count} 本书}}",
+  "serverSettingsAlreadyInSync": "所有内容均已同步",
+  "serverDialogEditTitle": "编辑服务器",
+  "serverDialogNameLabel": "名称",
+  "serverDialogNameHint": "我的服务器",
+  "serverDialogUrlLabel": "服务器 URL",
+  "serverDialogUrlHint": "https://server:port",
+  "serverDialogSecretLabel": "API 密钥",
+  "serverDialogSecretLabelKomga": "API 密钥（或 用户名:密码）",
+  "serverDialogSecretKeepHint": "留空则保留当前密钥",
+  "serverDialogEnabled": "已启用",
+  "serverDialogAllowSelfSigned": "接受自签名证书",
+  "serverDialogAllowSelfSignedSubtitle": "适用于使用自有证书的 https:// 服务器。Mekuru 将接受该服务器出示的任何证书。",
+  "serverDialogConnectionOk": "连接正常",
+  "serverDialogConnectionFailed": "失败：{error}",
+  "serverDialogTest": "测试",
+  "serverDialogRemoveTitle": "移除服务器？",
+  "serverDialogRemoveBody": "已下载的图书和阅读进度会保留在此设备上，只会移除与服务器的关联。",
+  "serverBrowseNoLibraries": "此服务器上没有书库",
+  "serverBrowseSearchHint": "搜索此服务器",
+  "serverBrowseNoSeries": "未找到系列",
+  "serverBrowseBookCount": "{count, plural, one {{count} 本书} other {{count} 本书}}",
+  "serverBrowseAlreadyInLibraryTitle": "此设备上已有这本书",
+  "serverBrowseAlreadyInLibraryBody": "关联“{title}”以便与服务器同步阅读进度，或另外下载一份副本。",
+  "serverBrowseDownloadAnyway": "仍然下载",
+  "serverBrowseLinkExistingCopy": "关联已有副本",
+  "serverBrowseLinked": "已关联“{title}”",
+  "serverBrowseAddedToLibrary": "“{title}”已添加到书库！",
+  "serverBrowseDownloadFailed": "下载失败：{error}",
+  "serverBrowseDownloadStopped": "下载已停止",
+  "serverCertificateUntrusted": "服务器证书不受信任。如果它使用自有（自签名）证书，请打开“接受自签名证书”。",
+  "serverErrorSignInRejected": "服务器拒绝了 API 密钥或密码。",
+  "serverErrorUnreachable": "无法连接服务器。请检查 URL 和网络连接。",
+  "serverErrorStatus": "服务器返回错误 {status}。",
+  "backgroundWorkDownloading": "{count, plural, other{正在下载 {count} 本书}}",
+  "backgroundWorkScanning": "{count, plural, other{正在识别 {count} 本书的文字}}",
+  "backgroundWorkPercent": "已完成 {percent}%",
+  "serverBrowseBookGone": "这本书已不在此设备上",
+  "serverLinkDropped": "“{title}”已不在服务器上，因此已停止同步。请在服务器的图书列表中重新关联。",
+  "serverBrowseNoBooks": "此系列中没有图书",
+  "serverBrowsePageCount": "{count, plural, one {{count} 页} other {{count} 页}}",
+  "backupReadingDataBadge": ".mekuru",
+  "backupFullBadge": ".zip",
+  "backupWrongKindFullBackup": "这是一个 .zip 文件，不是阅读数据备份。如果它是 Mekuru 的完整备份，请改用“恢复完整备份”。",
+  "backupWrongKindReadingData": "这是阅读数据备份（.mekuru），不是完整备份。请改用“导入阅读数据”。",
+  "backupFullSectionTitle": "完整备份",
+  "backupFullScopeBody": "所有内容都在一个较大的 .zip 文件中：书籍、漫画、词典、字体、设置和阅读数据。恢复时会替换此设备上 Mekuru 中的所有内容；其他应用和文件不受影响。仅支持手动操作。",
+  "backupFullNotIncluded": "不包含：已下载的 KanjiVG 笔顺数据、OCR 模型和翻译模型（可在设置中重新下载），以及阅读数据备份历史。",
+  "backupFullNotIncludedIos": "不包含：已下载的 KanjiVG 笔顺数据和 OCR 模型（可在设置中重新下载），以及阅读数据备份历史。",
+  "backupFullExportTitle": "导出完整备份（.zip）…",
+  "backupFullExportSubtitle": "选择一个文件夹。文件可能有数 GB 大小；备份会在后台持续运行，并在通知中显示进度。",
+  "backupFullRestoreTitle": "恢复完整备份（.zip）…",
+  "backupFullRestoreSubtitle": "用完整备份的内容替换此设备上 Mekuru 中的所有内容。在后台运行；文件复制完成后 Mekuru 会关闭。",
+  "backupFullReplacesChip": "替换 Mekuru 的数据",
+  "backupFullProgressPreparing": "正在准备…",
+  "backupFullProgressBytes": "{done} / {total}",
+  "backupFullExported": "完整备份已保存（{size}）",
+  "backupFullExportedWithSkipped": "{count, plural, one {完整备份已保存；{count} 个文件无法读取，已跳过} other {完整备份已保存；{count} 个文件无法读取，已跳过}}",
+  "backupFullCancelled": "已取消。未做任何更改。",
+  "backupFullBusy": "书籍导入仍在进行中。请等待其完成后再试。",
+  "backupFullNotEnoughSpace": "此设备上的可用空间不足。还需要约 {size}。",
+  "backupFullTooNew": "此完整备份由 Mekuru {version} 创建。请更新 Mekuru 后再试。",
+  "backupFullInvalid": "此文件不是 Mekuru 的完整备份。",
+  "backupFullPendingRestore": "上一次完整恢复仍在等待完成。请先完全关闭 Mekuru 并重新打开。",
+  "backupFullFailed": "完整备份失败：{details}",
+  "backupFullRestoreFailed": "完整恢复失败：{details}",
+  "backupFullReviewTitle": "查看完整备份",
+  "backupFullReviewInFile": "此文件中",
+  "backupFullReviewCreated": "由 Mekuru {version} 创建于 {date}",
+  "backupFullCountBooks": "{count, plural, one {{count} 本书} other {{count} 本书}}",
+  "backupFullCountDictionaries": "{count, plural, one {{count} 部词典} other {{count} 部词典}}",
+  "backupFullReviewExternalManga": "{count, plural, one {{count} 部漫画关联自 Mekuru 之外的文件夹。其页面已包含在此备份中，将保存到 Mekuru 内。} other {{count} 部漫画关联自 Mekuru 之外的文件夹。其页面已包含在此备份中，将保存到 Mekuru 内。}}",
+  "backupFullReviewOnDevice": "此设备上 Mekuru 中现有",
+  "backupFullReviewContinue": "继续",
+  "backupFullReplaceTitle": "删除 Mekuru 的数据并替换？",
+  "backupFullReplaceBody": "此设备上 Mekuru 中现有的所有内容都将被删除：{books}、{dictionaries}，以及 Mekuru 的全部设置和阅读数据。Mekuru 之外的内容不受影响。此操作无法撤销。Mekuru 将会关闭；请重新打开以完成恢复。",
+  "backupFullReplaceAcknowledge": "我了解此设备上 Mekuru 的数据将被删除",
+  "backupFullReplaceConfirm": "删除 Mekuru 数据并替换",
+  "backupFullRestartTitle": "Mekuru 即将关闭",
+  "backupFullRestartBody": "完整备份已就绪。Mekuru 将关闭以完成恢复；再次打开即可继续使用已恢复的书库。",
+  "backupFullRestartButton": "关闭 Mekuru",
+  "backupFullExportSubtitleIos": "文件可能有数 GB 大小。写入期间请保持 Mekuru 打开；完成后由你选择保存位置。",
+  "backupFullRestoreSubtitleIos": "用完整备份的内容替换此设备上 Mekuru 中的所有内容。复制文件期间请保持 Mekuru 打开；完成后会重新加载。",
+  "backupFullReplaceBodyIos": "此设备上 Mekuru 中现有的所有内容都将被删除：{books}、{dictionaries}，以及 Mekuru 的全部设置和阅读数据。Mekuru 之外的内容不受影响。此操作无法撤销。Mekuru 会在最后重新加载以完成恢复。",
+  "backupFullReloadTitle": "Mekuru 即将重新加载",
+  "backupFullReloadBody": "完整备份已就绪。Mekuru 将重新加载以完成恢复，然后打开已恢复的书库。",
+  "backupFullReloadButton": "重新加载 Mekuru",
+  "backupFullRestoreComplete": "完整恢复已完成",
+  "backupFullRestoreBootFailed": "完整恢复未能完成，已保留您之前的数据。（{details}）",
+  "backupFullJobExportTitle": "正在备份",
+  "backupFullJobRestoreTitle": "正在恢复",
+  "backupFullJobPhaseWriting": "正在写入备份…",
+  "backupFullJobPhaseChecking": "正在检查已复制的文件…",
+  "backupFullJobPhaseExtracting": "正在复制文件…",
+  "backupFullJobPhaseFinishing": "正在完成…",
+  "backupFullJobPhaseResuming": "正在继续…",
+  "backupFullJobPaused": "已暂停：{details}。重新打开 Mekuru 时会再次尝试。",
+  "backupFullJobBackgroundHint": "即使离开 Mekuru，此操作也会继续运行。进度也会显示在通知中。",
+  "backupFullJobBackgroundHintIos": "在此操作完成前，请保持 Mekuru 在屏幕上打开。运行期间屏幕会保持常亮。",
+  "backupFullJobCancelConfirmExport": "停止备份？目前已写入的内容将被删除。",
+  "backupFullJobCancelConfirmRestore": "停止恢复？Mekuru 中尚未有任何更改；已复制的文件将被删除。",
+  "backupFullJobKeepGoing": "继续",
+  "backupFullJobStop": "停止",
+  "backupFullJobDone": "完成",
+  "backupFullSaveButton": "保存备份…",
+  "backupFullJobClose": "关闭",
+  "backupFullJobRenameFailed": "文件已用以 .partial 结尾的临时名称保存。请先将其重命名为以 .zip 结尾，再从中恢复。",
+  "backupFullIncomplete": "此文件不完整或已损坏。请从其保存位置重新复制。",
+  "readerFuriganaWanikani": "WaniKani",
+  "readerFuriganaWanikaniStageTitle": "隐藏振假名的起始阶段",
+  "wanikaniStageApprentice": "Apprentice 及以上",
+  "wanikaniStageGuru": "Guru 及以上",
+  "wanikaniStageMaster": "Master 及以上",
+  "wanikaniStageEnlightened": "Enlightened 及以上",
+  "wanikaniStageBurned": "Burned",
+  "readerFuriganaWanikaniLinkPrompt": "关联你的 WaniKani 账号",
+  "settingsWanikaniSubtitle": "隐藏你已学会的汉字的振假名",
+  "settingsWanikaniLinkedAs": "已关联为 {username}",
+  "wanikaniSettingsIntro": "粘贴 WaniKani API 令牌（只读令牌即可）。Mekuru 会下载每个汉字的 SRS 阶段，并隐藏仅由你已掌握的汉字组成的词语的振假名。",
+  "wanikaniSettingsTokenLabel": "API 令牌",
+  "wanikaniSettingsGetToken": "获取 API 令牌",
+  "wanikaniSettingsLink": "关联账号",
+  "wanikaniSettingsUnlink": "取消关联",
+  "wanikaniSettingsUnlinkConfirm": "取消关联 WaniKani？Mekuru 将忘记令牌和汉字列表。",
+  "wanikaniSettingsSyncNow": "立即同步",
+  "wanikaniSettingsStatus": "等级 {level} · 已同步 {count} 个汉字",
+  "wanikaniSettingsLastSynced": "上次同步：{time}",
+  "wanikaniSettingsRestoredNoToken": "汉字列表已从备份恢复。重新关联以保持更新。",
+  "wanikaniSettingsThresholdCaption": "在阅读器设置的“振假名”中选择 WaniKani，以决定隐藏哪些汉字的振假名。",
+  "wanikaniSettingsSyncDone": "已同步 {count} 个汉字",
+  "wanikaniErrorTokenInvalid": "WaniKani 拒绝了此令牌。请新建一个后重试。",
+  "wanikaniErrorNetwork": "无法连接 WaniKani。请检查网络连接。",
+  "wanikaniErrorRateLimited": "WaniKani 正在限制请求频率。请一分钟后重试。",
+  "wanikaniErrorGeneric": "WaniKani 同步失败。请稍后重试。",
+  "libraryExportFuriganaWanikani": "WaniKani 上尚未掌握的汉字",
+  "readerFuriganaWanikaniStagePickerTitle": "隐藏此阶段及以上汉字的振假名",
+  "localOcrRecognizeQuick": "识别本页。长按查看更多选项",
+  "localOcrQuickStartedOnDevice": "{count, plural, one{正在设备端识别第 {pages} 页} other{正在设备端识别第 {pages} 页}}",
+  "localOcrQuickStartedRemote": "{count, plural, one{正在你的 OCR 服务器上识别第 {pages} 页} other{正在你的 OCR 服务器上识别第 {pages} 页}}",
+  "localOcrOptions": "选项",
+  "localOcrAlreadyDone": "本页已有 OCR",
+  "proFeatureLocalOcrTitle": "设备端 OCR",
+  "proFeatureLocalOcrDescription": "在手机上使用 kha-white 的 manga-ocr 模型和 Comic Text Detector 离线识别漫画文字。这是一项繁重的工作：速度因手机而异，差别很大，而且很耗电。购买前请先测试你的设备。",
+  "proFeatureLocalOcrDescriptionIos": "使用 Apple 文字识别在设备上离线识别漫画文字。即使离开 Mekuru，扫描也会继续；如果被 iOS 停止，扫描会暂停。",
+  "localOcrSpeedTest": "测试设备速度",
+  "localOcrSpeedTestRunning": "正在测试设备端 OCR 速度…",
+  "localOcrSpeedTestResult": "每页约 {pageSeconds} 秒 · 200 页的一卷约需 {minutes} 分钟",
+  "localOcrSpeedTestCancelled": "已取消速度测试",
+  "localOcrRecognize": "识别文字",
+  "localOcrOnDevice": "设备端",
+  "localOcrOnDeviceSubtitle": "下载模型后可离线使用",
+  "localOcrOnDeviceSubtitleIos": "离线使用 Apple 文字识别。即使离开 Mekuru，扫描也会继续；如果被 iOS 停止，扫描会暂停。",
+  "localOcrRemote": "远程",
+  "localOcrRemoteSubtitle": "使用你的 OCR 服务器及其现有的访问要求",
+  "localOcrEntireManga": "整部漫画",
+  "localOcrThisPage": "第 {page} 页",
+  "localOcrCoverage": "{total} 页中已有 {done} 页完成 OCR",
+  "localOcrMissingOnly": "仅限没有 OCR 的页面",
+  "localOcrReplace": "替换现有 OCR",
+  "localOcrReplaceDescription": "在每次替换成功之前，现有结果会保留。取消时已完成的替换会保留。",
+  "localOcrChargingOnly": "仅在充电时",
+  "localOcrStartPages": "{count, plural, one{识别 {count} 页} other{识别 {count} 页}}",
+  "localOcrNothingToDo": "所选页面已有 OCR。选择“替换现有 OCR”可重新扫描。",
+  "localOcrModelTitle": "日语漫画 OCR — manga-ocr",
+  "localOcrModelDescription": "离线识别日语漫画。页面图片不会离开你的设备。使用需要 Mekuru Pro，但任何人都可以先下载模型来测试自己的设备。",
+  "localOcrModelDescriptionIos": "可选。没有它时由 Apple 文字识别查找并读取漫画文字；安装后由 manga-ocr 更准确地读取文字。页面图像不会离开你的设备。",
+  "localOcrDownloadSize": "已下载 {done} / {total}",
+  "localOcrDownloadRequired": "请在“设置 → 下载”中下载 OCR 模型，然后回到这里开始。",
+  "localOcrModelReady": "模型已安装 · 可离线使用",
+  "localOcrModelMissing": "需要额外下载",
+  "localOcrModelVerifying": "正在验证模型文件…",
+  "localOcrModelDownloading": "正在下载模型…",
+  "localOcrUnsupported": "设备端 OCR 需要受支持的 64 位 ARM Android 设备。远程 OCR 仍然可用。",
+  "localOcrPause": "暂停",
+  "localOcrResume": "继续",
+  "localOcrCancelJob": "取消扫描",
+  "localOcrCancelDescription": "停止此次扫描并放弃剩余工作？已完成的 OCR 会保留。",
+  "localOcrPaused": "已暂停",
+  "localOcrQueued": "排队中",
+  "localOcrPreparing": "正在准备模型…",
+  "localOcrDetecting": "正在查找文字…",
+  "localOcrRecognizing": "正在识别文字…",
+  "localOcrPausing": "正在暂停…",
+  "localOcrCancelling": "正在取消…",
+  "localOcrCancelled": "扫描已取消 · 已完成的 OCR 已保留",
+  "localOcrCompleted": "OCR 完成",
+  "localOcrCompletedErrors": "已完成，但部分页面出错",
+  "localOcrFailed": "页面反复出错，OCR 已停止",
+  "localOcrProgress": "已处理 {processed} / {total} 页",
+  "localOcrOutcomeCounts": "{succeeded} 页已保存 · {skipped} 页已跳过 · {failed} 页失败",
+  "localOcrRetryFailed": "重试失败的页面",
+  "localOcrDismiss": "关闭",
+  "localOcrError": "OCR 无法继续：{details}",
+  "localOcrInterrupted": "扫描已中断。点击“继续”可从已保存的进度接着进行。",
+  "localOcrLowMemory": "设备内存不足，已暂停。请关闭其他应用后再继续。",
+  "localOcrTooHot": "设备温度过高，已暂停。请等待设备冷却后再继续。",
+  "localOcrLowBattery": "电量低于 15%，已暂停。请为设备充电后再继续。",
+  "localOcrChargingRequired": "请连接充电器后再继续此次扫描。",
+  "localOcrBackgroundLimit": "Android 已停止后台处理。请打开 Mekuru 并继续扫描。",
+  "localOcrRuntimeError": "OCR 运行时无法在此设备上继续。进度已保存。",
+  "localOcrAccessLost": "无法读取某张漫画图片。请恢复文件夹访问权限后再重试。",
+  "localOcrStorageFull": "可用存储空间不足，无法继续。",
+  "localOcrBusy": "这部漫画已有一个 OCR 任务。请先暂停或取消，再开始新的任务。",
+  "localOcrModelBusy": "请先停止正在进行的 OCR 和下载，再更改已安装的模型。",
+  "localOcrLicenseTitle": "漫画 OCR 模型与运行时",
+  "localOcrLicenseRecognizer": "manga-ocr，作者 kha-white。用于文字识别。Apache-2.0。",
+  "localOcrLicenseDetector": "Comic Text Detector，作者 dmMaze 及贡献者。用于漫画文字检测。GPL-3.0 项目；请参阅构件来源和源代码声明。",
+  "localOcrLicenseRuntime": "ONNX Runtime，由 Microsoft 及贡献者开发；OpenCV，由 OpenCV 贡献者开发。用于本地推理和图像处理。",
+  "localOcrLicenseOpen": "查看许可证和源代码声明",
+  "localOcrPageErrors": "页面错误",
+  "localOcrPageError": "第 {page} 页：{details}",
+  "localOcrNotificationsOff": "关闭通知后 OCR 仍可继续。可在漫画的识别面板中暂停或取消。",
+  "localOcrModelCorrupt": "模型文件未通过验证。请移除并重新下载 OCR 模型。",
+  "localOcrMobileDownloadTitle": "使用移动数据下载？",
+  "mobileDataVpnTitle": "通过 VPN 下载？",
+  "mobileDataVpnBody": "你正通过 VPN 连接，因此 Mekuru 无法判断这次下载（{size}）是否会使用移动数据。",
+  "localOcrMobileDownloadBody": "OCR 模型大小为 {size}。你正在使用移动数据或热点，下载可能会消耗你的流量。已保存的下载进度会被复用。",
+  "localOcrWifiLostIos": "Wi-Fi 已断开，下载已停止。已完成的文件会保留。点按“下载”继续。",
+  "localOcrWaitingWifi": "正在等待 Wi-Fi。取消后再继续即可使用移动数据。",
+  "localOcrDownloadQueued": "等待下载…",
+  "localOcrEstimating": "正在估算剩余时间…",
+  "localOcrReadingRegions": "已读取 {done} / {total} 个文字区域",
+  "localOcrCurrentPage": "正在识别第 {page} 页",
+  "localOcrCopyDiagnostics": "复制 OCR 诊断信息",
+  "localOcrDiagnosticsCopied": "已复制 OCR 诊断信息",
+  "localOcrModelsMissingBody": "设备端 OCR 需要先下载模型。请打开“下载”获取模型，然后回到这里再次点按 OCR。",
+  "commonOpenDownloads": "打开下载",
+  "ankiConnectAddressLabel": "AnkiConnect 地址",
+  "ankiConnectSetupHelp": "在电脑上的 Anki 中安装 AnkiConnect 插件（代码 2055492159），在插件配置中设置 \"webBindAddress\": \"0.0.0.0\"，然后重启 Anki。请让本设备与电脑处于同一网络，并在提示时允许访问本地网络。然后输入电脑的地址，例如 http://192.168.1.20:8765。",
+  "ankiConnectInvalidAddress": "请输入类似 http://192.168.1.20:8765 的地址",
+  "ankiConnectConnect": "连接",
+  "ankiConnectCouldNotConnect": "无法连接到 Anki。请检查地址，并确认电脑上的 Anki 正在运行。",
+  "ankiBackendLabel": "卡片发送到",
+  "ankiBackendAnkiMobile": "AnkiMobile（本设备）",
+  "ankiBackendAnkiConnect": "电脑上的 Anki（AnkiConnect）",
+  "ankiMobileSetupHelp": "AnkiMobile 无法向其他应用提供笔记类型、牌组和字段，请在此手动输入。名称必须与 AnkiMobile 中的完全一致。",
+  "ankiMobileNoteTypeLabel": "笔记类型",
+  "ankiMobileDeckLabel": "牌组",
+  "ankiMobileFieldNamesLabel": "字段名称，用逗号分隔",
+  "ankiMobileNamesRequired": "请输入笔记类型、牌组和至少一个字段名称。",
+  "ankiMobileCouldNotOpen": "无法打开 AnkiMobile。请确认本设备已安装该应用。",
+  "readerScrollViewTitle": "滚动视图",
+  "readerScrollViewSubtitle": "滑动浏览每一章，而不是翻页",
+  "catalogTitle": "更多词典",
+  "catalogEntrySubtitle": "专有名词、日日词典、其他语言等",
+  "catalogSectionJapaneseEnglish": "日英词典",
+  "catalogSectionJapaneseJapanese": "日日词典",
+  "catalogSectionNames": "专有名词",
+  "catalogSectionOtherLanguages": "其他语言",
+  "catalogJitendexDescription": "基于 JMdict 的现代日英词典，附有例句，排版更清晰。",
+  "catalogWiktionaryEnglishDescription": "来自英文 Wiktionary 的日语词汇，附有词源、语法说明和例句。",
+  "catalogWiktionaryJapaneseDescription": "来自日文 Wiktionary 的日日词典。释义为日语。",
+  "catalogWiktionaryChineseDescription": "来自中文 Wiktionary 的日语词汇，释义为中文。",
+  "catalogJmnedictDescription": "日语专有名词的读音：人名、地名、公司名等。",
+  "catalogJmdictLanguageDescription": "释义为该语言的 JMdict。",
+  "catalogKanjidicLanguageDescription": "该语言的汉字释义，附音读和训读。",
+  "catalogSizes": "下载 {download} · 设备上约占 {installed}",
+  "catalogMobileDataBody": "该词典大小约为 {size}。你正在使用移动数据或热点，下载可能会消耗你的流量。",
+  "catalogFindMoreTitle": "查找更多词典",
+  "catalogFindMoreBody": "这些网站列出了更多 Yomitan 词典，包括 Mekuru 无法为你下载的词典。下载词典的 .zip 文件，然后在词典管理中点击 + 按钮导入。",
+  "dictionaryManagerMoreDictionariesTooltip": "更多词典",
+  "aboutCatalogDictionariesTitle": "Jitendex & Wiktionary",
+  "aboutCatalogDictionariesDescription": "Jitendex 由 Stephen Kraus 制作，基于 JMdict 以及 Tatoeba 项目的例句（CC BY 2.0 FR）。Wiktionary 词典由 wiktextract、Kaikki.org 和 Wiktionary to Yomitan 项目根据 Wiktionary 构建。",
+  "aboutJmnedictLabel": "JMnedict：",
+  "dictionaryManagerImportedOnVersion": "已导入 {date} · 版本 {version}",
+  "dictionaryImportParsingCollection": "正在解析词典集合…",
+  "dictionaryImportImportingCollection": "正在导入 {name}…（{current}/{total} 个词典）",
+  "dictionaryImportImportingEntries": "正在导入… {processed}/{total}",
+  "dictionaryImportFinishing": "即将完成…可能需要一分钟",
+  "dictionaryImportEntriesProgress": "{processed}/{total} 个词条",
+  "dictionaryImportedEntries": "{count, plural, =1{成功导入 1 个词条！} other{成功导入 {count} 个词条！}}",
+  "dictionaryImportedCollection": "{dictionaries, plural, =1{已导入 1 个词典（{entries} 个词条）} other{已导入 {dictionaries} 个词典（{entries} 个词条）}}",
+  "dictionaryImportNoneInCollection": "词典集合中未找到词典",
+  "backgroundWorkDictionaries": "{count, plural, =1{正在下载 1 个词典} other{正在下载 {count} 个词典}}",
+  "dictionaryDownloadWifiLost": "Wi-Fi 已断开，下载已停止。点按“下载”重试。",
+  "downloadStoppedInBackground": "Mekuru 在后台时下载已停止。点按“下载”以继续。",
+  "catalogJmdictInstalledTitle": "You already have JMdict",
+  "catalogJmdictInstalledBody": "Jitendex is built on JMdict, so with both installed you'll see most definitions twice. Jitendex has a clearer layout and example sentences.\n\nReplace JMdict deletes JMdict once Jitendex has finished installing. You can download JMdict again anytime from More Dictionaries.",
+  "catalogReplaceJmdict": "Replace JMdict",
+  "libraryImportPdf": "导入 PDF",
+  "libraryImportPdfSubtitle": "导入 PDF 文件",
+  "pdfScannedTitle": "这个 PDF 看起来是扫描件",
+  "pdfScannedBody": "Mekuru 在“{title}”中找不到可读取的文字：它的页面是图片，就像扫描件一样，所以暂时无法点击其中的词语。你仍然可以逐页阅读。\n\n用文字制作的 PDF（例如大多数电子书）可以直接使用。对于扫描件，OCR（Pro 功能）可以识别其中的文字，让词语可以点击。",
+  "youFreeBooksSubtitle": "{classics}+ 部经典名著和 {readers} 本分级读物",
+  "youStatsSubtitle": "本周 {duration}",
+  "youSettingsSubtitle": "阅读器、词典、备份等",
+  "statsScreenTitle": "阅读统计",
+  "libraryFreeBooksTipInApp": "提示：在应用内即可获取免费日文书籍，从分级读物到经典名著应有尽有。",
+  "freeBooksTitle": "免费书籍",
+  "freeBooksTabWebNovels": "网络小说",
+  "freeBooksNovelSiteNarou": "Narou",
+  "freeBooksNovelSiteKakuyomu": "Kakuyomu",
+  "freeBooksNovelSearchHint": "搜索 Narou 或 Kakuyomu",
+  "freeBooksNovelSearch": "搜索",
+  "freeBooksNovelSearchPrompt": "搜索 Narou 或 Kakuyomu 上公开的小说。",
+  "freeBooksNovelNoResults": "未找到作品。",
+  "freeBooksNovelNetworkError": "无法连接。请检查网络后重试。",
+  "freeBooksNovelResponseError": "网站返回了 ReVooks 无法读取的数据。",
+  "freeBooksNovelOpenFailed": "无法在浏览器中打开作品。",
+  "freeBooksSearchHint": "搜索书名或作者",
+  "freeBooksNoResults": "没有符合条件的书。试试清除一些筛选条件。",
+  "freeBooksCatalogFailed": "无法加载书单。",
+  "freeBooksSortPopular": "最受欢迎",
+  "freeBooksSortEasiest": "最简单的在前",
+  "freeBooksSortHardest": "最难的在前",
+  "freeBooksSortShortest": "最短的在前",
+  "freeBooksSortLongest": "最长的在前",
+  "freeBooksSortByTitle": "书名（假名顺序）",
+  "freeBooksSortByAuthor": "作者（假名顺序）",
+  "freeBooksLevel": "等级",
+  "freeBooksLevelEstimate": "~N{level}",
+  "freeBooksLevelBeyondN1": "高于 N1",
+  "freeBooksLevelEstimateNote": "等级是根据每本书的汉字和句子长度估算的，并非 JLPT 官方评级。",
+  "freeBooksEstimatedLevel": "估计等级",
+  "freeBooksLength": "篇幅",
+  "freeBooksLengthNote": "阅读时间按一般学习者的速度计算。",
+  "freeBooksLengthUnder10Minutes": "10 分钟以内",
+  "freeBooksLengthUnder30Minutes": "10–30 分钟",
+  "freeBooksLengthUnder1Hour": "30–60 分钟",
+  "freeBooksLengthUnder3Hours": "1–3 小时",
+  "freeBooksLengthLonger": "3 小时以上",
+  "freeBooksLengthAtLearnerPace": "按一般学习者的速度约 {time} · {characters} 字",
+  "freeBooksGenre": "类型",
+  "freeBooksGenreFiction": "小说",
+  "freeBooksGenreChildren": "儿童故事",
+  "freeBooksGenrePoetry": "诗歌",
+  "freeBooksGenrePlays": "戏剧",
+  "freeBooksGenreEssays": "随笔",
+  "freeBooksGenreDiaries": "日记与游记",
+  "freeBooksGenreHistory": "历史与传记",
+  "freeBooksGenrePhilosophy": "哲学与宗教",
+  "freeBooksGenreNonfiction": "其他非虚构",
+  "freeBooksGenreOther": "其他",
+  "freeBooksSpelling": "用字",
+  "freeBooksSpellingNote": "战前用字使用旧假名或旧字体汉字，对学习者来说难得多。",
+  "freeBooksSpellingModern": "现代",
+  "freeBooksSpellingOldKana": "战前假名",
+  "freeBooksSpellingOldKanji": "战前汉字与假名",
+  "freeBooksSpellingOther": "其他",
+  "freeBooksHideInLibrary": "隐藏书库中已有的书",
+  "freeBooksResultCount": "{count, plural, one {{count} 本书} other {{count} 本书}}",
+  "freeBooksClearFilters": "清除筛选",
+  "freeBooksEasyPicks": "简单精选",
+  "freeBooksInLibrary": "已在书库中",
+  "freeBooksViewOnAozora": "在青空文库查看",
+  "freeBooksDownloading": "正在下载…",
+  "freeBooksRead": "阅读",
+  "freeBooksDownloadFailed": "无法下载这本书。网站可能繁忙，或连接已中断；请重试。",
+  "freeBooksImportFailed": "Mekuru 无法将这本书添加到书库。",
+  "freeBooksAozoraAttribution": "来自青空文库，一个由志愿者录入日文书籍的免费图书馆。每本书的最后一页都保留了他们的署名。",
+  "freeBooksTabGradedReaders": "分级读物",
+  "freeBooksTabAozora": "青空文库",
+  "freeBooksTadokuSearchHint": "搜索分级读物",
+  "freeBooksTadokuLevelStart": "起步",
+  "freeBooksTadokuPagesOnly": "仅页面",
+  "freeBooksTadokuPagesOnlyNote": "这本书的 PDF 是页面图片，所以无法点击其中的词语。使用 OCR（Pro 功能）后即可点击。",
+  "freeBooksTadokuAudio": "可在 tadoku.org 播放它的音频。",
+  "freeBooksViewOnTadoku": "在 tadoku.org 查看",
+  "freeBooksTadokuLicense": "许可：CC BY-NC-ND 4.0",
+  "freeBooksTadokuLevel": "L{level}",
+  "freeBooksTadokuLevelJlpt": "L{level} · {jlpt}",
+  "freeBooksTadokuCharacters": "{characters} 字",
+  "freeBooksTadokuAttribution": "分级读物由 NPO Tadoku Supporters（{publisher}）出版，依据 CC BY-NC-ND 4.0 免费提供。Mekuru 从 tadoku.org 原样下载。",
+  "attributionFreeBooksTitle": "免费书籍",
+  "attributionFreeBooksDescription": "经典名著来自青空文库，其目录依据 CC BY 4.0 共享。它们的阅读等级和篇幅使用 aozorabunko-clean 数据集（CC BY 4.0）估算。分级读物由 NPO Tadoku Supporters 出版，依据 CC BY-NC-ND 4.0 共享，并从 tadoku.org 原样下载。",
+  "commonShow": "显示",
+  "commonHide": "隐藏",
+  "readingProgressPercent": "已读 {percent}%",
+  "libraryBookOptions": "书籍选项",
+  "highlightColorYellow": "黄色",
+  "readerSelectSentence": "选择整句",
+  "readerPageOf": "第 {page} 页，共 {total} 页",
+  "readerNextPage": "下一页",
+  "readerPreviousPage": "上一页",
+  "readerShowHideControls": "显示或隐藏控件",
+  "readerSeekBarLabel": "阅读位置",
+  "readerVolumeKeysTitle": "音量键翻页",
+  "readerVolumeKeysDownNext": "下键：下一页",
+  "readerVolumeKeysUpNext": "上键：下一页",
+  "ndlTextModelTitle": "扫描书籍识别 — NDLOCR-Lite",
+  "ndlTextModelDescription": "设备端 OCR 会用它识别从 PDF 导入的书籍，它能更准确地读取较长的文字行。“免费书籍”中的扫描版分级读物需要它。页面图像不会离开你的设备。",
+  "ndlTextModelPromptTitle": "需要扫描书籍识别",
+  "ndlTextModelPromptBody": "这本免费书籍由扫描的文字页面组成。设备端 OCR 需要用扫描书籍识别来读取它们，大小为 {size}，可在“下载”中获取。",
+  "localOcrLicenseNdl": "NDLOCR-Lite 文字识别模型 © 日本国立国会图书馆（国立国会図書館）。未经修改，用于读取扫描书籍。CC BY 4.0。",
+  "lookupTabDictionary": "词典",
+  "lookupTabSentence": "句子",
+  "sentenceTranslationTapToShow": "点按以显示译文",
+  "sentenceTranslationDownload": "下载日语翻译（{size}），即可离线翻译句子。",
+  "sentenceTranslationDownloadIos": "翻译需要 Apple 的日语语言包。",
+  "sentenceTranslationUnsupported": "此设备不支持句子翻译。",
+  "sentenceTranslationFailed": "无法翻译这个句子。",
+  "sentenceTranslationEngine": "机器翻译",
+  "sentenceTranslationEngineIos": "由 Apple 翻译",
+  "sentenceTranslationEdit": "编辑句子",
+  "settingsSentenceTranslationTitle": "句子翻译",
+  "settingsSentenceTranslationShown": "显示译文",
+  "settingsSentenceTranslationHidden": "点按后显示",
+  "settingsSentenceTranslationOff": "关闭",
+  "downloadsSentenceTranslationTitle": "日语翻译",
+  "downloadsSentenceTranslationSubtitle": "离线翻译所查词语所在的句子。",
+  "downloadsDeleteTranslationTitle": "删除翻译模型？",
+  "downloadsDeleteTranslationMessage": "要从此设备删除已下载的标准翻译模型（{size}）吗？之后可以重新下载。",
+  "ankidroidDataSourceSentenceTranslation": "句子译文",
+  "attributionFirefoxTranslationsTitle": "Firefox Translations",
+  "attributionFirefoxTranslationsDescription": "在 Android 上，句子翻译使用 Mozilla 的 Firefox Translations 引擎和模型，在你的设备上运行。",
+  "sentenceTranslationLowMemoryTitle": "此手机可能运行吃力",
+  "sentenceTranslationLowMemoryBody": "句子翻译需要约 250 MB 内存。在此手机上可能会很慢，或导致 Mekuru 关闭。如果出现这种情况，请在“设置 › 句子翻译”中将其关闭。",
+  "sentenceTranslationTurnOff": "关闭",
+  "settingsTranslationModelTitle": "翻译模型",
+  "translationModelStandard": "标准",
+  "translationModelHigh": "高质量",
+  "translationModelStandardOption": "标准（{size}）",
+  "translationModelHighOption": "高质量（{size}）",
+  "translationHighQualityDownloading": "高质量：正在下载 {percent}%",
+  "translationModelHighDownloadFirst": "尚未下载。点按下载（{size}）。",
+  "translationHighQualityNotReady": "高质量模型尚未就绪，正在使用标准模型。",
+  "translationHighQualityCouldNotLoad": "高质量模型无法加载，正在使用标准模型。",
+  "translationHighQualityTooSlow": "高质量模型耗时过长，暂时使用标准模型。",
+  "translationHighQualityStarting": "正在启动高质量模型，首次翻译可能需要一点时间。",
+  "translationHighQualityDownloadFailedTitle": "高质量模型下载失败",
+  "translationHighQualityDownloadFailedBody": "请在 Mekuru 的“下载”中重试。",
+  "translationHighQualityNeedsStandard": "高质量模型无法加载。下载标准模型即可翻译这句话。",
+  "translationHighQualityLowMemoryBody": "高质量模型需要约 2 GB 内存。在此手机上可能会很慢，或导致 Mekuru 关闭。如果出现这种情况，请在“设置 › 翻译模型”中切换回标准。",
+  "translationHighQualityUseStandard": "使用标准",
+  "downloadsHighQualityTitle": "高质量翻译（Gemma 4）",
+  "downloadsHighQualitySubtitle": "更大的模型，句子翻译效果更好，适合内存充足的手机。",
+  "attributionGemmaTitle": "Gemma 4",
+  "attributionGemmaDescription": "在 Android 上，高质量翻译模型是 Google 的 Gemma 4，通过 LiteRT-LM 在你的设备上运行。",
+  "translationMobileDataBody": "翻译模型大小约为 {size}。你正在使用移动数据或热点，下载可能会消耗你的流量。",
+  "serverBrowseDownloadInterrupted": "下载已中断。请重新下载这本书。",
+  "serverErrorConnectionGone": "服务器连接已被删除或停用。",
+  "ocrErrorCertificateUntrusted": "OCR 服务器的证书不受信任。如果它使用自有（自签名）证书，请在自定义 OCR 服务器设置中打开“接受自签名证书”。",
+  "ocrErrorAuthFailed": "身份验证失败。请在自定义 OCR 服务器设置中检查共享密钥。",
+  "ocrErrorJobForbidden": "此 OCR 任务属于其他账户。请重新开始 OCR。",
+  "ocrErrorNoCredits": "OCR 点数不足。",
+  "ocrErrorJobNotFound": "找不到 OCR 任务。请重新开始 OCR。",
+  "ocrErrorJobInactive": "OCR 任务已失效。请重新开始 OCR。",
+  "ocrErrorRejected": "OCR 服务器拒绝了请求：{details}",
+  "ocrErrorServer": "OCR 服务器错误（{status}）。服务器可能已停止运行或配置有误。",
+  "ocrErrorConnectFailed": "无法连接 OCR 服务器。请检查服务器 URL，并确认服务器正在运行。",
+  "ocrErrorTimedOut": "OCR 服务器没有响应（已超时）。",
+  "ocrErrorHostNotFound": "找不到 OCR 服务器的地址。请检查服务器 URL。",
+  "ocrErrorNetwork": "网络错误：{details}",
+  "ocrErrorStatus": "OCR 服务器返回错误 {status}：{details}",
+  "ocrErrorMalformedResponse": "OCR 服务器返回了 Mekuru 无法读取的响应。请确认服务器 URL 指向兼容的 OCR 服务器。",
+  "ocrErrorServerUrlInvalid": "OCR 服务器 URL 无效。请使用以 http:// 或 https:// 开头的完整 URL。",
+  "ocrErrorSignInFailed": "无法登录 OCR 服务。",
+  "ocrErrorPageImageMissing": "无法读取漫画图片“{path}”。请确认漫画的图片文件夹仍然存在。",
+  "ocrErrorPageImageAccessLost": "无法从你选择的文件夹读取漫画图片“{path}”。如果文件夹的访问权限有变，请重新导入漫画。",
+  "ocrErrorRecognitionFailed": "文字识别失败。",
+  "localOcrImageUnsupported": "此页图片的格式或尺寸无法用于 OCR。",
+  "localOcrTooManyFailures": "连续多页识别失败，扫描已停止。进度已保存。",
+  "localOcrBookChanged": "漫画已更改或文件缺失。请重新开始扫描。",
+  "localOcrStillRunning": "OCR 仍在运行或正在停止。请稍后再试。",
+  "localOcrJobEnded": "此扫描已停止或已完成。",
+  "localOcrDownloadNetwork": "下载无法连接。请检查网络连接后重试。",
+  "localOcrDownloadDamaged": "下载的文件已损坏。请重新下载。",
+  "localOcrModelInstallFailed": "无法安装下载的模型。请重试。",
+  "proErrorLoadBilling": "无法连接 {store}：{details}",
+  "proErrorLoadAccess": "无法检查你的 Pro 权限：{details}",
+  "proErrorLoadPrice": "无法从 {store} 加载价格：{details}",
+  "proErrorOffline": "没有网络连接。请检查网络连接后重试。",
+  "proErrorSignInRequired": "使用 OCR 付费功能前，请先使用 Google 登录。",
+  "proErrorAppCheck": "Mekuru 无法向服务器完成验证。请等待几分钟后重试。",
+  "proErrorStore": "无法连接 {store}。请稍后再试。",
+  "proErrorPurchasesUnavailable": "此设备不支持购买。",
+  "proErrorPurchaseNotStarted": "购买未能开始。请重试。",
+  "proErrorPurchaseTimeout": "{store} 未能及时完成购买。如果已扣款，请点按“恢复购买”。",
+  "proPurchasePending": "你的付款正在处理中。确认后将自动解锁 Pro。",
+  "proErrorPaymentDeclined": "无法处理你的付款。请尝试其他付款方式。",
+  "proErrorPurchaseCancelled": "购买已取消。",
+  "proErrorPurchaseNotConfirmed": "无法确认这笔购买。请点按“恢复购买”重试。",
+  "proRestoreNothingFound": "在 Google Play 当前登录的 Google 账号下未找到 Pro 购买记录。",
+  "proRestoreNothingFoundIos": "在 App Store 当前登录的 Apple 账户下未找到 Pro 购买记录。",
+  "proErrorSignInCancelled": "Google 登录已取消。",
+  "proErrorTooManySignIns": "最近的登录尝试过多。请等待几分钟后再试。",
+  "settingsCustomOcrServerUnhealthy": "已连接，但 /health 返回的状态是“{status}”，而不是“ok”。",
+  "downloadInterrupted": "下载已中断。请点按“下载”重试。",
+  "settingsLowRamModeTitle": "低内存模式",
+  "settingsLowRamModeSubtitle": "适用于电子墨水屏阅读器和内存不超过 4 GB 的设备",
+  "lowRamModeHintTitle": "开启低内存模式？",
+  "lowRamModeHintBody": "此设备的内存不超过 4 GB。低内存模式会让 Mekuru 占用更少内存，这样你切换应用时，Android 不太会将它关闭。此模式会关闭句子翻译、设备端 OCR、增强振假名词典和动画。你可以在“设置 › 低内存模式”中更改。",
+  "lowRamModeHintDontShowAgain": "不再显示",
+  "lowRamModeTurnOn": "开启",
+  "lowRamModeNotNow": "暂不",
+  "lowRamModeCloseBody": "增强振假名词典在 Mekuru 关闭前会一直占用约 250 MB 内存。现在关闭 Mekuru 即可释放，然后再重新打开。",
+  "lowRamModeCloseNow": "立即关闭 Mekuru",
+  "lowRamModeOffHere": "低内存模式下已关闭",
+  "readerSearchTooltip": "在书中搜索",
+  "readerSearchHint": "搜索本书",
+  "readerSearchNoResults": "本书中没有匹配项",
+  "readerSearchResultCount": "{count, plural, =1{1 个匹配项} other{{count} 个匹配项}}",
+  "readerSearchResultsCapped": "仅显示前 {count} 个匹配项",
+  "mangaDetectSpreadsTitle": "检测跨页",
+  "mangaDetectSpreadsSubtitle": "在双页模式中单独显示宽页面",
+  "mangaShiftSpreadsTitle": "配对后移一页",
+  "mangaShiftSpreadsSubtitle": "适用于页面配对错误的书",
+  "navRecent": "最近",
+  "navStats": "统计",
+  "navFreeBooks": "免费书籍",
+  "recentlyReadTitle": "最近阅读",
+  "recentlyReadEmpty": "你打开过的书会显示在这里。",
+  "recentlyReadDaysAgo": "{count, plural, =0{今天} =1{昨天} other{{count} 天前}}",
+  "settingsNavBarTitle": "导航栏",
+  "navBarEditorHint": "拖动可调整顺序。最多 5 个标签页。书库始终显示。隐藏的标签页可在设置中打开。",
+  "navBarLibraryNote": "始终显示",
+  "navBarYouNote": "同时隐藏“我的”和“设置”时，设置会出现在书库的顶部栏中。",
+  "settingsSectionHiddenTabs": "隐藏的标签页",
+  "settingsPureBlackTitle": "纯黑深色主题",
+  "settingsPureBlackSubtitle": "适用于 AMOLED 屏幕：深色模式和阅读器深色页面使用纯黑背景",
+  "settingsLibraryColumnsTitle": "书库列数",
+  "settingsLibraryColumnsAuto": "自动",
+  "wordAudioPlayTooltip": "播放单词音频",
+  "wordAudioFailed": "无法播放这个单词的音频。",
+  "wordAudioMobileBody": "单词音频需要大小为 {size} 的单词列表。你正在使用移动数据或热点，下载可能会消耗你的流量。",
+  "wordAudioTitle": "单词音频",
+  "wordAudioDescription": "由 AI 语音朗读词典中的单词。这个单词列表只需下载一次；之后点按扬声器时才下载对应单词的音频。音调为东京方言，较少见的单词可能不准确。",
+  "wordAudioReady": "单词列表已安装。查词时点按扬声器即可。",
+  "aboutWordAudioTitle": "单词音频",
+  "aboutWordAudioDescription": "单词音频由 AI 使用 Google Cloud Text-to-Speech 生成，并非真人录音。音调为东京方言，较少见的单词可能不准确。",
+  "aboutWordAudioVoiceLabel": "声音：",
+  "aboutWordAudioAccentsLabel": "音调：",
+  "aboutWordAudioOtherAccentsLabel": "其他单词的音调：",
+  "aboutWordAudioWordsLabel": "单词列表：",
+  "ankidroidDataSourceWordAudio": "单词音频",
+  "ankidroidWordAudioPreview": "这个单词的音频",
+  "wordAudioAnkiFailed": "无法添加单词音频，卡片已在没有音频的情况下发送。",
+  "wordAudioPackTitle": "单词音频离线包",
+  "wordAudioPackDescription": "将所有单词的音频保存到此设备，扬声器和 Anki 卡片无需联网即可使用。",
+  "wordAudioPackReady": "已安装。单词音频可离线使用。",
+  "wordAudioPackWarning": "此下载大小为 {size}，会保存在你的设备上。没有它也能使用单词音频：点按扬声器时才下载对应单词的音频。",
+  "wordAudioPackMobileBody": "离线包大小为 {size}。你正在使用移动数据或热点，下载可能会消耗你的流量。",
+  "wordAudioPackFailedTitle": "单词音频下载失败",
+  "backgroundWorkWordAudio": "正在下载单词音频"
+}

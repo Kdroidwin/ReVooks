@@ -1,0 +1,3356 @@
+{
+  "@@locale": "id",
+  "appTitle": "ReVooks",
+  "navFolders": "Folder",
+  "navFiles": "File",
+  "@navFiles": {"description": "Label tab navigasi untuk penjelajah file lokal."},
+  "filesListTruncated": "Folder ini berisi banyak item; menampilkan hingga 5.000 berkas yang didukung.",
+  "@filesListTruncated": {"description": "Pemberitahuan bahwa daftar folder besar dibatasi."},
+  "foldersTitle": "Pustaka folder",
+  "foldersImageImportTitle": "Impor folder gambar",
+  "foldersImageImportSubtitle": "Setiap folder ditambahkan sebagai satu buku manga.",
+  "foldersImageImportHint": "Pilih folder satu per satu. Batalkan pemilih folder untuk selesai.",
+  "foldersFileImportTitle": "Impor buku dan arsip",
+  "foldersFileImportSubtitle": "Pilih beberapa file EPUB, TXT, PDF, ZIP, CBZ, CBR, atau RAR.",
+  "foldersBooksFolderImportTitle": "Impor folder buku",
+  "foldersBooksFolderImportSubtitle": "Nama folder apa pun dapat digunakan. Subfolder yang cocok dengan nama pustaka akan dimasukkan ke pustaka tersebut. EPUB, TXT, arsip, dan folder gambar ditambahkan sebagai buku.",
+  "foldersLinkBooksFolderTitle": "Tautkan folder ke pustaka",
+  "foldersAllFilesAccessTitle": "Izinkan akses ke semua file",
+  "foldersAllFilesAccessBody": "Mekuru memerlukan akses semua file agar buku dapat dibaca langsung dari lokasi aslinya tanpa disalin. Penautan folder tidak dapat dilanjutkan jika Anda menolaknya.",
+  "foldersAllFilesAccessAllow": "Buka setelan",
+  "foldersLinkBooksFolderSubtitle": "Tautkan EPUB, TXT, PDF, ZIP/CBZ, RAR/CBR, dan folder gambar dari lokasi asal tanpa menyalin buku.",
+  "foldersLinkedBooks": "{count} buku ditambahkan. Buku baru di folder ini akan muncul otomatis.",
+  "foldersNoNewLinkedBooks": "Folder ditautkan. Buku baru akan muncul otomatis saat ditambahkan.",
+  "foldersLinkedSourcesTitle": "Folder tertaut",
+  "foldersLinkedSourcesSubtitle": "Folder dipantau saat akses semua file diizinkan. Tanpa izin tersebut, folder diperiksa saat aplikasi dibuka atau dilanjutkan. Buku yang sudah ada tetap di pustaka setelah sinkronisasi dihentikan.",
+  "foldersStopAutoSync": "Hentikan penambahan otomatis",
+  "foldersAutoSyncStopped": "Penambahan otomatis dari {folder} dihentikan. Buku yang sudah ada tetap di pustaka.",
+  "foldersLinkAndroidOnly": "Tautan folder tanpa menyalin saat ini tersedia di Android.",
+  "foldersBrowseTitle": "Jelajahi folder",
+  "foldersBrowseSubtitle": "Lihat isinya dan tambahkan buku yang didukung.",
+  "foldersParentFolder": "Folder induk",
+  "foldersFolderEmpty": "Folder ini kosong.",
+  "foldersLinkCurrentFolder": "Tautkan folder ini ke pustaka",
+  "foldersLinkFile": "Tautkan ke pustaka",
+  "foldersAddCurrentFolder": "Salin folder ini ke pustaka",
+  "foldersNoImages": "Tidak ditemukan gambar halaman yang didukung di folder ini.",
+  "foldersNoBooks": "Tidak ditemukan buku atau folder gambar yang didukung.",
+  "settingsNavBarLabelsTitle": "Tampilkan label navigasi",
+  "settingsNavBarLabelsSubtitle": "Tampilkan teks di bawah ikon tab.",
+  "settingsHideContinueReadingTitle": "Sembunyikan Lanjutkan membaca",
+  "settingsHideContinueReadingSubtitle": "Sembunyikan kartu di atas kisi pustaka.",
+  "readerExpandEpubImagesTitle": "Perbesar gambar EPUB hingga selebar layar",
+  "readerExpandEpubImagesSubtitle": "Tampilkan seluruh gambar selebar layar tanpa memotongnya. Ruang kosong di atas atau bawah dapat tersisa karena perbedaan rasio.",
+  "librarySpaceDefault": "Pustaka utama",
+  "librarySpaceCreate": "Tambah pustaka",
+  "librarySpaceManage": "Kelola pustaka",
+  "librarySpaceNameLabel": "Nama pustaka",
+  "librarySpaceNameExists": "Pustaka dengan nama ini sudah ada.",
+  "librarySpaceMoveAction": "Pindahkan ke pustaka",
+  "librarySpaceRename": "Ubah nama pustaka",
+  "librarySpaceDelete": "Hapus pustaka",
+  "librarySpaceDeleteBody": "Buku di pustaka ini akan kembali ke pustaka utama.",
+  "@appTitle": {
+    "description": "Application title."
+  },
+  "navLibrary": "Pustaka",
+  "@navLibrary": {
+    "description": "Bottom navigation label for the library tab."
+  },
+  "navDictionary": "Kamus",
+  "@navDictionary": {
+    "description": "Bottom navigation label for the dictionary tab."
+  },
+  "navVocabulary": "Kosakata",
+  "@navVocabulary": {
+    "description": "Bottom navigation label for the vocabulary tab."
+  },
+  "navYou": "Anda",
+  "@navYou": {
+    "description": "Bottom navigation label and title of the You tab: a hub with cards for Free books, Reading stats and Settings."
+  },
+  "navBrowse": "Jelajahi",
+  "@navBrowse": {
+    "description": "Bottom navigation label for browsing free books."
+  },
+  "commonHelp": "Bantuan",
+  "@commonHelp": {
+    "description": "Tooltip or button label for help."
+  },
+  "commonImport": "Impor",
+  "@commonImport": {
+    "description": "Generic import label."
+  },
+  "commonOpenNow": "Buka sekarang",
+  "@commonOpenNow": {
+    "description": "Action label to open imported content immediately."
+  },
+  "commonCancel": "Batal",
+  "@commonCancel": {
+    "description": "Generic cancel action."
+  },
+  "commonClose": "Tutup",
+  "@commonClose": {
+    "description": "Generic close action."
+  },
+  "commonSave": "Simpan",
+  "@commonSave": {
+    "description": "Generic save action."
+  },
+  "commonDelete": "Hapus",
+  "@commonDelete": {
+    "description": "Generic delete action."
+  },
+  "commonDownload": "Unduh",
+  "@commonDownload": {
+    "description": "Generic download action."
+  },
+  "commonOpenDictionary": "Buka Kamus",
+  "@commonOpenDictionary": {
+    "description": "Button label to open the dictionary screen."
+  },
+  "commonManageDictionaries": "Kelola Kamus",
+  "@commonManageDictionaries": {
+    "description": "Action label to manage installed dictionaries."
+  },
+  "commonClearAll": "Bersihkan semua",
+  "@commonClearAll": {
+    "description": "Action label to clear a list."
+  },
+  "commonClearSearch": "Hapus pencarian",
+  "@commonClearSearch": {
+    "description": "Action label to clear the search query."
+  },
+  "commonSearch": "Cari",
+  "@commonSearch": {
+    "description": "Generic search label."
+  },
+  "commonBack": "Kembali",
+  "@commonBack": {
+    "description": "Generic back action."
+  },
+  "commonRetry": "Coba lagi",
+  "@commonRetry": {
+    "description": "Generic retry action."
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "description": "Generic confirmation action."
+  },
+  "commonDone": "Selesai",
+  "@commonDone": {
+    "description": "Generic label for finishing a flow."
+  },
+  "commonUndo": "Batalkan",
+  "@commonUndo": {
+    "description": "Generic undo action."
+  },
+  "commonUnlock": "Buka kunci",
+  "@commonUnlock": {
+    "description": "Generic unlock action."
+  },
+  "commonOpenSettings": "Buka Pengaturan",
+  "@commonOpenSettings": {
+    "description": "Action label to open the settings screen."
+  },
+  "commonGotIt": "Mengerti",
+  "@commonGotIt": {
+    "description": "Acknowledgement action label."
+  },
+  "commonErrorWithDetails": "Kesalahan: {details}",
+  "@commonErrorWithDetails": {
+    "description": "Generic error message with details.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidAlreadyInDeck": "Sudah ada di “{deck}”",
+  "@ankidroidAlreadyInDeck": {
+    "description": "Warning banner when a note with the same first field already exists in the selected deck.",
+    "placeholders": {
+      "deck": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryBatchImportProgress": "Mengimpor {current} dari {total}…",
+  "@libraryBatchImportProgress": {
+    "description": "Progress label shown while importing multiple files at once.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryImportedBooks": "{count, plural, one {{count} buku diimpor} other {{count} buku diimpor}}",
+  "libraryImportPartial": "{succeeded} dari {total} diimpor.",
+  "libraryImportFailedFile": "Tidak dapat mengimpor {file}: {reason}",
+  "libraryImportReasonPasswordProtected": "File ini dilindungi kata sandi.",
+  "libraryImportReasonSolidRar": "File RAR ini memakai kompresi solid dari versi RAR lama, yang tidak dapat dibuka Mekuru. Kemas ulang halamannya sebagai file CBZ (ZIP), lalu impor file tersebut.",
+  "libraryImportReasonDamaged": "File rusak atau formatnya tidak sesuai.",
+  "libraryImportReasonNoPages": "Tidak ada halaman atau gambar yang ditemukan.",
+  "libraryImportReasonUnsupported": "Jenis file ini tidak didukung.",
+  "libraryImportReasonUnreadable": "File tidak dapat dibaca.",
+  "libraryImportReasonUnknown": "Terjadi kesalahan.",
+  "librarySortTooltip": "Urutkan: {label}",
+  "@librarySortTooltip": {
+    "description": "Tooltip for the library sort button.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryEmptyTitle": "Perpustakaan Anda siap untuk buku pertama",
+  "@libraryEmptyTitle": {
+    "description": "Title shown when the library has no books."
+  },
+  "libraryEmptySubtitle": "Impor sesuatu untuk dibaca, pasang kamus, dan Anda akan siap menyimpan kata dalam beberapa menit.",
+  "@libraryEmptySubtitle": {
+    "description": "Description shown when the library has no books."
+  },
+  "libraryFreeBooksLink": "Jelajahi buku gratis",
+  "@libraryFreeBooksLink": {
+    "description": "Link button under the free-books tip that opens a website of free Japanese EPUBs."
+  },
+  "libraryImportEpub": "Tambah EPUB atau TXT",
+  "@libraryImportEpub": {
+    "description": "Button label to import an EPUB file."
+  },
+  "libraryImportManga": "Impor Manga",
+  "@libraryImportManga": {
+    "description": "Button label to import manga content."
+  },
+  "libraryGetDictionaries": "Dapatkan Kamus",
+  "@libraryGetDictionaries": {
+    "description": "Button label to open downloadable dictionaries."
+  },
+  "libraryContinueReading": "Lanjutkan membaca",
+  "@libraryContinueReading": {
+    "description": "Label on the card that reopens the most recently read book."
+  },
+  "libraryRestoreBackup": "Pulihkan Cadangan",
+  "@libraryRestoreBackup": {
+    "description": "Button label to restore a backup."
+  },
+  "librarySupportedMediaTitle": "Media yang Didukung",
+  "@librarySupportedMediaTitle": {
+    "description": "Title for the supported media help dialog."
+  },
+  "libraryEpubBooksTitle": "Buku EPUB",
+  "@libraryEpubBooksTitle": {
+    "description": "Heading for EPUB help information."
+  },
+  "libraryEpubBooksDescription": "File .epub standar dan teks biasa .txt didukung. Ketuk tombol + lalu pilih \"Tambah EPUB atau TXT\" untuk menambahkannya dari perangkat Anda.",
+  "@libraryEpubBooksDescription": {
+    "description": "Description of supported EPUB imports."
+  },
+  "libraryMokuroTitle": "Manga Mokuro",
+  "@libraryMokuroTitle": {
+    "description": "Heading for Mokuro import help."
+  },
+  "libraryMokuroDescription": "Impor manga dengan memilih sebuah folder, lalu pilih file .mokuro atau .html. Gambar halaman akan dimuat dari folder saudara dengan nama yang sama.",
+  "@libraryMokuroDescription": {
+    "description": "Description of Mokuro manga imports."
+  },
+  "libraryMokuroFormatDescription": "File .mokuro dihasilkan oleh alat mokuro, yang menjalankan OCR pada halaman manga untuk mengekstrak teks Jepang.",
+  "@libraryMokuroFormatDescription": {
+    "description": "Description of the Mokuro format."
+  },
+  "libraryLearnHowToCreateMokuroFiles": "Pelajari cara membuat file .mokuro",
+  "@libraryLearnHowToCreateMokuroFiles": {
+    "description": "Button label to learn about Mokuro file creation."
+  },
+  "librarySortBy": "Urutkan berdasarkan",
+  "@librarySortBy": {
+    "description": "Title for the library sort picker."
+  },
+  "librarySortDateImported": "Tanggal diimpor",
+  "@librarySortDateImported": {
+    "description": "Sort label for imported date."
+  },
+  "librarySortRecentlyRead": "Baru saja dibaca",
+  "@librarySortRecentlyRead": {
+    "description": "Sort label for recently read books."
+  },
+  "librarySortAlphabetical": "Alfabetis",
+  "@librarySortAlphabetical": {
+    "description": "Sort label for alphabetical ordering."
+  },
+  "libraryImportTitle": "Impor",
+  "@libraryImportTitle": {
+    "description": "Title for the import picker."
+  },
+  "libraryImportEpubSubtitle": "Impor file EPUB atau teks biasa TXT",
+  "@libraryImportEpubSubtitle": {
+    "description": "Subtitle describing EPUB import."
+  },
+  "libraryLargeImportWarnTitle": "Buku Besar",
+  "libraryLargeImportWarnBody": "Buku terbesar yang dipilih berukuran {sizeMb} MB. Perangkat ini memiliki memori terbatas, jadi buku yang sangat besar mungkin gagal dibuka di pembaca. Tetap impor?",
+  "libraryLargeImportWarnAction": "Tetap Impor",
+  "libraryFileNameTooLong": "Nama file terlalu panjang untuk dibuka. Ganti nama file menjadi lebih pendek, lalu coba lagi.",
+  "libraryImportMangaSubtitle": "Pilih arsip manga atau folder Mokuro",
+  "@libraryImportMangaSubtitle": {
+    "description": "Subtitle describing manga import."
+  },
+  "libraryImportFromServer": "Unduh dari {serverName}",
+  "libraryImportMangaTitle": "Impor Manga",
+  "@libraryImportMangaTitle": {
+    "description": "Title for the manga import type picker."
+  },
+  "libraryImportMangaDescription": "Pilih apakah Anda ingin mengimpor arsip manga (CBZ, CBR, ZIP, atau RAR) atau folder hasil ekspor Mokuro.",
+  "@libraryImportMangaDescription": {
+    "description": "Description for the manga import type picker."
+  },
+  "libraryImportMokuroFolder": "Folder Mokuro",
+  "@libraryImportMokuroFolder": {
+    "description": "Title for the Mokuro folder import option."
+  },
+  "libraryImportMokuroFolderSubtitle": "Pilih folder yang berisi file .mokuro atau .html beserta folder gambar.",
+  "@libraryImportMokuroFolderSubtitle": {
+    "description": "Subtitle for the Mokuro folder import option."
+  },
+  "libraryWhatIsMokuro": "Apa itu Mokuro?",
+  "@libraryWhatIsMokuro": {
+    "description": "Button label to learn what Mokuro is."
+  },
+  "libraryImportCbzArchive": "Arsip manga",
+  "@libraryImportCbzArchive": {
+    "description": "Title for the CBZ import option."
+  },
+  "libraryImportCbzArchiveSubtitle": "Impor file .cbz, .cbr, .zip, atau .rar berisi halaman manga",
+  "@libraryImportCbzArchiveSubtitle": {
+    "description": "Subtitle for the CBZ import option."
+  },
+  "libraryImportedWithoutOcrMessage": "Diimpor tanpa OCR. Untuk mendapatkan overlay teks, impor hasil OCR eksternal (misal: .mokuro).",
+  "@libraryImportedWithoutOcrMessage": {
+    "description": "Snackbar shown after importing manga without OCR data."
+  },
+  "libraryCouldNotOpenMokuroProjectPage": "Tidak dapat membuka halaman proyek Mokuro.",
+  "@libraryCouldNotOpenMokuroProjectPage": {
+    "description": "Snackbar shown when the Mokuro project link cannot be opened."
+  },
+  "libraryNoMangaManifestFound": "Tidak ditemukan file .mokuro atau .html di folder yang dipilih.",
+  "@libraryNoMangaManifestFound": {
+    "description": "Error shown when no supported manga manifest file is found."
+  },
+  "librarySelectedFolder": "Folder dipilih",
+  "@librarySelectedFolder": {
+    "description": "Fallback label for a selected folder."
+  },
+  "libraryMangaFilesFound": "{count, plural, one {{count} file manga ditemukan} other {{count} file manga ditemukan}}",
+  "@libraryMangaFilesFound": {
+    "description": "Subtitle showing how many manga manifest files were found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionarySearchHint": "Cari dengan kanji, kana, atau romaji...",
+  "@dictionarySearchHint": {
+    "description": "Placeholder text for the dictionary search field."
+  },
+  "dictionaryNoDictionariesTitle": "Belum ada kamus diimpor",
+  "@dictionaryNoDictionariesTitle": {
+    "description": "Title shown when no dictionaries have been imported."
+  },
+  "dictionaryNoDictionariesSubtitle": "Pasang starter pack atau impor kamus Yomitan Anda sendiri untuk mulai mencari.",
+  "@dictionaryNoDictionariesSubtitle": {
+    "description": "Description shown when no dictionaries have been imported."
+  },
+  "dictionaryRecommendedStarterPack": "Starter pack yang direkomendasikan",
+  "@dictionaryRecommendedStarterPack": {
+    "description": "Button label for the recommended dictionary starter pack."
+  },
+  "dictionaryNoEnabledTitle": "Kamus Anda dinonaktifkan",
+  "@dictionaryNoEnabledTitle": {
+    "description": "Title shown when all dictionaries are disabled."
+  },
+  "dictionaryNoEnabledSubtitle": "Aktifkan setidaknya satu kamus agar pencarian berfungsi, atau instal starter pack yang direkomendasikan.",
+  "@dictionaryNoEnabledSubtitle": {
+    "description": "Description shown when all dictionaries are disabled."
+  },
+  "dictionaryEnableDictionaries": "Aktifkan kamus",
+  "@dictionaryEnableDictionaries": {
+    "description": "Button label to enable dictionaries."
+  },
+  "dictionaryStarterPack": "Paket pemula",
+  "@dictionaryStarterPack": {
+    "description": "Button label for the starter pack."
+  },
+  "dictionaryNoResultsFound": "Tidak ada hasil.",
+  "@dictionaryNoResultsFound": {
+    "description": "Message shown when a dictionary search returns no matches."
+  },
+  "dictionarySearchForAWord": "Cari sebuah kata",
+  "@dictionarySearchForAWord": {
+    "description": "Title shown in the empty dictionary search state."
+  },
+  "dictionarySearchForAWordSubtitle": "Ketik dalam kanji, hiragana, katakana, atau romaji",
+  "@dictionarySearchForAWordSubtitle": {
+    "description": "Description shown in the empty dictionary search state."
+  },
+  "dictionaryRecent": "Terbaru",
+  "@dictionaryRecent": {
+    "description": "Heading for recent dictionary searches."
+  },
+  "dictionarySavedWord": "Disimpan \"{expression}\"",
+  "@dictionarySavedWord": {
+    "description": "Snackbar shown after saving a word to vocabulary.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryWordAlreadyExistsInVocab": "Kata sudah ada di daftar kosakata",
+  "@dictionaryWordAlreadyExistsInVocab": {
+    "description": "Snackbar shown when a word is already saved in vocabulary."
+  },
+  "dictionaryCopiedWord": "Disalin \"{expression}\"",
+  "@dictionaryCopiedWord": {
+    "description": "Snackbar shown after copying a word.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryWordAlreadyExistsInAnki": "Kata sudah ada di dek default",
+  "@dictionaryWordAlreadyExistsInAnki": {
+    "description": "Snackbar shown when a word already exists in Anki."
+  },
+  "dictionaryAddedToAnki": "\"{expression}\" ditambahkan ke Anki",
+  "@dictionaryAddedToAnki": {
+    "description": "Snackbar shown after adding a word to Anki.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionarySentToAnkiMobile": "\"{expression}\" dikirim ke AnkiMobile",
+  "dictionaryCopyTooltip": "Salin",
+  "@dictionaryCopyTooltip": {
+    "description": "Tooltip for copying a dictionary expression."
+  },
+  "dictionaryAlreadyInAnkiTooltip": "Sudah ada di dek Anki default. Tekan lama untuk tetap menambahkannya",
+  "@dictionaryAlreadyInAnkiTooltip": {
+    "description": "Tooltip shown when the word already exists in Anki."
+  },
+  "dictionaryCheckingAnkiTooltip": "Memeriksa dek Anki default",
+  "@dictionaryCheckingAnkiTooltip": {
+    "description": "Tooltip shown while checking for an existing Anki note."
+  },
+  "dictionarySendToAnkiTooltip": "Kirim ke {app}",
+  "@dictionarySendToAnkiTooltip": {
+    "description": "Tooltip for sending a word to AnkiDroid.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryAlreadyInVocabTooltip": "Sudah ada di daftar kosakata",
+  "@dictionaryAlreadyInVocabTooltip": {
+    "description": "Tooltip shown when a word is already saved to vocabulary."
+  },
+  "dictionarySaveToVocabularyTooltip": "Simpan ke Kosakata",
+  "@dictionarySaveToVocabularyTooltip": {
+    "description": "Tooltip for saving a word to vocabulary."
+  },
+  "dictionaryVeryCommon": "Sangat Umum",
+  "@dictionaryVeryCommon": {
+    "description": "Badge label for very common words."
+  },
+  "dictionaryCommon": "Umum",
+  "dictionaryUncommon": "Tidak Umum",
+  "dictionaryRare": "Jarang",
+  "dictionaryOnyomiLabel": "Onyomi: ",
+  "@dictionaryOnyomiLabel": {
+    "description": "Label for onyomi readings."
+  },
+  "dictionaryKunyomiLabel": "Kunyomi: ",
+  "@dictionaryKunyomiLabel": {
+    "description": "Label for kunyomi readings."
+  },
+  "dictionaryKanjiStrokeCount": "{count, plural, one {{count} guratan} other {{count} guratan}}",
+  "@dictionaryKanjiStrokeCount": {
+    "description": "Label showing how many strokes are in the current kanji stroke order diagram.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dictionaryAnimateStrokeOrderTooltip": "Animasi urutan guratan",
+  "@dictionaryAnimateStrokeOrderTooltip": {
+    "description": "Tooltip for replaying the kanji stroke order animation."
+  },
+  "vocabularySearchSavedWordsHint": "Cari kata tersimpan",
+  "@vocabularySearchSavedWordsHint": {
+    "description": "Placeholder text for searching saved vocabulary."
+  },
+  "vocabularyExportCsvTooltip": "Ekspor CSV",
+  "@vocabularyExportCsvTooltip": {
+    "description": "Tooltip for exporting vocabulary as CSV."
+  },
+  "vocabularyEmptyTitle": "Belum ada kata tersimpan",
+  "@vocabularyEmptyTitle": {
+    "description": "Title shown when there are no saved vocabulary entries."
+  },
+  "vocabularyEmptySubtitle": "Simpan kata dari pencarian kamus atau saat membaca, dan akan muncul di sini beserta konteksnya.",
+  "@vocabularyEmptySubtitle": {
+    "description": "Description shown when there are no saved vocabulary entries."
+  },
+  "vocabularyNoMatches": "Tidak ada kecocokan untuk \"{query}\"",
+  "@vocabularyNoMatches": {
+    "description": "Title shown when no saved vocabulary matches the search query.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabularyNoMatchesSubtitle": "Coba masukkan ekspresi, bacaan, atau sebagian definisi.",
+  "@vocabularyNoMatchesSubtitle": {
+    "description": "Description shown when no vocabulary items match the search query."
+  },
+  "vocabularySelectedCount": "{count} dipilih",
+  "@vocabularySelectedCount": {
+    "description": "App bar title showing how many vocabulary items are selected.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabularyDeselectAllTooltip": "Batal pilih semua",
+  "@vocabularyDeselectAllTooltip": {
+    "description": "Tooltip for deselecting all vocabulary items."
+  },
+  "vocabularySelectAllTooltip": "Pilih semua",
+  "@vocabularySelectAllTooltip": {
+    "description": "Tooltip for selecting all vocabulary items."
+  },
+  "vocabularyExportSelectedTooltip": "Ekspor yang dipilih",
+  "@vocabularyExportSelectedTooltip": {
+    "description": "Tooltip for exporting selected vocabulary items."
+  },
+  "vocabularyCsvExported": "CSV diekspor",
+  "vocabularyNoDefinition": "Tidak ada definisi",
+  "@vocabularyNoDefinition": {
+    "description": "Fallback text when a saved word has no definition."
+  },
+  "vocabularyContextLabel": "Konteks:",
+  "@vocabularyContextLabel": {
+    "description": "Label for the saved sentence context."
+  },
+  "vocabularyAddedOn": "Ditambahkan: {date}",
+  "@vocabularyAddedOn": {
+    "description": "Date label shown for a saved vocabulary entry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabularyDeletedWord": "Menghapus \"{expression}\"",
+  "@vocabularyDeletedWord": {
+    "description": "Snackbar shown after deleting a vocabulary entry.",
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrPagesProgress": "{completed}/{total} halaman",
+  "@ocrPagesProgress": {
+    "description": "Progress label for OCR pages completed.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaSecondsRemaining": "~{seconds} detik tersisa",
+  "@ocrEtaSecondsRemaining": {
+    "description": "ETA label for OCR progress under one minute.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaMinutesRemaining": "~{minutes} menit tersisa",
+  "@ocrEtaMinutesRemaining": {
+    "description": "ETA label for OCR progress in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrEtaHoursMinutesRemaining": "~{hours}j {minutes}m tersisa",
+  "@ocrEtaHoursMinutesRemaining": {
+    "description": "ETA label for OCR progress in hours and minutes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrPaused": "OCR Dijeda",
+  "@ocrPaused": {
+    "description": "Title shown when OCR work is paused."
+  },
+  "ocrComplete": "OCR Selesai",
+  "@ocrComplete": {
+    "description": "Title shown when OCR work is complete."
+  },
+  "ocrFailed": "OCR Gagal",
+  "@ocrFailed": {
+    "description": "Title shown when OCR work fails."
+  },
+  "ocrTapForDetails": "Ketuk untuk detail",
+  "@ocrTapForDetails": {
+    "description": "Prompt shown when OCR errors have details."
+  },
+  "ocrCustomServerRequiredTitle": "Server OCR Kustom Diperlukan",
+  "@ocrCustomServerRequiredTitle": {
+    "description": "Dialog title shown when OCR requires a custom server."
+  },
+  "ocrCustomServerRequiredBody": "OCR manga jarak jauh sekarang menggunakan server milik Anda. Buka Pengaturan dan tambahkan URL server OCR kustom beserta shared key yang sesuai.",
+  "@ocrCustomServerRequiredBody": {
+    "description": "Dialog body shown when OCR requires a custom server."
+  },
+  "ocrCustomServerKeyRequiredTitle": "Pengaturan Server Kustom Diperlukan",
+  "@ocrCustomServerKeyRequiredTitle": {
+    "description": "Dialog title shown when a custom OCR server key is missing."
+  },
+  "ocrCustomServerKeyRequiredBody": "Server OCR kustom memerlukan shared key. Buka pengaturan Server OCR Kustom dan masukkan nilai AUTH_API_KEY yang sama seperti di server Anda.",
+  "@ocrCustomServerKeyRequiredBody": {
+    "description": "Dialog body shown when a custom OCR server key is missing."
+  },
+  "proTitle": "Pro",
+  "@proTitle": {
+    "description": "Title for the Pro upgrade screen."
+  },
+  "proPurchaseConfirmed": "Pembelian Anda telah dikonfirmasi!",
+  "@proPurchaseConfirmed": {
+    "description": "Snackbar shown after a purchase confirmation is received."
+  },
+  "proUnlockOnceTitle": "Buka Pro sekali",
+  "@proUnlockOnceTitle": {
+    "description": "Heading for the Pro purchase card."
+  },
+  "proStatusUnlocked": "Terbuka",
+  "@proStatusUnlocked": {
+    "description": "Chip label when Pro is unlocked."
+  },
+  "proStatusLocked": "Terkunci",
+  "@proStatusLocked": {
+    "description": "Chip label when Pro is locked."
+  },
+  "proUnlockDescription": "Pembelian satu kali untuk fitur pembaca tingkat lanjut.",
+  "@proUnlockDescription": {
+    "description": "Description of the Pro purchase."
+  },
+  "proRestorePurchase": "Pulihkan Pembelian",
+  "@proRestorePurchase": {
+    "description": "Button label to restore a Pro purchase."
+  },
+  "proFeatureAutoCropTitle": "Pangkas Otomatis",
+  "@proFeatureAutoCropTitle": {
+    "description": "Title of the auto-crop Pro feature."
+  },
+  "proFeatureAutoCropDescription": "Pangkas margin kosong halaman manga setelah pengaturan satu kali per buku.",
+  "@proFeatureAutoCropDescription": {
+    "description": "Description of the auto-crop Pro feature."
+  },
+  "proFeatureHighlightsTitle": "Sorotan Buku",
+  "@proFeatureHighlightsTitle": {
+    "description": "Title of the book highlights Pro feature."
+  },
+  "proFeatureHighlightsDescription": "Simpan dan tinjau kembali bagian-bagian yang disorot saat membaca buku EPUB.",
+  "@proFeatureHighlightsDescription": {
+    "description": "Description of the book highlights Pro feature."
+  },
+  "proFeatureCustomOcrTitle": "Server OCR Kustom",
+  "@proFeatureCustomOcrTitle": {
+    "description": "Title of the custom OCR server Pro feature."
+  },
+  "proFeatureCustomOcrDescription": "Jalankan OCR manga jarak jauh dengan server dan kunci bersama milik Anda sendiri.",
+  "@proFeatureCustomOcrDescription": {
+    "description": "Description of the custom OCR server Pro feature."
+  },
+  "proServerRepo": "Repositori Server",
+  "@proServerRepo": {
+    "description": "Button label linking to the OCR server repository."
+  },
+  "proAlreadyUnlocked": "Sudah Dibuka",
+  "@proAlreadyUnlocked": {
+    "description": "Button label when Pro is already unlocked."
+  },
+  "proActiveTitle": "Anda memiliki Mekuru Pro",
+  "@proActiveTitle": {
+    "description": "Headline of the banner shown when Pro is already owned."
+  },
+  "proActiveSubtitle": "Pembelian Anda aktif di perangkat ini. Semua fitur Pro telah terbuka.",
+  "@proActiveSubtitle": {
+    "description": "Supporting line of the banner shown when Pro is already owned."
+  },
+  "proUnlock": "Buka Pro",
+  "@proUnlock": {
+    "description": "Button label to unlock Pro."
+  },
+  "proUnlockWithPrice": "Buka Pro {price}",
+  "@proUnlockWithPrice": {
+    "description": "Button label to unlock Pro with the price included.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsTitle": "Unduhan",
+  "@downloadsTitle": {
+    "description": "Title for the downloads screen."
+  },
+  "downloadsRecommendedStarterPackTitle": "Paket awal yang direkomendasikan",
+  "@downloadsRecommendedStarterPackTitle": {
+    "description": "Heading for the recommended dictionary starter pack."
+  },
+  "downloadsRecommendedStarterPackSubtitle": "Instal Jitendex dan data frekuensi kata secara bersamaan untuk penyiapan tercepat.",
+  "@downloadsRecommendedStarterPackSubtitle": {
+    "description": "Description for the recommended starter pack."
+  },
+  "downloadsStarterPackJmdict": "JMdict English",
+  "@downloadsStarterPackJmdict": {
+    "description": "Starter pack row label for JMdict English."
+  },
+  "downloadsStarterPackWordFrequency": "Frekuensi Kata",
+  "@downloadsStarterPackWordFrequency": {
+    "description": "Starter pack row label for word frequency data."
+  },
+  "downloadsStarterPackMobileDataBody": "Ukuran kamus-kamus ini sekitar {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
+  "@downloadsStarterPackMobileDataBody": {
+    "description": "Body of the mobile-data prompt before the dictionary starter pack downloads.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "22 MB"
+      }
+    }
+  },
+  "downloadsInstallStarterPack": "Instal Paket Awal",
+  "@downloadsInstallStarterPack": {
+    "description": "Button label to install the starter pack."
+  },
+  "downloadsSectionDictionaries": "Kamus",
+  "@downloadsSectionDictionaries": {
+    "description": "Section header for downloadable dictionaries."
+  },
+  "downloadsSectionAssets": "Aset",
+  "@downloadsSectionAssets": {
+    "description": "Section header for downloadable assets."
+  },
+  "downloadsDownloadingPercent": "Mengunduh... {percent}%",
+  "@downloadsDownloadingPercent": {
+    "description": "Progress message shown while downloading data.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsImporting": "Mengimpor...",
+  "@downloadsImporting": {
+    "description": "Progress message shown while importing downloaded data."
+  },
+  "downloadsExtractingFiles": "Mengekstrak file...",
+  "@downloadsExtractingFiles": {
+    "description": "Progress message shown while extracting downloaded files."
+  },
+  "downloadsJpdbAttribution": "Data frekuensi kata dari JPDB (jpdb.io), didistribusikan oleh Kuuuube.",
+  "@downloadsJpdbAttribution": {
+    "description": "Attribution text for JPDB frequency data."
+  },
+  "commonListSeparator": ", ",
+  "downloadsEdrdgAttributionSuffix": " oleh Electronic Dictionary Research and Development Group (EDRDG), dilisensikan di bawah CC BY-SA 4.0.",
+  "downloadsKanjiVgAttributionPrefix": "Data urutan guratan kanji dari ",
+  "downloadsKanjiVgAttributionSuffix": " (Ulrich Apel), dilisensikan di bawah CC BY-SA 3.0.",
+  "downloadsUniDicAttributionPrefix": "Didukung oleh ",
+  "downloadsUniDicAttributionSuffix": " (NINJAL), didistribusikan di bawah lisensi tripel BSD/GPL/LGPL.",
+  "downloadsKanjiStrokeOrderTitle": "Urutan Guratan Kanji",
+  "@downloadsKanjiStrokeOrderTitle": {
+    "description": "Title for the KanjiVG download tile."
+  },
+  "downloadsKanjiStrokeOrderDownloaded": "{count} file urutan guratan telah diunduh",
+  "@downloadsKanjiStrokeOrderDownloaded": {
+    "description": "Subtitle shown when KanjiVG data has been downloaded.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsKanjiStrokeOrderDescription": "Unduh data urutan guratan kanji dari KanjiVG",
+  "@downloadsKanjiStrokeOrderDescription": {
+    "description": "Subtitle shown before KanjiVG data is downloaded."
+  },
+  "downloadsKanjiStrokeOrderMobileDataBody": "Ukuran data urutan guratan sekitar {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
+  "downloadsDeleteKanjiDataTooltip": "Hapus data kanji",
+  "@downloadsDeleteKanjiDataTooltip": {
+    "description": "Tooltip for deleting KanjiVG data."
+  },
+  "downloadsDeleteKanjiDataTitle": "Hapus Data Kanji",
+  "@downloadsDeleteKanjiDataTitle": {
+    "description": "Dialog title for deleting KanjiVG data."
+  },
+  "downloadsDeleteKanjiDataBody": "Hapus semua file urutan goresan kanji yang sudah diunduh? Anda dapat mengunduhnya lagi nanti.",
+  "@downloadsDeleteKanjiDataBody": {
+    "description": "Dialog body for deleting KanjiVG data."
+  },
+  "downloadsWordFrequencyDownloaded": "Data frekuensi kata berhasil diunduh",
+  "@downloadsWordFrequencyDownloaded": {
+    "description": "Subtitle shown when word frequency data has been downloaded."
+  },
+  "downloadsWordFrequencyDescription": "Unduh data frekuensi kata untuk peringkat hasil pencarian",
+  "@downloadsWordFrequencyDescription": {
+    "description": "Subtitle shown before word frequency data is downloaded."
+  },
+  "downloadsDeleteFrequencyDataTooltip": "Hapus data frekuensi",
+  "@downloadsDeleteFrequencyDataTooltip": {
+    "description": "Tooltip for deleting word frequency data."
+  },
+  "downloadsDeleteFrequencyDataTitle": "Hapus Data Frekuensi",
+  "@downloadsDeleteFrequencyDataTitle": {
+    "description": "Dialog title for deleting word frequency data."
+  },
+  "downloadsDeleteFrequencyDataBody": "Hapus data frekuensi kata? Hasil pencarian tidak lagi diurutkan berdasarkan frekuensi. Anda bisa mengunduhnya lagi nanti.",
+  "@downloadsDeleteFrequencyDataBody": {
+    "description": "Dialog body for deleting word frequency data."
+  },
+  "downloadsJmdictDownloaded": "Kamus Jepang-Inggris berhasil diunduh",
+  "@downloadsJmdictDownloaded": {
+    "description": "Subtitle shown when JMdict has been downloaded."
+  },
+  "downloadsJmdictDescription": "Unduh kamus Jepang-Inggris",
+  "@downloadsJmdictDescription": {
+    "description": "Subtitle shown before JMdict has been downloaded."
+  },
+  "downloadsDeleteJmdictTooltip": "Hapus JMdict",
+  "@downloadsDeleteJmdictTooltip": {
+    "description": "Tooltip for deleting JMdict data."
+  },
+  "downloadsChooseJmdictVariant": "Pilih varian JMdict",
+  "@downloadsChooseJmdictVariant": {
+    "description": "Title for the JMdict variant picker."
+  },
+  "downloadsJmdictStandardSubtitle": "Kamus standar (~15 MB)",
+  "@downloadsJmdictStandardSubtitle": {
+    "description": "Subtitle for the standard JMdict variant."
+  },
+  "downloadsJmdictExamplesTitle": "JMdict Inggris dengan Contoh Kalimat",
+  "@downloadsJmdictExamplesTitle": {
+    "description": "Title for the JMdict variant with example sentences."
+  },
+  "downloadsJmdictExamplesSubtitle": "Termasuk contoh kalimat (~18 MB)",
+  "@downloadsJmdictExamplesSubtitle": {
+    "description": "Subtitle for the JMdict variant with example sentences."
+  },
+  "downloadsDeleteJmdictTitle": "Hapus JMdict",
+  "@downloadsDeleteJmdictTitle": {
+    "description": "Dialog title for deleting JMdict data."
+  },
+  "downloadsDeleteJmdictBody": "Hapus JMdict beserta seluruh entri di dalamnya? Anda dapat mengunduhnya lagi nanti.",
+  "@downloadsDeleteJmdictBody": {
+    "description": "Dialog body for deleting JMdict data."
+  },
+  "downloadsKanjidicDownloaded": "Kamus kanji berhasil diunduh",
+  "@downloadsKanjidicDownloaded": {
+    "description": "Subtitle shown when KANJIDIC has been downloaded."
+  },
+  "downloadsKanjidicDescription": "Unduh kamus kanji",
+  "@downloadsKanjidicDescription": {
+    "description": "Subtitle shown before KANJIDIC has been downloaded."
+  },
+  "downloadsDeleteKanjidicTooltip": "Hapus KANJIDIC",
+  "@downloadsDeleteKanjidicTooltip": {
+    "description": "Tooltip for deleting KANJIDIC data."
+  },
+  "downloadsDeleteKanjidicTitle": "Hapus KANJIDIC",
+  "@downloadsDeleteKanjidicTitle": {
+    "description": "Dialog title for deleting KANJIDIC data."
+  },
+  "downloadsDeleteKanjidicBody": "Hapus KANJIDIC dan semua entri di dalamnya? Anda bisa mengunduhnya lagi nanti.",
+  "@downloadsDeleteKanjidicBody": {
+    "description": "Dialog body for deleting KANJIDIC data."
+  },
+  "downloadsEnhancedFuriganaTitle": "Kamus Furigana yang Ditingkatkan",
+  "@downloadsEnhancedFuriganaTitle": {
+    "description": "Title for the optional UniDic-lite enhanced furigana dictionary download tile."
+  },
+  "downloadsEnhancedFuriganaInstalled": "Aktif. Mulai ulang aplikasi jika perubahan belum muncul.",
+  "@downloadsEnhancedFuriganaInstalled": {
+    "description": "Subtitle shown when the enhanced furigana dictionary is installed."
+  },
+  "downloadsEnhancedFuriganaDescription": "Meningkatkan akurasi pembacaan untuk furigana yang dihasilkan dan pencarian kata (sekitar 10.000 kata tambahan). Tidak mengaktifkan atau menonaktifkan furigana. Unduh 45 MB, 250 MB di penyimpanan.",
+  "@downloadsEnhancedFuriganaDescription": {
+    "description": "Subtitle shown before the enhanced furigana dictionary is downloaded."
+  },
+  "downloadsEnhancedFuriganaRemoveTooltip": "Hapus kamus yang ditingkatkan",
+  "@downloadsEnhancedFuriganaRemoveTooltip": {
+    "description": "Tooltip for removing the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaDownloadingPercent": "Mengunduh kamus yang ditingkatkan... {percent}%",
+  "@downloadsEnhancedFuriganaDownloadingPercent": {
+    "description": "Progress message while downloading the enhanced furigana dictionary.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsEnhancedFuriganaExtracting": "Mengekstrak...",
+  "@downloadsEnhancedFuriganaExtracting": {
+    "description": "Progress message shown while extracting the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaConfirmRemoveTitle": "Hapus kamus yang ditingkatkan?",
+  "@downloadsEnhancedFuriganaConfirmRemoveTitle": {
+    "description": "Dialog title confirming removal of the enhanced furigana dictionary."
+  },
+  "downloadsEnhancedFuriganaConfirmRemoveBody": "Ini akan membebaskan sekitar 250 MB ruang penyimpanan. Pada peluncuran berikutnya, aplikasi akan kembali ke kamus bawaan. Anda bisa mengunduhnya lagi nanti dari layar ini.",
+  "@downloadsEnhancedFuriganaConfirmRemoveBody": {
+    "description": "Dialog body confirming removal of the enhanced furigana dictionary."
+  },
+  "commonClear": "Bersihkan",
+  "@commonClear": {
+    "description": "Generic clear action."
+  },
+  "commonSubmit": "Kirim",
+  "@commonSubmit": {
+    "description": "Generic submit action."
+  },
+  "commonLoading": "Memuat...",
+  "@commonLoading": {
+    "description": "Generic loading label."
+  },
+  "commonError": "Kesalahan",
+  "@commonError": {
+    "description": "Generic error label."
+  },
+  "commonRestore": "Pulihkan",
+  "@commonRestore": {
+    "description": "Generic restore action."
+  },
+  "settingsTitle": "Pengaturan",
+  "@settingsTitle": {
+    "description": "Title for the settings screen."
+  },
+  "settingsSectionGeneral": "Umum",
+  "@settingsSectionGeneral": {
+    "description": "Settings section header for general preferences."
+  },
+  "settingsAppLanguageTitle": "Bahasa Aplikasi",
+  "@settingsAppLanguageTitle": {
+    "description": "Title for the app language setting."
+  },
+  "settingsAppLanguageSystemValue": "Default sistem ({language})",
+  "@settingsAppLanguageSystemValue": {
+    "description": "Subtitle shown when the app language follows the system language.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAppLanguageEnglish": "English",
+  "@settingsAppLanguageEnglish": {
+    "description": "Language option label for English."
+  },
+  "settingsAppLanguageSpanish": "Español",
+  "@settingsAppLanguageSpanish": {
+    "description": "Language option label for Spanish."
+  },
+  "settingsAppLanguageIndonesian": "Bahasa Indonesia",
+  "@settingsAppLanguageIndonesian": {
+    "description": "Language option label for Indonesian."
+  },
+  "settingsAppLanguageJapanese": "日本語",
+  "settingsAppLanguageSimplifiedChinese": "简体中文",
+  "@settingsAppLanguageSimplifiedChinese": {
+    "description": "Language option label for Simplified Chinese."
+  },
+  "settingsSectionAppearance": "Tampilan",
+  "@settingsSectionAppearance": {
+    "description": "Settings section header for appearance preferences."
+  },
+  "settingsSectionDictionary": "Kamus",
+  "@settingsSectionDictionary": {
+    "description": "Settings section header for dictionary settings."
+  },
+  "settingsSectionVocabularyExport": "Kosakata & Ekspor",
+  "@settingsSectionVocabularyExport": {
+    "description": "Settings section header for vocabulary export settings."
+  },
+  "settingsSectionPro": "Pro",
+  "@settingsSectionPro": {
+    "description": "Settings section header for Pro settings."
+  },
+  "settingsSectionDownloads": "Unduhan",
+  "@settingsSectionDownloads": {
+    "description": "Settings section header for downloads."
+  },
+  "settingsSectionBackupRestore": "Cadangan & Pulihkan",
+  "@settingsSectionBackupRestore": {
+    "description": "Settings section header for backup settings."
+  },
+  "settingsSectionAboutFeedback": "Tentang & Masukan",
+  "@settingsSectionAboutFeedback": {
+    "description": "Settings section header for about and feedback links."
+  },
+  "settingsStartupScreenTitle": "Layar Awal",
+  "@settingsStartupScreenTitle": {
+    "description": "Title for the startup screen setting."
+  },
+  "settingsStartupScreenLastRead": "Buku Terakhir Dibaca",
+  "@settingsStartupScreenLastRead": {
+    "description": "Label for the last-read-book startup screen option."
+  },
+  "settingsThemeTitle": "Tema",
+  "@settingsThemeTitle": {
+    "description": "Title for the app theme setting."
+  },
+  "settingsThemeLight": "Terang",
+  "@settingsThemeLight": {
+    "description": "Label for the light theme option."
+  },
+  "settingsThemeDark": "Gelap",
+  "@settingsThemeDark": {
+    "description": "Label for the dark theme option."
+  },
+  "settingsThemeSystemDefault": "Default sistem",
+  "@settingsThemeSystemDefault": {
+    "description": "Label for the system theme option."
+  },
+  "settingsColorThemeTitle": "Tema Warna",
+  "@settingsColorThemeTitle": {
+    "description": "Title for the color theme setting."
+  },
+  "settingsColorThemeMekuruRed": "Mekuru Merah",
+  "@settingsColorThemeMekuruRed": {
+    "description": "Color theme label for Mekuru Red."
+  },
+  "settingsColorThemeIndigo": "Nila",
+  "@settingsColorThemeIndigo": {
+    "description": "Color theme label for Indigo."
+  },
+  "settingsColorThemeTeal": "Toska",
+  "@settingsColorThemeTeal": {
+    "description": "Color theme label for Teal."
+  },
+  "settingsColorThemeDeepPurple": "Ungu Tua",
+  "@settingsColorThemeDeepPurple": {
+    "description": "Color theme label for Deep Purple."
+  },
+  "settingsColorThemeBlue": "Biru",
+  "@settingsColorThemeBlue": {
+    "description": "Color theme label for Blue."
+  },
+  "settingsColorThemeGreen": "Hijau",
+  "@settingsColorThemeGreen": {
+    "description": "Color theme label for Green."
+  },
+  "settingsColorThemeOrange": "Oranye",
+  "@settingsColorThemeOrange": {
+    "description": "Color theme label for Orange."
+  },
+  "settingsColorThemePink": "Merah Muda",
+  "@settingsColorThemePink": {
+    "description": "Color theme label for Pink."
+  },
+  "settingsColorThemeBlueGrey": "Abu-abu Kebiruan",
+  "@settingsColorThemeBlueGrey": {
+    "description": "Color theme label for Blue Grey."
+  },
+  "settingsColorThemeWhiteGrey": "Putih Abu-abu",
+  "@settingsColorThemeWhiteGrey": {
+    "description": "Color theme label for White Grey."
+  },
+  "settingsColorThemeWhite": "Putih",
+  "@settingsColorThemeWhite": {
+    "description": "Color theme label for White."
+  },
+  "settingsFontSizeTitle": "Ukuran Font",
+  "@settingsFontSizeTitle": {
+    "description": "Title for the reader font size setting."
+  },
+  "settingsPointsValue": "{points} pt",
+  "@settingsPointsValue": {
+    "description": "Value label showing a size in points.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsColorModeTitle": "Mode Warna",
+  "@settingsColorModeTitle": {
+    "description": "Title for the reader color mode setting."
+  },
+  "settingsColorModeNormal": "Normal",
+  "@settingsColorModeNormal": {
+    "description": "Label for the normal reader color mode."
+  },
+  "settingsColorModeSepia": "Sepia",
+  "@settingsColorModeSepia": {
+    "description": "Label for the sepia reader color mode."
+  },
+  "settingsColorModeDark": "Gelap",
+  "@settingsColorModeDark": {
+    "description": "Label for the dark reader color mode."
+  },
+  "settingsFontFamilyTitle": "Font",
+  "@settingsFontFamilyTitle": {
+    "description": "Title for the EPUB reader font (typeface) setting."
+  },
+  "settingsFontFamilyBook": "Bawaan buku",
+  "@settingsFontFamilyBook": {
+    "description": "Font option: keep the fonts the EPUB itself specifies."
+  },
+  "settingsFontFamilyMincho": "Mincho",
+  "@settingsFontFamilyMincho": {
+    "description": "Font option: Japanese Mincho (serif) typeface."
+  },
+  "settingsFontFamilyGothic": "Gothic",
+  "@settingsFontFamilyGothic": {
+    "description": "Font option: Japanese Gothic (sans-serif) typeface."
+  },
+  "settingsFontAdd": "Tambah font…",
+  "@settingsFontAdd": {
+    "description": "Last row of the font picker: opens the file picker to add a font file."
+  },
+  "settingsFontAddNotAFont": "File ini bukan font.",
+  "@settingsFontAddNotAFont": {
+    "description": "Snackbar when the picked file is not a TTF, OTF, WOFF or WOFF2 font."
+  },
+  "settingsFontAddCollection": "Koleksi font (.ttc) tidak didukung. Pilih file .ttf atau .otf.",
+  "@settingsFontAddCollection": {
+    "description": "Snackbar when the picked file is a TrueType collection."
+  },
+  "settingsFontAddTooLarge": "Font ini terlalu besar (lebih dari 29,99 MB).",
+  "@settingsFontAddTooLarge": {
+    "description": "Shown when the picked font file is over 29.99 MB (WebView engines refuse web fonts of 30 MB or more)."
+  },
+  "settingsFontAddFailed": "Font ini tidak dapat ditambahkan.",
+  "@settingsFontAddFailed": {
+    "description": "Snackbar when copying the picked font into Mekuru fails."
+  },
+  "settingsFontRemoveTooltip": "Keluarkan font",
+  "@settingsFontRemoveTooltip": {
+    "description": "Tooltip and screen-reader label of the remove button next to an added font."
+  },
+  "settingsFontRemoveTitle": "Keluarkan font?",
+  "@settingsFontRemoveTitle": {
+    "description": "Title of the dialog confirming removal of an added font."
+  },
+  "settingsFontRemoveBody": "“{name}” akan dikeluarkan dari Mekuru. File asal yang Anda tambahkan tidak terpengaruh.",
+  "@settingsFontRemoveBody": {
+    "description": "Body of the dialog confirming removal of an added font.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSepiaIntensityTitle": "Intensitas Sepia",
+  "@settingsSepiaIntensityTitle": {
+    "description": "Label for the sepia intensity slider."
+  },
+  "settingsKeepScreenOnTitle": "Layar Selalu Aktif",
+  "@settingsKeepScreenOnTitle": {
+    "description": "Title for the keep-screen-on setting."
+  },
+  "settingsKeepScreenOnSubtitle": "Cegah layar mati saat membaca",
+  "@settingsKeepScreenOnSubtitle": {
+    "description": "Subtitle for the keep-screen-on setting."
+  },
+  "settingsHorizontalMarginValue": "Margin Horizontal: {pixels}px",
+  "@settingsHorizontalMarginValue": {
+    "description": "Label showing the horizontal reader margin.",
+    "placeholders": {
+      "pixels": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsVerticalMarginValue": "Margin Vertikal: {pixels}px",
+  "@settingsVerticalMarginValue": {
+    "description": "Label showing the vertical reader margin.",
+    "placeholders": {
+      "pixels": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSwipeSensitivityTitle": "Sensitivitas Geser",
+  "@settingsSwipeSensitivityTitle": {
+    "description": "Title for the swipe sensitivity setting."
+  },
+  "settingsPercentValue": "{percent}%",
+  "@settingsPercentValue": {
+    "description": "Value label showing a percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSwipeSensitivityHint": "Lebih rendah = butuh gerakan jari lebih sedikit untuk menggeser",
+  "@settingsSwipeSensitivityHint": {
+    "description": "Help text for the swipe sensitivity setting."
+  },
+  "settingsManageDictionariesSubtitle": "Impor, urutkan ulang, aktif/nonaktifkan",
+  "@settingsManageDictionariesSubtitle": {
+    "description": "Subtitle for managing dictionaries."
+  },
+  "settingsLookupFontSizeTitle": "Ukuran Font Pencarian",
+  "@settingsLookupFontSizeTitle": {
+    "description": "Title for the lookup font size setting."
+  },
+  "settingsFilterRomanLetterEntriesTitle": "Saring Entri Huruf Romawi",
+  "@settingsFilterRomanLetterEntriesTitle": {
+    "description": "Title for the roman-letter dictionary filter setting."
+  },
+  "settingsFilterRomanLetterEntriesSubtitle": "Sembunyikan entri yang menggunakan huruf Inggris di judul",
+  "@settingsFilterRomanLetterEntriesSubtitle": {
+    "description": "Subtitle for the roman-letter dictionary filter setting."
+  },
+  "settingsAutoFocusSearchTitle": "Pencarian Autofokus",
+  "@settingsAutoFocusSearchTitle": {
+    "description": "Title for the auto-focus dictionary search setting."
+  },
+  "settingsAutoFocusSearchSubtitle": "Buka keyboard saat tab kamus dipilih",
+  "@settingsAutoFocusSearchSubtitle": {
+    "description": "Subtitle for the auto-focus dictionary search setting."
+  },
+  "settingsAnkiDroidIntegrationTitle": "Integrasi {app}",
+  "@settingsAnkiDroidIntegrationTitle": {
+    "description": "Title for the AnkiDroid settings entry.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAnkiDroidIntegrationSubtitle": "Atur tipe catatan, dek, dan pemetaan kolom",
+  "@settingsAnkiDroidIntegrationSubtitle": {
+    "description": "Subtitle for the AnkiDroid settings entry."
+  },
+  "settingsProUnavailableSubtitle": "Layanan Pro sedang tidak tersedia sementara.",
+  "@settingsProUnavailableSubtitle": {
+    "description": "Subtitle shown when Pro services are unavailable."
+  },
+  "settingsProSubtitle": "Buka fitur auto-crop, sorotan buku, dan OCR manga",
+  "@settingsProSubtitle": {
+    "description": "Subtitle describing the Pro upgrade."
+  },
+  "settingsWhiteThresholdTitle": "Ambang Putih",
+  "@settingsWhiteThresholdTitle": {
+    "description": "Title for the manga auto-crop white threshold setting."
+  },
+  "settingsWhiteThresholdSubtitle": "{threshold} (nilai lebih rendah mengabaikan lebih banyak artefak mendekati putih)",
+  "@settingsWhiteThresholdSubtitle": {
+    "description": "Subtitle for the manga auto-crop white threshold setting.",
+    "placeholders": {
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCustomOcrServerTitle": "Server OCR Kustom",
+  "@settingsCustomOcrServerTitle": {
+    "description": "Title for the custom OCR server setting and dialog."
+  },
+  "settingsCustomOcrServerUnavailableSubtitle": "Layanan OCR sedang tidak tersedia sementara.",
+  "@settingsCustomOcrServerUnavailableSubtitle": {
+    "description": "Subtitle shown when OCR services are unavailable."
+  },
+  "settingsCustomOcrServerNotConfigured": "Belum dikonfigurasi. Tambahkan URL server dan shared key milik Anda sendiri.",
+  "@settingsCustomOcrServerNotConfigured": {
+    "description": "Subtitle shown when a custom OCR server has not been configured."
+  },
+  "settingsCustomOcrServerConfigured": "{url}\nGunakan shared key yang sama seperti di server Anda.",
+  "@settingsCustomOcrServerConfigured": {
+    "description": "Subtitle shown when a custom OCR server has been configured.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomOcrServerUrlLabel": "URL Server",
+  "@settingsCustomOcrServerUrlLabel": {
+    "description": "Label for the custom OCR server URL field."
+  },
+  "settingsCustomOcrServerUrlHint": "http://192.168.1.100:8000",
+  "@settingsCustomOcrServerUrlHint": {
+    "description": "Hint for the custom OCR server URL field."
+  },
+  "settingsCustomOcrServerLearnHow": "Pelajari cara menjalankan server sendiri",
+  "@settingsCustomOcrServerLearnHow": {
+    "description": "Button label linking to custom OCR server setup instructions."
+  },
+  "settingsCustomOcrServerTestAction": "Uji koneksi",
+  "@settingsCustomOcrServerTestAction": {
+    "description": "Button label to test the custom OCR server health endpoint."
+  },
+  "settingsCustomOcrServerTesting": "Menguji koneksi...",
+  "@settingsCustomOcrServerTesting": {
+    "description": "Status text shown while testing the custom OCR server connection."
+  },
+  "settingsCustomOcrServerHealthy": "Terhubung. /health mengembalikan status: {status}.",
+  "@settingsCustomOcrServerHealthy": {
+    "description": "Status text shown when the custom OCR server health check succeeds.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomOcrServerKeyLabel": "Shared key kustom",
+  "@settingsCustomOcrServerKeyLabel": {
+    "description": "Label for the custom OCR shared key field."
+  },
+  "settingsCustomOcrServerKeyHint": "Diperlukan AUTH_API_KEY",
+  "@settingsCustomOcrServerKeyHint": {
+    "description": "Hint for the custom OCR shared key field."
+  },
+  "settingsCustomOcrServerDescription": "Masukkan AUTH_API_KEY bersama yang sama dengan server OCR Anda. Mekuru akan mengirim sebagai Authorization: Bearer <key> untuk permintaan OCR manga jarak jauh.",
+  "@settingsCustomOcrServerDescription": {
+    "description": "Description shown in the custom OCR server dialog."
+  },
+  "settingsCustomOcrServerUrlRequired": "Masukkan URL server Anda.",
+  "@settingsCustomOcrServerUrlRequired": {
+    "description": "Validation error shown when the custom OCR server URL is empty."
+  },
+  "settingsCustomOcrServerUrlInvalid": "Masukkan URL server lengkap http:// atau https://.",
+  "settingsCustomOcrServerUrlSpacesOrSymbols": "Hapus spasi dan simbol seperti < > dari alamat server.",
+  "settingsCustomOcrServerAllowSelfSigned": "Terima sertifikat yang ditandatangani sendiri",
+  "settingsCustomOcrServerAllowSelfSignedSubtitle": "Untuk server https:// yang memakai sertifikatnya sendiri. Mekuru akan menerima sertifikat apa pun dari server ini.",
+  "@settingsCustomOcrServerUrlInvalid": {
+    "description": "Validation error shown when the custom OCR server URL is invalid."
+  },
+  "settingsCustomOcrServerKeyRequired": "Shared key diperlukan untuk server kustom.",
+  "@settingsCustomOcrServerKeyRequired": {
+    "description": "Validation error shown when the custom OCR server key is empty."
+  },
+  "settingsDownloadsSubtitle": "Kamus, data kanji, dan lainnya",
+  "@settingsDownloadsSubtitle": {
+    "description": "Subtitle for the downloads settings entry."
+  },
+  "settingsBackupRestoreTitle": "Cadangkan & Pulihkan",
+  "@settingsBackupRestoreTitle": {
+    "description": "Title for the backup settings entry."
+  },
+  "settingsBackupRestoreSubtitle": "Cadangkan dan pulihkan data Anda",
+  "@settingsBackupRestoreSubtitle": {
+    "description": "Subtitle for the backup settings entry."
+  },
+  "settingsSendFeedbackSubtitle": "Laporkan bug atau sarankan fitur",
+  "@settingsSendFeedbackSubtitle": {
+    "description": "Subtitle for the feedback settings entry."
+  },
+  "settingsFeedbackThanks": "Terima kasih atas masukan Anda!",
+  "@settingsFeedbackThanks": {
+    "description": "Snackbar shown after feedback is submitted successfully."
+  },
+  "settingsFeedbackFailed": "Gagal mengirim masukan. Silakan coba lagi.",
+  "@settingsFeedbackFailed": {
+    "description": "Snackbar shown when feedback submission fails."
+  },
+  "settingsRateMekuruTitle": "Beri nilai Mekuru",
+  "@settingsRateMekuruTitle": {
+    "description": "Title for the settings entry that opens the app store listing to rate Mekuru."
+  },
+  "settingsRateMekuruSubtitle": "Suka Mekuru? Tulis ulasan",
+  "@settingsRateMekuruSubtitle": {
+    "description": "Subtitle for the rate Mekuru settings entry."
+  },
+  "settingsDocumentationTitle": "Dokumentasi",
+  "@settingsDocumentationTitle": {
+    "description": "Title for the documentation settings entry."
+  },
+  "settingsDocumentationSubtitle": "Panduan dan artikel cara pakai",
+  "@settingsDocumentationSubtitle": {
+    "description": "Subtitle for the documentation settings entry."
+  },
+  "settingsAboutMekuruTitle": "Tentang ReVooks",
+  "@settingsAboutMekuruTitle": {
+    "description": "Title for the about screen settings entry."
+  },
+  "settingsAboutMekuruSubtitle": "Versi, lisensi, dan lainnya",
+  "@settingsAboutMekuruSubtitle": {
+    "description": "Subtitle for the about screen settings entry."
+  },
+  "feedbackTitle": "Kirim Masukan",
+  "@feedbackTitle": {
+    "description": "Title for the feedback screen."
+  },
+  "feedbackNameLabel": "Nama",
+  "@feedbackNameLabel": {
+    "description": "Label for the feedback name field."
+  },
+  "feedbackNameHint": "Nama Anda",
+  "@feedbackNameHint": {
+    "description": "Hint for the feedback name field."
+  },
+  "feedbackEmailLabel": "Email",
+  "@feedbackEmailLabel": {
+    "description": "Label for the feedback email field."
+  },
+  "feedbackEmailHint": "your@email.com",
+  "@feedbackEmailHint": {
+    "description": "Hint for the feedback email field."
+  },
+  "feedbackMessageLabel": "Pesan",
+  "@feedbackMessageLabel": {
+    "description": "Label for the feedback message field."
+  },
+  "feedbackRequired": "(wajib diisi)",
+  "@feedbackRequired": {
+    "description": "Label shown next to a required field."
+  },
+  "feedbackMessageHint": "Jelaskan bug atau permintaan fitur Anda...",
+  "@feedbackMessageHint": {
+    "description": "Hint for the feedback message field."
+  },
+  "feedbackMessageRequiredError": "Silakan masukkan pesan",
+  "@feedbackMessageRequiredError": {
+    "description": "Validation error shown when the feedback message is empty."
+  },
+  "backupTitle": "Cadangkan & Pulihkan",
+  "@backupTitle": {
+    "description": "Title for the backup screen."
+  },
+  "backupSectionBackup": "Cadangan data bacaan",
+  "@backupSectionBackup": {
+    "description": "Section header for backup actions."
+  },
+  "backupCreateNowTitle": "Buat cadangan data bacaan",
+  "@backupCreateNowTitle": {
+    "description": "Title for the create-backup action."
+  },
+  "backupCreateNowSubtitle": "Menyimpan pengaturan, kemajuan membaca, bookmark, sorotan, kosakata, dan statistik Anda ke file .mekuru berukuran kecil. Buku, manga, dan kamus tidak disertakan.",
+  "@backupCreateNowSubtitle": {
+    "description": "Subtitle for the create-backup action."
+  },
+  "backupExportTitle": "Ekspor cadangan data bacaan (.mekuru)",
+  "@backupExportTitle": {
+    "description": "Title for the export-backup action."
+  },
+  "backupExportSubtitle": "Simpan cadangan data bacaan terbaru ke file pilihan Anda.",
+  "@backupExportSubtitle": {
+    "description": "Subtitle for the export-backup action."
+  },
+  "backupSaveFileDialogTitle": "Simpan cadangan data bacaan",
+  "@backupSaveFileDialogTitle": {
+    "description": "Native file picker title when exporting a backup."
+  },
+  "backupScopeNoteTitle": "Dua jenis cadangan",
+  "@backupScopeNoteTitle": {
+    "description": "Title for the informational note explaining backup scope."
+  },
+  "backupScopeNoteBody": "Cadangan data bacaan (.mekuru): file kecil berisi pengaturan, urutan kamus, bookmark, sorotan, kosakata, dan statistik membaca Anda. Mengimpornya akan menggabungkannya dengan yang sudah ada di Mekuru. Cadangan lengkap (.zip): semuanya, termasuk buku, manga, dan kamus Anda. Memulihkannya akan mengganti semua yang ada di Mekuru pada perangkat ini.",
+  "@backupScopeNoteBody": {
+    "description": "Body text for the informational note explaining backup scope."
+  },
+  "backupScopeNoteRestore": "Setelah mengimpor data bacaan, impor ulang konten EPUB atau manga yang sama dan riwayatnya akan kembali. Riwayat waktu baca hanya dipulihkan jika perangkat ini belum memilikinya; statistik kosakata digabungkan dengan yang sudah ada. Pengaturan kamus yang cocok dapat diterapkan nanti dari Pengelola Kamus.",
+  "@backupScopeNoteRestore": {
+    "description": "Follow-up text for the informational note explaining how restored history is reapplied."
+  },
+  "backupSectionAutoBackup": "Cadangan data bacaan otomatis",
+  "@backupSectionAutoBackup": {
+    "description": "Section header for auto-backup settings."
+  },
+  "backupAutoBackupIntervalTitle": "Interval cadangan otomatis",
+  "@backupAutoBackupIntervalTitle": {
+    "description": "Title for the auto-backup interval setting."
+  },
+  "backupIntervalOff": "Mati",
+  "@backupIntervalOff": {
+    "description": "Label for turning auto-backup off."
+  },
+  "backupIntervalDaily": "Harian",
+  "@backupIntervalDaily": {
+    "description": "Label for daily auto-backups."
+  },
+  "backupIntervalWeekly": "Mingguan",
+  "@backupIntervalWeekly": {
+    "description": "Label for weekly auto-backups."
+  },
+  "backupSectionRestore": "Pulihkan data bacaan",
+  "@backupSectionRestore": {
+    "description": "Section header for restore actions."
+  },
+  "backupImportFileTitle": "Impor data bacaan (.mekuru)",
+  "@backupImportFileTitle": {
+    "description": "Title for the import-backup action."
+  },
+  "backupImportFileSubtitle": "Menggabungkan pengaturan, kemajuan, bookmark, sorotan, dan kosakata dari file .mekuru ke Mekuru. Impor ulang konten EPUB atau manga yang sama untuk mengembalikan riwayatnya.",
+  "@backupImportFileSubtitle": {
+    "description": "Subtitle for the import-backup action."
+  },
+  "backupSectionHistory": "Riwayat cadangan data bacaan",
+  "@backupSectionHistory": {
+    "description": "Section header for the backup history list."
+  },
+  "backupNoBackupsYet": "Belum ada cadangan data bacaan",
+  "@backupNoBackupsYet": {
+    "description": "Message shown when there are no backups."
+  },
+  "backupErrorLoadingHistory": "Galat memuat cadangan: {details}",
+  "@backupErrorLoadingHistory": {
+    "description": "Message shown when backup history fails to load.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedSuccess": "Cadangan data bacaan dibuat",
+  "@backupCreatedSuccess": {
+    "description": "Snackbar shown after a backup is created."
+  },
+  "backupFailed": "Cadangan gagal: {details}",
+  "@backupFailed": {
+    "description": "Snackbar shown when backup creation fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNoBackupsToExport": "Tidak ada cadangan data bacaan untuk diekspor. Buat satu terlebih dahulu.",
+  "@backupNoBackupsToExport": {
+    "description": "Snackbar shown when there are no backups to export."
+  },
+  "backupExportedSuccess": "Cadangan data bacaan diekspor",
+  "@backupExportedSuccess": {
+    "description": "Snackbar shown after exporting a backup."
+  },
+  "backupExportFailed": "Ekspor gagal: {details}",
+  "@backupExportFailed": {
+    "description": "Snackbar shown when exporting a backup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInvalidFile": "Silakan pilih file cadangan data bacaan .mekuru.",
+  "@backupInvalidFile": {
+    "description": "Snackbar shown when the selected restore file has the wrong extension."
+  },
+  "backupCouldNotOpenFile": "Tidak dapat membuka file: {details}",
+  "@backupCouldNotOpenFile": {
+    "description": "Snackbar shown when the backup file picker fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoreFailed": "Pemulihan gagal: {details}",
+  "@backupRestoreFailed": {
+    "description": "Snackbar shown when restoring a backup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupBooksUpdatedFromBackup": "{count, plural, one {{count} buku diperbarui dari cadangan} other {{count} buku diperbarui dari cadangan}}",
+  "@backupBooksUpdatedFromBackup": {
+    "description": "Snackbar shown after applying conflict selections during restore.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupApplyBookDataFailed": "Gagal menerapkan data buku: {details}",
+  "@backupApplyBookDataFailed": {
+    "description": "Snackbar shown when applying restored book data fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "backupConflictDialogTitle": "Buku Konflik",
+  "@backupConflictDialogTitle": {
+    "description": "Title for the restore dialog that lists books with conflicting reading data."
+  },
+  "backupConflictDialogBody": "Buku-buku berikut sudah memiliki data bacaan. Pilih yang ingin ditimpa dengan data cadangan:",
+  "@backupConflictDialogBody": {
+    "description": "Body text for the restore dialog that lists books with conflicting reading data."
+  },
+  "backupConflictEntrySubtitle": "{bookType} - {progress}% dalam cadangan",
+  "@backupConflictEntrySubtitle": {
+    "description": "Subtitle for a conflicting book in the restore dialog, showing the book type and backup progress.",
+    "placeholders": {
+      "bookType": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "int"
+      }
+    }
+  },
+  "backupConflictSkipAll": "Lewati Semua",
+  "@backupConflictSkipAll": {
+    "description": "Button label to skip applying all conflicting backup entries."
+  },
+  "backupConflictOverwriteSelected": "{count, plural, one {Timpa {count}} other {Timpa {count}}}",
+  "@backupConflictOverwriteSelected": {
+    "description": "Button label to overwrite the selected conflicting backup entries.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupBookTypeEpub": "EPUB",
+  "@backupBookTypeEpub": {
+    "description": "Book type label for EPUB items in backup conflict UI."
+  },
+  "backupBookTypeManga": "Manga",
+  "@backupBookTypeManga": {
+    "description": "Book type label for manga items in backup conflict UI."
+  },
+  "backupRestoreSummarySettingsRestored": "Pengaturan berhasil dipulihkan",
+  "@backupRestoreSummarySettingsRestored": {
+    "description": "Part of the restore summary message when settings are restored."
+  },
+  "backupRestoreSummarySettingsPartial": "Sebagian pengaturan tidak dapat dipulihkan",
+  "@backupRestoreSummarySettingsPartial": {
+    "description": "Part of the restore summary message when some settings could not be restored."
+  },
+  "backupRestoreSummaryWords": "{added} kata ditambahkan, {skipped} dilewati",
+  "@backupRestoreSummaryWords": {
+    "description": "Part of the restore summary message for restored words.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreSummaryBooksRestored": "{count, plural, one {{count} buku berhasil dipulihkan} other {{count} buku berhasil dipulihkan}}",
+  "@backupRestoreSummaryBooksRestored": {
+    "description": "Part of the restore summary message for restored books.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreSummaryBooksPending": "{count, plural, one {{count} buku menunggu konten EPUB atau manga yang sama untuk diimpor ulang} other {{count} buku menunggu konten EPUB atau manga yang sama untuk diimpor ulang}}",
+  "@backupRestoreSummaryBooksPending": {
+    "description": "Part of the restore summary message for pending book data.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreComplete": "Pemulihan selesai",
+  "@backupRestoreComplete": {
+    "description": "Fallback restore summary when there is nothing else to report."
+  },
+  "backupRestoreDialogTitle": "Impor data bacaan?",
+  "@backupRestoreDialogTitle": {
+    "description": "Title for the restore backup confirmation dialog."
+  },
+  "backupRestoreDialogBody": "Ini akan menggabungkan pengaturan dan data bacaan dari {fileName} ke Mekuru: bookmark, sorotan, daftar kosakata, dan kemajuan. Ini tidak memulihkan file buku, manga, atau kamus. Setelah mengimpor, impor ulang konten EPUB atau manga yang sama untuk mengembalikan riwayatnya. Riwayat waktu baca hanya dipulihkan jika perangkat ini belum memilikinya; statistik kosakata digabungkan dengan yang sudah ada. Pengaturan Anda saat ini akan ditimpa.",
+  "@backupRestoreDialogBody": {
+    "description": "Body for the restore backup confirmation dialog.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDeleteDialogTitle": "Hapus Cadangan?",
+  "@backupDeleteDialogTitle": {
+    "description": "Title for the delete backup confirmation dialog."
+  },
+  "backupDeleteDialogBody": "Hapus {fileName}? Tindakan ini tidak dapat dibatalkan.",
+  "@backupDeleteDialogBody": {
+    "description": "Body for the delete backup confirmation dialog.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "backupHistoryTypeAuto": "Cadangan otomatis",
+  "@backupHistoryTypeAuto": {
+    "description": "Label for an automatic backup in backup history."
+  },
+  "backupHistoryTypeManual": "Cadangan manual",
+  "@backupHistoryTypeManual": {
+    "description": "Label for a manual backup in backup history."
+  },
+  "readerDismiss": "Tutup",
+  "@readerDismiss": {
+    "description": "Barrier label for dismissing reader overlays."
+  },
+  "readerFailedToLoadContent": "Gagal memuat konten EPUB.\n{details}",
+  "@readerFailedToLoadContent": {
+    "description": "Reader error shown when the EPUB viewer reports a content-loading failure.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "readerFailedToLoad": "Gagal memuat EPUB.\n{details}",
+  "@readerFailedToLoad": {
+    "description": "Reader error shown when the EPUB file fails to load.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "readerLoadTimeout": "Pembaca terlalu lama memuat. Ketuk coba lagi untuk mengulang.",
+  "@readerLoadTimeout": {
+    "description": "Shown when the reader's load watchdog trips before the EPUB finishes opening."
+  },
+  "readerUserFontFailed": "Font ini tidak dapat dimuat; menampilkan font bawaan buku.",
+  "@readerUserFontFailed": {
+    "description": "Snackbar in the reader when the font the user added cannot be read by the reader; the text falls back to the book's fonts."
+  },
+  "readerVerticalTextNonNativeWarning": "Buku ini awalnya tidak diformat untuk teks vertikal. Beberapa tampilan mungkin bermasalah.",
+  "@readerVerticalTextNonNativeWarning": {
+    "description": "Warning shown when vertical text is forced for a non-vertical book."
+  },
+  "readerHorizontalTextNonNativeWarning": "Buku ini awalnya diformat untuk teks vertikal. Beberapa tampilan mungkin bermasalah dalam mode horizontal.",
+  "@readerHorizontalTextNonNativeWarning": {
+    "description": "Warning shown when horizontal text is forced for a vertical book."
+  },
+  "readerBookmarkRemoved": "Bookmark dihapus",
+  "@readerBookmarkRemoved": {
+    "description": "Snackbar shown after removing a bookmark."
+  },
+  "readerPageBookmarked": "Halaman ditandai",
+  "@readerPageBookmarked": {
+    "description": "Snackbar shown after bookmarking the current page."
+  },
+  "readerTableOfContents": "Daftar Isi",
+  "@readerTableOfContents": {
+    "description": "Title or tooltip for the reader table of contents."
+  },
+  "readerRemoveBookmarkTooltip": "Hapus Bookmark",
+  "@readerRemoveBookmarkTooltip": {
+    "description": "Tooltip for removing the current page bookmark."
+  },
+  "readerBookmarkPageTooltip": "Tandai Halaman",
+  "@readerBookmarkPageTooltip": {
+    "description": "Tooltip for bookmarking the current page."
+  },
+  "readerViewBookmarksTooltip": "Lihat Bookmark",
+  "@readerViewBookmarksTooltip": {
+    "description": "Tooltip for opening the bookmarks sheet."
+  },
+  "readerHighlightsTooltip": "Sorotan",
+  "@readerHighlightsTooltip": {
+    "description": "Tooltip for opening the highlights sheet."
+  },
+  "readerUnknownError": "Kesalahan pembaca tidak diketahui.",
+  "@readerUnknownError": {
+    "description": "Fallback error shown in the reader when no specific error is available."
+  },
+  "readerQuickSettings": "Pengaturan Cepat",
+  "@readerQuickSettings": {
+    "description": "Title for the reader quick settings sheet."
+  },
+  "readerBrightnessFollowSystem": "Ikuti kecerahan sistem",
+  "@readerBrightnessFollowSystem": {
+    "description": "Tooltip for the button that clears the manual brightness override so the reader follows the device's system brightness again."
+  },
+  "readerBrightnessTitle": "Kecerahan",
+  "@readerBrightnessTitle": {
+    "description": "Label for the screen brightness slider in the reader quick settings sheets."
+  },
+  "readerSettingsSectionDisplay": "Tampilan",
+  "@readerSettingsSectionDisplay": {
+    "description": "Section header in the reader quick settings sheets for visual settings (font size, brightness, colors)."
+  },
+  "readerSettingsSectionBehavior": "Perilaku",
+  "@readerSettingsSectionBehavior": {
+    "description": "Section header in the EPUB quick settings sheet for behavioral settings (text splitting, links)."
+  },
+  "readerFuriganaTitle": "Furigana",
+  "@readerFuriganaTitle": {
+    "description": "Label for the furigana display mode control in the EPUB quick settings sheet."
+  },
+  "readerFuriganaOff": "Nonaktif",
+  "@readerFuriganaOff": {
+    "description": "Furigana mode option that hides all furigana, including furigana included in the book."
+  },
+  "readerFuriganaBook": "Buku",
+  "@readerFuriganaBook": {
+    "description": "Furigana mode option that shows only the furigana included in the book, without generating any."
+  },
+  "readerFuriganaAllKanji": "Semua kanji",
+  "readerFuriganaAboveLevel": "JLPT",
+  "readerFuriganaJlptLevelTitle": "Furigana untuk kanji di atas",
+  "@readerFuriganaAllKanji": {
+    "description": "Furigana mode option that shows furigana above every kanji."
+  },
+  "readerAllSettingsTooltip": "Semua pengaturan",
+  "@readerAllSettingsTooltip": {
+    "description": "Tooltip for the button in the reader quick settings sheets that opens the full reading settings screen."
+  },
+  "mangaSettingsSectionReading": "Membaca",
+  "@mangaSettingsSectionReading": {
+    "description": "Section header in the manga quick settings sheet for reading behavior (direction, page-turn zones)."
+  },
+  "mangaSettingsSectionImage": "Gambar",
+  "@mangaSettingsSectionImage": {
+    "description": "Section header in the manga quick settings sheet for image processing settings (auto-crop)."
+  },
+  "mangaSettingsSectionLookup": "Pencarian",
+  "@mangaSettingsSectionLookup": {
+    "description": "Section header in the manga quick settings sheet for dictionary lookup settings."
+  },
+  "mangaViewModeTitle": "Mode Tampilan",
+  "@mangaViewModeTitle": {
+    "description": "Label for the manga page layout control (single page, spread, or scroll)."
+  },
+  "readerAnimationsTitle": "Animasi",
+  "@readerAnimationsTitle": {
+    "description": "Toggle for reader transitions: manga page turns and the dictionary lookup sheet in both readers."
+  },
+  "readerAnimationsSubtitle": "Nonaktifkan untuk layar e-reader",
+  "@readerAnimationsSubtitle": {
+    "description": "Explains that disabling reader animations suits e-ink e-reader screens."
+  },
+  "settingsReadingTitle": "Pengaturan Pembaca",
+  "@settingsReadingTitle": {
+    "description": "Title of the reader settings subpage and its entry tile on the main settings screen."
+  },
+  "settingsSectionReading": "Membaca",
+  "@settingsSectionReading": {
+    "description": "Section header on the main settings screen above the reader settings entry tile."
+  },
+  "settingsReadingSubtitle": "Ukuran teks, warna, margin, dan pengaturan default manga",
+  "@settingsReadingSubtitle": {
+    "description": "Subtitle of the reading settings tile on the main settings screen."
+  },
+  "settingsReadingSectionShared": "Semua buku",
+  "@settingsReadingSectionShared": {
+    "description": "Section header on the reading settings screen for settings shared by both EPUB and manga readers."
+  },
+  "settingsReadingSectionEpub": "EPUB",
+  "@settingsReadingSectionEpub": {
+    "description": "Section header on the reading settings screen for EPUB-only settings."
+  },
+  "settingsReadingSectionManga": "Manga",
+  "@settingsReadingSectionManga": {
+    "description": "Section header on the reading settings screen for manga-only settings."
+  },
+  "readerVerticalTextTitle": "Teks Vertikal",
+  "@readerVerticalTextTitle": {
+    "description": "Title for the per-book vertical text setting."
+  },
+  "readerSplitVerticalTextTitle": "Pisahkan Teks Vertikal",
+  "@readerSplitVerticalTextTitle": {
+    "description": "Title for the setting that splits vertical text into two stacked blocks per page."
+  },
+  "readerSplitVerticalTextSubtitle": "Tampilkan dua blok teks bertumpuk per halaman",
+  "@readerSplitVerticalTextSubtitle": {
+    "description": "Subtitle for the split vertical text setting."
+  },
+  "readerThisBook": "Buku ini",
+  "@readerThisBook": {
+    "description": "Label indicating a reader setting applies to the current book."
+  },
+  "readerVerticalTextUnavailable": "Tidak tersedia untuk bahasa buku ini",
+  "@readerVerticalTextUnavailable": {
+    "description": "Subtitle shown when vertical text is unavailable for the current book."
+  },
+  "readerReadingDirectionTitle": "Arah Membaca",
+  "@readerReadingDirectionTitle": {
+    "description": "Title for the per-book reading direction setting."
+  },
+  "readerReadingDirectionRtl": "Kanan ke Kiri",
+  "@readerReadingDirectionRtl": {
+    "description": "Label for right-to-left reading direction."
+  },
+  "readerReadingDirectionLtr": "Kiri ke Kanan",
+  "@readerReadingDirectionLtr": {
+    "description": "Label for left-to-right reading direction."
+  },
+  "readerDisableLinksTitle": "Nonaktifkan Tautan",
+  "@readerDisableLinksTitle": {
+    "description": "Title for the disable-links reader setting."
+  },
+  "readerDisableLinksSubtitle": "Ketuk teks terhubung untuk mencari kata, bukan untuk navigasi",
+  "@readerDisableLinksSubtitle": {
+    "description": "Subtitle for the disable-links reader setting."
+  },
+  "readerHighlightSelectionTooltip": "Sorot pilihan",
+  "@readerHighlightSelectionTooltip": {
+    "description": "Tooltip for the highlight-selection action."
+  },
+  "commonCopy": "Salin",
+  "@commonCopy": {
+    "description": "Generic copy action."
+  },
+  "commonShare": "Bagikan",
+  "@commonShare": {
+    "description": "Generic share action."
+  },
+  "commonContinue": "Lanjutkan",
+  "@commonContinue": {
+    "description": "Generic continue action."
+  },
+  "commonNotSelected": "Belum dipilih",
+  "@commonNotSelected": {
+    "description": "Fallback label when no option has been selected."
+  },
+  "commonUnknown": "Tidak diketahui",
+  "@commonUnknown": {
+    "description": "Fallback label when a value is unknown."
+  },
+  "commonRename": "Ganti nama",
+  "@commonRename": {
+    "description": "Generic rename action."
+  },
+  "commonTitleLabel": "Judul",
+  "@commonTitleLabel": {
+    "description": "Generic title field label."
+  },
+  "libraryCouldNotReadFolder": "Tidak dapat membaca folder:\n{details}",
+  "@libraryCouldNotReadFolder": {
+    "description": "Snackbar shown when the selected manga folder cannot be read.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryBookmarksTitle": "Penanda Halaman",
+  "@libraryBookmarksTitle": {
+    "description": "Title for the book bookmarks action in library options."
+  },
+  "libraryChangeCoverAction": "Ubah Sampul",
+  "libraryFolderEmpty": "Belum ada buku di sini. Tekan lama sebuah buku di pustaka Anda lalu pilih \"Tambahkan ke koleksi\".",
+  "libraryAddToCollectionAction": "Tambahkan ke koleksi",
+  "libraryAddToFavorites": "Tambahkan ke favorit",
+  "libraryRemoveFromFavorites": "Keluarkan dari favorit",
+  "libraryFavoriteBadge": "Favorit",
+  "libraryNewCollectionAction": "Koleksi baru",
+  "libraryCollectionNameLabel": "Nama",
+  "librarySelectTooltip": "Pilih",
+  "librarySelectedCount": "{count} dipilih",
+  "librarySelectAllTooltip": "Pilih semua",
+  "libraryDeselectAllTooltip": "Batal pilih semua",
+  "libraryRemoveFromFolderAction": "Keluarkan dari koleksi ini",
+  "commonAdd": "Tambah",
+  "libraryRenameCollectionTitle": "Ganti nama koleksi",
+  "libraryDeleteCollectionConfirmTitle": "Hapus koleksi?",
+  "libraryDeleteCollectionConfirmBody": "\"{name}\" akan dihapus. Buku tetap ada di pustaka Anda.",
+  "libraryRemoveFromFolderConfirmTitle": "Keluarkan {count} buku dari koleksi ini?",
+  "libraryRemoveFromFolderConfirmBody": "Buku tetap ada di pustaka Anda.",
+  "commonRemove": "Keluarkan",
+  "libraryExportFuriganaTitle": "Ekspor sebagai EPUB",
+  "libraryExportFuriganaDialogTitle": "Furigana pada buku hasil ekspor",
+  "libraryExportFuriganaMatchBook": "Sesuai buku asli",
+  "libraryExportFuriganaAboveLevel": "Kanji di atas level JLPT",
+  "libraryExportFuriganaNone": "Tidak ada (hapus yang sudah ada)",
+  "libraryExportFuriganaAction": "Ekspor",
+  "libraryExportFuriganaProgress": "Menyiapkan EPUB…",
+  "libraryExportFuriganaSaveTitle": "Simpan EPUB",
+  "libraryExportFuriganaDone": "EPUB diekspor",
+  "libraryExportFuriganaUnavailable": "Mesin furigana tidak tersedia — coba lagi sebentar",
+  "libraryConvertToMangaTitle": "Konversi ke manga",
+  "libraryConvertToMangaSubtitle": "Untuk EPUB manga yang setiap halamannya berupa gambar",
+  "libraryConvertToMangaConfirmTitle": "Konversi ke manga?",
+  "libraryConvertToMangaConfirmBody": "Setelah itu buku terbuka di pembaca manga, tetapi penelusuran ketuk tidak akan berfungsi sampai halamannya memiliki OCR — jalankan OCR dari menu buku dengan server hosting mandiri Mekuru Pro, atau ekspor buku sebagai CBZ dan proses dengan mokuro. Salinan EPUB yang tersimpan di aplikasi akan dihapus dan posisi baca direset. Untuk membatalkan, impor ulang file aslinya.",
+  "libraryConvertToMangaAction": "Konversi",
+  "libraryConvertToMangaProgress": "Mengonversi…",
+  "libraryConvertToMangaDone": "Dikonversi ke manga",
+  "libraryConvertToMangaNotEligible": "EPUB ini sepertinya bukan manga — halamannya bukan gambar tunggal",
+  "libraryExportCbzTitle": "Ekspor sebagai CBZ",
+  "libraryExportCbzSubtitle": "Bagikan gambar halaman sebagai arsip komik",
+  "libraryExportCbzProgress": "Menyiapkan CBZ…",
+  "libraryExportCbzDone": "CBZ diekspor",
+  "libraryExportCbzEmpty": "Tidak ada halaman untuk diekspor",
+  "libraryExportCbzSafUnsupported": "Gambar buku ini tersimpan di luar aplikasi, jadi tidak bisa diekspor",
+  "@libraryChangeCoverAction": {
+    "description": "Action label to change a book cover image."
+  },
+  "libraryRenameBookTitle": "Ganti Nama Buku",
+  "@libraryRenameBookTitle": {
+    "description": "Title for the rename book dialog."
+  },
+  "libraryDeleteBookTitle": "Hapus Buku",
+  "@libraryDeleteBookTitle": {
+    "description": "Title for deleting a book from the library."
+  },
+  "libraryDeleteBookBody": "Hapus \"{title}\" dari perpustakaan Anda?",
+  "@libraryDeleteBookBody": {
+    "description": "Confirmation body for deleting a book from the library.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryChangeCoverFailed": "Gagal mengubah sampul: {details}",
+  "@libraryChangeCoverFailed": {
+    "description": "Snackbar shown when changing the cover image fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryManagerTitle": "Pengelola Kamus",
+  "@dictionaryManagerTitle": {
+    "description": "Title for the dictionary manager screen and help dialog."
+  },
+  "dictionaryManagerImportTooltip": "Impor Kamus",
+  "@dictionaryManagerImportTooltip": {
+    "description": "Tooltip for importing a dictionary from the manager screen."
+  },
+  "dictionaryManagerEmptySubtitle": "Ketuk + untuk mengimpor kamus Yomitan (.zip)\natau koleksi (.json)",
+  "@dictionaryManagerEmptySubtitle": {
+    "description": "Subtitle shown when no dictionaries are installed in the manager screen."
+  },
+  "dictionaryManagerBrowseDownloads": "Jelajahi Unduhan",
+  "@dictionaryManagerBrowseDownloads": {
+    "description": "Button label that opens the downloads screen from the dictionary manager."
+  },
+  "dictionaryManagerBrowseDownloadsCaption": "Unduh kamus dan aset lainnya",
+  "@dictionaryManagerBrowseDownloadsCaption": {
+    "description": "Caption under the browse downloads button in the dictionary manager empty state."
+  },
+  "dictionaryManagerImportedOn": "Diimpor pada {date}",
+  "@dictionaryManagerImportedOn": {
+    "description": "Subtitle showing when a dictionary was imported.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dictionaryManagerSupportedFormatsTitle": "Format yang Didukung",
+  "@dictionaryManagerSupportedFormatsTitle": {
+    "description": "Heading for supported dictionary formats in the dictionary manager help dialog."
+  },
+  "dictionaryManagerSupportedFormatsYomitan": "Kamus Yomitan (.zip)\nSemua kamus yang dapat diimpor ke Yomitan didukung. Ini adalah file .zip yang berisi file JSON bank istilah.",
+  "@dictionaryManagerSupportedFormatsYomitan": {
+    "description": "Help text describing supported Yomitan zip dictionaries."
+  },
+  "dictionaryManagerSupportedFormatsCollection": "Koleksi Yomitan (.json)\nEkspor basis data Dexie yang berisi beberapa kamus dalam satu file. Anda dapat mengekspor ini dari pengaturan Yomitan di bagian Cadangan.",
+  "@dictionaryManagerSupportedFormatsCollection": {
+    "description": "Help text describing supported Yomitan collection backups."
+  },
+  "dictionaryManagerOrderTitle": "Urutan Kamus",
+  "@dictionaryManagerOrderTitle": {
+    "description": "Heading for dictionary ordering help."
+  },
+  "dictionaryManagerOrderBody": "Seret kamus menggunakan pegangan di kiri untuk mengatur ulang urutannya. Urutan di sini menentukan urutan definisi yang muncul saat Anda mengetuk kata ketika membaca.",
+  "@dictionaryManagerOrderBody": {
+    "description": "Help text explaining dictionary ordering."
+  },
+  "dictionaryManagerEnablingTitle": "Aktivasi & Nonaktifkan",
+  "@dictionaryManagerEnablingTitle": {
+    "description": "Heading for dictionary enable and disable help."
+  },
+  "dictionaryManagerEnablingBody": "Gunakan tombol sakelar untuk mengaktifkan atau menonaktifkan kamus. Kamus yang dinonaktifkan tidak akan dicari saat melakukan penelusuran kata.",
+  "@dictionaryManagerEnablingBody": {
+    "description": "Help text explaining dictionary enable and disable behavior."
+  },
+  "dictionaryManagerFindingTitle": "Mencari Kamus",
+  "@dictionaryManagerFindingTitle": {
+    "description": "Heading for dictionary discovery help."
+  },
+  "dictionaryManagerFindingPrefix": "Jelajahi kamus yang kompatibel di ",
+  "@dictionaryManagerFindingPrefix": {
+    "description": "Lead-in text before the dictionary website link in the help dialog."
+  },
+  "dictionaryManagerDeleteTitle": "Hapus Kamus",
+  "@dictionaryManagerDeleteTitle": {
+    "description": "Title for deleting a dictionary."
+  },
+  "dictionaryManagerDeleteBody": "Hapus \"{name}\" beserta semua entri di dalamnya?\nTindakan ini tidak dapat dibatalkan.",
+  "@dictionaryManagerDeleteBody": {
+    "description": "Confirmation body for deleting a dictionary and its entries.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidDataSourceExpression": "Ekspresi",
+  "@ankidroidDataSourceExpression": {
+    "description": "Anki mapping source label for the expression field."
+  },
+  "ankidroidDataSourceReading": "Pembacaan",
+  "@ankidroidDataSourceReading": {
+    "description": "Anki mapping source label for the reading field."
+  },
+  "ankidroidDataSourceFurigana": "Furigana (format Anki)",
+  "@ankidroidDataSourceFurigana": {
+    "description": "Anki mapping source label for furigana-formatted text."
+  },
+  "ankidroidDataSourceGlossary": "Glosarium / Makna",
+  "@ankidroidDataSourceGlossary": {
+    "description": "Anki mapping source label for glossary content."
+  },
+  "ankidroidDataSourceSentenceContext": "Konteks Kalimat",
+  "@ankidroidDataSourceSentenceContext": {
+    "description": "Anki mapping source label for sentence context."
+  },
+  "ankidroidDataSourceFrequency": "Peringkat Frekuensi",
+  "@ankidroidDataSourceFrequency": {
+    "description": "Anki mapping source label for frequency rank."
+  },
+  "ankidroidDataSourceDictionaryName": "Nama Kamus",
+  "@ankidroidDataSourceDictionaryName": {
+    "description": "Anki mapping source label for the source dictionary name."
+  },
+  "ankidroidDataSourcePitchAccent": "Aksen Nada",
+  "@ankidroidDataSourcePitchAccent": {
+    "description": "Anki mapping source label for pitch accent information."
+  },
+  "ankidroidDataSourceEmpty": "(Kosong)",
+  "@ankidroidDataSourceEmpty": {
+    "description": "Anki mapping source label for an empty field."
+  },
+  "ankidroidPermissionNotGrantedLong": "Izin AnkiDroid belum diberikan. Pastikan AnkiDroid sudah terpasang dan coba lagi.",
+  "@ankidroidPermissionNotGrantedLong": {
+    "description": "Detailed error shown when AnkiDroid permission is not granted in settings."
+  },
+  "ankidroidCouldNotConnectLong": "Tidak dapat terhubung ke AnkiDroid. Pastikan AnkiDroid sudah diinstal dan dijalankan.",
+  "@ankidroidCouldNotConnectLong": {
+    "description": "Detailed error shown when the app cannot connect to AnkiDroid in settings."
+  },
+  "ankidroidPermissionNotGrantedShort": "Izin AnkiDroid tidak diberikan.",
+  "@ankidroidPermissionNotGrantedShort": {
+    "description": "Short error shown when AnkiDroid permission is not granted in the create-card flow."
+  },
+  "ankidroidCouldNotConnectShort": "Tidak dapat terhubung ke {app}.",
+  "@ankidroidCouldNotConnectShort": {
+    "description": "Short error shown when the app cannot connect to AnkiDroid in the create-card flow.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidFailedToAddNote": "Gagal menambahkan catatan. Pastikan {app} sedang berjalan dan tipe catatan serta dek yang dipilih masih ada.",
+  "@ankidroidFailedToAddNote": {
+    "description": "Error shown when sending a note to AnkiDroid fails.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsNoteTypeSection": "Tipe Catatan",
+  "@ankidroidSettingsNoteTypeSection": {
+    "description": "Section heading for Anki note type settings."
+  },
+  "ankidroidSettingsNoteTypeTitle": "Tipe Catatan Anki",
+  "@ankidroidSettingsNoteTypeTitle": {
+    "description": "Title for the selected Anki note type row."
+  },
+  "ankidroidSettingsDefaultDeckSection": "Dek Default",
+  "@ankidroidSettingsDefaultDeckSection": {
+    "description": "Section heading for the default Anki deck."
+  },
+  "ankidroidSettingsTargetDeckTitle": "Dek Tujuan",
+  "@ankidroidSettingsTargetDeckTitle": {
+    "description": "Title for the selected Anki target deck row."
+  },
+  "ankidroidSettingsFieldMappingSection": "Pemetaan Kolom",
+  "@ankidroidSettingsFieldMappingSection": {
+    "description": "Section heading for Anki field mapping."
+  },
+  "ankidroidSettingsFieldMappingHelp": "Ini adalah kolom-kolom tipe catatan Anki Anda. Ketuk salah satu untuk memilih apa yang diisikan Mekuru ke dalamnya.",
+  "@ankidroidSettingsFieldMappingHelp": {
+    "description": "Help text describing how Anki field mapping works."
+  },
+  "ankidroidSettingsDefaultTagsSection": "Tag Default",
+  "@ankidroidSettingsDefaultTagsSection": {
+    "description": "Section heading for default Anki tags."
+  },
+  "ankidroidSettingsDefaultTagsHelp": "Tag yang dipisahkan koma dan akan diterapkan pada setiap catatan yang diekspor.",
+  "@ankidroidSettingsDefaultTagsHelp": {
+    "description": "Help text describing default Anki tags."
+  },
+  "ankidroidTagsHint": "mekuru, japanese",
+  "@ankidroidTagsHint": {
+    "description": "Hint text for comma-separated Anki tags."
+  },
+  "ankidroidSettingsSelectNoteType": "Pilih Tipe Catatan",
+  "@ankidroidSettingsSelectNoteType": {
+    "description": "Title for the Anki note type picker sheet."
+  },
+  "ankidroidSettingsSelectDeck": "Pilih Dek",
+  "@ankidroidSettingsSelectDeck": {
+    "description": "Title for the Anki deck picker sheet."
+  },
+  "ankidroidSettingsMapFieldTo": "Petakan \"{ankiFieldName}\" ke:",
+  "@ankidroidSettingsMapFieldTo": {
+    "description": "Title for the field mapping picker sheet.",
+    "placeholders": {
+      "ankiFieldName": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsMapPreviewLookedUp": "Pratinjau menggunakan \"{word}\", kata yang Anda cari.",
+  "@ankidroidSettingsMapPreviewLookedUp": {
+    "description": "Caption under the field mapping sheet title when the previews show the word the user came from.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidSettingsMapPreviewExample": "Pratinjau menggunakan kata contoh \"{word}\".",
+  "@ankidroidSettingsMapPreviewExample": {
+    "description": "Caption under the field mapping sheet title when the previews show an example word.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidCardSettingsTooltip": "Pengaturan {app} di Mekuru",
+  "@ankidroidCardSettingsTooltip": {
+    "description": "Tooltip for opening AnkiDroid settings from the create-card flow.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidCardDeckTitle": "Dek",
+  "@ankidroidCardDeckTitle": {
+    "description": "Label for the selected Anki deck in the create-card flow."
+  },
+  "ankidroidCardTagsTitle": "Tag",
+  "@ankidroidCardTagsTitle": {
+    "description": "Label for the tags field in the create-card flow."
+  },
+  "ankidroidCardAddToAnki": "Tambah ke Anki",
+  "@ankidroidCardAddToAnki": {
+    "description": "Button label to submit a note to AnkiDroid."
+  },
+  "ankidroidNoteTypeMissing": "Tipe catatan yang dikonfigurasi sudah tidak ada di Anki. Pilih yang baru di pengaturan {app} Mekuru.",
+  "@ankidroidNoteTypeMissing": {
+    "description": "Error shown in the create-card flow when the configured Anki note type has been deleted in AnkiDroid.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidStaleMappingBanner": "Beberapa kolom yang dipetakan sudah tidak ada di Anki: {fields}. Ketuk untuk memperbaiki pemetaan kolom.",
+  "@ankidroidStaleMappingBanner": {
+    "description": "Warning banner in the create-card flow listing mapped fields that were renamed or deleted in AnkiDroid.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidMissingInAnki": "{name} — sudah tidak ada di Anki",
+  "@ankidroidMissingInAnki": {
+    "description": "Subtitle for a configured note type or deck that has been deleted in AnkiDroid.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidStaleFieldSubtitle": "Sudah tidak ada di Anki — dipetakan ke {source}",
+  "@ankidroidStaleFieldSubtitle": {
+    "description": "Subtitle for a mapped field that has been renamed or deleted in AnkiDroid.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "ankidroidReassignFieldTo": "Pindahkan \"{source}\" ke:",
+  "@ankidroidReassignFieldTo": {
+    "description": "Title of the picker that moves an orphaned data source to an existing Anki field.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "mangaReaderSettingsTitle": "Pengaturan Pembaca",
+  "@mangaReaderSettingsTitle": {
+    "description": "Title for the manga reader settings sheet."
+  },
+  "mangaViewModeSingle": "Tunggal",
+  "@mangaViewModeSingle": {
+    "description": "Label for the single-page manga view mode."
+  },
+  "mangaViewModeSpread": "Dua Halaman",
+  "@mangaViewModeSpread": {
+    "description": "Label for the two-page spread manga view mode."
+  },
+  "mangaViewModeScroll": "Gulir",
+  "@mangaViewModeScroll": {
+    "description": "Label for the scrolling manga view mode."
+  },
+  "mangaAutoCropSubtitle": "Hapus margin kosong",
+  "@mangaAutoCropSubtitle": {
+    "description": "Subtitle for the manga auto-crop setting."
+  },
+  "mangaAutoCropRerunTitle": "Jalankan Ulang Pemotongan Otomatis",
+  "@mangaAutoCropRerunTitle": {
+    "description": "Title for re-running manga auto-crop."
+  },
+  "mangaAutoCropRerunSubtitle": "Pindai ulang setiap gambar halaman untuk buku ini",
+  "@mangaAutoCropRerunSubtitle": {
+    "description": "Subtitle for re-running manga auto-crop."
+  },
+  "mangaTransparentLookupTitle": "Pencarian Transparan",
+  "@mangaTransparentLookupTitle": {
+    "description": "Title for the transparent lookup setting in the manga reader."
+  },
+  "mangaTransparentLookupSubtitle": "Lembar kamus tembus pandang",
+  "@mangaTransparentLookupSubtitle": {
+    "description": "Subtitle for the transparent lookup setting in the manga reader."
+  },
+  "mangaPageTurnEdgeZoneTitle": "Zona Tepi Balik Halaman",
+  "@mangaPageTurnEdgeZoneTitle": {
+    "description": "Title for the page-turn edge zone width setting in the manga reader."
+  },
+  "mangaPageTurnEdgeZoneSubtitle": "Seberapa besar tiap tepi perangkat disisihkan untuk membalik halaman.",
+  "@mangaPageTurnEdgeZoneSubtitle": {
+    "description": "Subtitle for the page-turn edge zone width setting in the manga reader."
+  },
+  "mangaDebugWordOverlayTitle": "Debug Overlay Kata",
+  "@mangaDebugWordOverlayTitle": {
+    "description": "Title for the debug word overlay setting in the manga reader."
+  },
+  "mangaDebugWordOverlaySubtitle": "Tampilkan kotak pembatas kata",
+  "@mangaDebugWordOverlaySubtitle": {
+    "description": "Subtitle for the debug word overlay setting in the manga reader."
+  },
+  "mangaAutoCropComputeTitle": "Hitung Pemotongan Otomatis?",
+  "@mangaAutoCropComputeTitle": {
+    "description": "Dialog title shown before computing auto-crop for the first time."
+  },
+  "mangaAutoCropComputeBody": "Pemotongan otomatis harus memindai setiap gambar halaman pada buku ini sebelum dapat diaktifkan. Ini mungkin memerlukan waktu satu menit.",
+  "@mangaAutoCropComputeBody": {
+    "description": "Dialog body shown before computing auto-crop for the first time."
+  },
+  "mangaAutoCropRerunDialogTitle": "Jalankan Ulang Pemotongan Otomatis?",
+  "@mangaAutoCropRerunDialogTitle": {
+    "description": "Dialog title shown before recomputing auto-crop."
+  },
+  "mangaAutoCropRerunDialogBody": "Pemotongan otomatis akan memindai ulang setiap gambar halaman untuk buku ini dan menggantikan batas potongan yang tersimpan. Ini mungkin memerlukan waktu satu menit.",
+  "@mangaAutoCropRerunDialogBody": {
+    "description": "Dialog body shown before recomputing auto-crop."
+  },
+  "mangaAutoCropComputingProgress": "Menghitung batas pemotongan otomatis. Ini mungkin memerlukan waktu satu menit.",
+  "@mangaAutoCropComputingProgress": {
+    "description": "Progress message shown while computing auto-crop bounds."
+  },
+  "mangaAutoCropRecomputingProgress": "Menghitung ulang batas pemotongan otomatis. Ini mungkin memerlukan waktu satu menit.",
+  "@mangaAutoCropRecomputingProgress": {
+    "description": "Progress message shown while recomputing auto-crop bounds."
+  },
+  "mangaAutoCropBoundsRefreshed": "Batas pemotongan otomatis telah diperbarui.",
+  "@mangaAutoCropBoundsRefreshed": {
+    "description": "Snackbar shown after auto-crop bounds are refreshed."
+  },
+  "mangaAutoCropSetupFailed": "Pengaturan pemotongan otomatis gagal: {details}",
+  "@mangaAutoCropSetupFailed": {
+    "description": "Snackbar shown when auto-crop setup fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNoPagesCacheFound": "Cache halaman tidak ditemukan untuk buku ini",
+  "@ocrNoPagesCacheFound": {
+    "description": "Snackbar shown when OCR cannot start because the pages cache is missing."
+  },
+  "ocrAlreadyCompleteResetHint": "OCR sudah selesai. Gunakan \"Hapus OCR\" untuk mereset.",
+  "@ocrAlreadyCompleteResetHint": {
+    "description": "Snackbar shown when OCR is already complete for a manga book."
+  },
+  "ocrMangaImageDirectoryNotFound": "Direktori gambar manga tidak ditemukan",
+  "@ocrMangaImageDirectoryNotFound": {
+    "description": "Snackbar shown when the manga image directory is missing."
+  },
+  "ocrBuildWordOverlaysTitle": "Bangun Overlay Kata",
+  "@ocrBuildWordOverlaysTitle": {
+    "description": "Dialog title for rebuilding word overlays from existing OCR."
+  },
+  "ocrBuildWordOverlaysBody": "Teks OCR sudah ada. Ini akan membangun ulang target ketukan kata agar overlay pencarian tampil dengan benar.",
+  "@ocrBuildWordOverlaysBody": {
+    "description": "Dialog body for rebuilding word overlays from existing OCR."
+  },
+  "ocrRunActionTitle": "Jalankan OCR",
+  "@ocrRunActionTitle": {
+    "description": "Action title for starting OCR."
+  },
+  "ocrProcessPagesBody": "Ini akan memproses {count} halaman. OCR akan berjalan di latar belakang dan tetap berjalan meskipun Anda menutup aplikasi.",
+  "@ocrProcessPagesBody": {
+    "description": "Dialog body shown before OCR begins processing pages.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrProcessAction": "Proses",
+  "@ocrProcessAction": {
+    "description": "Button label for processing existing OCR into word overlays."
+  },
+  "ocrStartAction": "Mulai",
+  "@ocrStartAction": {
+    "description": "Button label for starting OCR."
+  },
+  "ocrPrepareFailed": "Tidak dapat menyiapkan OCR: {details}",
+  "@ocrPrepareFailed": {
+    "description": "Snackbar shown when OCR setup fails before processing starts.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrStartFailed": "Gagal memulai OCR: {details}",
+  "@ocrStartFailed": {
+    "description": "Snackbar shown when OCR background work fails to start.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrWordOverlayStartedBackground": "Proses overlay kata dimulai di latar belakang",
+  "@ocrWordOverlayStartedBackground": {
+    "description": "Snackbar shown when rebuilding word overlays starts in the background."
+  },
+  "ocrStartedBackground": "OCR dimulai di latar belakang",
+  "@ocrStartedBackground": {
+    "description": "Snackbar shown when OCR starts in the background."
+  },
+  "ocrCancelActionTitle": "Jeda OCR",
+  "@ocrCancelActionTitle": {
+    "description": "Action title for cancelling OCR."
+  },
+  "ocrCancelSavedProgress": "OCR dijeda. Progres disimpan.",
+  "@ocrCancelSavedProgress": {
+    "description": "Snackbar shown when OCR is cancelled and progress is preserved."
+  },
+  "ocrReplaceActionTitle": "Ganti OCR",
+  "@ocrReplaceActionTitle": {
+    "description": "Action title for replacing imported OCR with custom OCR."
+  },
+  "ocrReplaceMokuroBody": "Ini akan menimpa data OCR yang diimpor dari file Mokuro/HTML dan menjalankan ulang OCR pada SEMUA halaman menggunakan server kustom Anda.\n\nNanti Anda dapat menggunakan Hapus OCR untuk memulihkan OCR asli.",
+  "@ocrReplaceMokuroBody": {
+    "description": "Confirmation dialog body for replacing Mokuro OCR with custom OCR."
+  },
+  "ocrReplaceStartedBackground": "Penggantian OCR dimulai di latar belakang",
+  "@ocrReplaceStartedBackground": {
+    "description": "Snackbar shown when replacing OCR starts in the background."
+  },
+  "ocrRemoveActionTitle": "Hapus OCR",
+  "@ocrRemoveActionTitle": {
+    "description": "Action title for removing OCR."
+  },
+  "ocrRemoveBody": "Hapus semua teks OCR dan overlay kata dari manga ini? Anda dapat menjalankan OCR lagi nanti.",
+  "@ocrRemoveBody": {
+    "description": "Confirmation dialog body for removing OCR from a manga book."
+  },
+  "ocrRemoveSubtitle": "Hapus semua teks OCR dari buku ini",
+  "@ocrRemoveSubtitle": {
+    "description": "Subtitle for removing OCR from all manga pages."
+  },
+  "ocrRemovedFromBook": "OCR dihapus dari buku ini",
+  "@ocrRemovedFromBook": {
+    "description": "Snackbar shown after OCR has been removed from a book."
+  },
+  "ocrRemoveFailed": "Gagal menghapus OCR: {details}",
+  "@ocrRemoveFailed": {
+    "description": "Snackbar shown when removing OCR fails.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrUnlockProSubtitle": "Buka Pro untuk menggunakan server OCR kustom Anda",
+  "@ocrUnlockProSubtitle": {
+    "description": "Subtitle shown when OCR requires a Pro unlock."
+  },
+  "ocrStopAndSaveProgressSubtitle": "Jeda proses dan simpan progres",
+  "@ocrStopAndSaveProgressSubtitle": {
+    "description": "Subtitle shown for the OCR cancel action."
+  },
+  "ocrReplaceMokuroSubtitle": "Ganti OCR Mokuro dengan server OCR kustom Anda",
+  "@ocrReplaceMokuroSubtitle": {
+    "description": "Subtitle shown when replacing OCR imported from Mokuro."
+  },
+  "ocrRestoreOriginalMokuroBody": "Hapus OCR saat ini dan pulihkan OCR asli yang diimpor dari file Mokuro/HTML?",
+  "@ocrRestoreOriginalMokuroBody": {
+    "description": "Confirmation dialog body for deleting custom OCR and restoring the original Mokuro or HTML OCR."
+  },
+  "ocrRestoreOriginalMokuroSubtitle": "Hapus OCR saat ini dan pulihkan OCR asli Mokuro/HTML",
+  "@ocrRestoreOriginalMokuroSubtitle": {
+    "description": "Subtitle shown when deleting OCR will restore the original Mokuro or HTML OCR."
+  },
+  "ocrRemovePdfSubtitle": "Hapus teks OCR yang ditambahkan ke PDF ini; teks bawaannya tetap ada",
+  "@ocrRemovePdfSubtitle": {
+    "description": "Subtitle of Delete OCR for a PDF book after an OCR run: deleting restores the text the PDF came with."
+  },
+  "ocrRemovePdfBody": "Hapus teks OCR yang ditambahkan ke PDF ini? Teks bawaan PDF tetap ada.",
+  "@ocrRemovePdfBody": {
+    "description": "Confirmation dialog body for deleting OCR from a PDF book; the text the PDF came with is restored."
+  },
+  "ocrOriginalMokuroRestored": "OCR asli Mokuro/HTML dipulihkan",
+  "@ocrOriginalMokuroRestored": {
+    "description": "Snackbar shown after the original Mokuro or HTML OCR has been restored."
+  },
+  "ocrBuildWordTargetsSubtitle": "Buat target ketukan kata dari OCR yang disimpan",
+  "@ocrBuildWordTargetsSubtitle": {
+    "description": "Subtitle shown when only word overlay generation is needed."
+  },
+  "ocrResumeSubtitle": "Lanjutkan OCR ({completed}/{total} selesai)",
+  "@ocrResumeSubtitle": {
+    "description": "Subtitle shown when OCR can resume partially completed work.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrRecognizeAllPagesSubtitle": "Kenali teks pada semua halaman",
+  "@ocrRecognizeAllPagesSubtitle": {
+    "description": "Subtitle shown when OCR will run on all pages."
+  },
+  "readerEditNoteTitle": "Edit Catatan",
+  "@readerEditNoteTitle": {
+    "description": "Title for editing a highlight note."
+  },
+  "readerAddNoteHint": "Tambah catatan...",
+  "@readerAddNoteHint": {
+    "description": "Hint text for adding or editing a highlight note."
+  },
+  "readerCopiedToClipboard": "Disalin ke clipboard",
+  "@readerCopiedToClipboard": {
+    "description": "Snackbar shown after copying text from the reader."
+  },
+  "aboutPrivacyPolicyTitle": "Kebijakan Privasi",
+  "@aboutPrivacyPolicyTitle": {
+    "description": "Title for the privacy policy link on the about screen."
+  },
+  "aboutPrivacyPolicySubtitle": "Lihat cara ReVooks menangani data dan permintaan online",
+  "@aboutPrivacyPolicySubtitle": {
+    "description": "Subtitle for the privacy policy link on the about screen."
+  },
+  "aboutOpenSourceLicensesTitle": "Lisensi Open Source",
+  "@aboutOpenSourceLicensesTitle": {
+    "description": "Title for the open source licenses row on the about screen."
+  },
+  "aboutOpenSourceLicensesSubtitle": "Lihat lisensi untuk dependensi",
+  "@aboutOpenSourceLicensesSubtitle": {
+    "description": "Subtitle for the open source licenses row on the about screen."
+  },
+  "aboutTagline": "\"untuk membalik halaman\"",
+  "@aboutTagline": {
+    "description": "Tagline shown at the bottom of the about screen."
+  },
+  "aboutEpubJsLicenseTitle": "Lisensi epub.js",
+  "@aboutEpubJsLicenseTitle": {
+    "description": "Title for the epub.js license dialog."
+  },
+  "downloadsKanjidicTitle": "KANJIDIC",
+  "@downloadsKanjidicTitle": {
+    "description": "Title for the KANJIDIC download tile."
+  },
+  "readerBookmarksTitle": "Penanda Halaman",
+  "@readerBookmarksTitle": {
+    "description": "Title for the bookmarks bottom sheet."
+  },
+  "readerNoBookmarksYet": "Belum ada penanda halaman.\nKetuk ikon penanda saat membaca untuk menambahkannya.",
+  "@readerNoBookmarksYet": {
+    "description": "Empty state message shown when a book has no bookmarks."
+  },
+  "readerNoHighlightsYet": "Belum ada sorotan.\nPilih teks saat membaca untuk menambahkannya.",
+  "readerBookmarkProgressDate": "{progress} - {date}",
+  "@readerBookmarkProgressDate": {
+    "description": "Title format for a bookmark row showing reading progress and added date.",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersion": "Versi {version}",
+  "@aboutVersion": {
+    "description": "Version label on the about screen.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDescription": "Pembaca EPUB berfokus pada bahasa Jepang dengan teks vertikal, kamus offline, dan manajemen kosakata.",
+  "@aboutDescription": {
+    "description": "Short description shown near the top of the about screen."
+  },
+  "attributionsTitle": "Atribusi",
+  "@attributionsTitle": {
+    "description": "App bar title for the Attributions screen."
+  },
+  "aboutAttributionsTitle": "Atribusi",
+  "@aboutAttributionsTitle": {
+    "description": "Title for the ListTile on the About screen that opens the Attributions screen."
+  },
+  "aboutAttributionsSubtitle": "Sumber data, lisensi, dan kredit",
+  "@aboutAttributionsSubtitle": {
+    "description": "Subtitle for the ListTile on the About screen that opens the Attributions screen."
+  },
+  "attributionUniDicTitle": "UniDic",
+  "@attributionUniDicTitle": {
+    "description": "Title for the UniDic attribution card."
+  },
+  "attributionUniDicDescription": "Analisis morfologis furigana yang ditingkatkan didukung oleh UniDic, kamus korpus yang dikelola oleh National Institute for Japanese Language and Linguistics (NINJAL).",
+  "@attributionUniDicDescription": {
+    "description": "Description text for the UniDic attribution card."
+  },
+  "attributionUniDicLicense": "Didistribusikan di bawah lisensi rangkap tiga BSD/GPL/LGPL.",
+  "@attributionUniDicLicense": {
+    "description": "License sentence shown in the UniDic attribution card."
+  },
+  "aboutKanjiVgTitle": "KanjiVG",
+  "@aboutKanjiVgTitle": {
+    "description": "Title for the KanjiVG attribution card."
+  },
+  "aboutKanjiVgDescription": "Data urutan goresan kanji disediakan oleh proyek KanjiVG, dibuat oleh Ulrich Apel.",
+  "@aboutKanjiVgDescription": {
+    "description": "Description text for the KanjiVG attribution card."
+  },
+  "aboutLicensedUnderPrefix": "Dilindungi di bawah lisensi ",
+  "@aboutLicensedUnderPrefix": {
+    "description": "Prefix before a linked license name in attribution text."
+  },
+  "aboutLicenseSuffix": " .",
+  "@aboutLicenseSuffix": {
+    "description": "Suffix after a linked license name in attribution text."
+  },
+  "aboutProjectLabel": "Proyek: ",
+  "@aboutProjectLabel": {
+    "description": "Label before a linked project URL in attribution text."
+  },
+  "aboutSourceLabel": "Sumber: ",
+  "@aboutSourceLabel": {
+    "description": "Label before a linked source URL in attribution text."
+  },
+  "aboutJpdbTitle": "Kamus Frekuensi JPDB",
+  "@aboutJpdbTitle": {
+    "description": "Title for the JPDB attribution card."
+  },
+  "aboutJpdbDescription": "Data frekuensi kata disediakan oleh kamus frekuensi JPDB, didistribusikan melalui yomitan-dictionaries oleh Kuuuube.",
+  "@aboutJpdbDescription": {
+    "description": "Description text for the JPDB attribution card."
+  },
+  "aboutDataSourceLabel": "Sumber data: ",
+  "@aboutDataSourceLabel": {
+    "description": "Label before a linked data source URL in attribution text."
+  },
+  "aboutDictionaryLabel": "Kamus: ",
+  "@aboutDictionaryLabel": {
+    "description": "Label before a linked dictionary URL in attribution text."
+  },
+  "aboutJmdictKanjidicTitle": "JMdict, JMnedict & KANJIDIC",
+  "@aboutJmdictKanjidicTitle": {
+    "description": "Title for the JMdict and KANJIDIC attribution card."
+  },
+  "aboutJmdictKanjidicDescriptionPrefix": "Data kamus multibahasa Jepang disediakan oleh proyek JMdict/EDICT dan data kamus kanji oleh proyek KANJIDIC, keduanya dibuat oleh Jim Breen dan ",
+  "@aboutJmdictKanjidicDescriptionPrefix": {
+    "description": "Prefix text before the linked EDRDG name in the JMdict and KANJIDIC attribution card."
+  },
+  "aboutJmdictLabel": "JMdict: ",
+  "@aboutJmdictLabel": {
+    "description": "Label before a linked JMdict project URL in attribution text."
+  },
+  "aboutKanjidicLabel": "KANJIDIC: ",
+  "@aboutKanjidicLabel": {
+    "description": "Label before a linked KANJIDIC project URL in attribution text."
+  },
+  "aboutEpubJsTitle": "epub.js",
+  "@aboutEpubJsTitle": {
+    "description": "Title for the epub.js attribution card."
+  },
+  "aboutEpubJsDescription": "Rendering EPUB didukung oleh epub.js, pustaka pembaca EPUB JavaScript sumber terbuka.",
+  "@aboutEpubJsDescription": {
+    "description": "Description text for the epub.js attribution card."
+  },
+  "dictionaryPartOfSpeechNoun": "Kata benda",
+  "dictionaryPartOfSpeechPronoun": "Kata ganti",
+  "dictionaryPartOfSpeechPrefix": "Awalan",
+  "dictionaryPartOfSpeechSuffix": "Akhiran",
+  "dictionaryPartOfSpeechCounter": "Kata bantu bilangan",
+  "dictionaryPartOfSpeechNumeric": "Kata bilangan",
+  "dictionaryPartOfSpeechExpression": "Ungkapan",
+  "dictionaryPartOfSpeechInterjection": "Kata seru",
+  "dictionaryPartOfSpeechConjunction": "Kata hubung",
+  "dictionaryPartOfSpeechParticle": "Partikel",
+  "dictionaryPartOfSpeechCopula": "Kopula",
+  "dictionaryPartOfSpeechAuxiliary": "Kata bantu",
+  "dictionaryPartOfSpeechAuxiliaryVerb": "Kata kerja bantu",
+  "dictionaryPartOfSpeechAuxiliaryAdjective": "Kata sifat bantu",
+  "dictionaryPartOfSpeechIAdjective": "Kata sifat -i",
+  "dictionaryPartOfSpeechNaAdjective": "Kata sifat -na",
+  "dictionaryPartOfSpeechNoAdjective": "Kata sifat -no",
+  "dictionaryPartOfSpeechPreNounAdjectival": "Prenomina",
+  "dictionaryPartOfSpeechAdverb": "Kata keterangan",
+  "dictionaryPartOfSpeechToAdverb": "Kata keterangan -to",
+  "dictionaryPartOfSpeechAdverbialNoun": "Kata benda adverbial",
+  "dictionaryPartOfSpeechSuruVerb": "Kata kerja suru",
+  "dictionaryPartOfSpeechKuruVerb": "Kata kerja kuru",
+  "dictionaryPartOfSpeechIchidanVerb": "Kata kerja ichidan",
+  "dictionaryPartOfSpeechGodanVerb": "Kata kerja godan",
+  "dictionaryPartOfSpeechZuruVerb": "Kata kerja zuru",
+  "dictionaryPartOfSpeechIntransitiveVerb": "Kata kerja intransitif",
+  "dictionaryPartOfSpeechTransitiveVerb": "Kata kerja transitif",
+  "statsHeroReadingTime": "Waktu membaca",
+  "statsHeroCharactersRead": "Karakter dibaca",
+  "statsHeroWordsAdded": "Kata ditambahkan",
+  "statsFormatAll": "Semua",
+  "statsFormatEpub": "EPUB",
+  "statsFormatManga": "Manga",
+  "statsPeriodWeek": "Minggu",
+  "statsPeriodMonth": "Bulan",
+  "statsPeriodYear": "Tahun",
+  "statsPeriodAll": "Semua",
+  "statsUnavailable": "Statistik membaca tidak tersedia saat ini.",
+  "statsHeatmapTitle": "Aktivitas membaca",
+  "statsHeatmapLegendLess": "Lebih sedikit",
+  "statsHeatmapLegendMore": "Lebih banyak",
+  "statsHeatmapLookups": "Penelusuran",
+  "statsBestDayMarker": "Hari terbaik",
+  "statsVolumePageCount": "{count, plural, one {{count} halaman} other {{count} halaman}}",
+  "statsLookupRateTitle": "Frekuensi penelusuran",
+  "statsLookupRateSubtitle": "Penelusuran per 1.000 karakter",
+  "statsVocabGrowthTitle": "Pertumbuhan kosakata",
+  "statsVocabWordCount": "{count, plural, one {{count} kata} other {{count} kata}}",
+  "statsDurationHoursMinutes": "{hours} jam {minutes} mnt",
+  "statsDurationMinutes": "{minutes} mnt",
+  "mangaReaderFailedToLoad": "Gagal memuat manga",
+  "mangaReaderNoPages": "Tidak ada halaman yang ditemukan",
+  "downloadsEnhancedFuriganaUseTitle": "Gunakan kamus yang ditingkatkan",
+  "downloadsEnhancedFuriganaUseSubtitle": "Ini hanya memengaruhi akurasi cara baca — bukan menampilkan atau menyembunyikan furigana. Nonaktifkan jika ketukan pada kata berhenti bekerja; unduhan tetap disimpan dan Anda dapat mengaktifkannya lagi kapan saja. Mulai ulang aplikasi untuk menerapkan.",
+  "backupQueueDictionaryPreferencesTitle": "Antrekan pengaturan kamus dari cadangan ini",
+  "backupQueueDictionaryPreferencesBody": "Anda dapat menerapkan urutan kamus dan status aktifnya nanti dari Pengelola Kamus.",
+  "backupRestoreSummaryDictionaryPreferencesQueued": "Pengaturan kamus diantrekan: {matching} siap diterapkan, {missing} tidak ditemukan dan akan dilewati",
+  "backupRestoreSummaryDictionaryPreferencesSkipped": "Pengaturan kamus tidak diantrekan",
+  "readerDictionaryLoading": "Kamus masih dimuat — coba lagi sebentar.",
+  "readerDictionaryUnavailable": "Kamus gagal dimuat. Mulai ulang aplikasi untuk mencoba lagi.",
+  "dictionaryManagerPendingBackupTitle": "Pengaturan kamus dari cadangan siap",
+  "dictionaryManagerPendingBackupBody": "Terapkan urutan kamus dan status aktif yang tersimpan di cadangan yang Anda pulihkan. Kamus yang tidak ada akan dilewati.",
+  "dictionaryManagerPendingBackupMatching": "{count, plural, =0 {0 kamus yang cocok terpasang} =1 {1 kamus yang cocok terpasang} other {{count} kamus yang cocok terpasang}}",
+  "dictionaryManagerPendingBackupMissing": "{count, plural, =0 {0 kamus tidak ditemukan} =1 {1 kamus tidak ditemukan dan akan dilewati} other {{count} kamus tidak ditemukan dan akan dilewati}}",
+  "dictionaryManagerPendingBackupNoMatches": "Pasang setidaknya satu kamus yang cocok untuk menerapkan pengaturan cadangan ini.",
+  "dictionaryManagerPendingBackupApplyButton": "Terapkan Pengaturan Cadangan",
+  "dictionaryManagerPendingBackupWarningTitle": "Timpa pengaturan kamus saat ini?",
+  "dictionaryManagerPendingBackupWarningBody": "Ini akan menimpa urutan saat ini serta status aktif atau nonaktif untuk kamus yang cocok. Kamus yang tidak ada akan dilewati.",
+  "dictionaryManagerPendingBackupApplied": "Menerapkan pengaturan cadangan ke {applied} kamus. Melewati {missing} kamus yang tidak ditemukan.",
+  "settingsSectionServerSync": "Sinkronisasi Server",
+  "settingsServerSyncTitle": "Server Buku",
+  "settingsServerSyncSubtitle": "Jelajahi dan sinkronkan dengan Komga atau Kavita",
+  "serverSettingsSyncNow": "Sinkronkan sekarang",
+  "serverSettingsConnectionSubtitle": "{serverType} · {baseUrl}",
+  "serverSettingsDisabled": "nonaktif",
+  "serverSettingsLinkExisting": "Tautkan buku yang ada",
+  "serverSettingsEdit": "Edit",
+  "serverSettingsEmptyHint": "Hubungkan server Komga atau Kavita yang Anda host sendiri untuk menjelajahi dan mengunduh bukunya, serta menjaga kemajuan membaca tetap sinkron.",
+  "serverSettingsAddServer": "Tambah server",
+  "serverSettingsMatching": "Mencocokkan perpustakaan Anda…",
+  "serverSettingsNoMatches": "Tidak ada kecocokan baru; buku juga dapat ditautkan dari penjelajah server",
+  "serverSettingsLinkedCount": "{count, plural, one {Menautkan {count} buku dan menyinkronkan kemajuannya} other {Menautkan {count} buku dan menyinkronkan kemajuannya}}",
+  "serverSettingsLinkFailed": "Gagal menautkan: {error}",
+  "serverSettingsSyncing": "Menyinkronkan…",
+  "serverSettingsSyncedWithFailures": "{pushed} buku disinkronkan, {failed} gagal",
+  "serverSettingsSynced": "{count, plural, one {{count} buku disinkronkan} other {{count} buku disinkronkan}}",
+  "serverSettingsAlreadyInSync": "Semuanya sudah sinkron",
+  "serverDialogEditTitle": "Edit server",
+  "serverDialogNameLabel": "Nama",
+  "serverDialogNameHint": "Server saya",
+  "serverDialogUrlLabel": "URL Server",
+  "serverDialogUrlHint": "https://server:port",
+  "serverDialogSecretLabel": "Kunci API",
+  "serverDialogSecretLabelKomga": "Kunci API (atau pengguna:kata sandi)",
+  "serverDialogSecretKeepHint": "Kosongkan untuk mempertahankan yang sekarang",
+  "serverDialogEnabled": "Aktif",
+  "serverDialogAllowSelfSigned": "Terima sertifikat yang ditandatangani sendiri",
+  "serverDialogAllowSelfSignedSubtitle": "Untuk server https:// yang memakai sertifikatnya sendiri. Mekuru akan menerima sertifikat apa pun dari server ini.",
+  "serverDialogConnectionOk": "Koneksi berhasil",
+  "serverDialogConnectionFailed": "Gagal: {error}",
+  "serverDialogTest": "Uji",
+  "serverDialogRemoveTitle": "Keluarkan server?",
+  "serverDialogRemoveBody": "Buku yang diunduh dan kemajuan membaca tetap ada di perangkat ini; hanya tautan ke server yang dihapus.",
+  "serverBrowseNoLibraries": "Tidak ada perpustakaan di server ini",
+  "serverBrowseSearchHint": "Cari di server ini",
+  "serverBrowseNoSeries": "Tidak ada seri yang ditemukan",
+  "serverBrowseBookCount": "{count, plural, one {{count} buku} other {{count} buku}}",
+  "serverBrowseAlreadyInLibraryTitle": "Buku ini sudah ada di perangkat Anda",
+  "serverBrowseAlreadyInLibraryBody": "Tautkan \"{title}\" untuk menyinkronkan kemajuan membacanya dengan server, atau unduh salinan terpisah.",
+  "serverBrowseDownloadAnyway": "Tetap unduh",
+  "serverBrowseLinkExistingCopy": "Tautkan salinan yang ada",
+  "serverBrowseLinked": "\"{title}\" ditautkan",
+  "serverBrowseAddedToLibrary": "\"{title}\" ditambahkan ke perpustakaan!",
+  "serverBrowseDownloadFailed": "Gagal mengunduh: {error}",
+  "serverBrowseDownloadStopped": "Unduhan dihentikan",
+  "serverCertificateUntrusted": "Sertifikat server tidak dipercaya. Jika server memakai sertifikatnya sendiri (ditandatangani sendiri), aktifkan \"Terima sertifikat yang ditandatangani sendiri\".",
+  "serverErrorSignInRejected": "Server menolak kunci API atau kata sandi.",
+  "serverErrorUnreachable": "Tidak dapat menghubungi server. Periksa URL dan koneksi Anda.",
+  "serverErrorStatus": "Server mengembalikan kesalahan {status}.",
+  "backgroundWorkDownloading": "{count, plural, other{Mengunduh {count} buku}}",
+  "backgroundWorkScanning": "{count, plural, other{Mengenali teks di {count} buku}}",
+  "backgroundWorkPercent": "{percent}% selesai",
+  "serverBrowseBookGone": "Buku ini sudah tidak ada di perangkat ini",
+  "serverLinkDropped": "\"{title}\" sudah tidak ada di server, jadi tidak lagi disinkronkan. Tautkan lagi dari daftar buku server.",
+  "serverBrowseNoBooks": "Tidak ada buku dalam seri ini",
+  "serverBrowsePageCount": "{count, plural, one {{count} halaman} other {{count} halaman}}",
+  "backupReadingDataBadge": ".mekuru",
+  "backupFullBadge": ".zip",
+  "backupWrongKindFullBackup": "Ini adalah file .zip, bukan cadangan data bacaan. Jika ini cadangan lengkap Mekuru, gunakan Pulihkan cadangan lengkap.",
+  "backupWrongKindReadingData": "Ini adalah cadangan data bacaan (.mekuru), bukan cadangan lengkap. Gunakan Impor data bacaan.",
+  "backupFullSectionTitle": "Cadangan lengkap",
+  "backupFullScopeBody": "Semuanya dalam satu file .zip berukuran besar: buku, manga, kamus, font, pengaturan, dan data bacaan. Memulihkannya akan mengganti semua yang ada di Mekuru pada perangkat ini; aplikasi dan file lain tidak tersentuh. Hanya manual.",
+  "backupFullNotIncluded": "Tidak disertakan: data urutan goresan KanjiVG, model OCR, dan model terjemahan yang diunduh (unduh lagi dari Pengaturan), serta riwayat cadangan data bacaan.",
+  "backupFullNotIncludedIos": "Tidak disertakan: data urutan goresan KanjiVG dan model OCR yang diunduh (unduh lagi dari Pengaturan), serta riwayat cadangan data bacaan.",
+  "backupFullExportTitle": "Ekspor cadangan lengkap (.zip)…",
+  "backupFullExportSubtitle": "Pilih folder. File bisa berukuran beberapa gigabita; pencadangan tetap berjalan di latar belakang dan menampilkan kemajuannya di notifikasi.",
+  "backupFullRestoreTitle": "Pulihkan cadangan lengkap (.zip)…",
+  "backupFullRestoreSubtitle": "Mengganti semua yang ada di Mekuru pada perangkat ini dengan isi cadangan lengkap. Berjalan di latar belakang; Mekuru akan menutup setelah file selesai disalin.",
+  "backupFullReplacesChip": "Mengganti data Mekuru",
+  "backupFullProgressPreparing": "Menyiapkan…",
+  "backupFullProgressBytes": "{done} dari {total}",
+  "backupFullExported": "Cadangan lengkap disimpan ({size})",
+  "backupFullExportedWithSkipped": "{count, plural, one {Cadangan lengkap disimpan; {count} file tidak dapat dibaca dan dilewati} other {Cadangan lengkap disimpan; {count} file tidak dapat dibaca dan dilewati}}",
+  "backupFullCancelled": "Dibatalkan. Tidak ada yang berubah.",
+  "backupFullBusy": "Impor buku masih berjalan. Tunggu hingga selesai, lalu coba lagi.",
+  "backupFullNotEnoughSpace": "Ruang kosong di perangkat ini tidak cukup. Dibutuhkan sekitar {size} lagi.",
+  "backupFullTooNew": "Cadangan lengkap ini dibuat dengan Mekuru {version}. Perbarui Mekuru, lalu coba lagi.",
+  "backupFullInvalid": "File ini bukan cadangan lengkap Mekuru.",
+  "backupFullPendingRestore": "Pemulihan lengkap sebelumnya masih menunggu untuk diselesaikan. Tutup Mekuru sepenuhnya dan buka kembali terlebih dahulu.",
+  "backupFullFailed": "Cadangan lengkap gagal: {details}",
+  "backupFullRestoreFailed": "Pemulihan lengkap gagal: {details}",
+  "backupFullReviewTitle": "Tinjau cadangan lengkap",
+  "backupFullReviewInFile": "Dalam file ini",
+  "backupFullReviewCreated": "Dibuat {date} dengan Mekuru {version}",
+  "backupFullCountBooks": "{count, plural, one {{count} buku} other {{count} buku}}",
+  "backupFullCountDictionaries": "{count, plural, one {{count} kamus} other {{count} kamus}}",
+  "backupFullReviewExternalManga": "{count, plural, one {{count} manga ditautkan dari folder di luar Mekuru. Halamannya ada dalam cadangan ini dan akan disimpan di dalam Mekuru.} other {{count} manga ditautkan dari folder di luar Mekuru. Halamannya ada dalam cadangan ini dan akan disimpan di dalam Mekuru.}}",
+  "backupFullReviewOnDevice": "Saat ini di Mekuru pada perangkat ini",
+  "backupFullReviewContinue": "Lanjutkan",
+  "backupFullReplaceTitle": "Hapus data Mekuru dan ganti?",
+  "backupFullReplaceBody": "Semua yang saat ini ada di Mekuru pada perangkat ini akan dihapus: {books}, {dictionaries}, serta semua pengaturan dan data bacaan Mekuru. Tidak ada yang tersentuh di luar Mekuru. Ini tidak dapat dibatalkan. Mekuru akan menutup; buka kembali untuk menyelesaikan.",
+  "backupFullReplaceAcknowledge": "Saya mengerti bahwa data Mekuru di perangkat ini akan dihapus",
+  "backupFullReplaceConfirm": "Hapus data Mekuru dan ganti",
+  "backupFullRestartTitle": "Mekuru akan menutup sekarang",
+  "backupFullRestartBody": "Cadangan lengkap sudah siap. Mekuru menutup untuk menyelesaikan pemulihan; buka lagi untuk melanjutkan dengan perpustakaan Anda yang telah dipulihkan.",
+  "backupFullRestartButton": "Tutup Mekuru",
+  "backupFullExportSubtitleIos": "File bisa berukuran beberapa gigabita. Biarkan Mekuru tetap terbuka selama file ditulis; di akhir Anda memilih tempat menyimpannya.",
+  "backupFullRestoreSubtitleIos": "Mengganti semua yang ada di Mekuru pada perangkat ini dengan isi cadangan lengkap. Biarkan Mekuru tetap terbuka selama file disalin; di akhir Mekuru dimuat ulang.",
+  "backupFullReplaceBodyIos": "Semua yang saat ini ada di Mekuru pada perangkat ini akan dihapus: {books}, {dictionaries}, serta semua pengaturan dan data bacaan Mekuru. Tidak ada yang tersentuh di luar Mekuru. Ini tidak dapat dibatalkan. Mekuru dimuat ulang di akhir untuk menyelesaikan.",
+  "backupFullReloadTitle": "Mekuru akan dimuat ulang sekarang",
+  "backupFullReloadBody": "Cadangan lengkap sudah siap. Mekuru dimuat ulang untuk menyelesaikan pemulihan, lalu membuka perpustakaan Anda yang telah dipulihkan.",
+  "backupFullReloadButton": "Muat ulang Mekuru",
+  "backupFullRestoreComplete": "Pemulihan lengkap selesai",
+  "backupFullRestoreBootFailed": "Pemulihan lengkap tidak dapat diselesaikan dan data Anda sebelumnya tetap dipertahankan. ({details})",
+  "backupFullJobExportTitle": "Mencadangkan",
+  "backupFullJobRestoreTitle": "Memulihkan",
+  "backupFullJobPhaseWriting": "Menulis cadangan…",
+  "backupFullJobPhaseChecking": "Memeriksa file yang sudah disalin…",
+  "backupFullJobPhaseExtracting": "Menyalin file…",
+  "backupFullJobPhaseFinishing": "Menyelesaikan…",
+  "backupFullJobPhaseResuming": "Melanjutkan…",
+  "backupFullJobPaused": "Dijeda: {details}. Mekuru akan mencoba lagi saat Anda membukanya kembali.",
+  "backupFullJobBackgroundHint": "Ini tetap berjalan jika Anda meninggalkan Mekuru. Kemajuannya juga ditampilkan di notifikasi Anda.",
+  "backupFullJobBackgroundHintIos": "Biarkan Mekuru tetap terbuka di layar sampai proses ini selesai. Layar tetap menyala selama proses berjalan.",
+  "backupFullJobCancelConfirmExport": "Hentikan pencadangan? Apa yang sudah ditulis sejauh ini akan dihapus.",
+  "backupFullJobCancelConfirmRestore": "Hentikan pemulihan? Belum ada yang berubah di Mekuru; file yang sudah disalin akan dihapus.",
+  "backupFullJobKeepGoing": "Lanjutkan",
+  "backupFullJobStop": "Hentikan",
+  "backupFullJobDone": "Selesai",
+  "backupFullSaveButton": "Simpan cadangan…",
+  "backupFullJobClose": "Tutup",
+  "backupFullJobRenameFailed": "File disimpan dengan nama sementara yang berakhiran .partial. Ubah namanya agar berakhiran .zip sebelum memulihkan darinya.",
+  "backupFullIncomplete": "File ini tidak lengkap atau rusak. Salin lagi dari tempat penyimpanannya.",
+  "readerFuriganaWanikani": "WaniKani",
+  "readerFuriganaWanikaniStageTitle": "Sembunyikan furigana mulai",
+  "wanikaniStageApprentice": "Apprentice ke atas",
+  "wanikaniStageGuru": "Guru ke atas",
+  "wanikaniStageMaster": "Master ke atas",
+  "wanikaniStageEnlightened": "Enlightened ke atas",
+  "wanikaniStageBurned": "Burned",
+  "readerFuriganaWanikaniLinkPrompt": "Tautkan akun WaniKani Anda",
+  "settingsWanikaniSubtitle": "Sembunyikan furigana untuk kanji yang sudah Anda pelajari",
+  "settingsWanikaniLinkedAs": "Tertaut sebagai {username}",
+  "wanikaniSettingsIntro": "Tempel token API WaniKani (token hanya-baca sudah cukup). Mekuru mengunduh tahap SRS setiap kanji dan menyembunyikan furigana untuk kata yang hanya terdiri dari kanji yang Anda kenal.",
+  "wanikaniSettingsTokenLabel": "Token API",
+  "wanikaniSettingsGetToken": "Dapatkan token API",
+  "wanikaniSettingsLink": "Tautkan akun",
+  "wanikaniSettingsUnlink": "Putuskan tautan",
+  "wanikaniSettingsUnlinkConfirm": "Putuskan tautan WaniKani? Mekuru akan melupakan token dan daftar kanji.",
+  "wanikaniSettingsSyncNow": "Sinkronkan sekarang",
+  "wanikaniSettingsStatus": "Level {level} · {count} kanji tersinkron",
+  "wanikaniSettingsLastSynced": "Terakhir disinkronkan {time}",
+  "wanikaniSettingsRestoredNoToken": "Daftar kanji dipulihkan dari cadangan. Tautkan lagi agar tetap diperbarui.",
+  "wanikaniSettingsThresholdCaption": "Pilih WaniKani di bagian Furigana pada pengaturan pembaca untuk menentukan kanji mana yang disembunyikan.",
+  "wanikaniSettingsSyncDone": "{count} kanji tersinkron",
+  "wanikaniErrorTokenInvalid": "WaniKani menolak token ini. Buat token baru dan coba lagi.",
+  "wanikaniErrorNetwork": "Tidak dapat menghubungi WaniKani. Periksa koneksi Anda.",
+  "wanikaniErrorRateLimited": "WaniKani membatasi permintaan. Coba lagi dalam satu menit.",
+  "wanikaniErrorGeneric": "Sinkronisasi WaniKani gagal. Coba lagi nanti.",
+  "libraryExportFuriganaWanikani": "Kanji yang belum Anda kenal di WaniKani",
+  "readerFuriganaWanikaniStagePickerTitle": "Sembunyikan furigana untuk kanji mulai",
+  "localOcrRecognizeQuick": "Kenali halaman ini. Tahan untuk opsi lainnya",
+  "localOcrQuickStartedOnDevice": "{count, plural, one{Mengenali halaman {pages} di perangkat} other{Mengenali halaman {pages} di perangkat}}",
+  "localOcrQuickStartedRemote": "{count, plural, one{Mengenali halaman {pages} di server OCR Anda} other{Mengenali halaman {pages} di server OCR Anda}}",
+  "localOcrOptions": "Opsi",
+  "localOcrAlreadyDone": "Halaman ini sudah memiliki OCR",
+  "proFeatureLocalOcrTitle": "OCR di perangkat",
+  "proFeatureLocalOcrDescription": "Kenali teks manga secara offline di ponsel Anda dengan model manga-ocr dari kha-white dan Comic Text Detector. Proses ini berat: kecepatannya sangat bervariasi antar ponsel, serta menguras baterai. Uji perangkat Anda sebelum membeli.",
+  "proFeatureLocalOcrDescriptionIos": "Kenali teks manga secara offline di perangkat Anda dengan pengenalan teks Apple. Pemindaian tetap berjalan setelah Anda meninggalkan Mekuru, dan dijeda jika iOS menghentikannya.",
+  "localOcrSpeedTest": "Uji kecepatan perangkat",
+  "localOcrSpeedTestRunning": "Menguji kecepatan OCR di perangkat…",
+  "localOcrSpeedTestResult": "Sekitar {pageSeconds} dtk per halaman · satu volume 200 halaman memakan waktu sekitar {minutes} mnt",
+  "localOcrSpeedTestCancelled": "Uji kecepatan dibatalkan",
+  "localOcrRecognize": "Kenali teks",
+  "localOcrOnDevice": "Di perangkat",
+  "localOcrOnDeviceSubtitle": "Offline setelah model diunduh",
+  "localOcrOnDeviceSubtitleIos": "Offline, dengan pengenalan teks Apple. Pemindaian tetap berjalan setelah Anda meninggalkan Mekuru, dan dijeda jika iOS menghentikannya.",
+  "localOcrRemote": "Jarak jauh",
+  "localOcrRemoteSubtitle": "Menggunakan server OCR Anda beserta persyaratan aksesnya",
+  "localOcrEntireManga": "Seluruh manga",
+  "localOcrThisPage": "Halaman {page}",
+  "localOcrCoverage": "{done} dari {total} halaman sudah memiliki OCR",
+  "localOcrMissingOnly": "Hanya halaman tanpa OCR",
+  "localOcrReplace": "Ganti OCR yang ada",
+  "localOcrReplaceDescription": "Hasil yang ada tetap disimpan sampai setiap penggantian berhasil. Penggantian yang sudah selesai tetap disimpan jika Anda membatalkan.",
+  "localOcrChargingOnly": "Hanya saat mengisi daya",
+  "localOcrStartPages": "{count, plural, one{Kenali {count} halaman} other{Kenali {count} halaman}}",
+  "localOcrNothingToDo": "Halaman yang dipilih sudah memiliki OCR. Pilih Ganti OCR yang ada untuk memindainya lagi.",
+  "localOcrModelTitle": "OCR manga Jepang — manga-ocr",
+  "localOcrModelDescription": "Kenali manga Jepang secara offline. Gambar halaman tetap berada di perangkat Anda. Untuk menggunakannya diperlukan Mekuru Pro, tetapi siapa pun dapat mengunduh model untuk menguji perangkatnya terlebih dahulu.",
+  "localOcrModelDescriptionIos": "Opsional. Pengenalan teks Apple menemukan dan membaca teks manga tanpanya; dengan model ini, manga-ocr membaca teks lebih akurat. Gambar halaman tetap di perangkatmu.",
+  "localOcrDownloadSize": "{done} / {total} terunduh",
+  "localOcrDownloadRequired": "Unduh model OCR di Pengaturan → Unduhan, lalu kembali ke sini untuk memulai.",
+  "localOcrModelReady": "Model terpasang · berfungsi offline",
+  "localOcrModelMissing": "Perlu unduhan tambahan",
+  "localOcrModelVerifying": "Memverifikasi berkas model…",
+  "localOcrModelDownloading": "Mengunduh model…",
+  "localOcrUnsupported": "OCR di perangkat memerlukan perangkat Android ARM 64-bit yang didukung. OCR jarak jauh tetap tersedia.",
+  "localOcrPause": "Jeda",
+  "localOcrResume": "Lanjutkan",
+  "localOcrCancelJob": "Batalkan pemindaian",
+  "localOcrCancelDescription": "Hentikan pemindaian ini dan buang sisa pekerjaannya? OCR yang sudah selesai akan tetap disimpan.",
+  "localOcrPaused": "Dijeda",
+  "localOcrQueued": "Dalam antrean",
+  "localOcrPreparing": "Menyiapkan model…",
+  "localOcrDetecting": "Mencari teks…",
+  "localOcrRecognizing": "Mengenali teks…",
+  "localOcrPausing": "Menjeda…",
+  "localOcrCancelling": "Membatalkan…",
+  "localOcrCancelled": "Pemindaian dibatalkan · OCR yang selesai disimpan",
+  "localOcrCompleted": "OCR selesai",
+  "localOcrCompletedErrors": "Selesai dengan kesalahan halaman",
+  "localOcrFailed": "OCR berhenti setelah kesalahan halaman berulang",
+  "localOcrProgress": "{processed} / {total} halaman diproses",
+  "localOcrOutcomeCounts": "{succeeded} disimpan · {skipped} dilewati · {failed} gagal",
+  "localOcrRetryFailed": "Coba lagi halaman yang gagal",
+  "localOcrDismiss": "Tutup",
+  "localOcrError": "OCR tidak dapat dilanjutkan: {details}",
+  "localOcrInterrupted": "Pemindaian terganggu. Lanjutkan untuk meneruskan dari progres yang tersimpan.",
+  "localOcrLowMemory": "Dijeda karena memori perangkat hampir habis. Tutup aplikasi lain sebelum melanjutkan.",
+  "localOcrTooHot": "Dijeda karena perangkat terlalu panas. Biarkan dingin sebelum melanjutkan.",
+  "localOcrLowBattery": "Dijeda karena baterai di bawah 15%. Isi daya perangkat sebelum melanjutkan.",
+  "localOcrChargingRequired": "Sambungkan pengisi daya sebelum melanjutkan pemindaian ini.",
+  "localOcrBackgroundLimit": "Android menghentikan pemrosesan di latar belakang. Buka Mekuru dan lanjutkan pemindaian.",
+  "localOcrRuntimeError": "Runtime OCR tidak dapat dilanjutkan di perangkat ini. Progres telah disimpan.",
+  "localOcrAccessLost": "Sebuah gambar manga tidak dapat dibaca. Pulihkan akses folder sebelum mencoba lagi.",
+  "localOcrStorageFull": "Penyimpanan kosong tidak cukup untuk melanjutkan.",
+  "localOcrBusy": "Manga ini sudah memiliki pekerjaan OCR. Jeda atau batalkan dulu sebelum memulai yang lain.",
+  "localOcrModelBusy": "Hentikan OCR dan unduhan yang aktif sebelum mengubah model yang terpasang.",
+  "localOcrLicenseTitle": "Model dan runtime OCR manga",
+  "localOcrLicenseRecognizer": "manga-ocr oleh kha-white. Digunakan untuk pengenalan teks. Apache-2.0.",
+  "localOcrLicenseDetector": "Comic Text Detector oleh dmMaze dan kontributor. Digunakan untuk mendeteksi teks manga. Proyek GPL-3.0; lihat asal artefak dan pemberitahuan kode sumber.",
+  "localOcrLicenseRuntime": "ONNX Runtime oleh Microsoft dan kontributor; OpenCV oleh kontributor OpenCV. Digunakan untuk inferensi lokal dan pemrosesan gambar.",
+  "localOcrLicenseOpen": "Lihat lisensi dan pemberitahuan kode sumber",
+  "localOcrPageErrors": "Kesalahan halaman",
+  "localOcrPageError": "Halaman {page}: {details}",
+  "localOcrNotificationsOff": "OCR dapat berjalan meski notifikasi dimatikan. Gunakan lembar pengenalan manga untuk menjeda atau membatalkan.",
+  "localOcrModelCorrupt": "Berkas model gagal diverifikasi. Keluarkan model OCR lalu unduh lagi.",
+  "localOcrMobileDownloadTitle": "Unduh melalui data seluler?",
+  "mobileDataVpnTitle": "Unduh melalui VPN Anda?",
+  "mobileDataVpnBody": "Anda terhubung melalui VPN, jadi Mekuru tidak dapat mengetahui apakah unduhan ini ({size}) akan memakai data seluler.",
+  "localOcrMobileDownloadBody": "Ukuran model OCR adalah {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda. Progres unduhan yang tersimpan akan digunakan kembali.",
+  "localOcrWifiLostIos": "Unduhan berhenti karena Wi-Fi terputus. File yang sudah selesai tetap disimpan. Ketuk Unduh untuk melanjutkan.",
+  "localOcrWaitingWifi": "Menunggu Wi-Fi. Batalkan lalu lanjutkan untuk menggunakan data seluler.",
+  "localOcrDownloadQueued": "Menunggu untuk mengunduh…",
+  "localOcrEstimating": "Memperkirakan sisa waktu…",
+  "localOcrReadingRegions": "{done} / {total} area teks dibaca",
+  "localOcrCurrentPage": "Mengenali halaman {page}",
+  "localOcrCopyDiagnostics": "Salin diagnostik OCR",
+  "localOcrDiagnosticsCopied": "Diagnostik OCR disalin",
+  "localOcrModelsMissingBody": "OCR di perangkat perlu mengunduh modelnya terlebih dahulu. Buka Unduhan untuk mendapatkannya, lalu kembali dan ketuk OCR lagi.",
+  "commonOpenDownloads": "Buka Unduhan",
+  "ankiConnectAddressLabel": "Alamat AnkiConnect",
+  "ankiConnectSetupHelp": "Di Anki pada komputer, pasang add-on AnkiConnect (kode 2055492159), atur \"webBindAddress\": \"0.0.0.0\" di konfigurasinya, lalu mulai ulang Anki. Pastikan perangkat ini dan komputer berada di jaringan yang sama, dan izinkan akses jaringan lokal saat diminta. Lalu masukkan alamat komputer, mis. http://192.168.1.20:8765.",
+  "ankiConnectInvalidAddress": "Masukkan alamat seperti http://192.168.1.20:8765",
+  "ankiConnectConnect": "Hubungkan",
+  "ankiConnectCouldNotConnect": "Tidak dapat terhubung ke Anki. Periksa alamatnya dan pastikan Anki berjalan di komputer.",
+  "ankiBackendLabel": "Kirim kartu ke",
+  "ankiBackendAnkiMobile": "AnkiMobile (perangkat ini)",
+  "ankiBackendAnkiConnect": "Anki di komputer (AnkiConnect)",
+  "ankiMobileSetupHelp": "AnkiMobile tidak dapat memberi tahu aplikasi lain tentang tipe catatan, dek, atau kolomnya, jadi ketik di sini. Namanya harus sama persis dengan yang ada di AnkiMobile.",
+  "ankiMobileNoteTypeLabel": "Tipe catatan",
+  "ankiMobileDeckLabel": "Dek",
+  "ankiMobileFieldNamesLabel": "Nama kolom, dipisahkan dengan koma",
+  "ankiMobileNamesRequired": "Masukkan tipe catatan, dek, dan setidaknya satu nama kolom.",
+  "ankiMobileCouldNotOpen": "Tidak dapat membuka AnkiMobile. Pastikan aplikasinya terpasang di perangkat ini.",
+  "readerScrollViewTitle": "Tampilan Gulir",
+  "readerScrollViewSubtitle": "Geser di sepanjang setiap bab, bukan membalik halaman",
+  "catalogTitle": "Kamus Lainnya",
+  "catalogEntrySubtitle": "Nama, Jepang–Jepang, bahasa lain, dan lainnya",
+  "catalogSectionJapaneseEnglish": "Jepang–Inggris",
+  "catalogSectionJapaneseJapanese": "Jepang–Jepang",
+  "catalogSectionNames": "Nama",
+  "catalogSectionOtherLanguages": "Bahasa Lain",
+  "catalogJitendexDescription": "Kamus Jepang–Inggris modern berbasis JMdict, dengan contoh kalimat dan tata letak yang lebih jelas.",
+  "catalogWiktionaryEnglishDescription": "Kata bahasa Jepang dari Wiktionary bahasa Inggris, dengan etimologi, catatan tata bahasa, dan contoh.",
+  "catalogWiktionaryJapaneseDescription": "Kamus Jepang–Jepang dari Wiktionary bahasa Jepang. Definisinya dalam bahasa Jepang.",
+  "catalogWiktionaryChineseDescription": "Kata bahasa Jepang dari Wiktionary bahasa Mandarin, dengan definisi dalam bahasa Mandarin.",
+  "catalogJmnedictDescription": "Cara baca nama Jepang: orang, tempat, perusahaan, dan lainnya.",
+  "catalogJmdictLanguageDescription": "JMdict dengan definisi dalam bahasa ini.",
+  "catalogKanjidicLanguageDescription": "Arti kanji dalam bahasa ini, dengan cara baca on dan kun.",
+  "catalogSizes": "Unduhan {download} · sekitar {installed} di perangkat",
+  "catalogMobileDataBody": "Ukuran kamus ini sekitar {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
+  "catalogFindMoreTitle": "Cari Kamus Lainnya",
+  "catalogFindMoreBody": "Situs-situs ini mencantumkan lebih banyak kamus Yomitan, termasuk yang tidak dapat diunduh Mekuru untuk Anda. Unduh file .zip kamus, lalu impor di Pengelola Kamus dengan tombol +.",
+  "dictionaryManagerMoreDictionariesTooltip": "Kamus lainnya",
+  "aboutCatalogDictionariesTitle": "Jitendex & Wiktionary",
+  "aboutCatalogDictionariesDescription": "Jitendex, karya Stephen Kraus, dibangun dari JMdict dan contoh kalimat dari proyek Tatoeba (CC BY 2.0 FR). Kamus Wiktionary dibangun dari Wiktionary oleh proyek wiktextract, Kaikki.org, dan Wiktionary to Yomitan.",
+  "aboutJmnedictLabel": "JMnedict: ",
+  "dictionaryManagerImportedOnVersion": "Diimpor pada {date} · versi {version}",
+  "dictionaryImportParsingCollection": "Membaca koleksi…",
+  "dictionaryImportImportingCollection": "Mengimpor {name}… ({current}/{total} kamus)",
+  "dictionaryImportImportingEntries": "Mengimpor… {processed}/{total}",
+  "dictionaryImportFinishing": "Menyelesaikan… mungkin perlu waktu sebentar",
+  "dictionaryImportEntriesProgress": "{processed}/{total} entri",
+  "dictionaryImportedEntries": "{count, plural, =1{Berhasil mengimpor 1 entri!} other{Berhasil mengimpor {count} entri!}}",
+  "dictionaryImportedCollection": "{dictionaries, plural, =1{1 kamus diimpor ({entries} entri)} other{{dictionaries} kamus diimpor ({entries} entri)}}",
+  "dictionaryImportNoneInCollection": "Tidak ada kamus di dalam koleksi",
+  "backgroundWorkDictionaries": "{count, plural, =1{Mengunduh 1 kamus} other{Mengunduh {count} kamus}}",
+  "dictionaryDownloadWifiLost": "Unduhan berhenti karena Wi-Fi terputus. Ketuk Unduh untuk mencoba lagi.",
+  "downloadStoppedInBackground": "Unduhan berhenti karena Mekuru berjalan di latar belakang. Ketuk Unduh untuk melanjutkan.",
+  "catalogJmdictInstalledTitle": "You already have JMdict",
+  "catalogJmdictInstalledBody": "Jitendex is built on JMdict, so with both installed you'll see most definitions twice. Jitendex has a clearer layout and example sentences.\n\nReplace JMdict deletes JMdict once Jitendex has finished installing. You can download JMdict again anytime from More Dictionaries.",
+  "catalogReplaceJmdict": "Replace JMdict",
+  "libraryImportPdf": "Impor PDF",
+  "libraryImportPdfSubtitle": "Impor file PDF",
+  "pdfScannedTitle": "PDF ini tampaknya hasil pindaian",
+  "pdfScannedBody": "Mekuru tidak menemukan teks yang bisa dibaca di \"{title}\": halamannya berupa gambar, seperti hasil pindaian, jadi kata-katanya belum bisa diketuk. Anda tetap bisa membacanya halaman demi halaman.\n\nPDF yang dibuat dari teks, seperti kebanyakan ebook, langsung bisa dipakai. Untuk hasil pindaian, OCR (fitur Pro) dapat mengenali teksnya agar kata-katanya bisa diketuk.",
+  "youFreeBooksSubtitle": "{classics}+ karya klasik dan {readers} bacaan berjenjang",
+  "youStatsSubtitle": "{duration} minggu ini",
+  "youSettingsSubtitle": "Pembaca, kamus, cadangan, dan lainnya",
+  "statsScreenTitle": "Statistik membaca",
+  "libraryFreeBooksTipInApp": "Tips: Dapatkan buku Jepang gratis, dari bacaan berjenjang hingga karya klasik, langsung di aplikasi ini.",
+  "freeBooksTitle": "Buku gratis",
+  "freeBooksTabWebNovels": "Novel web",
+  "freeBooksNovelSiteNarou": "Narou",
+  "freeBooksNovelSiteKakuyomu": "Kakuyomu",
+  "freeBooksNovelSearchHint": "Cari di Narou atau Kakuyomu",
+  "freeBooksNovelSearch": "Cari",
+  "freeBooksNovelSearchPrompt": "Cari novel publik di Narou atau Kakuyomu.",
+  "freeBooksNovelNoResults": "Karya tidak ditemukan.",
+  "freeBooksNovelNetworkError": "Tidak dapat terhubung. Periksa koneksi lalu coba lagi.",
+  "freeBooksNovelResponseError": "Situs mengirim data yang tidak dapat dibaca ReVooks.",
+  "freeBooksNovelOpenFailed": "Tidak dapat membuka karya di browser.",
+  "freeBooksSearchHint": "Cari judul atau penulis",
+  "freeBooksNoResults": "Tidak ada buku yang cocok. Coba hapus beberapa filter.",
+  "freeBooksCatalogFailed": "Tidak dapat memuat daftar buku.",
+  "freeBooksSortPopular": "Paling populer",
+  "freeBooksSortEasiest": "Termudah dulu",
+  "freeBooksSortHardest": "Tersulit dulu",
+  "freeBooksSortShortest": "Terpendek dulu",
+  "freeBooksSortLongest": "Terpanjang dulu",
+  "freeBooksSortByTitle": "Judul (urutan kana)",
+  "freeBooksSortByAuthor": "Penulis (urutan kana)",
+  "freeBooksLevel": "Level",
+  "freeBooksLevelEstimate": "~N{level}",
+  "freeBooksLevelBeyondN1": "Di atas N1",
+  "freeBooksLevelEstimateNote": "Level adalah perkiraan berdasarkan kanji dan panjang kalimat setiap buku, bukan penilaian resmi JLPT.",
+  "freeBooksEstimatedLevel": "Perkiraan level",
+  "freeBooksLength": "Panjang",
+  "freeBooksLengthNote": "Waktu baca memakai kecepatan pelajar pada umumnya.",
+  "freeBooksLengthUnder10Minutes": "Kurang dari 10 mnt",
+  "freeBooksLengthUnder30Minutes": "10–30 mnt",
+  "freeBooksLengthUnder1Hour": "30–60 mnt",
+  "freeBooksLengthUnder3Hours": "1–3 jam",
+  "freeBooksLengthLonger": "Lebih dari 3 jam",
+  "freeBooksLengthAtLearnerPace": "Sekitar {time} dengan kecepatan pelajar pada umumnya · {characters} karakter",
+  "freeBooksGenre": "Genre",
+  "freeBooksGenreFiction": "Fiksi",
+  "freeBooksGenreChildren": "Cerita anak",
+  "freeBooksGenrePoetry": "Puisi",
+  "freeBooksGenrePlays": "Drama",
+  "freeBooksGenreEssays": "Esai",
+  "freeBooksGenreDiaries": "Catatan harian dan perjalanan",
+  "freeBooksGenreHistory": "Sejarah dan biografi",
+  "freeBooksGenrePhilosophy": "Filsafat dan agama",
+  "freeBooksGenreNonfiction": "Nonfiksi lainnya",
+  "freeBooksGenreOther": "Lainnya",
+  "freeBooksSpelling": "Ejaan",
+  "freeBooksSpellingNote": "Ejaan sebelum perang memakai kana lama atau bentuk kanji lama, yang jauh lebih sulit bagi pelajar.",
+  "freeBooksSpellingModern": "Modern",
+  "freeBooksSpellingOldKana": "Kana sebelum perang",
+  "freeBooksSpellingOldKanji": "Kanji dan kana sebelum perang",
+  "freeBooksSpellingOther": "Lainnya",
+  "freeBooksHideInLibrary": "Sembunyikan buku di perpustakaan saya",
+  "freeBooksResultCount": "{count, plural, one {{count} buku} other {{count} buku}}",
+  "freeBooksClearFilters": "Hapus filter",
+  "freeBooksEasyPicks": "Pilihan mudah",
+  "freeBooksInLibrary": "Di perpustakaan Anda",
+  "freeBooksViewOnAozora": "Lihat di Aozora Bunko",
+  "freeBooksDownloading": "Mengunduh…",
+  "freeBooksRead": "Baca",
+  "freeBooksDownloadFailed": "Tidak dapat mengunduh buku. Situs mungkin sedang sibuk atau koneksi Anda terputus; coba lagi.",
+  "freeBooksImportFailed": "Mekuru tidak dapat menambahkan buku ini ke perpustakaan Anda.",
+  "freeBooksAozoraAttribution": "Dari Aozora Bunko, perpustakaan gratis buku-buku Jepang yang diketik oleh relawan. Setiap buku menyimpan nama-nama mereka di halaman terakhirnya.",
+  "freeBooksTabGradedReaders": "Bacaan berjenjang",
+  "freeBooksTabAozora": "Aozora Bunko",
+  "freeBooksTadokuSearchHint": "Cari bacaan berjenjang",
+  "freeBooksTadokuLevelStart": "Awal",
+  "freeBooksTadokuPagesOnly": "Hanya halaman",
+  "freeBooksTadokuPagesOnlyNote": "PDF buku ini berupa gambar halaman, jadi kata-katanya tidak bisa diketuk. OCR (fitur Pro) dapat membuatnya bisa diketuk.",
+  "freeBooksTadokuAudio": "Audionya dapat diputar di tadoku.org.",
+  "freeBooksViewOnTadoku": "Lihat di tadoku.org",
+  "freeBooksTadokuLicense": "Lisensi: CC BY-NC-ND 4.0",
+  "freeBooksTadokuLevel": "L{level}",
+  "freeBooksTadokuLevelJlpt": "L{level} · {jlpt}",
+  "freeBooksTadokuCharacters": "{characters} karakter",
+  "freeBooksTadokuAttribution": "Bacaan berjenjang dari NPO Tadoku Supporters ({publisher}), gratis di bawah CC BY-NC-ND 4.0. Mekuru mengunduhnya dari tadoku.org tanpa perubahan.",
+  "attributionFreeBooksTitle": "Buku gratis",
+  "attributionFreeBooksDescription": "Karya klasik berasal dari Aozora Bunko, yang katalognya dibagikan di bawah CC BY 4.0. Level baca dan panjangnya diperkirakan dengan dataset aozorabunko-clean (CC BY 4.0). Bacaan berjenjang dibuat oleh NPO Tadoku Supporters, dibagikan di bawah CC BY-NC-ND 4.0, dan diunduh tanpa perubahan dari tadoku.org.",
+  "commonShow": "Tampilkan",
+  "commonHide": "Sembunyikan",
+  "readingProgressPercent": "{percent}% dibaca",
+  "libraryBookOptions": "Opsi buku",
+  "highlightColorYellow": "Kuning",
+  "readerSelectSentence": "Pilih kalimat",
+  "readerPageOf": "Halaman {page} dari {total}",
+  "readerNextPage": "Halaman berikutnya",
+  "readerPreviousPage": "Halaman sebelumnya",
+  "readerShowHideControls": "menampilkan atau menyembunyikan kontrol",
+  "readerSeekBarLabel": "Posisi membaca",
+  "readerVolumeKeysTitle": "Tombol volume membalik halaman",
+  "readerVolumeKeysDownNext": "Turun: berikutnya",
+  "readerVolumeKeysUpNext": "Naik: berikutnya",
+  "ndlTextModelTitle": "Pembaca buku pindaian — NDLOCR-Lite",
+  "ndlTextModelDescription": "OCR di perangkat menggunakannya untuk buku yang diimpor dari PDF, karena membaca baris teks yang panjang jauh lebih akurat. Bacaan berjenjang hasil pindaian dari Buku gratis memerlukannya. Gambar halaman tetap di perangkat Anda.",
+  "ndlTextModelPromptTitle": "Perlu pembaca buku pindaian",
+  "ndlTextModelPromptBody": "Buku gratis ini berupa halaman teks hasil pindaian. OCR di perangkat membacanya dengan pembaca buku pindaian, unduhan sebesar {size} di Unduhan.",
+  "localOcrLicenseNdl": "Model pengenalan teks NDLOCR-Lite © Perpustakaan Diet Nasional, Jepang (国立国会図書館). Digunakan tanpa modifikasi untuk membaca buku pindaian. CC BY 4.0.",
+  "lookupTabDictionary": "Kamus",
+  "lookupTabSentence": "Kalimat",
+  "sentenceTranslationTapToShow": "Ketuk untuk melihat terjemahan",
+  "sentenceTranslationDownload": "Unduh terjemahan bahasa Jepang ({size}) untuk menerjemahkan kalimat secara offline.",
+  "sentenceTranslationDownloadIos": "Penerjemahan memerlukan paket bahasa Jepang dari Apple.",
+  "sentenceTranslationUnsupported": "Terjemahan kalimat tidak tersedia di perangkat ini.",
+  "sentenceTranslationFailed": "Kalimat ini tidak dapat diterjemahkan.",
+  "sentenceTranslationEngine": "Terjemahan mesin",
+  "sentenceTranslationEngineIos": "Diterjemahkan oleh Apple",
+  "sentenceTranslationEdit": "Edit kalimat",
+  "settingsSentenceTranslationTitle": "Terjemahan kalimat",
+  "settingsSentenceTranslationShown": "Tampilkan terjemahan",
+  "settingsSentenceTranslationHidden": "Sembunyikan sampai diketuk",
+  "settingsSentenceTranslationOff": "Nonaktif",
+  "downloadsSentenceTranslationTitle": "Terjemahan bahasa Jepang",
+  "downloadsSentenceTranslationSubtitle": "Terjemahkan kalimat di sekitar kata yang Anda cari, secara offline.",
+  "downloadsDeleteTranslationTitle": "Hapus model terjemahan?",
+  "downloadsDeleteTranslationMessage": "Hapus model terjemahan standar ({size}) yang tersimpan di perangkat ini? Anda dapat mengunduhnya lagi nanti.",
+  "ankidroidDataSourceSentenceTranslation": "Terjemahan Kalimat",
+  "attributionFirefoxTranslationsTitle": "Firefox Translations",
+  "attributionFirefoxTranslationsDescription": "Di Android, terjemahan kalimat menjalankan mesin dan model Firefox Translations dari Mozilla di perangkat Anda.",
+  "sentenceTranslationLowMemoryTitle": "Ponsel ini mungkin kewalahan",
+  "sentenceTranslationLowMemoryBody": "Terjemahan kalimat memerlukan sekitar 250 MB memori. Di ponsel ini, fitur ini mungkin lambat atau membuat Mekuru tertutup. Jika itu terjadi, nonaktifkan di Pengaturan › Terjemahan kalimat.",
+  "sentenceTranslationTurnOff": "Nonaktifkan",
+  "settingsTranslationModelTitle": "Model terjemahan",
+  "translationModelStandard": "Standar",
+  "translationModelHigh": "Kualitas tinggi",
+  "translationModelStandardOption": "Standar ({size})",
+  "translationModelHighOption": "Kualitas tinggi ({size})",
+  "translationHighQualityDownloading": "Kualitas tinggi: mengunduh {percent}%",
+  "translationModelHighDownloadFirst": "Belum diunduh. Ketuk untuk mengunduh ({size}).",
+  "translationHighQualityNotReady": "Kualitas tinggi belum siap; menggunakan Standar.",
+  "translationHighQualityCouldNotLoad": "Kualitas tinggi tidak dapat dimuat; menggunakan Standar.",
+  "translationHighQualityTooSlow": "Kualitas tinggi terlalu lama; untuk sementara menggunakan Standar.",
+  "translationHighQualityStarting": "Memulai Kualitas tinggi. Terjemahan pertama mungkin perlu sedikit waktu.",
+  "translationHighQualityDownloadFailedTitle": "Unduhan Kualitas tinggi gagal",
+  "translationHighQualityDownloadFailedBody": "Coba lagi dari Unduhan di Mekuru.",
+  "translationHighQualityNeedsStandard": "Kualitas tinggi tidak dapat dimuat. Unduh Standar untuk menerjemahkan kalimat ini.",
+  "translationHighQualityLowMemoryBody": "Model kualitas tinggi memerlukan sekitar 2 GB memori. Di ponsel ini, model ini mungkin lambat atau membuat Mekuru tertutup. Jika itu terjadi, kembali ke Standar di Pengaturan › Model terjemahan.",
+  "translationHighQualityUseStandard": "Gunakan Standar",
+  "downloadsHighQualityTitle": "Terjemahan kualitas tinggi (Gemma 4)",
+  "downloadsHighQualitySubtitle": "Model yang lebih besar untuk terjemahan kalimat yang lebih baik, untuk ponsel dengan memori yang cukup.",
+  "attributionGemmaTitle": "Gemma 4",
+  "attributionGemmaDescription": "Di Android, model terjemahan kualitas tinggi adalah Gemma 4 dari Google, yang berjalan di perangkat Anda dengan LiteRT-LM.",
+  "translationMobileDataBody": "Ukuran model terjemahan sekitar {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
+  "serverBrowseDownloadInterrupted": "Unduhan terputus. Unduh buku lagi.",
+  "serverErrorConnectionGone": "Koneksi server telah dihapus atau dinonaktifkan.",
+  "ocrErrorCertificateUntrusted": "Sertifikat server OCR tidak dipercaya. Jika server memakai sertifikatnya sendiri (ditandatangani sendiri), aktifkan \"Terima sertifikat yang ditandatangani sendiri\" di pengaturan Server OCR Kustom.",
+  "ocrErrorAuthFailed": "Autentikasi gagal. Periksa shared key di pengaturan Server OCR Kustom.",
+  "ocrErrorJobForbidden": "Tugas OCR ini milik akun lain. Mulai OCR baru.",
+  "ocrErrorNoCredits": "Kredit OCR tidak cukup.",
+  "ocrErrorJobNotFound": "Tugas OCR tidak ditemukan. Mulai OCR baru.",
+  "ocrErrorJobInactive": "Tugas OCR sudah tidak aktif. Mulai OCR baru.",
+  "ocrErrorRejected": "Server OCR menolak permintaan: {details}",
+  "ocrErrorServer": "Kesalahan server OCR ({status}). Server mungkin mati atau salah dikonfigurasi.",
+  "ocrErrorConnectFailed": "Tidak dapat terhubung ke server OCR. Periksa URL server dan pastikan server berjalan.",
+  "ocrErrorTimedOut": "Server OCR tidak merespons (waktu habis).",
+  "ocrErrorHostNotFound": "Alamat server OCR tidak ditemukan. Periksa URL server.",
+  "ocrErrorNetwork": "Kesalahan jaringan: {details}",
+  "ocrErrorStatus": "Server OCR mengembalikan kesalahan {status}: {details}",
+  "ocrErrorMalformedResponse": "Server OCR mengirim jawaban yang tidak dapat dibaca Mekuru. Pastikan URL server mengarah ke server OCR yang kompatibel.",
+  "ocrErrorServerUrlInvalid": "URL server OCR tidak valid. Gunakan URL lengkap dengan http:// atau https://.",
+  "ocrErrorSignInFailed": "Tidak dapat masuk ke layanan OCR.",
+  "ocrErrorPageImageMissing": "Tidak dapat membaca gambar manga \"{path}\". Pastikan folder gambar manga masih ada.",
+  "ocrErrorPageImageAccessLost": "Tidak dapat membaca gambar manga \"{path}\" dari folder yang Anda pilih. Jika akses folder berubah, impor ulang manga.",
+  "ocrErrorRecognitionFailed": "Pengenalan teks gagal.",
+  "localOcrImageUnsupported": "Format atau ukuran gambar halaman tidak dapat dibaca untuk OCR.",
+  "localOcrTooManyFailures": "Beberapa halaman berturut-turut gagal, jadi pemindaian dihentikan. Progres sudah disimpan.",
+  "localOcrBookChanged": "Manga ini berubah atau berkasnya hilang. Mulai pemindaian baru.",
+  "localOcrStillRunning": "OCR masih berjalan atau sedang berhenti. Tunggu sebentar lalu coba lagi.",
+  "localOcrJobEnded": "Pemindaian ini sudah berhenti atau selesai.",
+  "localOcrDownloadNetwork": "Unduhan tidak dapat terhubung. Periksa koneksi internet Anda lalu coba lagi.",
+  "localOcrDownloadDamaged": "Berkas yang diunduh rusak. Unduh lagi.",
+  "localOcrModelInstallFailed": "Model yang diunduh tidak dapat dipasang. Coba lagi.",
+  "proErrorLoadBilling": "Tidak dapat terhubung ke {store}: {details}",
+  "proErrorLoadAccess": "Tidak dapat memeriksa akses Pro Anda: {details}",
+  "proErrorLoadPrice": "Tidak dapat memuat harga dari {store}: {details}",
+  "proErrorOffline": "Tidak ada koneksi internet. Periksa koneksi Anda lalu coba lagi.",
+  "proErrorSignInRequired": "Masuk dengan Google sebelum memakai fitur penagihan OCR.",
+  "proErrorAppCheck": "Mekuru tidak dapat memverifikasi dirinya ke server. Tunggu beberapa menit lalu coba lagi.",
+  "proErrorStore": "Tidak dapat menjangkau {store}. Coba lagi nanti.",
+  "proErrorPurchasesUnavailable": "Pembelian tidak tersedia di perangkat ini.",
+  "proErrorPurchaseNotStarted": "Pembelian tidak dimulai. Coba lagi.",
+  "proErrorPurchaseTimeout": "{store} tidak menyelesaikan pembelian tepat waktu. Jika Anda sudah ditagih, ketuk Pulihkan Pembelian.",
+  "proPurchasePending": "Pembayaran Anda sedang diproses. Pro akan terbuka otomatis setelah dikonfirmasi.",
+  "proErrorPaymentDeclined": "Pembayaran Anda tidak dapat diproses. Coba metode pembayaran lain.",
+  "proErrorPurchaseCancelled": "Pembelian dibatalkan.",
+  "proErrorPurchaseNotConfirmed": "Pembelian tidak dapat dikonfirmasi. Ketuk Pulihkan Pembelian untuk mencoba lagi.",
+  "proRestoreNothingFound": "Tidak ada pembelian Pro yang ditemukan untuk akun Google yang masuk di Google Play.",
+  "proRestoreNothingFoundIos": "Tidak ada pembelian Pro yang ditemukan untuk Akun Apple yang masuk di App Store.",
+  "proErrorSignInCancelled": "Masuk dengan Google dibatalkan.",
+  "proErrorTooManySignIns": "Terlalu banyak percobaan masuk baru-baru ini. Tunggu beberapa menit, lalu coba lagi.",
+  "settingsCustomOcrServerUnhealthy": "Terhubung, tetapi /health melaporkan status \"{status}\", bukan \"ok\".",
+  "downloadInterrupted": "Unduhan terputus. Ketuk Unduh untuk mencoba lagi.",
+  "settingsLowRamModeTitle": "Mode RAM rendah",
+  "settingsLowRamModeSubtitle": "Untuk e-reader e-ink dan perangkat dengan RAM 4 GB atau kurang",
+  "lowRamModeHintTitle": "Aktifkan mode RAM rendah?",
+  "lowRamModeHintBody": "Perangkat ini memiliki RAM 4 GB atau kurang. Mode RAM rendah membuat Mekuru memakai lebih sedikit memori, sehingga Android lebih jarang menutupnya saat Anda berpindah aplikasi. Mode ini menonaktifkan terjemahan kalimat, OCR di perangkat, Kamus Furigana yang Ditingkatkan, dan animasi. Anda dapat mengubahnya di Pengaturan › Mode RAM rendah.",
+  "lowRamModeHintDontShowAgain": "Jangan tampilkan lagi",
+  "lowRamModeTurnOn": "Aktifkan",
+  "lowRamModeNotNow": "Nanti saja",
+  "lowRamModeCloseBody": "Kamus Furigana yang Ditingkatkan memakai sekitar 250 MB memori sampai Mekuru ditutup. Tutup Mekuru sekarang untuk mengosongkannya, lalu buka lagi.",
+  "lowRamModeCloseNow": "Tutup Mekuru sekarang",
+  "lowRamModeOffHere": "Nonaktif dalam mode RAM rendah",
+  "readerSearchTooltip": "Cari di buku",
+  "readerSearchHint": "Cari di buku ini",
+  "readerSearchNoResults": "Tidak ada hasil di buku ini",
+  "readerSearchResultCount": "{count, plural, =1{1 hasil} other{{count} hasil}}",
+  "readerSearchResultsCapped": "Menampilkan {count} hasil pertama",
+  "mangaDetectSpreadsTitle": "Deteksi halaman ganda",
+  "mangaDetectSpreadsSubtitle": "Tampilkan halaman lebar sendiri di tampilan Dua Halaman",
+  "mangaShiftSpreadsTitle": "Geser pasangan satu halaman",
+  "mangaShiftSpreadsSubtitle": "Untuk buku yang pasangan halamannya salah",
+  "navRecent": "Terbaru",
+  "navStats": "Statistik",
+  "navFreeBooks": "Buku gratis",
+  "recentlyReadTitle": "Baru dibaca",
+  "recentlyReadEmpty": "Buku yang Anda buka akan muncul di sini.",
+  "recentlyReadDaysAgo": "{count, plural, =0{Hari ini} =1{Kemarin} other{{count} hari lalu}}",
+  "settingsNavBarTitle": "Bilah navigasi",
+  "navBarEditorHint": "Seret untuk mengubah urutan. Maksimal 5 tab. Pustaka selalu ditampilkan. Tab yang disembunyikan dapat dibuka dari Pengaturan.",
+  "navBarLibraryNote": "Selalu ditampilkan",
+  "navBarYouNote": "Jika Anda dan Pengaturan sama-sama disembunyikan, Pengaturan ada di bilah atas Pustaka.",
+  "settingsSectionHiddenTabs": "Tab tersembunyi",
+  "settingsPureBlackTitle": "Tema gelap hitam pekat",
+  "settingsPureBlackSubtitle": "Untuk layar AMOLED: latar hitam di mode gelap dan di halaman gelap pembaca",
+  "settingsLibraryColumnsTitle": "Kolom perpustakaan",
+  "settingsLibraryColumnsAuto": "Otomatis",
+  "wordAudioPlayTooltip": "Putar audio kata",
+  "wordAudioFailed": "Tidak dapat memutar audio kata ini.",
+  "wordAudioMobileBody": "Audio kata memerlukan daftar kata berukuran {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
+  "wordAudioTitle": "Audio kata",
+  "wordAudioDescription": "Suara AI membacakan kata-kata kamus. Daftar kata ini hanya perlu diunduh sekali; suara tiap kata lalu diunduh saat Anda mengetuk ikon speakernya. Aksen nada mengikuti dialek Tokyo dan mungkin kurang tepat pada kata yang jarang dipakai.",
+  "wordAudioReady": "Daftar kata terpasang. Ketuk ikon speaker saat penelusuran.",
+  "aboutWordAudioTitle": "Audio kata",
+  "aboutWordAudioDescription": "Audio kata dibuat oleh AI dengan Google Cloud Text-to-Speech. Audio ini bukan rekaman suara orang. Aksen nada mengikuti dialek Tokyo dan mungkin kurang tepat pada kata yang jarang dipakai.",
+  "aboutWordAudioVoiceLabel": "Suara: ",
+  "aboutWordAudioAccentsLabel": "Aksen nada: ",
+  "aboutWordAudioOtherAccentsLabel": "Aksen kata lain: ",
+  "aboutWordAudioWordsLabel": "Daftar kata: ",
+  "ankidroidDataSourceWordAudio": "Audio Kata",
+  "ankidroidWordAudioPreview": "Audio untuk kata ini",
+  "wordAudioAnkiFailed": "Kartu dikirim tanpa audio karena audio kata tidak dapat ditambahkan.",
+  "wordAudioPackTitle": "Paket offline audio kata",
+  "wordAudioPackDescription": "Audio semua kata di perangkat ini, sehingga ikon speaker dan kartu Anki berfungsi tanpa koneksi.",
+  "wordAudioPackReady": "Terpasang. Audio kata berfungsi offline.",
+  "wordAudioPackWarning": "Unduhan ini berukuran {size} dan disimpan di perangkat Anda. Audio kata tetap berfungsi tanpanya: tiap kata diunduh saat Anda mengetuk ikon speakernya.",
+  "wordAudioPackMobileBody": "Ukuran paket offline {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
+  "wordAudioPackFailedTitle": "Unduhan audio kata gagal",
+  "backgroundWorkWordAudio": "Mengunduh audio kata"
+}
