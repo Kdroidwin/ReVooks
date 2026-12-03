@@ -49,6 +49,7 @@ class PreparedStagedRestore {
 /// Every `books/<dir>` path the app stores is absolute; this is the segment
 /// that survives a change of data root (see `BookRepository.claimedDirNames`).
 const _booksAnchor = '/${StagedFullRestore.booksDirName}/';
+const _linkedCoversAnchor = '/${StagedFullRestore.linkedCoversDirName}/';
 
 /// Validates and fixes up an extracted full backup in place, then writes the
 /// READY marker. Runs at boot, after the native job wrote EXTRACTED and
@@ -60,10 +61,10 @@ const _booksAnchor = '/${StagedFullRestore.booksDirName}/';
 ///   reading every page of a multi-gigabyte database on each launch until
 ///   READY exists is not worth the redundant assurance.)
 /// - Rewrites `books.file_path`, `books.cover_image_path` and the
-///   `imageDirPath` inside every manga cache from the first `/books/` onto
-///   [PrepareStagedRestoreArgs.rootPath]. Anchoring on the segment rather
-///   than on the source root keeps it idempotent and independent of the
-///   manifest.
+///   `imageDirPath` inside every manga cache from their `/books/` or
+///   `/linked_covers/` anchors onto [PrepareStagedRestoreArgs.rootPath].
+///   Anchoring on the segment rather than the source root keeps it idempotent
+///   and independent of the manifest.
 /// - Manga that were linked from a folder outside Mekuru and whose pages the
 ///   archive carries (`<dir>/pages/`) become ordinary manga: the cache drops
 ///   its folder link and reads from `pages/`, and a `content://` cover is
@@ -195,11 +196,13 @@ Future<PreparedStagedRestore> prepareStagedRestore(
 int _reanchorBookPaths(Database db, String root) {
   var rewrittenBooks = 0;
   for (final column in ['file_path', 'cover_image_path']) {
-    db.execute(
-      'UPDATE books SET $column = ? || substr($column, instr($column, ?)) '
-      'WHERE $column IS NOT NULL AND instr($column, ?) > 0',
-      [root, _booksAnchor, _booksAnchor],
-    );
+    for (final anchor in [_booksAnchor, _linkedCoversAnchor]) {
+      db.execute(
+        'UPDATE books SET $column = ? || substr($column, instr($column, ?)) '
+        'WHERE $column IS NOT NULL AND instr($column, ?) > 0',
+        [root, anchor, anchor],
+      );
+    }
     if (column == 'file_path') rewrittenBooks = db.updatedRows;
   }
   return rewrittenBooks;
@@ -225,9 +228,17 @@ Future<bool> reanchorLibraryIfMoved(String rootPath) async {
   final db = sqlite3.open(dbFile.path);
   try {
     final moved = db.select(
-      'SELECT 1 FROM books WHERE instr(file_path, ?1) > 0 '
-      'AND substr(file_path, 1, length(?2)) != ?2 LIMIT 1',
-      [_booksAnchor, '$root$_booksAnchor'],
+      'SELECT 1 FROM books WHERE '
+      '(instr(file_path, ?1) > 0 AND '
+      'substr(file_path, 1, length(?2)) != ?2) OR '
+      '(instr(cover_image_path, ?3) > 0 AND '
+      'substr(cover_image_path, 1, length(?4)) != ?4) LIMIT 1',
+      [
+        _booksAnchor,
+        '$root$_booksAnchor',
+        _linkedCoversAnchor,
+        '$root$_linkedCoversAnchor',
+      ],
     ).isNotEmpty;
     if (!moved) return false;
 

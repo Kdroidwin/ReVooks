@@ -76,6 +76,7 @@ class StagedFullRestore {
   static const settingsEntryName = FullBackupManifest.settingsFileName;
   static const unidicDirName = FullBackupManifest.unidicDirName;
   static const fontsDirName = FullBackupManifest.fontsDirName;
+  static const linkedCoversDirName = FullBackupManifest.linkedCoversDirName;
 
   /// `ok`, or `error:<code>`; consumed once by the UI after the restart.
   static const resultPrefKey = 'backup.full_restore_result';
@@ -101,6 +102,7 @@ class StagedFullRestore {
   List<(String, Directory)> get _optionalItems => [
     (unidicDirName, documentsRoot),
     (fontsDirName, root),
+    (linkedCoversDirName, root),
   ];
 
   Directory get _staging => Directory(p.join(root.path, stagingDirName));

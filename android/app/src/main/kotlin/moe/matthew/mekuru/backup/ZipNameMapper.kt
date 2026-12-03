@@ -12,6 +12,8 @@ object ZipLayout {
     const val README = "README.txt"
     const val DATA_PREFIX = "Mekuru data/"
     const val COVERS_PREFIX = DATA_PREFIX + "covers/"
+    const val LINKED_COVERS_DIR = "linked_covers"
+    const val LINKED_COVERS_PREFIX = DATA_PREFIX + "linked-covers/"
     const val DATABASE_FILE = "mekuru_db.sqlite"
     const val SETTINGS_FILE = "settings.mekuru"
     const val DATABASE = DATA_PREFIX + DATABASE_FILE
@@ -45,6 +47,11 @@ class ZipNameMapper(folders: Map<String, String>) {
             val rest = name.removePrefix(ZipLayout.COVERS_PREFIX)
             if (rest.isEmpty() || rest.contains('/')) return null
             return "${ZipLayout.BOOKS_DIR}/$rest"
+        }
+        if (name.startsWith(ZipLayout.LINKED_COVERS_PREFIX)) {
+            val rest = name.removePrefix(ZipLayout.LINKED_COVERS_PREFIX)
+            if (rest.isEmpty()) return null
+            return "${ZipLayout.LINKED_COVERS_DIR}/$rest"
         }
         if (name.startsWith(ZipLayout.UNIDIC_PREFIX)) {
             val rest = name.removePrefix(ZipLayout.UNIDIC_PREFIX)

@@ -58,6 +58,11 @@ class ZipNameMapper {
       if (rest.isEmpty || rest.contains('/')) return null;
       return '$_booksDir/$rest';
     }
+    if (name.startsWith(FullBackupManifest.linkedCoversPrefix)) {
+      final rest = name.substring(FullBackupManifest.linkedCoversPrefix.length);
+      if (rest.isEmpty) return null;
+      return '${FullBackupManifest.linkedCoversDirName}/$rest';
+    }
     if (name.startsWith(FullBackupManifest.unidicPrefix)) {
       final rest = name.substring(FullBackupManifest.unidicPrefix.length);
       if (rest.isEmpty) return null;

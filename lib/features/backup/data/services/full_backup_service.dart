@@ -158,6 +158,10 @@ class FullBackupService implements FullBackupApi {
             ? null
             : p.join(documents.path, FullBackupManifest.unidicDirName),
         fontsDirPath: p.join(root.path, FullBackupManifest.fontsDirName),
+        linkedCoversDirPath: p.join(
+          root.path,
+          FullBackupManifest.linkedCoversDirName,
+        ),
       );
       final plan = await Isolate.run(() => buildExportPlan(args));
       final linked = await _linkedPages(plan.linkedManga);

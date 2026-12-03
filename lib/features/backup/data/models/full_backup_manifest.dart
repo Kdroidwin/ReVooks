@@ -17,6 +17,7 @@ import 'package:mekuru/features/settings/data/services/enhanced_furigana_dict_do
 /// Mekuru data/settings.mekuru
 /// Mekuru data/mekuru_db.sqlite
 /// Mekuru data/covers/<loose files from books/>
+/// Mekuru data/linked-covers/<book id>/<file> custom covers for linked books
 /// Mekuru data/unidic-lite/...  the downloaded dictionary, when installed
 /// Mekuru data/fonts/<file>     fonts the user added
 /// Books/<Title>/...            one folder per EPUB, contents as on disk
@@ -33,6 +34,8 @@ class FullBackupManifest {
   static const String readmeEntry = 'README.txt';
   static const String dataPrefix = 'Mekuru data/';
   static const String coversPrefix = '${dataPrefix}covers/';
+  static const String linkedCoversDirName = 'linked_covers';
+  static const String linkedCoversPrefix = '${dataPrefix}linked-covers/';
   static const String settingsFileName = 'settings.mekuru';
   static const String settingsEntry = '$dataPrefix$settingsFileName';
   static const String databaseEntry =
@@ -63,8 +66,8 @@ class FullBackupManifest {
   final int externalMangaCount;
   final int dbBytes;
 
-  /// Every payload byte: books, manga (linked pages included), UniDic-lite,
-  /// fonts.
+  /// Every payload byte: books, manga (linked pages included), linked covers,
+  /// UniDic-lite and fonts.
   final int booksBytes;
 
   /// Zip folder prefix (with trailing slash) → import directory name.

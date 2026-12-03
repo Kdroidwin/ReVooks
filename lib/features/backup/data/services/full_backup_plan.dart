@@ -85,11 +85,16 @@ class BuildExportPlanArgs {
   /// The fonts the user added (flat). Null or missing ships none.
   final String? fontsDirPath;
 
+  /// User-selected covers for books linked from outside the app. Null or
+  /// missing ships none.
+  final String? linkedCoversDirPath;
+
   const BuildExportPlanArgs({
     required this.snapshotDbPath,
     required this.booksDirPath,
     this.unidicDirPath,
     this.fontsDirPath,
+    this.linkedCoversDirPath,
   });
 }
 
@@ -101,6 +106,7 @@ class BuildExportPlanArgs {
 ///   goes under `Books/<Title>/` or `Manga/<Title>/`, contents as on disk;
 /// - loose files in the `books/` root (manga custom covers) go under
 ///   `Mekuru data/covers/`;
+/// - custom covers for linked books go under `Mekuru data/linked-covers/`;
 /// - the UniDic-lite directory, when installed, goes under
 ///   `Mekuru data/unidic-lite/`;
 /// - fonts the user added go under `Mekuru data/fonts/`;
@@ -240,6 +246,15 @@ FullBackupPlan buildExportPlan(BuildExportPlanArgs args) {
     addTree(Directory(fontsDirPath), FullBackupManifest.fontsPrefix);
   }
 
+  final linkedCoversDirPath = args.linkedCoversDirPath;
+  if (linkedCoversDirPath != null &&
+      Directory(linkedCoversDirPath).existsSync()) {
+    addTree(
+      Directory(linkedCoversDirPath),
+      FullBackupManifest.linkedCoversPrefix,
+    );
+  }
+
   return FullBackupPlan(
     entries: entries,
     folders: folders,
@@ -310,7 +325,8 @@ Manga/         Your manga, one folder per title: the page images and the
 Mekuru data/   Mekuru's own files. mekuru_db.sqlite holds your dictionaries,
                reading progress, vocabulary, statistics and collections;
                settings.mekuru holds the app settings; covers/ holds custom
-               covers; unidic-lite/ is the downloaded UniDic-lite dictionary,
+               covers; linked-covers/ holds covers for linked books;
+               unidic-lite/ is the downloaded UniDic-lite dictionary,
                present only if you had installed it; fonts/ holds the fonts
                you added.
 manifest.json  A summary of this backup that Mekuru checks before restoring.
