@@ -160,6 +160,8 @@ abstract class AppSettingsStorage {
   Future<void> saveNavigationBarLabelsVisible(bool visible);
   Future<bool?> loadFloatingBottomNavigation();
   Future<void> saveFloatingBottomNavigation(bool enabled);
+  Future<bool?> loadFloatingBottomNavigationRaised();
+  Future<void> saveFloatingBottomNavigationRaised(bool enabled);
   Future<bool?> loadHideContinueReading();
   Future<void> saveHideContinueReading(bool hidden);
   Future<String?> loadSentenceTranslationMode();
@@ -202,6 +204,7 @@ class PreloadedAppSettings {
   static bool initialPureBlack = false;
   static bool initialNavigationBarLabelsVisible = true;
   static bool initialFloatingBottomNavigation = false;
+  static bool initialFloatingBottomNavigationRaised = true;
   static bool initialHideContinueReading = true;
   static String? initialMainLibraryName;
   static List<int> initialLibraryCategoryOrder = const [];
@@ -258,6 +261,11 @@ class PreloadedAppSettings {
           SharedPreferencesAppSettingsStorage.floatingBottomNavigationKey,
         ) ??
         false;
+    initialFloatingBottomNavigationRaised =
+        prefs.getBool(
+          SharedPreferencesAppSettingsStorage.floatingBottomNavigationRaisedKey,
+        ) ??
+        true;
     initialHideContinueReading =
         prefs.getBool(
           SharedPreferencesAppSettingsStorage.hideContinueReadingKey,
@@ -283,6 +291,8 @@ class SharedPreferencesAppSettingsStorage implements AppSettingsStorage {
   static const navigationBarLabelsVisibleKey =
       'app.navigation_bar_labels_visible';
   static const floatingBottomNavigationKey = 'app.floating_bottom_navigation';
+  static const floatingBottomNavigationRaisedKey =
+      'app.floating_bottom_navigation_raised';
   static const hideContinueReadingKey = 'app.hide_continue_reading';
   static const mainLibraryNameKey = 'app.main_library_name';
   static const libraryCategoryOrderKey = 'app.library_category_order';
@@ -320,6 +330,7 @@ class SharedPreferencesAppSettingsStorage implements AppSettingsStorage {
     homeTabsKey,
     navigationBarLabelsVisibleKey,
     floatingBottomNavigationKey,
+    floatingBottomNavigationRaisedKey,
     hideContinueReadingKey,
     mainLibraryNameKey,
     libraryCategoryOrderKey,
@@ -495,6 +506,18 @@ class SharedPreferencesAppSettingsStorage implements AppSettingsStorage {
   }
 
   @override
+  Future<bool?> loadFloatingBottomNavigationRaised() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(floatingBottomNavigationRaisedKey);
+  }
+
+  @override
+  Future<void> saveFloatingBottomNavigationRaised(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(floatingBottomNavigationRaisedKey, enabled);
+  }
+
+  @override
   Future<bool?> loadHideContinueReading() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(hideContinueReadingKey);
@@ -663,8 +686,6 @@ class SharedPreferencesAppSettingsStorage implements AppSettingsStorage {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_ocrServerAllowSelfSignedKey, value);
   }
-
-
 }
 
 List<int> _decodeIntList(String? json) {

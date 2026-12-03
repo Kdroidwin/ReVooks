@@ -327,6 +327,18 @@ abstract class AppLocalizations {
   /// **'On Android, show the bottom bar as a rounded card with space around it. Off by default. iOS keeps its existing Liquid Glass bar.'**
   String get settingsFloatingBottomNavigationSubtitle;
 
+  /// Settings title for the contrast and shadow treatment on the floating bottom navigation bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the bar as raised'**
+  String get settingsFloatingBottomNavigationRaisedTitle;
+
+  /// Explains the raised appearance option and its default.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a distinct surface, outline, and shadow so the bar stands out on dark and AMOLED themes. On by default when floating navigation is enabled.'**
+  String get settingsFloatingBottomNavigationRaisedSubtitle;
+
   /// Settings title for hiding the Continue reading card above the library grid.
   ///
   /// In en, this message translates to:
@@ -390,7 +402,7 @@ abstract class AppLocalizations {
   /// Tooltip for running local OCR on EPUB images and opening the bubble magnifier.
   ///
   /// In en, this message translates to:
-  /// **'Recognize text and open the bubble magnifier'**
+  /// **'Bubble magnifier'**
   String get readerEpubBubbleMagnifier;
 
   /// Title of the opt-in EPUB scripting security setting.

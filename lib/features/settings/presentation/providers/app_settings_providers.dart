@@ -429,6 +429,39 @@ final floatingBottomNavigationProvider =
       FloatingBottomNavigationNotifier.new,
     );
 
+/// Whether the floating navigation bar uses a contrasting surface, outline,
+/// and shadow so it remains visibly raised on dark and AMOLED themes.
+class FloatingBottomNavigationRaisedNotifier extends Notifier<bool> {
+  bool _hasLoadedPersistedSettings = false;
+
+  @override
+  bool build() => PreloadedAppSettings.initialFloatingBottomNavigationRaised;
+
+  Future<void> loadPersistedSettings() async {
+    if (_hasLoadedPersistedSettings) return;
+    _hasLoadedPersistedSettings = true;
+    final persisted = await ref
+        .read(appSettingsStorageProvider)
+        .loadFloatingBottomNavigationRaised();
+    if (persisted != null) state = persisted;
+  }
+
+  void setEnabled(bool enabled) {
+    state = enabled;
+    PreloadedAppSettings.initialFloatingBottomNavigationRaised = enabled;
+    unawaited(
+      ref
+          .read(appSettingsStorageProvider)
+          .saveFloatingBottomNavigationRaised(enabled),
+    );
+  }
+}
+
+final floatingBottomNavigationRaisedProvider =
+    NotifierProvider<FloatingBottomNavigationRaisedNotifier, bool>(
+      FloatingBottomNavigationRaisedNotifier.new,
+    );
+
 /// Whether the Library hides its Continue reading card. Hidden by default.
 class HideContinueReadingNotifier extends Notifier<bool> {
   bool _hasLoadedPersistedSettings = false;

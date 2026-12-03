@@ -142,6 +142,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'On Android, show the bottom bar as a rounded card with space around it. Off by default. iOS keeps its existing Liquid Glass bar.';
 
   @override
+  String get settingsFloatingBottomNavigationRaisedTitle =>
+      'Show the bar as raised';
+
+  @override
+  String get settingsFloatingBottomNavigationRaisedSubtitle =>
+      'Adds a distinct surface, outline, and shadow so the bar stands out on dark and AMOLED themes. On by default when floating navigation is enabled.';
+
+  @override
   String get settingsHideContinueReadingTitle => 'Ocultar Seguir leyendo';
 
   @override
@@ -178,8 +186,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
 
   @override
-  String get readerEpubBubbleMagnifier =>
-      'Recognize text and open the bubble magnifier';
+  String get readerEpubBubbleMagnifier => 'Bubble magnifier';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';

@@ -116,6 +116,11 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
           .loadPersistedSettings(),
     );
     unawaited(
+      ref
+          .read(floatingBottomNavigationRaisedProvider.notifier)
+          .loadPersistedSettings(),
+    );
+    unawaited(
       ref.read(hideContinueReadingProvider.notifier).loadPersistedSettings(),
     );
     unawaited(
@@ -389,6 +394,9 @@ class _MainShellState extends ConsumerState<_MainShell> {
     final floatingBottomNavigation = ref.watch(
       floatingBottomNavigationProvider,
     );
+    final floatingBottomNavigationRaised = ref.watch(
+      floatingBottomNavigationRaisedProvider,
+    );
 
     // Apply startup screen once after the provider has finished loading
     // the persisted value from SharedPreferences.
@@ -471,9 +479,31 @@ class _MainShellState extends ConsumerState<_MainShell> {
                 top: false,
                 minimum: const EdgeInsets.fromLTRB(12, 8, 12, 8),
                 child: Material(
-                  color: Theme.of(context).colorScheme.surface,
-                  elevation: 6,
-                  borderRadius: BorderRadius.circular(28),
+                  color:
+                      floatingBottomNavigationRaised
+                          ? Theme.of(context).colorScheme.surfaceContainerHigh
+                          : Theme.of(context).colorScheme.surface,
+                  elevation: floatingBottomNavigationRaised ? 12 : 0,
+                  shadowColor:
+                      Theme.of(context).brightness == Brightness.dark
+                          ? Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.28)
+                          : Theme.of(
+                            context,
+                          ).colorScheme.shadow.withValues(alpha: 0.36),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                    side:
+                        floatingBottomNavigationRaised
+                            ? BorderSide(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant
+                                  .withValues(alpha: 0.82),
+                            )
+                            : BorderSide.none,
+                  ),
                   clipBehavior: Clip.antiAlias,
                   child: NavigationBar(
                     selectedIndex: selectedIndex,
