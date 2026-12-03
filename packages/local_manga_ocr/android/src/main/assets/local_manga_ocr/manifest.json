@@ -1,0 +1,44 @@
+{
+  "version": "manga-ocr-base-onnx-v1",
+  "files": [
+    {
+      "name": "encoder_model_fp16.onnx",
+      "bytes": 171851891,
+      "sha256": "1a6a57bc3608195c4577b13ac3aadab810dce42fa22c5a3acf0570bffc013b60",
+      "url": "https://huggingface.co/onnx-community/manga-ocr-base-ONNX/resolve/f9023406bb2f6b17df67bc4a327c56ecd20611f0/onnx/encoder_model_fp16.onnx",
+      "component": "manga-ocr",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "decoder_model_int8.onnx",
+      "bytes": 29627936,
+      "sha256": "2e7177d2b0a59f1c612b694ed70c13971bee765cc2b2bc7bc9376e4753652f27",
+      "url": "https://huggingface.co/onnx-community/manga-ocr-base-ONNX/resolve/f9023406bb2f6b17df67bc4a327c56ecd20611f0/onnx/decoder_model_int8.onnx",
+      "component": "manga-ocr",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "vocab.txt",
+      "bytes": 24072,
+      "sha256": "344fbb6b8bf18c57839e924e2c9365434697e0227fac00b88bb4899b78aa594d",
+      "url": "https://huggingface.co/kha-white/manga-ocr-base/resolve/aa6573bd10b0d446cbf622e29c3e084914df9741/vocab.txt",
+      "component": "manga-ocr",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "comictextdetector.onnx",
+      "bytes": 94669756,
+      "sha256": "1a86ace74961413cbd650002e7bb4dcec4980ffa21b2f19b86933372071d718f",
+      "url": "https://github.com/zyddnys/manga-image-translator/releases/download/beta-0.2.1/comictextdetector.pt.onnx",
+      "component": "comic-text-detector",
+      "license": "GPL-3.0",
+      "licenseProvenance": "Upstream detector project license; no separate weight license is included in the release asset. Redistribution provenance must be verified before release."
+    }
+  ],
+  "totalBytes": 296173655,
+  "mangaOcrRevision": "aa6573bd10b0d446cbf622e29c3e084914df9741",
+  "mangaOcrOnnxRevision": "f9023406bb2f6b17df67bc4a327c56ecd20611f0",
+  "detectorRevision": "293ae8060b08f2ed323693019f9bd0c173af4eab",
+  "runtime": "onnxruntime-android:1.24.3",
+  "detectorRuntime": "OpenCV 4.12.0 DNN CPU"
+}
