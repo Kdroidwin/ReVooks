@@ -132,6 +132,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Tampilkan teks di bawah ikon tab.';
 
   @override
+  String get settingsFloatingBottomNavigationTitle =>
+      'Floating bottom navigation';
+
+  @override
+  String get settingsFloatingBottomNavigationSubtitle =>
+      'On Android, show the bottom bar as a rounded card with space around it. Off by default. iOS keeps its existing Liquid Glass bar.';
+
+  @override
   String get settingsHideContinueReadingTitle =>
       'Sembunyikan Lanjutkan membaca';
 
@@ -160,6 +168,17 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get readerExpandEpubImagesSubtitle =>
       'Tampilkan seluruh gambar selebar layar tanpa memotongnya. Ruang kosong di atas atau bawah dapat tersisa karena perbedaan rasio.';
+
+  @override
+  String get readerEpubTwoPageSpreadTitle => 'Two-page spread';
+
+  @override
+  String get readerEpubTwoPageSpreadSubtitle =>
+      'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
+
+  @override
+  String get readerEpubBubbleMagnifier =>
+      'Recognize text and open the bubble magnifier';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';

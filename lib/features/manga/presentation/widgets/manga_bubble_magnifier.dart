@@ -298,7 +298,31 @@ class _BubbleCropImageState extends State<_BubbleCropImage> {
             (constraints.maxWidth - cropWidth * scale) / 2 - cropLeft * scale;
         final imageTop =
             (constraints.maxHeight - cropHeight * scale) / 2 - cropTop * scale;
-        final cacheWidth = displayWidth.ceil().clamp(1, 4096).toInt();
+        // The crop is shown enlarged by InteractiveViewer. Decoding only to
+        // the on-screen page width made the crop blurry as soon as it was
+        // zoomed. Keep enough source pixels for the maximum zoom, with a
+        // bounded decoded area so very large scans cannot exhaust memory.
+        final dpr = MediaQuery.devicePixelRatioOf(context);
+        final desiredWidth = math.min(
+          imageWidth,
+          (displayWidth * dpr * 6).ceilToDouble(),
+        );
+        final desiredHeight = desiredWidth * imageHeight / imageWidth;
+        final pixelScale = math.min(
+          1.0,
+          math.min(
+            math.min(8192 / desiredWidth, 8192 / desiredHeight),
+            math.sqrt(32000000 / (desiredWidth * desiredHeight)),
+          ),
+        );
+        final cacheWidth = (desiredWidth * pixelScale)
+            .ceil()
+            .clamp(1, 8192)
+            .toInt();
+        final cacheHeight = (desiredHeight * pixelScale)
+            .ceil()
+            .clamp(1, 8192)
+            .toInt();
 
         Widget image;
         if (bytes != null) {
@@ -308,6 +332,7 @@ class _BubbleCropImageState extends State<_BubbleCropImage> {
             height: displayHeight,
             fit: BoxFit.fill,
             cacheWidth: cacheWidth,
+            cacheHeight: cacheHeight,
             filterQuality: FilterQuality.high,
           );
         } else {
@@ -322,7 +347,11 @@ class _BubbleCropImageState extends State<_BubbleCropImage> {
                   File(p.join(widget.book.imageDirPath, page.imageFileName)),
                 );
           image = Image(
-            image: ResizeImage.resizeIfNeeded(cacheWidth, null, provider),
+            image: ResizeImage.resizeIfNeeded(
+              cacheWidth,
+              cacheHeight,
+              provider,
+            ),
             width: displayWidth,
             height: displayHeight,
             fit: BoxFit.fill,

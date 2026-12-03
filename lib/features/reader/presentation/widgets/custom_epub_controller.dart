@@ -153,6 +153,10 @@ class CustomEpubController {
     _eval('setExpandEpubImages($enabled)');
   }
 
+  void setTwoPageSpread(bool enabled) {
+    _eval('setTwoPageSpread($enabled)');
+  }
+
   void setFuriganaMode(String mode) {
     _eval('setFuriganaMode(${jsonEncode(mode)})');
   }

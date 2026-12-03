@@ -123,6 +123,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsNavBarLabelsSubtitle => 'タブアイコンの下にラベルを表示します。';
 
   @override
+  String get settingsFloatingBottomNavigationTitle => 'フローティングボトムナビゲーション';
+
+  @override
+  String get settingsFloatingBottomNavigationSubtitle =>
+      'Androidのナビゲーションバーを左右に余白のあるカード表示にします。初期設定はオフです。iOSでは既存のLiquid Glassバーを使います。';
+
+  @override
   String get settingsHideContinueReadingTitle => '「続きを読む」を非表示';
 
   @override
@@ -148,6 +155,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get readerExpandEpubImagesSubtitle =>
       '画像全体を画面幅に合わせます。縦横比の違いにより上下に余白が残る場合があります。';
+
+  @override
+  String get readerEpubTwoPageSpreadTitle => '見開き表示';
+
+  @override
+  String get readerEpubTwoPageSpreadSubtitle =>
+      '画面幅が十分あるとき、見開きで2ページ表示します（スクロール表示では無効）。';
+
+  @override
+  String get readerEpubBubbleMagnifier => '文字を認識して吹き出し拡大鏡を開く';
 
   @override
   String get readerAllowEpubScriptsTitle => 'EPUB内のスクリプトを許可';

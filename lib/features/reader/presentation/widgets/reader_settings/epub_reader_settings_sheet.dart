@@ -247,6 +247,13 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
           },
         ),
         SettingsSwitchRow(
+          icon: Icons.chrome_reader_mode_outlined,
+          title: l10n.readerEpubTwoPageSpreadTitle,
+          subtitle: l10n.readerEpubTwoPageSpreadSubtitle,
+          value: settings.epubTwoPageSpread,
+          onChanged: settings.scrollView ? null : notifier.setEpubTwoPageSpread,
+        ),
+        SettingsSwitchRow(
           icon: Icons.code,
           title: l10n.readerAllowEpubScriptsTitle,
           subtitle: l10n.readerAllowEpubScriptsSubtitle,

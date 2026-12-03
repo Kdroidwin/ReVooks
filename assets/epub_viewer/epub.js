@@ -4829,11 +4829,9 @@ class default_DefaultViewManager {
       this.mapping = new mapping["a" /* default */](this.layout.props, this.settings.direction, this.settings.axis);
     }
     if (this.layout) {
-      if (axis === "vertical") {
-        this.layout.spread("none");
-      } else {
-        this.layout.spread(this.layout.settings.spread);
-      }
+      // Preserve the configured spread on vertical-writing EPUBs too. The
+      // reader only opts in on wide displays; narrow phones keep `none`.
+      this.layout.spread(this.layout.settings.spread || "none");
     }
   }
   updateFlow(flow, defaultScrolledOverflow = "auto") {
@@ -8565,6 +8563,7 @@ class rendition_Rendition {
       this.settings.minSpreadWidth = min;
     }
     if (this._layout) {
+      this._layout.settings.spread = spread;
       this._layout.spread(spread, min);
     }
     if (this.manager && this.manager.isRendered()) {

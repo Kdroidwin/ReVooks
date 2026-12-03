@@ -191,6 +191,10 @@ class ReaderSettings {
   /// area instead of keeping the image at its source size.
   final bool expandEpubImages;
 
+  /// Render two facing pages when the EPUB viewport is wide enough. Narrow
+  /// phones remain single-page even while this option is enabled.
+  final bool epubTwoPageSpread;
+
   /// Run JavaScript embedded in EPUB documents. Kept off by default because
   /// EPUB files are untrusted input; users can opt in for interactive books.
   final bool allowEpubScripts;
@@ -275,6 +279,7 @@ class ReaderSettings {
     this.sepiaIntensity = 0.5,
     this.disableLinks = false,
     this.expandEpubImages = true,
+    this.epubTwoPageSpread = false,
     this.allowEpubScripts = false,
     this.furiganaMode = FuriganaMode.book,
     this.furiganaJlptLevel = 3,
@@ -310,6 +315,7 @@ class ReaderSettings {
     double? sepiaIntensity,
     bool? disableLinks,
     bool? expandEpubImages,
+    bool? epubTwoPageSpread,
     bool? allowEpubScripts,
     FuriganaMode? furiganaMode,
     int? furiganaJlptLevel,
@@ -347,6 +353,7 @@ class ReaderSettings {
       sepiaIntensity: sepiaIntensity ?? this.sepiaIntensity,
       disableLinks: disableLinks ?? this.disableLinks,
       expandEpubImages: expandEpubImages ?? this.expandEpubImages,
+      epubTwoPageSpread: epubTwoPageSpread ?? this.epubTwoPageSpread,
       allowEpubScripts: allowEpubScripts ?? this.allowEpubScripts,
       furiganaMode: furiganaMode ?? this.furiganaMode,
       furiganaJlptLevel: furiganaJlptLevel ?? this.furiganaJlptLevel,

@@ -315,6 +315,18 @@ abstract class AppLocalizations {
   /// **'Show text below the tab icons.'**
   String get settingsNavBarLabelsSubtitle;
 
+  /// Settings title for the optional floating Android bottom navigation bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Floating bottom navigation'**
+  String get settingsFloatingBottomNavigationTitle;
+
+  /// Explains the optional floating bottom navigation style and its platform scope.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android, show the bottom bar as a rounded card with space around it. Off by default. iOS keeps its existing Liquid Glass bar.'**
+  String get settingsFloatingBottomNavigationSubtitle;
+
   /// Settings title for hiding the Continue reading card above the library grid.
   ///
   /// In en, this message translates to:
@@ -362,6 +374,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show the whole image at screen width without cropping. Blank space may remain above or below because of its aspect ratio.'**
   String get readerExpandEpubImagesSubtitle;
+
+  /// Quick reader setting that displays two EPUB pages side by side.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-page spread'**
+  String get readerEpubTwoPageSpreadTitle;
+
+  /// Explains when EPUB two-page spread mode is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Show two pages side by side on wide displays. This is unavailable in scroll mode.'**
+  String get readerEpubTwoPageSpreadSubtitle;
+
+  /// Tooltip for running local OCR on EPUB images and opening the bubble magnifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognize text and open the bubble magnifier'**
+  String get readerEpubBubbleMagnifier;
 
   /// Title of the opt-in EPUB scripting security setting.
   ///

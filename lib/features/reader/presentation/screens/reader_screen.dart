@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, compute, defaultTargetPlatform, setEquals;
@@ -8,9 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:local_manga_ocr/local_manga_ocr.dart';
 import 'package:mekuru/core/database/database_provider.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/library/data/services/saf_book_reference.dart';
+import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
+import 'package:mekuru/features/manga/data/services/vision_page_ocr.dart';
+import 'package:mekuru/features/manga/presentation/providers/local_ocr_providers.dart';
+import 'package:mekuru/features/manga/presentation/widgets/manga_bubble_magnifier.dart';
 import 'package:mekuru/features/reader/data/models/epub_models.dart';
 import 'package:mekuru/features/reader/data/models/reader_settings.dart';
 import 'package:mekuru/features/reader/data/reader_session_tracker.dart';
@@ -37,6 +43,7 @@ import 'package:mekuru/features/reader/presentation/widgets/lookup_sheet.dart';
 import 'package:mekuru/features/reader/presentation/widgets/reader_page_navigation.dart';
 import 'package:mekuru/features/settings/presentation/providers/app_settings_providers.dart';
 import 'package:mekuru/features/settings/presentation/screens/reading_settings_screen.dart';
+import 'package:mekuru/features/settings/presentation/screens/downloads_screen.dart';
 import 'package:mekuru/features/stats/data/repositories/stats_repository.dart';
 import 'package:mekuru/features/stats/presentation/providers/stats_providers.dart';
 import 'package:mekuru/l10n/l10n.dart';
@@ -410,6 +417,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         _epubController.setExpandEpubImages(next.expandEpubImages);
       }
 
+      if (previous.epubTwoPageSpread != next.epubTwoPageSpread &&
+          _isEpubLoaded) {
+        _epubController.setTwoPageSpread(
+          next.epubTwoPageSpread && !next.scrollView,
+        );
+      }
+
       // A JLPT-level change while in aboveLevel re-pushes the mode: the JS
       // side clears its annotation cache and re-processes on that call.
       final furiganaChanged =
@@ -511,6 +525,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                 : 1,
                             scrollView: settings.scrollView,
                             expandEpubImages: settings.expandEpubImages,
+                            twoPageSpread:
+                                settings.epubTwoPageSpread &&
+                                !settings.scrollView,
+                            stableSpineProgress:
+                                widget.book.sourceId?.startsWith('novel:') ??
+                                false,
                             allowEpubScripts: settings.allowEpubScripts,
                             furiganaMode: settings.furiganaMode,
                             furiganaJlptLevel: settings.furiganaJlptLevel,
@@ -1173,7 +1193,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       await Navigator.of(context).push(
         namedRoute(
           'epub_image_zoom',
-          (_) => EpubImageZoomView(images: images, initialScale: initialScale),
+          (_) => EpubImageZoomView(
+            images: images,
+            initialScale: initialScale,
+            onBubbleMagnifier: () => _openEpubBubbleMagnifier(images),
+          ),
           fullscreenDialog: true,
         ),
       );
@@ -1187,6 +1211,238 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       }
       _openingImage = false;
     }
+  }
+
+  /// Runs OCR only on the image(s) the reader opened, then reuses the manga
+  /// bubble magnifier UI. Android uses the already-installed on-device OCR
+  /// pack; iOS uses Apple's on-device Vision API. No image is uploaded.
+  Future<void> _openEpubBubbleMagnifier(List<ZoomImage> sourceImages) async {
+    if (!mounted || sourceImages.isEmpty) return;
+
+    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
+    if (isAndroid) {
+      final model = await LocalMangaOcr.modelState();
+      if (!mounted) return;
+      if (!model.supported) {
+        _showReaderMessage(context.l10n.localOcrUnsupported);
+        return;
+      }
+      if (!model.installed) {
+        final openDownloads = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(dialogContext.l10n.proFeatureLocalOcrTitle),
+            content: Text(dialogContext.l10n.localOcrModelsMissingBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(dialogContext.l10n.commonCancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(dialogContext.l10n.commonOpenDownloads),
+              ),
+            ],
+          ),
+        );
+        if (openDownloads == true && mounted) {
+          await Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const DownloadsScreen()),
+          );
+        }
+        return;
+      }
+    } else if (defaultTargetPlatform != TargetPlatform.iOS) {
+      _showReaderMessage(context.l10n.localOcrUnsupported);
+      return;
+    }
+
+    String? workPath;
+    String? jobId;
+    var progressDialogOpen = false;
+    var jobCompleted = false;
+    final progress = ValueNotifier<double?>(null);
+    Future<void>? progressDialog;
+    try {
+      final temporary = await getTemporaryDirectory();
+      workPath = p.join(
+        temporary.path,
+        'epub_bubble_${widget.book.id}_${DateTime.now().microsecondsSinceEpoch}',
+      );
+      final imagesDir = Directory(p.join(workPath, 'images'));
+      await imagesDir.create(recursive: true);
+
+      final pages = <MokuroPage>[];
+      for (var index = 0; index < sourceImages.length; index++) {
+        final source = File(sourceImages[index].path);
+        if (!await source.exists() ||
+            await source.length() > 128 * 1024 * 1024) {
+          throw const FileSystemException(
+            'EPUB image is missing or too large.',
+          );
+        }
+        final extension = p.extension(source.path).toLowerCase();
+        final name =
+            'page_${(index + 1).toString().padLeft(3, '0')}'
+            '${extension.isEmpty ? '.img' : extension}';
+        await source.copy(p.join(imagesDir.path, name));
+        final image = sourceImages[index];
+        pages.add(
+          MokuroPage(
+            pageIndex: index,
+            imageFileName: name,
+            imgWidth: image.width,
+            imgHeight: image.height,
+            blocks: const [],
+          ),
+        );
+      }
+
+      var manga = MokuroBook(
+        title: widget.book.title,
+        imageDirPath: imagesDir.path,
+        pages: pages,
+      );
+      final cachePath = p.join(workPath, mangaPagesCacheFileName);
+      final cacheFile = File(cachePath);
+      await cacheFile.writeAsString(jsonEncode(manga.toJson()), flush: true);
+
+      if (isAndroid) {
+        await ref.read(localOcrClientProvider).requestNotifications();
+        if (!mounted) return;
+        final temporaryBookId = DateTime.now().microsecondsSinceEpoch;
+        final job = await LocalMangaOcr.start(
+          OcrJobSpec(
+            bookId: temporaryBookId,
+            title: widget.book.title,
+            cachePath: cachePath,
+            pages: List.generate(pages.length, (index) => index),
+          ),
+        );
+        jobId = job.id;
+        if (!mounted) return;
+        progressDialogOpen = true;
+        progressDialog = showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (dialogContext) => AlertDialog(
+            content: ValueListenableBuilder<double?>(
+              valueListenable: progress,
+              builder: (context, fraction, _) => Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(context.l10n.localOcrRecognizing),
+                  const SizedBox(height: 16),
+                  LinearProgressIndicator(value: fraction),
+                ],
+              ),
+            ),
+          ),
+        );
+        unawaited(progressDialog);
+
+        final deadline = DateTime.now().add(const Duration(minutes: 5));
+        while (DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 750));
+          final jobs = await LocalMangaOcr.jobs();
+          final current = jobs.where((candidate) => candidate.id == job.id);
+          if (current.isEmpty) continue;
+          final state = current.last;
+          progress.value = state.fraction;
+          if (state.status == 'completed' ||
+              state.status == 'completedWithErrors') {
+            break;
+          }
+          if (state.status == 'failed' ||
+              state.status == 'cancelled' ||
+              state.status == 'paused') {
+            throw StateError(state.reason ?? state.status);
+          }
+        }
+        final jobs = await LocalMangaOcr.jobs();
+        final terminal = jobs.where((candidate) => candidate.id == job.id);
+        if (terminal.isEmpty ||
+            !{
+              'completed',
+              'completedWithErrors',
+            }.contains(terminal.last.status)) {
+          throw TimeoutException('EPUB image OCR did not finish.');
+        }
+        jobCompleted = true;
+        manga = MokuroBook.fromJson(
+          jsonDecode(await cacheFile.readAsString()) as Map<String, dynamic>,
+        );
+      } else {
+        final recognizedPages = <MokuroPage>[];
+        for (final page in pages) {
+          final bytes = await File(
+            p.join(imagesDir.path, page.imageFileName),
+          ).readAsBytes();
+          final result = await recognizePageWithVision(
+            bytes,
+            page.imageFileName,
+          );
+          recognizedPages.add(
+            page.copyWith(
+              imgWidth: result.imgWidth,
+              imgHeight: result.imgHeight,
+              blocks: result.blocks,
+              ocr: const {'completed': true, 'source': 'vision'},
+            ),
+          );
+        }
+        manga = manga.copyWith(
+          pages: recognizedPages,
+          ocrCompleted: true,
+          ocrSource: 'on_device',
+        );
+      }
+
+      if (progressDialogOpen && mounted) {
+        Navigator.of(context, rootNavigator: true).pop();
+        progressDialogOpen = false;
+        await progressDialog;
+      }
+      if (mounted) {
+        await showMangaBubbleMagnifier(
+          context,
+          manga,
+          List.generate(manga.pages.length, (index) => index),
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        _showReaderMessage(
+          context.l10n.commonErrorWithDetails(details: error.toString()),
+        );
+      }
+    } finally {
+      if (jobId != null) {
+        try {
+          if (!jobCompleted) await LocalMangaOcr.cancel(jobId);
+          await LocalMangaOcr.dismiss(jobId);
+        } catch (_) {
+          // Best effort cleanup for the temporary OCR job.
+        }
+      }
+      if (progressDialogOpen && mounted) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+      progress.dispose();
+      if (workPath != null) {
+        try {
+          await Directory(workPath).delete(recursive: true);
+        } catch (_) {
+          // Temporary OCR images and cache can be removed later by the OS.
+        }
+      }
+    }
+  }
+
+  void _showReaderMessage(String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Opens [_tappedImage] on the second tap of a double tap. That tap is

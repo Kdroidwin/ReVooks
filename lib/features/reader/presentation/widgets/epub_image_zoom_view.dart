@@ -16,10 +16,12 @@ class EpubImageZoomView extends StatefulWidget {
     super.key,
     required this.images,
     this.initialScale = 1,
+    this.onBubbleMagnifier,
   });
 
   final List<ZoomImage> images;
   final double initialScale;
+  final VoidCallback? onBubbleMagnifier;
 
   @override
   State<EpubImageZoomView> createState() => _EpubImageZoomViewState();
@@ -50,35 +52,54 @@ class _EpubImageZoomViewState extends State<EpubImageZoomView> {
     final height = images.map((i) => i.height).reduce(max).toDouble();
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Semantics(
-        label: context.l10n.commonClose,
-        button: true,
-        child: GestureDetector(
-          onTap: () => Navigator.of(context).pop(),
-          child: InteractiveViewer(
-            alignment: Alignment.center,
-            transformationController: _transformationController,
-            maxScale: 5,
-            child: Center(
-              child: FittedBox(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final image in images)
-                      SizedBox(
-                        width: image.width * height / image.height,
-                        height: height,
-                        child: Image(
-                          image: fileImage(File(image.path)),
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                  ],
+      body: Stack(
+        children: [
+          Semantics(
+            label: context.l10n.commonClose,
+            button: true,
+            child: GestureDetector(
+              onTap: () => Navigator.of(context).pop(),
+              child: InteractiveViewer(
+                alignment: Alignment.center,
+                transformationController: _transformationController,
+                maxScale: 5,
+                child: Center(
+                  child: FittedBox(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final image in images)
+                          SizedBox(
+                            width: image.width * height / image.height,
+                            height: height,
+                            child: Image(
+                              image: fileImage(File(image.path)),
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
+          if (widget.onBubbleMagnifier != null)
+            Positioned(
+              top: MediaQuery.paddingOf(context).top + 8,
+              right: 12,
+              child: Material(
+                color: Colors.black54,
+                shape: const CircleBorder(),
+                child: IconButton(
+                  tooltip: context.l10n.readerEpubBubbleMagnifier,
+                  color: Colors.white,
+                  onPressed: widget.onBubbleMagnifier,
+                  icon: const Icon(Icons.chat_bubble_outline),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

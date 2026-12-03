@@ -131,6 +131,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNavBarLabelsSubtitle => 'Show text below the tab icons.';
 
   @override
+  String get settingsFloatingBottomNavigationTitle =>
+      'Floating bottom navigation';
+
+  @override
+  String get settingsFloatingBottomNavigationSubtitle =>
+      'On Android, show the bottom bar as a rounded card with space around it. Off by default. iOS keeps its existing Liquid Glass bar.';
+
+  @override
   String get settingsHideContinueReadingTitle => 'Hide Continue reading';
 
   @override
@@ -158,6 +166,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readerExpandEpubImagesSubtitle =>
       'Show the whole image at screen width without cropping. Blank space may remain above or below because of its aspect ratio.';
+
+  @override
+  String get readerEpubTwoPageSpreadTitle => 'Two-page spread';
+
+  @override
+  String get readerEpubTwoPageSpreadSubtitle =>
+      'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
+
+  @override
+  String get readerEpubBubbleMagnifier =>
+      'Recognize text and open the bubble magnifier';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';

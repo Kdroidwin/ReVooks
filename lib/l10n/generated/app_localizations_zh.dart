@@ -123,6 +123,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsNavBarLabelsSubtitle => '在标签图标下显示文字。';
 
   @override
+  String get settingsFloatingBottomNavigationTitle =>
+      'Floating bottom navigation';
+
+  @override
+  String get settingsFloatingBottomNavigationSubtitle =>
+      'On Android, show the bottom bar as a rounded card with space around it. Off by default. iOS keeps its existing Liquid Glass bar.';
+
+  @override
   String get settingsHideContinueReadingTitle => '隐藏继续阅读';
 
   @override
@@ -148,6 +156,17 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get readerExpandEpubImagesSubtitle =>
       '不裁切图片，并将其扩展至屏幕宽度。宽高比不同时上下可能仍有留白。';
+
+  @override
+  String get readerEpubTwoPageSpreadTitle => 'Two-page spread';
+
+  @override
+  String get readerEpubTwoPageSpreadSubtitle =>
+      'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
+
+  @override
+  String get readerEpubBubbleMagnifier =>
+      'Recognize text and open the bubble magnifier';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';

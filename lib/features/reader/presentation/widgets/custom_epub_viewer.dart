@@ -81,6 +81,8 @@ class CustomEpubViewer extends StatefulWidget {
     this.verticalTextBlocks = 1,
     this.scrollView = false,
     this.expandEpubImages = true,
+    this.twoPageSpread = false,
+    this.stableSpineProgress = false,
     this.allowEpubScripts = false,
     required this.furiganaMode,
     this.furiganaJlptLevel = 3,
@@ -142,6 +144,11 @@ class CustomEpubViewer extends StatefulWidget {
 
   /// Whether small single-image EPUB sections fill the available page.
   final bool expandEpubImages;
+  final bool twoPageSpread;
+
+  /// Web novels use chapter/page progression rather than epub.js's sparse
+  /// text-location map, which can make their progress jump backwards.
+  final bool stableSpineProgress;
   final bool allowEpubScripts;
 
   /// Initial furigana mode. Passed to the JS viewer so the first rendered
@@ -888,7 +895,9 @@ class _CustomEpubViewerState extends State<CustomEpubViewer> {
       '$furiganaParam, '
       '${widget.verticalTextBlocks}, '
       '${widget.allowEpubScripts}, '
-      '${cachedLocations ?? 'null'}'
+      '${cachedLocations ?? 'null'}, '
+      '${widget.twoPageSpread && !widget.scrollView}, '
+      '${widget.stableSpineProgress}'
       ')',
     );
   }

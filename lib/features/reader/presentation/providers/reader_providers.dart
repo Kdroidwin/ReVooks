@@ -218,6 +218,10 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     _update(state.copyWith(expandEpubImages: enabled));
   }
 
+  void setEpubTwoPageSpread(bool enabled) {
+    _update(state.copyWith(epubTwoPageSpread: enabled));
+  }
+
   /// Sets the brightness override; `null` means follow the system brightness.
   void setBrightness(double? value) {
     _update(

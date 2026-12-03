@@ -21,6 +21,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   static const _sepiaIntensityKey = 'reader.sepia_intensity';
   static const _disableLinksKey = 'reader.disable_links';
   static const _expandEpubImagesKey = 'reader.expand_epub_images';
+  static const _epubTwoPageSpreadKey = 'reader.epub_two_page_spread';
   static const _allowEpubScriptsKey = 'reader.allow_epub_scripts';
   static const _furiganaModeKey = 'reader.furigana_mode';
   static const _furiganaJlptLevelKey = 'reader.furigana_jlpt_level';
@@ -58,6 +59,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _sepiaIntensityKey,
     _disableLinksKey,
     _expandEpubImagesKey,
+    _epubTwoPageSpreadKey,
     _allowEpubScriptsKey,
     _furiganaModeKey,
     _furiganaJlptLevelKey,
@@ -105,6 +107,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       sepiaIntensity: prefs.getDouble(_sepiaIntensityKey) ?? 0.5,
       disableLinks: prefs.getBool(_disableLinksKey) ?? false,
       expandEpubImages: prefs.getBool(_expandEpubImagesKey) ?? true,
+      epubTwoPageSpread: prefs.getBool(_epubTwoPageSpreadKey) ?? false,
       allowEpubScripts: prefs.getBool(_allowEpubScriptsKey) ?? false,
       furiganaMode: furiganaModeFromString(prefs.getString(_furiganaModeKey)),
       furiganaJlptLevel: (prefs.getInt(_furiganaJlptLevelKey) ?? 3).clamp(1, 5),
@@ -157,6 +160,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     await prefs.setDouble(_sepiaIntensityKey, settings.sepiaIntensity);
     await prefs.setBool(_disableLinksKey, settings.disableLinks);
     await prefs.setBool(_expandEpubImagesKey, settings.expandEpubImages);
+    await prefs.setBool(_epubTwoPageSpreadKey, settings.epubTwoPageSpread);
     await prefs.setBool(_allowEpubScriptsKey, settings.allowEpubScripts);
     await prefs.setString(_furiganaModeKey, settings.furiganaMode.storageValue);
     await prefs.setInt(_furiganaJlptLevelKey, settings.furiganaJlptLevel);

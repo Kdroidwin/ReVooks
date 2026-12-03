@@ -201,6 +201,24 @@ function progressForLocation(location) {
   var start = location && location.start;
   if (!start) return 0;
 
+  // Narou and Kakuyomu EPUBs can contain sparse or irregular generated text
+  // locations. Their CFI percentage may move backwards between page turns;
+  // use the same displayed-spine mapping as the seek bar instead.
+  if (window._preferSpineProgress) {
+    var stablePosition = _spinePositionForLocation(start);
+    if (stablePosition && stablePosition.count > 0) {
+      if (location.atEnd) return 1;
+      var stableDisplayed = start.displayed || {};
+      var stablePage = Number(stableDisplayed.page);
+      var stableTotal = Number(stableDisplayed.total);
+      var stableWithin = stableTotal > 0 && Number.isFinite(stablePage)
+        ? Math.max(0, Math.min(1, (stablePage - 1) / stableTotal))
+        : 0;
+      return Math.max(0, Math.min(1,
+        (stablePosition.index + stableWithin) / stablePosition.count));
+    }
+  }
+
   var textProgress = Number(start.percentage);
   if (book && book.locations && book.locations.total > 0 &&
       Number.isFinite(textProgress) && textProgress >= 0 && textProgress <= 1) {
@@ -220,7 +238,7 @@ function progressForLocation(location) {
   return Math.max(0, Math.min(1, (position.index + withinItem) / position.count));
 }
 
-function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customCss, horizontalMargin, verticalMargin, forceHorizontalAxis, furiganaMode, verticalBlocks, allowEpubScripts, cachedLocations) {
+function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customCss, horizontalMargin, verticalMargin, forceHorizontalAxis, furiganaMode, verticalBlocks, allowEpubScripts, cachedLocations, twoPageSpread, preferSpineProgress) {
   _scrollCountedEnd = null;
   _pageCharsRequestId = 0;
   if (typeof furiganaMode === 'string') _furiganaMode = furiganaMode;
@@ -233,6 +251,7 @@ function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customC
   // this flag and override the detected writing-mode to horizontal-tb,
   // ensuring correct horizontal pagination from the start.
   window._forceHorizontalAxis = !!forceHorizontalAxis;
+  window._preferSpineProgress = !!preferSpineProgress;
 
   // Stacked block count for vertical text pagination (1 or 2).
   window._verticalBlockCount = (typeof verticalBlocks === 'number' && verticalBlocks >= 1)
@@ -246,7 +265,8 @@ function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customC
   rendition = book.renderTo('viewer', {
     manager: 'default',
     flow: flow || 'paginated',
-    spread: 'none',
+    spread: twoPageSpread === true ? 'auto' : 'none',
+    minSpreadWidth: 760,
     width: '100vw',
     height: '100vh',
     snap: false,
@@ -986,21 +1006,47 @@ function _seekSpineProgress(progress) {
       return;
     }
     var displayed = rendition.location.start.displayed || {};
-    var page = Number(displayed.page);
     var total = Number(displayed.total);
-    if (!(total > 1) || !Number.isFinite(page)) return;
+    if (!(total > 1) || !Number.isFinite(Number(displayed.page))) return;
     var targetPage = Math.round(withinItem * (total - 1)) + 1;
-    var remaining = Math.max(0, targetPage - page);
-    function advance() {
-      if (remaining-- <= 0) return;
-      rendition.next().then(advance).catch(function (err) {
-        console.warn('[EPUB_BRIDGE] fallback seek failed:', err);
-      });
-    }
-    advance();
+    _advanceDisplayedPageTo(targetPage);
   }).catch(function (err) {
     console.error('[EPUB_BRIDGE] spine seek failed:', err);
   });
+}
+
+// A rendition turn can move one or two displayed pages, depending on the
+// current spread. Stop when the target is reached or crossed instead of
+// assuming every `next()` changes the page number by exactly one.
+function _advanceDisplayedPageTo(targetPage, onSettled) {
+  var first = rendition.location && rendition.location.start &&
+    rendition.location.start.displayed || {};
+  var firstPage = Number(first.page);
+  if (!Number.isFinite(firstPage)) {
+    if (onSettled) onSettled();
+    return;
+  }
+  var direction = targetPage === firstPage ? 0 : (targetPage > firstPage ? 1 : -1);
+  var turns = 0;
+  function advance() {
+    var displayed = rendition.location && rendition.location.start &&
+      rendition.location.start.displayed || {};
+    var page = Number(displayed.page);
+    var reached = Number.isFinite(page) && (direction === 0 ||
+      (direction > 0 ? page >= targetPage : page <= targetPage));
+    if (reached || turns >= 5000) {
+      if (onSettled) onSettled();
+      return;
+    }
+    turns++;
+    Promise.resolve(direction > 0 ? rendition.next() : rendition.prev())
+      .then(advance)
+      .catch(function (err) {
+        console.warn('[EPUB_BRIDGE] displayed-page seek failed:', err);
+        if (onSettled) onSettled();
+      });
+  }
+  advance();
 }
 
 function toDisplayedProgress(progress) {
@@ -1022,31 +1068,17 @@ function toDisplayedProgress(progress) {
   rendition.display(targetHref).then(function () {
     var displayed = rendition.location && rendition.location.start &&
       rendition.location.start.displayed || {};
-    var page = Number(displayed.page);
     var total = Number(displayed.total);
-    if (!(total > 0) || !Number.isFinite(page)) return;
+    if (!(total > 0) || !Number.isFinite(Number(displayed.page))) {
+      callDart('displayedProgressSeekSettled');
+      return;
+    }
     var targetPage = progress >= 1
       ? total
       : Math.min(total, Math.floor(withinItem * total) + 1);
-    var remainingSteps = Math.min(5000, Math.abs(targetPage - page));
-
-    function advance() {
-      var current = rendition.location && rendition.location.start &&
-        rendition.location.start.displayed || {};
-      var currentPage = Number(current.page);
-      if (remainingSteps <= 0 || !Number.isFinite(currentPage) ||
-          currentPage === targetPage) {
-        callDart('displayedProgressSeekSettled');
-        return;
-      }
-      remainingSteps--;
-      var move = currentPage < targetPage ? rendition.next() : rendition.prev();
-      Promise.resolve(move).then(advance).catch(function (err) {
-        console.warn('[EPUB_BRIDGE] displayed-page seek failed:', err);
-        callDart('displayedProgressSeekSettled');
-      });
-    }
-    advance();
+    _advanceDisplayedPageTo(targetPage, function () {
+      callDart('displayedProgressSeekSettled');
+    });
   }).catch(function (err) {
     console.warn('[EPUB_BRIDGE] displayed-spine seek failed:', err);
     callDart('displayedProgressSeekSettled');
@@ -1700,6 +1732,16 @@ function setExpandEpubImages(enabled) {
   var location = rendition.location && rendition.location.start;
   if (location) updateImagePageOverlay(location.index);
   else hideImagePageOverlay();
+}
+
+function setTwoPageSpread(enabled) {
+  if (!rendition) return;
+  var mode = enabled === true ? 'auto' : 'none';
+  rendition.spread(mode, 760);
+  // Keep the axis-change code's source setting aligned with the live option.
+  if (rendition._layout && rendition._layout.settings) {
+    rendition._layout.settings.spread = mode;
+  }
 }
 
 function hideImagePageOverlay() {
