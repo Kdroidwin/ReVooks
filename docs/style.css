@@ -1,0 +1,426 @@
+:root {
+  --accent: #b71c1c;
+  --accent-light: #d32f2f;
+  --accent-soft: #f9e8e8;
+  --bg: #fbf8f5;
+  --surface: #ffffff;
+  --text: #241919;
+  --text-muted: #685a5a;
+  --border: #e8dddd;
+  --shadow: 0 18px 45px rgba(72, 24, 24, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #ef7777;
+    --accent-light: #f39a9a;
+    --accent-soft: #3b2424;
+    --bg: #161111;
+    --surface: #211919;
+    --text: #f7eeee;
+    --text-muted: #c7b6b6;
+    --border: #493737;
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+  align-items: center;
+  gap: 4rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 6rem 2rem 4rem;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brand-row img {
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 780px;
+  margin: 1.5rem 0;
+  font-size: clamp(2.7rem, 6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  max-width: 800px;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  max-width: 670px;
+  color: var(--text-muted);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.hero-actions,
+.cta-actions,
+.cta,
+footer,
+footer nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-actions,
+.cta-actions {
+  flex-wrap: wrap;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.button-secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button-icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.55rem;
+  fill: currentColor;
+}
+
+.hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+main {
+  display: block;
+}
+
+.proof-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.1rem 2rem;
+  border-block: 1px solid var(--border);
+  list-style: none;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.intro > p:last-child {
+  max-width: 760px;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.screenshots {
+  max-width: none;
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+
+.screenshots > p,
+.screenshots > h2,
+.screenshot-grid {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin-top: 2.5rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+figcaption {
+  padding: 1rem 0.25rem 0;
+  font-weight: 750;
+}
+
+figcaption small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+
+.feature {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.feature h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.feature p {
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.cta {
+  justify-content: space-between;
+  max-width: 1116px;
+  margin: 0 auto 6rem;
+  padding: 2.4rem;
+  border-radius: 24px;
+  background: var(--accent-soft);
+}
+
+.cta h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+footer {
+  justify-content: space-between;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer nav {
+  flex-wrap: wrap;
+}
+
+footer a {
+  color: var(--text-muted);
+}
+
+.container {
+  width: min(800px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+.policy h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+}
+
+.policy h2 {
+  margin-top: 2.5rem;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.policy .effective {
+  margin-bottom: 3rem;
+  color: var(--text-muted);
+}
+
+.policy .back {
+  display: inline-block;
+  margin-top: 2rem;
+}
+
+.changelog details {
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+}
+
+.changelog summary {
+  cursor: pointer;
+}
+
+.changelog summary h2 {
+  display: inline;
+  margin: 0 0.5rem 0 0;
+}
+
+.changelog time {
+  color: var(--text-muted);
+}
+
+.changelog h3 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.changelog li {
+  margin-bottom: 0.35rem;
+}
+
+.changelog .tag {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 4rem;
+  }
+
+  .hero-art {
+    max-width: 700px;
+  }
+
+  .screenshot-grid,
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .hero,
+  .section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .proof-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .screenshot-grid,
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .screenshot-grid {
+    width: min(100%, 390px);
+  }
+
+  .cta,
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+
+  footer {
+    margin: 0;
+  }
+}

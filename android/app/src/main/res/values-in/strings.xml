@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="full_backup_channel_name">Cadangan lengkap</string>
+    <string name="full_backup_notification_export_title">Mencadangkan ReVooks</string>
+    <string name="full_backup_notification_restore_title">Memulihkan ReVooks</string>
+    <string name="full_backup_notification_preparing">Menyiapkan…</string>
+    <string name="full_backup_notification_export_done">Cadangan lengkap selesai</string>
+    <string name="full_backup_notification_restore_ready">Pemulihan siap. Buka ReVooks untuk menyelesaikan.</string>
+    <string name="full_backup_notification_paused">Dijeda. Buka ReVooks untuk melanjutkan.</string>
+    <string name="full_backup_notification_failed">Cadangan lengkap berhenti. Buka ReVooks untuk detailnya.</string>
+</resources>

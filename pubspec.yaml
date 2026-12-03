@@ -1,0 +1,152 @@
+name: mekuru
+description: "Japanese EPUB Reader with vertical text and offline Yomitan dictionary."
+publish_to: 'none'
+version: 1.74.3+2
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  local_manga_ocr:
+    path: packages/local_manga_ocr
+  rar_reader:
+    path: packages/rar_reader
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  intl: ^0.20.2
+
+  # State Management (with Riverpod code generation)
+  flutter_riverpod: ^3.1.0
+  riverpod_annotation: ^4.0.0
+
+  # Database (Drift — SQLite-backed, type-safe, isolate support)
+  drift: ^2.33.0
+  sqlite3: ^3.3.1
+  sqlite3_flutter_libs: ^0.6.0+eol
+  drift_flutter: ^0.3.0
+
+  # Reader rendering (custom epub.js bridge via InAppWebView)
+  flutter_inappwebview: ^6.1.5
+
+  # File Handling
+  archive: ^4.0.7
+  koni_archive_core: ^0.9.0
+  koni_sevenz: ^0.9.0
+  file_picker: ^12.0.0-beta.7
+  path_provider: ^2.1.5
+  path: ^1.9.1
+
+  # Japanese morphological analysis
+  mecab_for_flutter: ^2.0.0
+
+  # Streaming JSON parsing (for large dictionary collection files)
+  json_events: ^1.2.2
+
+  # Fuzzy search
+  fuzzy_bolt: ^2.0.2
+
+  # Image processing (manga auto-crop)
+  image: ^4.0.0
+
+  # Utilities
+  convert: ^3.1.2
+  csv: ^8.0.0
+  crypto: ^3.0.6
+  uuid: ^4.5.3
+  mime: ^2.0.0
+  xml: ^6.5.0
+  share_plus: ^13.1.0
+  shared_preferences: ^2.5.3
+  flutter_secure_storage: ^10.0.0
+  url_launcher: ^6.3.1
+  package_info_plus: ^10.1.0
+  # Android build properties, used to spot emulators and device farms
+  device_info_plus: ^13.2.0
+
+  # Reader display
+  screen_brightness: ^2.1.7
+  wakelock_plus: ^1.4.0
+  flutter_tilt: ^4.0.0
+
+  # Kanji stroke order
+  flutter_svg: ^2.0.17
+
+  # Reading stats charts. The activity heatmap is hand-painted rather than
+  # taken from heatmap_calendar_plus: that package fills every cell with a
+  # solid color and offers no border, so it cannot render empty days as an
+  # outline on the surface (see the reading-stats spec's Color section).
+  fl_chart: ^1.2.0
+
+  # AnkiDroid integration (Android only)
+  ankidroid_for_flutter: ^1.0.3
+
+  # Background task scheduling (OCR processing)
+  workmanager: ^0.9.0
+
+  # HTTP client for OCR server
+  http: ^1.3.0
+  http_parser: ^4.1.2
+  flutter_reorderable_grid_view: ^5.7.0
+  html: ^0.15.6
+
+  # Shift_JIS decoding for Aozora Bunko's XHTML (free books)
+  charset: ^2.0.1
+
+  # PDF import: PDFium renders pages and reads their text layer, the same
+  # engine on Android and iOS (scripts/verify_native_libs.py checks its .so)
+  pdfrx: ^2.6.5
+  liquid_glass_widgets: ^1.9.0
+  audioplayers: 6.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  path_provider_platform_interface: ^2.1.2
+
+  # Code generation
+  drift_dev: ^2.33.0
+  riverpod_generator: ^4.0.0
+  build_runner: ^2.4.0
+
+dependency_overrides:
+  # Vendored so MeCab memory-maps its dictionaries; see the note at the top of
+  # packages/mecab_for_dart/hook/build.dart.
+  mecab_for_dart:
+    path: packages/mecab_for_dart
+  # Keep the stable InAppWebView implementation; use AGP 9's supported R8 file.
+  flutter_inappwebview_android:
+    path: packages/flutter_inappwebview_android
+
+flutter:
+  default-flavor: play
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/epub_viewer/
+    - assets/free_books/
+    # Notices for code built into native libraries and the translation
+    # engine's WebAssembly, which the package license list doesn't cover.
+    - assets/licenses/
+    # Mozilla's translation engine for the Sentence tab (Android only).
+    - assets/translate/
+
+  shaders:
+    - assets/shaders/manga_colorize.frag
+
+  # Japanese glyphs on Android, where some phones' system fonts draw kanji in
+  # their Chinese forms (see japaneseTextStyle). Built by
+  # tools/subset_japanese_font.py.
+  fonts:
+    - family: NotoSansJP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Regular.otf
+        - asset: assets/fonts/NotoSansJP-Bold.otf
+          weight: 700

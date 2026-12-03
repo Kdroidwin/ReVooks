@@ -1,0 +1,9 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+synthetic-package: false
+nullable-getter: false
+use-named-parameters: true
+required-resource-attributes: true
+untranslated-messages-file: build/untranslated_messages.json
