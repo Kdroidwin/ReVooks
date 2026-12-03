@@ -19,6 +19,7 @@ class NavigationBarSettingsScreen extends ConsumerWidget {
     final layout = ref.watch(homeTabsProvider);
     final notifier = ref.read(homeTabsProvider.notifier);
     final labelsVisible = ref.watch(navigationBarLabelsVisibleProvider);
+    final floating = ref.watch(floatingBottomNavigationProvider);
     final full = layout.visible.length >= maxVisibleHomeTabs;
 
     return Scaffold(
@@ -46,6 +47,16 @@ class NavigationBarSettingsScreen extends ConsumerWidget {
                 subtitle: Text(l10n.settingsNavBarLabelsSubtitle),
                 value: labelsVisible,
                 onChanged: notifierLabels(ref),
+              ),
+              SwitchListTile.adaptive(
+                secondary: Icon(
+                  Icons.space_dashboard_outlined,
+                  color: theme.colorScheme.primary,
+                ),
+                title: Text(l10n.settingsFloatingBottomNavigationTitle),
+                subtitle: Text(l10n.settingsFloatingBottomNavigationSubtitle),
+                value: floating,
+                onChanged: notifierFloating(ref),
               ),
               const Divider(),
             ],
@@ -102,6 +113,11 @@ class NavigationBarSettingsScreen extends ConsumerWidget {
   ValueChanged<bool> notifierLabels(WidgetRef ref) => (visible) {
     AppHaptics.light();
     ref.read(navigationBarLabelsVisibleProvider.notifier).setVisible(visible);
+  };
+
+  ValueChanged<bool> notifierFloating(WidgetRef ref) => (enabled) {
+    AppHaptics.light();
+    ref.read(floatingBottomNavigationProvider.notifier).setEnabled(enabled);
   };
 
   /// The tabs whose switch needs a word of explanation.

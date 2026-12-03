@@ -111,6 +111,11 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
           .loadPersistedSettings(),
     );
     unawaited(
+      ref
+          .read(floatingBottomNavigationProvider.notifier)
+          .loadPersistedSettings(),
+    );
+    unawaited(
       ref.read(hideContinueReadingProvider.notifier).loadPersistedSettings(),
     );
     unawaited(
@@ -381,6 +386,9 @@ class _MainShellState extends ConsumerState<_MainShell> {
     final navigationBarLabelsVisible = ref.watch(
       navigationBarLabelsVisibleProvider,
     );
+    final floatingBottomNavigation = ref.watch(
+      floatingBottomNavigationProvider,
+    );
 
     // Apply startup screen once after the provider has finished loading
     // the persisted value from SharedPreferences.
@@ -458,6 +466,36 @@ class _MainShellState extends ConsumerState<_MainShell> {
               ? null
               : usesGlassTabBar
               ? glassBar
+              : floatingBottomNavigation
+              ? SafeArea(
+                top: false,
+                minimum: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                child: Material(
+                  color: Theme.of(context).colorScheme.surface,
+                  elevation: 6,
+                  borderRadius: BorderRadius.circular(28),
+                  clipBehavior: Clip.antiAlias,
+                  child: NavigationBar(
+                    selectedIndex: selectedIndex,
+                    backgroundColor: Colors.transparent,
+                    elevation: 0,
+                    surfaceTintColor: Colors.transparent,
+                    labelBehavior:
+                        navigationBarLabelsVisible
+                            ? null
+                            : NavigationDestinationLabelBehavior.alwaysHide,
+                    onDestinationSelected: (index) => _selectTab(tabs[index]),
+                    destinations: [
+                      for (final tab in tabs)
+                        NavigationDestination(
+                          icon: Icon(tab.icon),
+                          selectedIcon: Icon(tab.selectedIcon),
+                          label: tab.label(l10n),
+                        ),
+                    ],
+                  ),
+                ),
+              )
               : NavigationBar(
                 selectedIndex: selectedIndex,
                 labelBehavior:

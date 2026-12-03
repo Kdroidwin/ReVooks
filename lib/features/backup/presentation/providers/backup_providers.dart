@@ -427,6 +427,9 @@ class RestoreNotifier extends Notifier<RestoreState> {
     await ref.refresh(startupScreenProvider.notifier).loadPersistedSettings();
     await ref.refresh(homeTabsProvider.notifier).loadPersistedSettings();
     await ref
+        .refresh(floatingBottomNavigationProvider.notifier)
+        .loadPersistedSettings();
+    await ref
         .refresh(sentenceTranslationModeProvider.notifier)
         .loadPersistedSettings();
     await ref

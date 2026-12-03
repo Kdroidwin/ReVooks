@@ -396,6 +396,39 @@ final navigationBarLabelsVisibleProvider =
       NavigationBarLabelsVisibleNotifier.new,
     );
 
+/// Whether Android's bottom navigation is drawn as a rounded floating card.
+/// The existing iOS Liquid Glass bar keeps its platform layout.
+class FloatingBottomNavigationNotifier extends Notifier<bool> {
+  bool _hasLoadedPersistedSettings = false;
+
+  @override
+  bool build() => PreloadedAppSettings.initialFloatingBottomNavigation;
+
+  Future<void> loadPersistedSettings() async {
+    if (_hasLoadedPersistedSettings) return;
+    _hasLoadedPersistedSettings = true;
+    final persisted = await ref
+        .read(appSettingsStorageProvider)
+        .loadFloatingBottomNavigation();
+    if (persisted != null) state = persisted;
+  }
+
+  void setEnabled(bool enabled) {
+    state = enabled;
+    PreloadedAppSettings.initialFloatingBottomNavigation = enabled;
+    unawaited(
+      ref
+          .read(appSettingsStorageProvider)
+          .saveFloatingBottomNavigation(enabled),
+    );
+  }
+}
+
+final floatingBottomNavigationProvider =
+    NotifierProvider<FloatingBottomNavigationNotifier, bool>(
+      FloatingBottomNavigationNotifier.new,
+    );
+
 /// Whether the Library hides its Continue reading card. Hidden by default.
 class HideContinueReadingNotifier extends Notifier<bool> {
   bool _hasLoadedPersistedSettings = false;
