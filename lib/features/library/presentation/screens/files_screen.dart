@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show compute;
@@ -32,6 +33,13 @@ const _fileBrowserArchiveExtensions = {
   '.lha',
 };
 const _maxFileBrowserEntries = 5000;
+
+bool _isCoverSourceFile(String path) {
+  final extension = p.extension(path).toLowerCase();
+  return CbzParser.isImageFile(path) ||
+      _fileBrowserArchiveExtensions.contains(extension) ||
+      (extension != '.txt' && _fileBrowserBookExtensions.contains(extension));
+}
 
 Future<Map<String, Object?>> _scanFileBrowserDirectory(String path) async {
   final directories = <Map<String, Object>>[];
@@ -117,29 +125,51 @@ class _CoverLoadSemaphore {
   }
 }
 
-Future<Uint8List?> _readEpubCover(String epubPath) async {
-  final metadata = await EpubParser.parseMetadataOnly(epubPath);
-  final relativePath = metadata.coverImageRelativePath;
-  if (relativePath == null) return null;
-  final bytes = await EpubParser.extractCoverImageBytes(epubPath, relativePath);
-  return bytes == null ? null : _makeCoverThumbnail(Uint8List.fromList(bytes));
-}
-
-Future<Uint8List?> _readArchiveCover(String archivePath) async {
-  final bytes = await CbzParser.readCoverImageBytes(archivePath);
-  return bytes == null ? null : _makeCoverThumbnail(bytes);
-}
-
-Uint8List? _makeCoverThumbnail(Uint8List bytes) {
-  final dimensions = readSafeImageDimensionsFromBytes(bytes);
-  if (dimensions != null && dimensions.width * dimensions.height > 16000000) {
-    return null;
+Future<Uint8List?> _readEpubCoverBytes(String epubPath) async {
+  try {
+    final metadata = await EpubParser.parseMetadataOnly(epubPath);
+    final relativePath = metadata.coverImageRelativePath;
+    if (relativePath != null &&
+        p.extension(relativePath).toLowerCase() != '.svg') {
+      final bytes = await EpubParser.extractCoverImageBytes(
+        epubPath,
+        relativePath,
+      );
+      if (bytes != null) return Uint8List.fromList(bytes);
+    }
+  } catch (_) {
+    // Some EPUBs have incomplete metadata; try the first raster image below.
   }
-  // Avoid an unbounded decode when an image format has no cheap header
-  // parser. Large TIFF and malformed image files can use the placeholder.
-  if (dimensions == null && bytes.length > 2 * 1024 * 1024) return null;
-  final decoded = img.decodeImage(bytes);
-  if (decoded == null) return null;
+
+  // EPUB is a ZIP container. Use its first raster image when its OPF omits a
+  // cover or points to an SVG that this thumbnail pipeline cannot rasterize.
+  return CbzParser.readCoverImageBytes(epubPath);
+}
+
+Future<Map<String, Uint8List>?> _readArchiveCover(String archivePath) async {
+  final paths = CbzParser.coverCandidates(
+    await CbzParser.listImageEntryPaths(archivePath),
+  );
+  for (final imagePath in paths.take(32)) {
+    final bytes = await CbzParser.readImageEntryBytes(archivePath, imagePath);
+    if (bytes == null) continue;
+    final thumbnail = _makeCoverThumbnail(bytes);
+    if (thumbnail != null) return {'thumbnail': thumbnail};
+
+    // The `image` package does not decode AVIF. Pass a bounded AVIF through
+    // to Flutter's platform codec on the UI isolate as a fallback.
+    if (p.extension(imagePath).toLowerCase() == '.avif') {
+      final dimensions = readSafeImageDimensionsFromBytes(bytes);
+      if (dimensions != null &&
+          dimensions.width * dimensions.height <= 16000000) {
+        return {'source': bytes};
+      }
+    }
+  }
+  return null;
+}
+
+Uint8List? _encodeCoverThumbnail(img.Image decoded) {
   final longestEdge = decoded.width > decoded.height
       ? decoded.width
       : decoded.height;
@@ -164,6 +194,71 @@ Uint8List? _makeCoverThumbnail(Uint8List bytes) {
   );
   final compact = img.encodeJpg(smaller, quality: 68);
   return compact.length <= 96 * 1024 ? Uint8List.fromList(compact) : null;
+}
+
+Uint8List? _makeCoverThumbnail(Uint8List bytes) {
+  final dimensions = readSafeImageDimensionsFromBytes(bytes);
+  if (dimensions != null && dimensions.width * dimensions.height > 16000000) {
+    return null;
+  }
+  // Avoid an unbounded decode when an image format has no cheap header
+  // parser. TIFF dimensions are read directly by CbzParser.
+  if (dimensions == null && bytes.length > 2 * 1024 * 1024) return null;
+  final decoded = img.decodeImage(bytes);
+  if (decoded == null) return null;
+  return _encodeCoverThumbnail(decoded);
+}
+
+Future<Uint8List?> _makeCoverThumbnailFromBytes(Uint8List bytes) async {
+  try {
+    final thumbnail = await compute(_makeCoverThumbnail, bytes);
+    if (thumbnail != null) return thumbnail;
+  } catch (_) {
+    // Fall through to Flutter's platform codec for formats it can decode.
+  }
+  return _makeCoverThumbnailWithPlatformCodec(bytes);
+}
+
+Future<Uint8List?> _makeCoverThumbnailWithPlatformCodec(Uint8List bytes) async {
+  final dimensions = readSafeImageDimensionsFromBytes(bytes);
+  if (dimensions == null || dimensions.width * dimensions.height > 16000000) {
+    return null;
+  }
+
+  final scale =
+      320 /
+      (dimensions.width > dimensions.height
+          ? dimensions.width
+          : dimensions.height);
+  final targetWidth = (dimensions.width * scale).round().clamp(1, 320).toInt();
+  final targetHeight = (dimensions.height * scale)
+      .round()
+      .clamp(1, 320)
+      .toInt();
+  ui.Codec? codec;
+  ui.Image? image;
+  try {
+    codec = await ui.instantiateImageCodec(
+      bytes,
+      targetWidth: targetWidth,
+      targetHeight: targetHeight,
+      allowUpscaling: false,
+    );
+    image = (await codec.getNextFrame()).image;
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    if (data == null) return null;
+    final pngBytes = data.buffer.asUint8List(
+      data.offsetInBytes,
+      data.lengthInBytes,
+    );
+    final decoded = img.decodePng(pngBytes);
+    return decoded == null ? null : _encodeCoverThumbnail(decoded);
+  } catch (_) {
+    return null;
+  } finally {
+    image?.dispose();
+    codec?.dispose();
+  }
 }
 
 class _CoverScanBudget {
@@ -493,35 +588,36 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   }) async {
     if (depth > 4) return null;
     if (entity is Directory) {
-      final children = <FileSystemEntity>[];
+      final files = <File>[];
+      final directories = <Directory>[];
+      var scanned = 0;
       await for (final child in entity.list(followLinks: false)) {
         if (p.basename(child.path).startsWith('.')) continue;
-        children.add(child);
-        if (children.length >= 120) break;
+        scanned++;
+        if (child is File && _isCoverSourceFile(child.path)) {
+          files.add(child);
+        } else if (child is Directory) {
+          directories.add(child);
+        }
+        if (scanned >= 2048) break;
       }
-      children.sort(
-        (a, b) => p
+      int compareByName(FileSystemEntity a, FileSystemEntity b) {
+        return p
             .basename(a.path)
             .toLowerCase()
-            .compareTo(p.basename(b.path).toLowerCase()),
-      );
-      for (final child in children.take(80)) {
+            .compareTo(p.basename(b.path).toLowerCase());
+      }
+
+      files.sort(compareByName);
+      directories.sort(compareByName);
+      final children = <FileSystemEntity>[
+        ...files.take(128),
+        ...directories.take(128),
+      ];
+      for (final child in children.take(120)) {
         if (!budget.take()) return null;
-        if (child is Directory) {
-          final cover = await _coverFor(
-            child,
-            depth: depth + 1,
-            budget: budget,
-          );
-          if (cover != null) return cover;
-        } else if (child is File) {
-          final cover = await _coverFor(
-            child,
-            depth: depth + 1,
-            budget: budget,
-          );
-          if (cover != null) return cover;
-        }
+        final cover = await _coverFor(child, depth: depth + 1, budget: budget);
+        if (cover != null) return cover;
       }
       return null;
     }
@@ -530,20 +626,27 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     try {
       if (CbzParser.isImageFile(entity.path)) {
         if (await entity.length() > 16 * 1024 * 1024) return null;
-        return await compute(_makeCoverThumbnail, await entity.readAsBytes());
+        return await _makeCoverThumbnailFromBytes(await entity.readAsBytes());
       }
       if (ext == '.epub') {
-        return await compute(_readEpubCover, entity.path);
+        final bytes = await compute(_readEpubCoverBytes, entity.path);
+        return bytes == null ? null : await _makeCoverThumbnailFromBytes(bytes);
       }
       if (_archiveExtensions.contains(ext)) {
-        return await compute(_readArchiveCover, entity.path);
+        final result = await compute(_readArchiveCover, entity.path);
+        final thumbnail = result?['thumbnail'];
+        if (thumbnail != null) return thumbnail;
+        final source = result?['source'];
+        return source == null
+            ? null
+            : await _makeCoverThumbnailFromBytes(source);
       }
       if (ext == '.pdf') {
         final pdf = await PdfPages.open(entity.path);
         try {
           if (pdf.pageCount == 0) return null;
           final bytes = await pdf.renderBytes(0, widthPx: 512);
-          return await compute(_makeCoverThumbnail, bytes);
+          return await _makeCoverThumbnailFromBytes(bytes);
         } finally {
           await pdf.close();
         }
@@ -570,10 +673,9 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
           if (cached != null) return Uint8List.fromList(cached);
         }
         final thumbnail = await _coverFor(entry, budget: _CoverScanBudget());
-        if (thumbnail != null &&
-            metadata != null &&
-            mounted &&
-            generation == _folderGeneration) {
+        if (thumbnail != null && metadata != null) {
+          // The source key includes its file revision. Finish the persistent
+          // write even if the user navigated away while decoding completed.
           await _browserCache.writeThumbnail(metadata, thumbnail);
         }
         return thumbnail;

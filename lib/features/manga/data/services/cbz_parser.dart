@@ -97,7 +97,8 @@ ImageDimensions? readSafeImageDimensionsFromBytes(Uint8List bytes) {
         _avifDimensions(bytes) ??
         _gifDimensions(bytes) ??
         _webpDimensions(bytes) ??
-        _bmpDimensions(bytes);
+        _bmpDimensions(bytes) ??
+        _tiffDimensions(bytes);
   } catch (_) {
     return null;
   }
@@ -158,6 +159,75 @@ ImageDimensions? _bmpDimensions(Uint8List bytes) {
   final width = readInt32(18).abs();
   final height = readInt32(22).abs();
   return width > 0 && height > 0 ? ImageDimensions(width, height) : null;
+}
+
+ImageDimensions? _tiffDimensions(Uint8List bytes) {
+  if (bytes.length < 8) return null;
+  final littleEndian = bytes[0] == 0x49 && bytes[1] == 0x49;
+  final bigEndian = bytes[0] == 0x4d && bytes[1] == 0x4d;
+  if (!littleEndian && !bigEndian) return null;
+
+  int read16(int offset) {
+    if (offset < 0 || offset + 2 > bytes.length) {
+      throw const FormatException('Truncated TIFF header.');
+    }
+    return littleEndian
+        ? bytes[offset] | (bytes[offset + 1] << 8)
+        : (bytes[offset] << 8) | bytes[offset + 1];
+  }
+
+  int read32(int offset) {
+    if (offset < 0 || offset + 4 > bytes.length) {
+      throw const FormatException('Truncated TIFF header.');
+    }
+    return littleEndian
+        ? bytes[offset] |
+              (bytes[offset + 1] << 8) |
+              (bytes[offset + 2] << 16) |
+              (bytes[offset + 3] << 24)
+        : (bytes[offset] << 24) |
+              (bytes[offset + 1] << 16) |
+              (bytes[offset + 2] << 8) |
+              bytes[offset + 3];
+  }
+
+  try {
+    // Classic TIFF uses magic 42 and a 32-bit offset to its first IFD.
+    if (read16(2) != 42) return null;
+    final ifdOffset = read32(4);
+    if (ifdOffset < 8 || ifdOffset + 2 > bytes.length) return null;
+    final entryCount = read16(ifdOffset);
+    if (entryCount > 4096 || ifdOffset + 2 + entryCount * 12 > bytes.length) {
+      return null;
+    }
+
+    int? width;
+    int? height;
+    for (var index = 0; index < entryCount; index++) {
+      final offset = ifdOffset + 2 + index * 12;
+      final tag = read16(offset);
+      if (tag != 256 && tag != 257) continue;
+      final type = read16(offset + 2);
+      final count = read32(offset + 4);
+      if (count != 1) continue;
+      final value = switch (type) {
+        3 => read16(offset + 8),
+        4 => read32(offset + 8),
+        _ => 0,
+      };
+      if (tag == 256) {
+        width = value;
+      } else {
+        height = value;
+      }
+    }
+    if (width == null || height == null || width <= 0 || height <= 0) {
+      return null;
+    }
+    return ImageDimensions(width, height);
+  } catch (_) {
+    return null;
+  }
 }
 
 /// JPEG: walk the marker segments to the frame header (SOF0-SOF15, excluding
