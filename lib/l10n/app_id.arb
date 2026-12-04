@@ -3421,5 +3421,17 @@
   "libraryBookFileSize": "Ukuran",
   "libraryBookFileType": "Format",
   "libraryBookAddedDate": "Ditambahkan",
-  "libraryBookInfoUnavailable": "Tidak tersedia"
+  "libraryBookInfoUnavailable": "Tidak tersedia",
+  "readerEpubBubbleMagnifierSubtitle": "Cari gambar EPUB yang terlihat dan kenali teks di perangkat ini. Teks buku tidak dipindai.",
+  "readerEpubBubbleNoImage": "Tidak ditemukan gambar yang terlihat di halaman EPUB ini.",
+  "readerPageAnimationTitle": "Animasi pergantian halaman",
+  "readerPageAnimationCurrent": "Saat ini",
+  "readerPageAnimationFade": "Pudar (blend)",
+  "readerPageAnimationSlide": "Geser",
+  "readerOrientationTitle": "Orientasi layar",
+  "readerOrientationSystem": "Default sistem",
+  "readerOrientationPortrait": "Potret",
+  "readerOrientationLandscape": "Lanskap",
+  "readerSeekPreviewTitle": "Pratinjau halaman",
+  "readerSeekPreviewSubtitle": "Tampilkan pratinjau kecil saat menggeser bilah progres."
 }

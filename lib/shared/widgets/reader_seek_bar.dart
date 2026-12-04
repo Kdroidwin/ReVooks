@@ -22,6 +22,9 @@ class ReaderSeekBar extends StatefulWidget {
     this.min = 0.0,
     this.max = 1.0,
     this.divisions,
+    this.showPreview = true,
+    this.previewBuilder,
+    this.onChangeStart,
     this.onChanged,
     this.onChangeEnd,
   });
@@ -47,7 +50,12 @@ class ReaderSeekBar extends StatefulWidget {
   final double max;
   final int? divisions;
 
+  /// Shows [previewBuilder] above the thumb only while the user scrubs.
+  final bool showPreview;
+  final Widget Function(double value)? previewBuilder;
+
   /// Both null disables the slider.
+  final ValueChanged<double>? onChangeStart;
   final ValueChanged<double>? onChanged;
   final ValueChanged<double>? onChangeEnd;
 
@@ -63,6 +71,15 @@ class _ReaderSeekBarState extends State<ReaderSeekBar> {
     final bottomPadding = bottomControlPadding(MediaQuery.of(context));
     final enabled = widget.onChanged != null || widget.onChangeEnd != null;
     final shown = (_dragValue ?? widget.value).clamp(widget.min, widget.max);
+    final range = widget.max - widget.min;
+    final fraction = range <= 0 ? 0.0 : (shown - widget.min) / range;
+    final thumbFraction = widget.isRtl ? 1 - fraction : fraction;
+    final leftLabel = widget.isRtl
+        ? widget.trailingLabel
+        : widget.leadingLabel(shown);
+    final rightLabel = widget.isRtl
+        ? widget.leadingLabel(shown)
+        : widget.trailingLabel;
     const labelStyle = TextStyle(color: Colors.white, fontSize: 14);
 
     return ReaderBarScrim(
@@ -73,45 +90,80 @@ class _ReaderSeekBarState extends State<ReaderSeekBar> {
           padding: EdgeInsets.fromLTRB(16, 0, 16, bottomPadding),
           child: Row(
             children: [
-              // The slider's own value reads these out.
-              ExcludeSemantics(
-                child: Text(widget.leadingLabel(shown), style: labelStyle),
-              ),
+              if (leftLabel != null)
+                ExcludeSemantics(child: Text(leftLabel, style: labelStyle)),
               Expanded(
-                child: Directionality(
-                  textDirection: widget.isRtl
-                      ? TextDirection.rtl
-                      : TextDirection.ltr,
-                  child: MergeSemantics(
-                    child: Semantics(
-                      label: context.l10n.readerSeekBarLabel,
-                      child: Slider(
-                        value: shown,
-                        min: widget.min,
-                        max: widget.max,
-                        divisions: widget.divisions,
-                        semanticFormatterCallback: widget.semanticValue,
-                        onChanged: enabled
-                            ? (value) {
-                                setState(() => _dragValue = value);
-                                widget.onChanged?.call(value);
-                              }
-                            : null,
-                        onChangeEnd: enabled
-                            ? (value) {
-                                setState(() => _dragValue = null);
-                                widget.onChangeEnd?.call(value);
-                              }
-                            : null,
-                      ),
-                    ),
-                  ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    const previewWidth = 104.0;
+                    final usableWidth = (constraints.maxWidth - previewWidth)
+                        .clamp(0.0, constraints.maxWidth);
+                    final previewLeft = usableWidth * thumbFraction;
+                    return Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Directionality(
+                          textDirection: widget.isRtl
+                              ? TextDirection.rtl
+                              : TextDirection.ltr,
+                          child: MergeSemantics(
+                            child: Semantics(
+                              label: context.l10n.readerSeekBarLabel,
+                              child: Slider(
+                                value: shown,
+                                min: widget.min,
+                                max: widget.max,
+                                divisions: widget.divisions,
+                                semanticFormatterCallback: widget.semanticValue,
+                                onChangeStart: enabled
+                                    ? (value) {
+                                        setState(() => _dragValue = value);
+                                        widget.onChangeStart?.call(value);
+                                      }
+                                    : null,
+                                onChanged: enabled
+                                    ? (value) {
+                                        setState(() => _dragValue = value);
+                                        widget.onChanged?.call(value);
+                                      }
+                                    : null,
+                                onChangeEnd: enabled
+                                    ? (value) {
+                                        setState(() => _dragValue = null);
+                                        widget.onChangeEnd?.call(value);
+                                      }
+                                    : null,
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (_dragValue != null &&
+                            widget.showPreview &&
+                            widget.previewBuilder != null)
+                          Positioned(
+                            left: previewLeft,
+                            bottom: 44,
+                            child: IgnorePointer(
+                              child: Material(
+                                elevation: 8,
+                                color: Colors.black,
+                                borderRadius: BorderRadius.circular(8),
+                                clipBehavior: Clip.antiAlias,
+                                child: SizedBox(
+                                  width: previewWidth,
+                                  height: 140,
+                                  child: widget.previewBuilder!(shown),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ),
-              if (widget.trailingLabel != null)
-                ExcludeSemantics(
-                  child: Text(widget.trailingLabel!, style: labelStyle),
-                ),
+              if (rightLabel != null)
+                ExcludeSemantics(child: Text(rightLabel, style: labelStyle)),
             ],
           ),
         ),

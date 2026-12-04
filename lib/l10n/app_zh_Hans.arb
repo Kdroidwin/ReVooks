@@ -3421,5 +3421,17 @@
   "libraryBookFileSize": "大小",
   "libraryBookFileType": "格式",
   "libraryBookAddedDate": "添加时间",
-  "libraryBookInfoUnavailable": "无法获取"
+  "libraryBookInfoUnavailable": "无法获取",
+  "readerEpubBubbleMagnifierSubtitle": "查找当前可见的 EPUB 图片，并在本机识别文字；不会扫描书籍正文。",
+  "readerEpubBubbleNoImage": "此 EPUB 页面中没有找到可见图片。",
+  "readerPageAnimationTitle": "翻页动画",
+  "readerPageAnimationCurrent": "当前效果",
+  "readerPageAnimationFade": "淡入淡出（混合）",
+  "readerPageAnimationSlide": "滑动",
+  "readerOrientationTitle": "屏幕方向",
+  "readerOrientationSystem": "跟随系统",
+  "readerOrientationPortrait": "竖屏",
+  "readerOrientationLandscape": "横屏",
+  "readerSeekPreviewTitle": "页面预览",
+  "readerSeekPreviewSubtitle": "拖动进度条时显示目标页面的小预览。"
 }

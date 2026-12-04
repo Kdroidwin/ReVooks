@@ -8383,6 +8383,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unavailable'**
   String get libraryBookInfoUnavailable;
+
+  /// Reader quick setting or message: readerEpubBubbleMagnifierSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a visible EPUB image and run text recognition on this device. EPUB text is not scanned.'**
+  String get readerEpubBubbleMagnifierSubtitle;
+
+  /// Reader quick setting or message: readerEpubBubbleNoImage.
+  ///
+  /// In en, this message translates to:
+  /// **'No visible image was found on this EPUB page.'**
+  String get readerEpubBubbleNoImage;
+
+  /// Reader quick setting or message: readerPageAnimationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Page-turn animation'**
+  String get readerPageAnimationTitle;
+
+  /// Reader quick setting or message: readerPageAnimationCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get readerPageAnimationCurrent;
+
+  /// Reader quick setting or message: readerPageAnimationFade.
+  ///
+  /// In en, this message translates to:
+  /// **'Fade (blend)'**
+  String get readerPageAnimationFade;
+
+  /// Reader quick setting or message: readerPageAnimationSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide'**
+  String get readerPageAnimationSlide;
+
+  /// Reader quick setting or message: readerOrientationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen orientation'**
+  String get readerOrientationTitle;
+
+  /// Reader quick setting or message: readerOrientationSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get readerOrientationSystem;
+
+  /// Reader quick setting or message: readerOrientationPortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get readerOrientationPortrait;
+
+  /// Reader quick setting or message: readerOrientationLandscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Landscape'**
+  String get readerOrientationLandscape;
+
+  /// Reader quick setting or message: readerSeekPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seek preview'**
+  String get readerSeekPreviewTitle;
+
+  /// Reader quick setting or message: readerSeekPreviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a small preview of the page while dragging the progress bar.'**
+  String get readerSeekPreviewSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -27,6 +27,9 @@ var _originalSvgImageViewBoxes = new WeakMap();
 var _scrollView = false;
 var _autoScrollTimer = null;
 var _autoScrollEnabled = false;
+var _pageTurnAnimation = 'current';
+var _pageTurnAnimationPending = false;
+var _pageTurnAnimationSign = 1;
 var _scrollCountedEnd = null;
 var _pageCharsRequestId = 0;
 var _displayedProgressSeekToken = 0;
@@ -356,6 +359,7 @@ function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customC
 
   rendition.on('relocated', function (location) {
     if (!location || !location.start) return;
+    _animateRelocatedPage(location);
     var percent = progressForLocation(location);
     // A single-page spread has no `end`; the page is then its own end.
     var endCfi = location.end ? location.end.cfi : location.start.cfi;
@@ -895,6 +899,10 @@ function next() {
   } else if (!edges && currentPage < totalPages) {
     // More pages within this section — epub.js scroll-within-section works fine
     console.log('[EPUB_BRIDGE] next() scrolling within section');
+    if (!_scrollView) {
+      _pageTurnAnimationSign = 1;
+      _pageTurnAnimationPending = true;
+    }
     rendition.next();
   } else {
     // At last page of section — directly navigate to next spine item
@@ -905,6 +913,10 @@ function next() {
       if (nextItem) {
         console.log('[EPUB_BRIDGE] next() jumping to section index=' +
           nextItem.index + ' href=' + nextItem.href);
+        if (!_scrollView) {
+          _pageTurnAnimationSign = 1;
+          _pageTurnAnimationPending = true;
+        }
         rendition.display(nextItem.href);
       } else {
         console.log('[EPUB_BRIDGE] next() already at last section');
@@ -937,6 +949,10 @@ function previous() {
   } else if (!edges && currentPage > 1) {
     // More pages before this one in the section — scroll backwards within section
     console.log('[EPUB_BRIDGE] previous() scrolling within section');
+    if (!_scrollView) {
+      _pageTurnAnimationSign = -1;
+      _pageTurnAnimationPending = true;
+    }
     rendition.prev();
   } else {
     // At first page of section — navigate to LAST page of previous spine item
@@ -946,6 +962,9 @@ function previous() {
       if (prevItem) {
         console.log('[EPUB_BRIDGE] previous() jumping to end of section index=' +
           prevItem.index + ' href=' + prevItem.href);
+        if (!_scrollView) {
+          _pageTurnAnimationSign = -1;
+        }
         // Display the previous section, then scroll the manager's container
         // to the last page. epub.js paginates using CSS columns; the axis
         // determines whether pagination is horizontal or vertical.
@@ -1923,6 +1942,62 @@ function sendImageLongPress(contents, image) {
   callDart('imageLongPressed', ref);
 }
 
+// Images large enough to be an actual page, intersecting the visible EPUB
+// viewport. Used by the reader quick action so OCR magnification does not
+// require first discovering a hidden long-press gesture.
+function getVisibleImageRefs() {
+  if (!rendition || !book) return '[]';
+  var candidates = [];
+  var seen = Object.create(null);
+  rendition.getContents().forEach(function (contents) {
+    var doc = contents && contents.document;
+    if (!doc) return;
+    var frame = doc.defaultView && doc.defaultView.frameElement;
+    if (!frame) return;
+    var frameRect = frame.getBoundingClientRect();
+    var frameWidth = Math.max(0,
+      Math.min(frameRect.right, window.innerWidth) -
+      Math.max(frameRect.left, 0));
+    var frameHeight = Math.max(0,
+      Math.min(frameRect.bottom, window.innerHeight) -
+      Math.max(frameRect.top, 0));
+    var frameArea = frameRect.width * frameRect.height;
+    var frameVisibleFraction = frameArea > 0
+      ? (frameWidth * frameHeight) / frameArea
+      : 0;
+    if (frameVisibleFraction <= 0) return;
+    var width = doc.documentElement.clientWidth || doc.defaultView.innerWidth;
+    var height = doc.documentElement.clientHeight || doc.defaultView.innerHeight;
+    Array.prototype.forEach.call(
+      doc.querySelectorAll('img, svg image'),
+      function (image) {
+        var rect = image.getBoundingClientRect();
+        if (rect.width < 64 || rect.height < 64 ||
+            rect.right <= 0 || rect.bottom <= 0 ||
+            rect.left >= width || rect.top >= height) return;
+        var style = doc.defaultView.getComputedStyle(image);
+        if (style.display === 'none' || style.visibility === 'hidden' ||
+            Number(style.opacity) === 0) return;
+        var ref = imageRef(contents, image);
+        if (!ref) return;
+        var key = ref.href + '#' + ref.index;
+        if (seen[key]) return;
+        seen[key] = true;
+        candidates.push({
+          ref: ref,
+          visibleArea: rect.width * rect.height * frameVisibleFraction
+        });
+      }
+    );
+  });
+  candidates.sort(function (a, b) {
+    return b.visibleArea - a.visibleArea;
+  });
+  return JSON.stringify(candidates.slice(0, 8).map(function (item) {
+    return item.ref;
+  }));
+}
+
 // ── Margins ──────────────────────────────────────────────────────────
 
 function applyMargins() {
@@ -2553,6 +2628,47 @@ function unpinScroll() {
   if (rendition && rendition.manager) rendition.manager.unpinScroll();
 }
 
+function setReaderPageTurnAnimation(animation) {
+  _pageTurnAnimation = ['current', 'fade', 'slide'].indexOf(animation) >= 0
+    ? animation
+    : 'current';
+  _pageTurnAnimationPending = false;
+}
+
+// Apply effects only after an intentional page turn has relocated. This
+// leaves initial display, seeking, resize, and continuous scrolling alone.
+function _animateRelocatedPage(location) {
+  if (!_pageTurnAnimationPending) return;
+  _pageTurnAnimationPending = false;
+  if (_pageTurnAnimation === 'current' || _scrollView || !rendition) return;
+  var contentsList = rendition.getContents();
+  var contents = contentsList.find(function (item) {
+    return item.sectionIndex === location.start.index;
+  }) || contentsList[0];
+  var root = contents && contents.document && contents.document.documentElement;
+  if (!root || typeof root.animate !== 'function') return;
+
+  if (_pageTurnAnimation === 'fade') {
+    root.animate(
+      [{ opacity: 0.35 }, { opacity: 1 }],
+      { duration: 190, easing: 'ease-out' }
+    );
+    return;
+  }
+
+  var rtl = rendition.manager &&
+    rendition.manager.settings &&
+    rendition.manager.settings.direction === 'rtl';
+  var offset = (rtl ? -1 : 1) * _pageTurnAnimationSign * 22;
+  root.animate(
+    [
+      { opacity: 0.65, transform: 'translateX(' + offset + 'px)' },
+      { opacity: 1, transform: 'translateX(0)' }
+    ],
+    { duration: 220, easing: 'ease-out' }
+  );
+}
+
 // Moves the strip `px` forward along its scroll axis (back when negative).
 // epub.js's scrollBy flips the sign for right-to-left text, browsers clamp
 // at the ends, and (unless [silent]) the scroll event reports the new
@@ -3121,6 +3237,12 @@ function snapToLastPage(caller) {
 
     // Tell epub.js to re-check current position so it reports
     // the correct page/section after the scroll.
+    // During a cross-section previous turn, the initial relocation shows
+    // the section's first page; the actual target is the last page after this
+    // snap. Animate only that final relocation to avoid a flash on page one.
+    if (caller === 'previous' && !_scrollView) {
+      _pageTurnAnimationPending = true;
+    }
     rendition.reportLocation();
   }
 

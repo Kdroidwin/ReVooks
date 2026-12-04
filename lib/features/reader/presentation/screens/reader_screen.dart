@@ -29,6 +29,7 @@ import 'package:mekuru/features/reader/presentation/providers/reader_providers.d
 import 'package:mekuru/features/reader/presentation/providers/user_font_providers.dart';
 import 'package:mekuru/features/reader/presentation/reader_display_settings_mapper.dart';
 import 'package:mekuru/features/reader/presentation/reader_interaction_logic.dart';
+import 'package:mekuru/features/reader/presentation/reader_orientation_lock.dart';
 import 'package:mekuru/features/reader/data/models/highlight_color.dart';
 import 'package:mekuru/features/reader/presentation/widgets/book_search_sheet.dart';
 import 'package:mekuru/features/reader/presentation/widgets/bookmarks_sheet.dart';
@@ -191,6 +192,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   bool _initialDisplayedProgressApplied = false;
   double? _pendingSeek;
   Timer? _seekSettleFallback;
+  Timer? _seekPreviewCaptureTimer;
+  int _seekPreviewGeneration = 0;
+  final ValueNotifier<Uint8List?> _seekPreviewImage = ValueNotifier(null);
   static const _kSeekSettleTimeout = Duration(milliseconds: 400);
   String _currentCfi = '';
   bool _isCurrentPageBookmarked = false;
@@ -281,6 +285,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
           );
 
       final settings = ref.read(readerSettingsProvider);
+      unawaited(ReaderOrientationLock.apply(settings.orientation));
       if (settings.keepScreenOn) {
         WakelockPlus.enable();
       }
@@ -325,15 +330,19 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     WidgetsBinding.instance.removeObserver(this);
     _loadWatchdog?.cancel();
     _seekSettleFallback?.cancel();
+    _seekPreviewCaptureTimer?.cancel();
+    _seekPreviewGeneration++;
     _imageTap?.cancel();
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_onPointer);
     _epubController.detach();
     _ttsActiveNotifier.dispose();
+    _seekPreviewImage.dispose();
     unawaited(_deleteLinkedEpubTemporary());
     unawaited(_progressPersistence.dispose());
     unawaited(_brightnessNotifier.resetBrightness());
     _readerSettingsNotifier.clearCurrentBook();
     unawaited(setReaderSystemBarsVisible(true));
+    unawaited(ReaderOrientationLock.reset());
     WakelockPlus.disable();
     _keyFocus.dispose();
     _search.dispose();
@@ -466,6 +475,15 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         _epubController.setAutoScroll(next.autoScroll);
       }
 
+      if (previous.pageTurnAnimation != next.pageTurnAnimation &&
+          _isEpubLoaded) {
+        _epubController.setPageTurnAnimation(next.pageTurnAnimation.name);
+      }
+
+      if (previous.orientation != next.orientation) {
+        unawaited(ReaderOrientationLock.apply(next.orientation));
+      }
+
       // A JLPT-level change while in aboveLevel re-pushes the mode: the JS
       // side clears its annotation cache and re-processes on that call.
       final furiganaChanged =
@@ -591,6 +609,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                               });
                               _epubController.setAutoScroll(
                                 ref.read(readerSettingsProvider).autoScroll,
+                              );
+                              _epubController.setPageTurnAnimation(
+                                ref
+                                    .read(readerSettingsProvider)
+                                    .pageTurnAnimation
+                                    .name,
                               );
                               if (_fontFallbackPending) {
                                 _fontFallbackPending = false;
@@ -1232,6 +1256,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   Future<void> _openImageZoom(
     EpubImageRef image, {
     double initialScale = 1,
+    bool openBubbleMagnifier = false,
   }) async {
     _openingImage = true;
     String? linkedZoomDirectory;
@@ -1264,6 +1289,14 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       ));
       if (images == null || !mounted) return;
       final imageSettings = ref.read(readerSettingsProvider);
+      if (openBubbleMagnifier) {
+        await _openEpubBubbleMagnifier(
+          images,
+          imageContrast: imageSettings.imageContrast,
+          imageGamma: imageSettings.imageGamma,
+        );
+        return;
+      }
       await Navigator.of(context).push(
         namedRoute(
           'epub_image_zoom',
@@ -1290,6 +1323,28 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         }
       }
       _openingImage = false;
+    }
+  }
+
+  /// Runs the EPUB image-page magnifier directly from quick settings. It
+  /// finds a visible image in the current EPUB section, extracts that image
+  /// from the source book, and sends only the image to on-device OCR.
+  Future<void> _openCurrentEpubBubbleMagnifier() async {
+    if (!_isEpubLoaded || _openingImage) return;
+    try {
+      final images = await _epubController.getVisibleImageRefs();
+      if (!mounted) return;
+      if (images.isEmpty) {
+        _showReaderMessage(context.l10n.readerEpubBubbleNoImage);
+        return;
+      }
+      await _openImageZoom(images.first, openBubbleMagnifier: true);
+    } catch (error) {
+      if (mounted) {
+        _showReaderMessage(
+          context.l10n.commonErrorWithDetails(details: '$error'),
+        );
+      }
     }
   }
 
@@ -1984,11 +2039,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         _onSeekSettled();
       });
       _epubController.toDisplayedProgress(novelTarget.progress);
+      _scheduleSeekPreviewCapture();
       return;
     }
 
     if (_seekInFlight) {
       _pendingSeek = target;
+      _scheduleSeekPreviewCapture();
       return;
     }
     _seekInFlight = true;
@@ -2002,6 +2059,39 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     } else {
       _seekSettleFallback = Timer(_kSeekSettleTimeout, _onSeekSettled);
       _epubController.toProgressPercentage(target);
+    }
+    _scheduleSeekPreviewCapture();
+  }
+
+  void _scheduleSeekPreviewCapture() {
+    if (!ref.read(readerSettingsProvider).seekPreview || !_isEpubLoaded) {
+      return;
+    }
+    _seekPreviewCaptureTimer?.cancel();
+    final generation = ++_seekPreviewGeneration;
+    _seekPreviewCaptureTimer = Timer(const Duration(milliseconds: 180), () {
+      unawaited(_captureSeekPreview(generation));
+    });
+  }
+
+  Future<void> _captureSeekPreview(int generation) async {
+    if (!mounted || generation != _seekPreviewGeneration || !_isEpubLoaded) {
+      return;
+    }
+    if (_seekInFlight) {
+      _seekPreviewCaptureTimer = Timer(const Duration(milliseconds: 120), () {
+        unawaited(_captureSeekPreview(generation));
+      });
+      return;
+    }
+    try {
+      final image = await _epubController.takeSeekPreview();
+      if (mounted && generation == _seekPreviewGeneration) {
+        _seekPreviewImage.value = image;
+      }
+    } catch (_) {
+      // A preview is a convenience; screenshot failure must not interrupt
+      // page seeking or reading.
     }
   }
 
@@ -2344,6 +2434,39 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       value: _progress.clamp(0.0, 1.0),
       isRtl: settings.readingDirection == ReaderDirection.rtl,
       leadingLabel: (value) => '${(value * 100).toInt()}%',
+      showPreview: settings.seekPreview,
+      onChangeStart: (_) {
+        _seekPreviewCaptureTimer?.cancel();
+        _seekPreviewGeneration++;
+        _seekPreviewImage.value = null;
+      },
+      previewBuilder: (value) => ValueListenableBuilder<Uint8List?>(
+        valueListenable: _seekPreviewImage,
+        builder: (context, image, _) => image == null
+            ? ColoredBox(
+                color: const Color(0xff202020),
+                child: Center(
+                  child: Text(
+                    '${(value * 100).round()}%',
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              )
+            : Image.memory(
+                image,
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => const ColoredBox(
+                  color: Color(0xff202020),
+                  child: Center(
+                    child: Icon(
+                      Icons.menu_book_outlined,
+                      color: Colors.white54,
+                    ),
+                  ),
+                ),
+              ),
+      ),
       // Live page preview while scrubbing; [_seekToProgress] coalesces the
       // bridge traffic.
       onChanged: _isEpubLoaded ? _seekToProgress : null,
@@ -2459,6 +2582,10 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         bookLanguage: _bookLanguage,
         ttsActive: _ttsActiveNotifier,
         onToggleTts: _toggleTts,
+        onOpenBubbleMagnifier: () {
+          Navigator.of(sheetContext).pop();
+          unawaited(_openCurrentEpubBubbleMagnifier());
+        },
         onOpenAllSettings: () {
           AppHaptics.light();
           Navigator.of(sheetContext).pop();

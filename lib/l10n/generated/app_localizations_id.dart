@@ -5154,4 +5154,43 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get libraryBookInfoUnavailable => 'Tidak tersedia';
+
+  @override
+  String get readerEpubBubbleMagnifierSubtitle =>
+      'Cari gambar EPUB yang terlihat dan kenali teks di perangkat ini. Teks buku tidak dipindai.';
+
+  @override
+  String get readerEpubBubbleNoImage =>
+      'Tidak ditemukan gambar yang terlihat di halaman EPUB ini.';
+
+  @override
+  String get readerPageAnimationTitle => 'Animasi pergantian halaman';
+
+  @override
+  String get readerPageAnimationCurrent => 'Saat ini';
+
+  @override
+  String get readerPageAnimationFade => 'Pudar (blend)';
+
+  @override
+  String get readerPageAnimationSlide => 'Geser';
+
+  @override
+  String get readerOrientationTitle => 'Orientasi layar';
+
+  @override
+  String get readerOrientationSystem => 'Default sistem';
+
+  @override
+  String get readerOrientationPortrait => 'Potret';
+
+  @override
+  String get readerOrientationLandscape => 'Lanskap';
+
+  @override
+  String get readerSeekPreviewTitle => 'Pratinjau halaman';
+
+  @override
+  String get readerSeekPreviewSubtitle =>
+      'Tampilkan pratinjau kecil saat menggeser bilah progres.';
 }

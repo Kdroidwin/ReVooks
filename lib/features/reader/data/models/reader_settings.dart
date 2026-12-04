@@ -85,6 +85,26 @@ extension MangaViewModeStorage on MangaViewMode {
   String get storageValue => name;
 }
 
+/// Transition applied when moving between reader pages. [current] preserves
+/// the reader's existing native transition, so upgrades keep their familiar
+/// page-turn feel.
+enum PageTurnAnimation { current, fade, slide }
+
+PageTurnAnimation pageTurnAnimationFromString(String? value) =>
+    PageTurnAnimation.values.firstWhere(
+      (animation) => animation.name == value,
+      orElse: () => PageTurnAnimation.current,
+    );
+
+/// Orientation lock while a reader is open. [system] follows the device.
+enum ReaderOrientation { system, portrait, landscape }
+
+ReaderOrientation readerOrientationFromString(String? value) =>
+    ReaderOrientation.values.firstWhere(
+      (orientation) => orientation.name == value,
+      orElse: () => ReaderOrientation.system,
+    );
+
 /// What the volume buttons do while a reader is open. Android only: iOS
 /// doesn't let apps take over the volume buttons.
 enum VolumeKeyPageTurn {
@@ -166,6 +186,10 @@ class ReaderSettings {
   /// Automatically scroll the EPUB strip at a gentle, fixed pace. Off by
   /// default; enabling it also switches the reader to scroll view.
   final bool autoScroll;
+
+  /// Automatically scroll a manga's continuous page strip. Kept separately
+  /// from [autoScroll] because manga and EPUB have independent view modes.
+  final bool mangaAutoScroll;
 
   final ReaderDirection readingDirection;
   final int horizontalPadding;
@@ -266,10 +290,19 @@ class ReaderSettings {
   /// Split wide manga pages at the center and read the two halves in order.
   final bool mangaSplitDoublePages;
 
-  /// Whether reader transitions animate: manga page turns and the lookup
-  /// sheet in both readers. Disable for e-reader (e-ink) displays, where
-  /// transitions ghost.
+  /// Legacy animation switch for the current page-turn behavior and lookup
+  /// sheet. Explicit fade/slide page-turn choices can opt in independently.
   final bool readerAnimations;
+
+  /// Visual effect used for page turns. [readerAnimations] remains the
+  /// master switch for users who turned animations off on e-ink devices.
+  final PageTurnAnimation pageTurnAnimation;
+
+  /// Show a page thumbnail while the reader seek bar is being dragged.
+  final bool seekPreview;
+
+  /// Lock orientation for the lifetime of the reader route.
+  final ReaderOrientation orientation;
 
   /// Whether and which way the volume buttons turn pages in both readers.
   final VolumeKeyPageTurn volumeKeyPageTurn;
@@ -282,6 +315,7 @@ class ReaderSettings {
     this.splitVerticalText = false,
     this.scrollView = false,
     this.autoScroll = false,
+    this.mangaAutoScroll = false,
     this.readingDirection = ReaderDirection.rtl,
     this.horizontalPadding = 28,
     this.verticalPadding = 28,
@@ -311,6 +345,9 @@ class ReaderSettings {
     this.mangaDetectSpreads = true,
     this.mangaSplitDoublePages = false,
     this.readerAnimations = true,
+    this.pageTurnAnimation = PageTurnAnimation.current,
+    this.seekPreview = true,
+    this.orientation = ReaderOrientation.system,
     this.volumeKeyPageTurn = VolumeKeyPageTurn.off,
   });
 
@@ -323,6 +360,7 @@ class ReaderSettings {
     bool? splitVerticalText,
     bool? scrollView,
     bool? autoScroll,
+    bool? mangaAutoScroll,
     ReaderDirection? readingDirection,
     int? horizontalPadding,
     int? verticalPadding,
@@ -352,6 +390,9 @@ class ReaderSettings {
     bool? mangaDetectSpreads,
     bool? mangaSplitDoublePages,
     bool? readerAnimations,
+    PageTurnAnimation? pageTurnAnimation,
+    bool? seekPreview,
+    ReaderOrientation? orientation,
     VolumeKeyPageTurn? volumeKeyPageTurn,
   }) {
     return ReaderSettings(
@@ -364,6 +405,7 @@ class ReaderSettings {
       splitVerticalText: splitVerticalText ?? this.splitVerticalText,
       scrollView: scrollView ?? this.scrollView,
       autoScroll: autoScroll ?? this.autoScroll,
+      mangaAutoScroll: mangaAutoScroll ?? this.mangaAutoScroll,
       readingDirection: readingDirection ?? this.readingDirection,
       horizontalPadding: horizontalPadding ?? this.horizontalPadding,
       verticalPadding: verticalPadding ?? this.verticalPadding,
@@ -399,6 +441,9 @@ class ReaderSettings {
       mangaSplitDoublePages:
           mangaSplitDoublePages ?? this.mangaSplitDoublePages,
       readerAnimations: readerAnimations ?? this.readerAnimations,
+      pageTurnAnimation: pageTurnAnimation ?? this.pageTurnAnimation,
+      seekPreview: seekPreview ?? this.seekPreview,
+      orientation: orientation ?? this.orientation,
       volumeKeyPageTurn: volumeKeyPageTurn ?? this.volumeKeyPageTurn,
     );
   }

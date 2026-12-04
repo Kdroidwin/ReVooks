@@ -4891,6 +4891,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get libraryBookInfoUnavailable => '无法获取';
+
+  @override
+  String get readerEpubBubbleMagnifierSubtitle =>
+      '查找当前可见的 EPUB 图片，并在本机识别文字；不会扫描书籍正文。';
+
+  @override
+  String get readerEpubBubbleNoImage => '此 EPUB 页面中没有找到可见图片。';
+
+  @override
+  String get readerPageAnimationTitle => '翻页动画';
+
+  @override
+  String get readerPageAnimationCurrent => '当前效果';
+
+  @override
+  String get readerPageAnimationFade => '淡入淡出（混合）';
+
+  @override
+  String get readerPageAnimationSlide => '滑动';
+
+  @override
+  String get readerOrientationTitle => '屏幕方向';
+
+  @override
+  String get readerOrientationSystem => '跟随系统';
+
+  @override
+  String get readerOrientationPortrait => '竖屏';
+
+  @override
+  String get readerOrientationLandscape => '横屏';
+
+  @override
+  String get readerSeekPreviewTitle => '页面预览';
+
+  @override
+  String get readerSeekPreviewSubtitle => '拖动进度条时显示目标页面的小预览。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -9625,4 +9662,41 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get libraryBookInfoUnavailable => '无法获取';
+
+  @override
+  String get readerEpubBubbleMagnifierSubtitle =>
+      '查找当前可见的 EPUB 图片，并在本机识别文字；不会扫描书籍正文。';
+
+  @override
+  String get readerEpubBubbleNoImage => '此 EPUB 页面中没有找到可见图片。';
+
+  @override
+  String get readerPageAnimationTitle => '翻页动画';
+
+  @override
+  String get readerPageAnimationCurrent => '当前效果';
+
+  @override
+  String get readerPageAnimationFade => '淡入淡出（混合）';
+
+  @override
+  String get readerPageAnimationSlide => '滑动';
+
+  @override
+  String get readerOrientationTitle => '屏幕方向';
+
+  @override
+  String get readerOrientationSystem => '跟随系统';
+
+  @override
+  String get readerOrientationPortrait => '竖屏';
+
+  @override
+  String get readerOrientationLandscape => '横屏';
+
+  @override
+  String get readerSeekPreviewTitle => '页面预览';
+
+  @override
+  String get readerSeekPreviewSubtitle => '拖动进度条时显示目标页面的小预览。';
 }

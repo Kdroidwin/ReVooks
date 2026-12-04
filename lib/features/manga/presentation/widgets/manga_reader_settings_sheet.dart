@@ -8,6 +8,7 @@ import 'package:mekuru/features/reader/presentation/widgets/reader_settings/look
 import 'package:mekuru/features/reader/presentation/widgets/reader_settings/reader_brightness_row.dart';
 import 'package:mekuru/features/reader/presentation/widgets/reader_settings/reader_settings_sheet_scaffold.dart';
 import 'package:mekuru/l10n/l10n.dart';
+import 'package:mekuru/l10n/generated/app_localizations.dart';
 import 'package:mekuru/shared/utils/haptics.dart';
 import 'package:mekuru/shared/widgets/settings/settings_rows.dart';
 
@@ -89,6 +90,54 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
         // ── Reading ──
         SettingsSectionHeader.sheet(title: l10n.mangaSettingsSectionReading),
         const MangaEdgeZoneRow(),
+        SettingsSwitchRow(
+          icon: Icons.slow_motion_video,
+          title: l10n.readerAutoScrollTitle,
+          subtitle: l10n.readerAutoScrollSubtitle,
+          value: settings.mangaAutoScroll,
+          onChanged: ref
+              .read(readerSettingsProvider.notifier)
+              .setMangaAutoScroll,
+        ),
+        SettingsSwitchRow(
+          icon: Icons.image_search_outlined,
+          title: l10n.readerSeekPreviewTitle,
+          subtitle: l10n.readerSeekPreviewSubtitle,
+          value: settings.seekPreview,
+          onChanged: ref.read(readerSettingsProvider.notifier).setSeekPreview,
+        ),
+        ListTile(
+          leading: const Icon(Icons.animation),
+          title: Text(l10n.readerPageAnimationTitle),
+          subtitle: Text(_pageAnimationLabel(l10n, settings.pageTurnAnimation)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => showSettingsOptionPickerSheet<PageTurnAnimation>(
+            context: context,
+            title: l10n.readerPageAnimationTitle,
+            values: PageTurnAnimation.values,
+            selected: settings.pageTurnAnimation,
+            labelOf: (animation) => _pageAnimationLabel(l10n, animation),
+            onSelected: ref
+                .read(readerSettingsProvider.notifier)
+                .setPageTurnAnimation,
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.screen_rotation_outlined),
+          title: Text(l10n.readerOrientationTitle),
+          subtitle: Text(_orientationLabel(l10n, settings.orientation)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => showSettingsOptionPickerSheet<ReaderOrientation>(
+            context: context,
+            title: l10n.readerOrientationTitle,
+            values: ReaderOrientation.values,
+            selected: settings.orientation,
+            labelOf: (orientation) => _orientationLabel(l10n, orientation),
+            onSelected: ref
+                .read(readerSettingsProvider.notifier)
+                .setReaderOrientation,
+          ),
+        ),
 
         // ── Image ──
         SettingsSectionHeader.sheet(title: l10n.mangaSettingsSectionImage),
@@ -165,4 +214,18 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
       ],
     );
   }
+
+  String _pageAnimationLabel(AppLocalizations l10n, PageTurnAnimation value) =>
+      switch (value) {
+        PageTurnAnimation.current => l10n.readerPageAnimationCurrent,
+        PageTurnAnimation.fade => l10n.readerPageAnimationFade,
+        PageTurnAnimation.slide => l10n.readerPageAnimationSlide,
+      };
+
+  String _orientationLabel(AppLocalizations l10n, ReaderOrientation value) =>
+      switch (value) {
+        ReaderOrientation.system => l10n.readerOrientationSystem,
+        ReaderOrientation.portrait => l10n.readerOrientationPortrait,
+        ReaderOrientation.landscape => l10n.readerOrientationLandscape,
+      };
 }

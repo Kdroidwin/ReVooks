@@ -46,6 +46,36 @@ class CustomEpubController {
   void next() => _eval('next()');
   void prev() => _eval('previous()');
 
+  void setPageTurnAnimation(String animation) {
+    _eval('setReaderPageTurnAnimation(${jsonEncode(animation)})');
+  }
+
+  Future<List<({String href, int index})>> getVisibleImageRefs() async {
+    final raw = await _evaluateJavascript('getVisibleImageRefs()');
+    final value = raw is String ? jsonDecode(raw) : raw;
+    if (value is! List) return const [];
+    return [
+      for (final item in value)
+        if (item is Map &&
+            item['href'] is String &&
+            item['index'] is num &&
+            (item['index'] as num) >= 0)
+          (href: item['href'] as String, index: (item['index'] as num).toInt()),
+    ];
+  }
+
+  Future<Uint8List?> takeSeekPreview() {
+    final webView = _webView;
+    if (webView == null) return Future.value(null);
+    return webView.takeScreenshot(
+      screenshotConfiguration: ScreenshotConfiguration(
+        snapshotWidth: 176,
+        compressFormat: CompressFormat.JPEG,
+        quality: 48,
+      ),
+    );
+  }
+
   void display({required String cfi}) {
     final escaped = cfi.replaceAll('"', '\\"');
     _eval('toCfi("$escaped")');

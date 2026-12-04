@@ -1426,5 +1426,17 @@
   "libraryBookFileSize": "サイズ",
   "libraryBookFileType": "形式",
   "libraryBookAddedDate": "登録日",
-  "libraryBookInfoUnavailable": "取得できません"
+  "libraryBookInfoUnavailable": "取得できません",
+  "readerEpubBubbleMagnifierSubtitle": "表示中のEPUB画像だけを端末内で認識します。本文テキストは処理しません。",
+  "readerEpubBubbleNoImage": "表示中のページに画像が見つかりません。",
+  "readerPageAnimationTitle": "ページめくりアニメーション",
+  "readerPageAnimationCurrent": "現在の表示",
+  "readerPageAnimationFade": "フェード（ブレンド）",
+  "readerPageAnimationSlide": "スライド",
+  "readerOrientationTitle": "画面の向き",
+  "readerOrientationSystem": "システム設定",
+  "readerOrientationPortrait": "縦固定",
+  "readerOrientationLandscape": "横固定",
+  "readerSeekPreviewTitle": "ページプレビュー",
+  "readerSeekPreviewSubtitle": "進捗バーを動かすと、移動先のページを小さく表示します。"
 }

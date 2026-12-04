@@ -21,6 +21,7 @@ import 'package:mekuru/features/manga/presentation/providers/manga_reader_provid
 import 'package:mekuru/features/manga/data/services/page_spread_calculator.dart';
 import 'package:mekuru/features/manga/data/services/manga_page_splitter.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_page_view.dart';
+import 'package:mekuru/features/manga/presentation/widgets/manga_seek_page_preview.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_reader_settings_sheet.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_bubble_magnifier.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_scroll_view.dart';
@@ -30,6 +31,7 @@ import 'package:mekuru/features/reader/data/reader_session_tracker.dart';
 import 'package:mekuru/features/reader/data/services/mecab_service.dart';
 import 'package:mekuru/features/manga/presentation/providers/ocr_progress_provider.dart';
 import 'package:mekuru/features/reader/presentation/reader_interaction_logic.dart';
+import 'package:mekuru/features/reader/presentation/reader_orientation_lock.dart';
 import 'package:mekuru/features/reader/presentation/widgets/reader_page_navigation.dart';
 import 'package:mekuru/features/reader/presentation/providers/reader_providers.dart';
 import 'package:mekuru/features/reader/presentation/widgets/lookup_sheet.dart';
@@ -96,6 +98,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
   /// Non-null while precaching is paused for a slider seek; see
   /// [_holdPrecacheDuringSeek].
   Timer? _seekPrecacheHoldTimer;
+  Timer? _adjacentPrecacheTimer;
+  bool _adjacentPrecacheInFlight = false;
+  bool _adjacentPrecacheRequested = false;
 
   bool get _seekPrecacheHold => _seekPrecacheHoldTimer != null;
 
@@ -170,6 +175,11 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       // Idempotent — app startup usually hydrated these already.
       await ref.read(readerSettingsProvider.notifier).loadPersistedSettings();
       if (!mounted) return;
+      unawaited(
+        ReaderOrientationLock.apply(
+          ref.read(readerSettingsProvider).orientation,
+        ),
+      );
       if (ref.read(readerSettingsProvider).keepScreenOn) {
         WakelockPlus.enable();
       }
@@ -189,6 +199,8 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     _emitSessionSummary('closed');
     WidgetsBinding.instance.removeObserver(this);
     _seekPrecacheHoldTimer?.cancel();
+    _adjacentPrecacheTimer?.cancel();
+    unawaited(ReaderOrientationLock.reset());
     _pageController.dispose();
     _bookDirection.dispose();
     _spreadShift.dispose();
@@ -334,15 +346,32 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
 
   List<MokuroPage> _activeDisplayPages = const [];
 
-  /// Precache the next few pages so they display instantly when swiped to.
+  /// Defers background image decoding until the page-turn animation settles.
+  /// The old path decoded up to four full page images at once on every page
+  /// change, competing with the visible frame for CPU, memory, and raster
+  /// upload bandwidth.
   void _precacheAdjacentPages() {
     if (_seekPrecacheHold) return;
+
+    _adjacentPrecacheTimer?.cancel();
+    _adjacentPrecacheTimer = Timer(const Duration(milliseconds: 360), () {
+      _adjacentPrecacheTimer = null;
+      unawaited(_precacheAdjacentPagesNow());
+    });
+  }
+
+  Future<void> _precacheAdjacentPagesNow() async {
+    if (_seekPrecacheHold || !mounted) return;
+    if (_adjacentPrecacheInFlight) {
+      _adjacentPrecacheRequested = true;
+      return;
+    }
 
     // Spread pages decode at half-screen width, so full-width precache
     // entries would never be hit; the PageView's implicit scrolling already
     // preloads the adjacent spreads at the width they render at.
     final viewMode = ref.read(readerSettingsProvider).mangaViewMode;
-    if (viewMode == MangaViewMode.twoPageSpread ||
+    if (viewMode != MangaViewMode.singlePage ||
         ref.read(readerSettingsProvider).mangaSplitDoublePages) {
       return;
     }
@@ -353,43 +382,58 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       _ => null,
     };
     if (mokuroBook == null || !mounted) return;
+    if (mokuroBook.linkedArchiveFilePath != null ||
+        mokuroBook.linkedPdfFilePath != null ||
+        mokuroBook.safArchiveRelativePath != null) {
+      return;
+    }
 
-    // Forward pages first (the common reading direction), then one backward
-    // so instant (no-animation) back-taps also have pixels ready. Kept small:
-    // decoded pages are large relative to the image cache budget. Low RAM
-    // mode's smaller budget holds only the next page.
-    final offsets = ref.read(lowRamModeProvider)
-        ? const [1]
-        : const [1, 2, 3, -1];
+    // Keep a single next page warm. PageView keeps its directly adjacent page
+    // alive in normal mode; this extra decode is useful for e-reader jumps,
+    // but several parallel full-page decodes caused visible frame drops.
+    final offsets = ref.read(lowRamModeProvider) ? const [1] : const [1, -1];
     final screenWidth = MediaQuery.sizeOf(context).width;
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final cacheWidth = (screenWidth * dpr).toInt();
 
-    for (final offset in offsets) {
-      final idx = _currentPage + offset;
-      if (idx < 0 || idx >= mokuroBook.pages.length) continue;
+    final pageAtStart = _currentPage;
+    _adjacentPrecacheInFlight = true;
+    try {
+      for (final offset in offsets) {
+        if (!mounted || _seekPrecacheHold || _currentPage != pageAtStart) {
+          break;
+        }
+        final idx = pageAtStart + offset;
+        if (idx < 0 || idx >= mokuroBook.pages.length) continue;
 
-      final page = mokuroBook.pages[idx];
-      final safImagePath = mokuroBook.safImagePathFor(page);
-      // Same keys as the page views build, so a precached page is a hit.
-      final provider = safImagePath != null
-          ? ResizeImage(
-              AndroidSafImageProvider(
-                treeUri: mokuroBook.safTreeUri,
-                relativePath: safImagePath,
-              ),
-              width: cacheWidth,
-            )
-          : fileImage(
-              File('${mokuroBook.imageDirPath}/${page.imageFileName}'),
-              cacheWidth: cacheWidth,
-            );
+        final page = mokuroBook.pages[idx];
+        final safImagePath = mokuroBook.safImagePathFor(page);
+        // Same keys as the page views build, so a precached page is a hit.
+        final provider = safImagePath != null
+            ? ResizeImage(
+                AndroidSafImageProvider(
+                  treeUri: mokuroBook.safTreeUri,
+                  relativePath: safImagePath,
+                ),
+                width: cacheWidth,
+              )
+            : fileImage(
+                File('${mokuroBook.imageDirPath}/${page.imageFileName}'),
+                cacheWidth: cacheWidth,
+              );
 
-      precacheImage(
-        provider,
-        context,
-        onError: (_, _) {}, // missing/unreadable page images fail on display
-      );
+        await precacheImage(
+          provider,
+          context,
+          onError: (_, _) {}, // missing/unreadable page images fail on display
+        );
+      }
+    } finally {
+      _adjacentPrecacheInFlight = false;
+      if (_adjacentPrecacheRequested) {
+        _adjacentPrecacheRequested = false;
+        _precacheAdjacentPages();
+      }
     }
   }
 
@@ -417,9 +461,13 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
   /// Whether programmatic page turns animate: off for e-reader displays, and
   /// while the system asks for reduced motion (page-turn scroll animations
   /// don't shorten themselves the way other animations do).
-  bool get _animatePageTurns =>
-      ref.read(readerSettingsProvider).readerAnimations &&
-      !MediaQuery.disableAnimationsOf(context);
+  bool get _animatePageTurns {
+    final settings = ref.read(readerSettingsProvider);
+    final explicitAnimation =
+        settings.pageTurnAnimation != PageTurnAnimation.current;
+    return (settings.readerAnimations || explicitAnimation) &&
+        !MediaQuery.disableAnimationsOf(context);
+  }
 
   // E-reader mode swipe tracking. Raw pointer events instead of a gesture
   // recognizer: the page views' physics are disabled in this mode, and a
@@ -519,7 +567,11 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     }
     _pageController.animateToPage(
       clamped,
-      duration: const Duration(milliseconds: 150),
+      duration: switch (ref.read(readerSettingsProvider).pageTurnAnimation) {
+        PageTurnAnimation.current => const Duration(milliseconds: 150),
+        PageTurnAnimation.fade => const Duration(milliseconds: 210),
+        PageTurnAnimation.slide => const Duration(milliseconds: 280),
+      },
       curve: Curves.easeInOut,
     );
   }
@@ -1175,6 +1227,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       volumeKeys,
       detectSpreads,
       splitDoublePages,
+      pageTurnAnimation,
+      seekPreview,
+      autoScroll,
     ) = ref.watch(
       readerSettingsProvider.select(
         (s) => (
@@ -1185,6 +1240,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
           s.volumeKeyPageTurn,
           s.mangaDetectSpreads,
           s.mangaSplitDoublePages,
+          s.pageTurnAnimation,
+          s.seekPreview,
+          s.mangaAutoScroll,
         ),
       ),
     );
@@ -1198,6 +1256,12 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
         }
       },
     );
+
+    ref.listen(readerSettingsProvider, (previous, next) {
+      if (previous?.orientation != next.orientation) {
+        unawaited(ReaderOrientationLock.apply(next.orientation));
+      }
+    });
 
     ref.listen(ocrProgressProvider(widget.book.id), _onRemoteOcrProgress);
 
@@ -1449,6 +1513,8 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                           isRtl,
                           autoCrop,
                           animatePageTurns,
+                          pageTurnAnimation,
+                          autoScroll,
                         ),
                       ),
                     ),
@@ -1575,6 +1641,11 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                         divisions: totalPages > 1 ? totalPages - 1 : null,
                         leadingLabel: (value) => '${value.round() + 1}',
                         trailingLabel: '$totalPages',
+                        showPreview: seekPreview,
+                        previewBuilder: (value) => MangaSeekPagePreview(
+                          book: mokuroBook,
+                          pageIndex: value.round(),
+                        ),
                         semanticValue: (value) => context.l10n.readerPageOf(
                           page: value.round() + 1,
                           total: totalPages,
@@ -1619,6 +1690,8 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     bool isRtl,
     bool autoCrop,
     bool animatePageTurns,
+    PageTurnAnimation pageTurnAnimation,
+    bool autoScroll,
   ) {
     final debugOverlay = ref.watch(mangaDebugWordOverlayProvider);
     final imageContrast = ref.watch(
@@ -1659,7 +1732,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
           onPageChanged: (page) => _onPageChanged(page, totalPages),
           itemBuilder: (context, index) {
             final page = mokuroBook.pages[index];
-            return MangaPageView(
+            final pageView = MangaPageView(
               pageIndex: index,
               page: page,
               imageDirPath: mokuroBook.imageDirPath,
@@ -1680,6 +1753,21 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                 }
               },
             );
+            if (pageTurnAnimation != PageTurnAnimation.fade) return pageView;
+            return AnimatedBuilder(
+              animation: _pageController,
+              child: pageView,
+              builder: (context, child) {
+                final pagePosition = _pageController.hasClients
+                    ? (_pageController.page ?? index.toDouble())
+                    : index.toDouble();
+                final distance = (pagePosition - index).abs().clamp(0.0, 1.0);
+                return Opacity(
+                  opacity: (1 - distance).clamp(0.0, 1.0).toDouble(),
+                  child: child,
+                );
+              },
+            );
           },
         );
 
@@ -1691,6 +1779,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
           initialSpreadIndex: spreadIndexForPage(spreads, _currentPage),
           isRtl: isRtl,
           animatePageTurns: animatePageTurns,
+          pageTurnAnimation: pageTurnAnimation,
           debugOverlay: debugOverlay,
           autoCrop: autoCrop,
           imageContrast: imageContrast,
@@ -1728,6 +1817,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                 )[_currentPage],
           debugOverlay: debugOverlay,
           autoCrop: autoCrop,
+          autoScroll: autoScroll,
           highlightedRects: _highlight?.rects ?? const [],
           highlightedPageIndex: _highlight?.pageIndex,
           onWordTapped: _onWordTapped,

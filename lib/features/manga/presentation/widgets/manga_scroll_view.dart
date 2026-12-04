@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mekuru/features/library/presentation/providers/library_providers.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
@@ -51,6 +53,7 @@ class MangaScrollView extends ConsumerStatefulWidget {
   final double initialScrollOffset;
   final bool debugOverlay;
   final bool autoCrop;
+  final bool autoScroll;
   final bool enableWordOverlays;
   final List<Rect> highlightedRects;
   final int? highlightedPageIndex;
@@ -64,6 +67,7 @@ class MangaScrollView extends ConsumerStatefulWidget {
     this.initialScrollOffset = 0.0,
     this.debugOverlay = false,
     this.autoCrop = false,
+    this.autoScroll = false,
     this.enableWordOverlays = true,
     this.highlightedRects = const [],
     this.highlightedPageIndex,
@@ -75,9 +79,14 @@ class MangaScrollView extends ConsumerStatefulWidget {
   ConsumerState<MangaScrollView> createState() => MangaScrollViewState();
 }
 
-class MangaScrollViewState extends ConsumerState<MangaScrollView> {
+class MangaScrollViewState extends ConsumerState<MangaScrollView>
+    with SingleTickerProviderStateMixin {
   late final ScrollController _scrollController;
+  late final Ticker _autoScrollTicker;
   Timer? _saveDebounce;
+  Timer? _resumeAutoScrollTimer;
+  Duration? _lastAutoScrollTick;
+  bool _autoScrollPausedByUser = false;
 
   @override
   void initState() {
@@ -86,11 +95,29 @@ class MangaScrollViewState extends ConsumerState<MangaScrollView> {
       initialScrollOffset: widget.initialScrollOffset,
     );
     _scrollController.addListener(_onScroll);
+    _autoScrollTicker = createTicker(_onAutoScrollTick);
+    if (widget.autoScroll) _startAutoScroll();
+  }
+
+  @override
+  void didUpdateWidget(covariant MangaScrollView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.autoScroll != widget.autoScroll) {
+      _resumeAutoScrollTimer?.cancel();
+      _autoScrollPausedByUser = false;
+      if (widget.autoScroll) {
+        _startAutoScroll();
+      } else {
+        _stopAutoScroll();
+      }
+    }
   }
 
   @override
   void dispose() {
     _saveDebounce?.cancel();
+    _resumeAutoScrollTimer?.cancel();
+    _autoScrollTicker.dispose();
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
@@ -117,17 +144,77 @@ class MangaScrollViewState extends ConsumerState<MangaScrollView> {
     );
   }
 
+  void _startAutoScroll() {
+    if (!widget.autoScroll || _autoScrollTicker.isActive) return;
+    _lastAutoScrollTick = null;
+    _autoScrollTicker.start();
+  }
+
+  void _stopAutoScroll() {
+    if (_autoScrollTicker.isActive) _autoScrollTicker.stop();
+    _lastAutoScrollTick = null;
+  }
+
+  void _onAutoScrollTick(Duration elapsed) {
+    if (!widget.autoScroll || !_scrollController.hasClients) return;
+    final previous = _lastAutoScrollTick;
+    _lastAutoScrollTick = elapsed;
+    if (previous == null) return;
+
+    // A missed frame must not create a large jump. Cap the elapsed interval
+    // and advance at a steady, deliberately gentle 32 logical px/second.
+    final elapsedMs = (elapsed - previous).inMilliseconds.clamp(0, 120);
+    if (elapsedMs == 0) return;
+    final position = _scrollController.position;
+    final next = (position.pixels + 32 * elapsedMs / 1000)
+        .clamp(0.0, position.maxScrollExtent)
+        .toDouble();
+    if (next <= position.pixels) {
+      _stopAutoScroll();
+      return;
+    }
+    _scrollController.jumpTo(next);
+    if (next >= position.maxScrollExtent - 0.5) _stopAutoScroll();
+  }
+
+  bool _onUserScroll(UserScrollNotification notification) {
+    if (!widget.autoScroll) return false;
+    if (notification.direction != ScrollDirection.idle) {
+      _resumeAutoScrollTimer?.cancel();
+      _autoScrollPausedByUser = true;
+      _stopAutoScroll();
+    } else if (_autoScrollPausedByUser) {
+      _resumeAutoScrollTimer?.cancel();
+      _resumeAutoScrollTimer = Timer(const Duration(seconds: 2), () {
+        if (!mounted || !widget.autoScroll || !_autoScrollPausedByUser) return;
+        _autoScrollPausedByUser = false;
+        _startAutoScroll();
+      });
+    }
+    return false;
+  }
+
+  bool _onScrollMetrics(ScrollMetricsNotification notification) {
+    if (widget.autoScroll &&
+        !_autoScrollTicker.isActive &&
+        notification.metrics.extentAfter > 0 &&
+        !_autoScrollPausedByUser) {
+      _startAutoScroll();
+    }
+    return false;
+  }
+
   void _scrollTo(double offset, {required bool animate}) {
     final clampedOffset = offset.clamp(
       0.0,
       _scrollController.position.maxScrollExtent,
     );
     if (!animate) {
-      _scrollController.jumpTo(clampedOffset);
+      _scrollController.jumpTo(clampedOffset.toDouble());
       return;
     }
     _scrollController.animateTo(
-      clampedOffset,
+      clampedOffset.toDouble(),
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
@@ -167,31 +254,38 @@ class MangaScrollViewState extends ConsumerState<MangaScrollView> {
   Widget build(BuildContext context) {
     final pages = widget.mokuroBook.pages;
 
-    return ListView.builder(
-      controller: _scrollController,
-      itemCount: pages.length,
-      itemBuilder: (context, index) {
-        final page = pages[index];
-        return AspectRatio(
-          aspectRatio: _aspectRatio(page),
-          child: MangaPageView(
-            pageIndex: index,
-            page: page,
-            imageDirPath: widget.mokuroBook.imageDirPath,
-            linkedArchivePath: widget.mokuroBook.linkedArchiveFilePath,
-            linkedPdfPath: widget.mokuroBook.linkedPdfFilePath,
-            safTreeUri: widget.mokuroBook.safTreeUri,
-            safImageDirRelativePath: widget.mokuroBook.safImageDirRelativePath,
-            debugOverlay: widget.debugOverlay,
-            autoCrop: widget.autoCrop,
-            enableWordOverlays: widget.enableWordOverlays,
-            highlightedRects: widget.highlightedRects,
-            highlightedPageIndex: widget.highlightedPageIndex,
-            onWordTapped: widget.onWordTapped,
-            // No onZoomChanged — scroll view doesn't block scrolling on zoom
-          ),
-        );
-      },
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: _onScrollMetrics,
+      child: NotificationListener<UserScrollNotification>(
+        onNotification: _onUserScroll,
+        child: ListView.builder(
+          controller: _scrollController,
+          itemCount: pages.length,
+          itemBuilder: (context, index) {
+            final page = pages[index];
+            return AspectRatio(
+              aspectRatio: _aspectRatio(page),
+              child: MangaPageView(
+                pageIndex: index,
+                page: page,
+                imageDirPath: widget.mokuroBook.imageDirPath,
+                linkedArchivePath: widget.mokuroBook.linkedArchiveFilePath,
+                linkedPdfPath: widget.mokuroBook.linkedPdfFilePath,
+                safTreeUri: widget.mokuroBook.safTreeUri,
+                safImageDirRelativePath:
+                    widget.mokuroBook.safImageDirRelativePath,
+                debugOverlay: widget.debugOverlay,
+                autoCrop: widget.autoCrop,
+                enableWordOverlays: widget.enableWordOverlays,
+                highlightedRects: widget.highlightedRects,
+                highlightedPageIndex: widget.highlightedPageIndex,
+                onWordTapped: widget.onWordTapped,
+                // No onZoomChanged — scroll view doesn't block scrolling on zoom
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

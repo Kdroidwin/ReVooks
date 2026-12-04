@@ -33,6 +33,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   static const _splitVerticalTextKey = 'reader.split_vertical_text';
   static const _scrollViewKey = 'reader.scroll_view';
   static const _autoScrollKey = 'reader.auto_scroll';
+  static const _mangaAutoScrollKey = 'reader.manga_auto_scroll';
   static const _brightnessKey = 'reader.brightness';
   static const _mangaViewModeKey = 'reader.manga_view_mode';
   static const _mangaReadingDirectionKey = 'reader.manga_reading_direction';
@@ -45,6 +46,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   // Historical key: the toggle started as manga-only. Kept so users who
   // already turned it off stay off.
   static const _readerAnimationsKey = 'reader.manga_page_turn_animation';
+  static const _pageTurnAnimationKey = 'reader.page_turn_animation';
+  static const _seekPreviewKey = 'reader.seek_preview';
+  static const _orientationKey = 'reader.orientation';
   static const _volumeKeyPageTurnKey = 'reader.volume_key_page_turn';
 
   /// Every SharedPreferences key this storage reads or writes. The backup
@@ -74,6 +78,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _splitVerticalTextKey,
     _scrollViewKey,
     _autoScrollKey,
+    _mangaAutoScrollKey,
     _brightnessKey,
     _mangaViewModeKey,
     _mangaReadingDirectionKey,
@@ -84,6 +89,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _mangaDetectSpreadsKey,
     _mangaSplitDoublePagesKey,
     _readerAnimationsKey,
+    _pageTurnAnimationKey,
+    _seekPreviewKey,
+    _orientationKey,
     _volumeKeyPageTurnKey,
   ];
 
@@ -135,6 +143,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       autoScroll:
           (prefs.getBool(_autoScrollKey) ?? false) &&
           (prefs.getBool(_scrollViewKey) ?? false),
+      mangaAutoScroll: prefs.getBool(_mangaAutoScrollKey) ?? false,
       brightness: prefs.getDouble(_brightnessKey),
       mangaViewMode: mangaViewModeFromString(
         prefs.getString(_mangaViewModeKey),
@@ -150,6 +159,13 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       mangaDetectSpreads: prefs.getBool(_mangaDetectSpreadsKey) ?? true,
       mangaSplitDoublePages: prefs.getBool(_mangaSplitDoublePagesKey) ?? false,
       readerAnimations: prefs.getBool(_readerAnimationsKey) ?? true,
+      pageTurnAnimation: pageTurnAnimationFromString(
+        prefs.getString(_pageTurnAnimationKey),
+      ),
+      seekPreview: prefs.getBool(_seekPreviewKey) ?? true,
+      orientation: readerOrientationFromString(
+        prefs.getString(_orientationKey),
+      ),
       // `downNext` was the old implicit default and was persisted whenever
       // any unrelated reader setting changed. Treat it as unset on upgrade;
       // a deliberate new choice is saved again from the setting control.
@@ -198,6 +214,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     await prefs.setBool(_splitVerticalTextKey, settings.splitVerticalText);
     await prefs.setBool(_scrollViewKey, settings.scrollView);
     await prefs.setBool(_autoScrollKey, settings.autoScroll);
+    await prefs.setBool(_mangaAutoScrollKey, settings.mangaAutoScroll);
     await prefs.setString(
       _mangaViewModeKey,
       settings.mangaViewMode.storageValue,
@@ -222,6 +239,12 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       settings.mangaSplitDoublePages,
     );
     await prefs.setBool(_readerAnimationsKey, settings.readerAnimations);
+    await prefs.setString(
+      _pageTurnAnimationKey,
+      settings.pageTurnAnimation.name,
+    );
+    await prefs.setBool(_seekPreviewKey, settings.seekPreview);
+    await prefs.setString(_orientationKey, settings.orientation.name);
     await prefs.setString(
       _volumeKeyPageTurnKey,
       settings.volumeKeyPageTurn.storageValue,

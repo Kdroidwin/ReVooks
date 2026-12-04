@@ -5193,4 +5193,43 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get libraryBookInfoUnavailable => 'No disponible';
+
+  @override
+  String get readerEpubBubbleMagnifierSubtitle =>
+      'Busca una imagen EPUB visible y reconoce el texto en este dispositivo. No analiza el texto del libro.';
+
+  @override
+  String get readerEpubBubbleNoImage =>
+      'No se encontró ninguna imagen visible en esta página EPUB.';
+
+  @override
+  String get readerPageAnimationTitle => 'Animación de página';
+
+  @override
+  String get readerPageAnimationCurrent => 'Actual';
+
+  @override
+  String get readerPageAnimationFade => 'Fundido (mezcla)';
+
+  @override
+  String get readerPageAnimationSlide => 'Deslizamiento';
+
+  @override
+  String get readerOrientationTitle => 'Orientación de pantalla';
+
+  @override
+  String get readerOrientationSystem => 'Predeterminada del sistema';
+
+  @override
+  String get readerOrientationPortrait => 'Vertical';
+
+  @override
+  String get readerOrientationLandscape => 'Horizontal';
+
+  @override
+  String get readerSeekPreviewTitle => 'Vista previa al buscar';
+
+  @override
+  String get readerSeekPreviewSubtitle =>
+      'Muestra una vista pequeña de la página al arrastrar la barra de progreso.';
 }

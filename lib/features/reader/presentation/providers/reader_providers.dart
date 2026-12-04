@@ -116,6 +116,27 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     );
   }
 
+  void setMangaAutoScroll(bool enabled) {
+    _update(
+      state.copyWith(
+        mangaAutoScroll: enabled,
+        mangaViewMode: enabled ? MangaViewMode.scroll : state.mangaViewMode,
+      ),
+    );
+  }
+
+  void setPageTurnAnimation(PageTurnAnimation animation) {
+    _update(state.copyWith(pageTurnAnimation: animation));
+  }
+
+  void setSeekPreview(bool enabled) {
+    _update(state.copyWith(seekPreview: enabled));
+  }
+
+  void setReaderOrientation(ReaderOrientation orientation) {
+    _update(state.copyWith(orientation: orientation));
+  }
+
   void setReadingDirection(ReaderDirection direction) {
     _update(state.copyWith(readingDirection: direction));
   }

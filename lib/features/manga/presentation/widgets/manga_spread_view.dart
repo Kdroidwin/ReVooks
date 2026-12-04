@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:mekuru/core/platform/image_convert.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
 import 'package:mekuru/features/manga/data/services/page_spread_calculator.dart';
+import 'package:mekuru/features/reader/data/models/reader_settings.dart';
 import 'package:mekuru/features/manga/presentation/utils/crop_display_geometry.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_word_highlight_overlay.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_word_overlay.dart';
@@ -32,6 +33,7 @@ class MangaSpreadView extends StatefulWidget {
   /// When false (e-reader mode) swipes don't drag the spreads, and
   /// programmatic turns jump instantly.
   final bool animatePageTurns;
+  final PageTurnAnimation pageTurnAnimation;
   final bool debugOverlay;
   final bool autoCrop;
   final double imageContrast;
@@ -50,6 +52,7 @@ class MangaSpreadView extends StatefulWidget {
     this.initialSpreadIndex = 0,
     this.isRtl = true,
     this.animatePageTurns = true,
+    this.pageTurnAnimation = PageTurnAnimation.current,
     this.debugOverlay = false,
     this.autoCrop = false,
     this.imageContrast = 1,
@@ -102,7 +105,11 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
     }
     _pageController.animateToPage(
       clamped,
-      duration: const Duration(milliseconds: 150),
+      duration: switch (widget.pageTurnAnimation) {
+        PageTurnAnimation.current => const Duration(milliseconds: 150),
+        PageTurnAnimation.fade => const Duration(milliseconds: 210),
+        PageTurnAnimation.slide => const Duration(milliseconds: 280),
+      },
       curve: Curves.easeInOut,
     );
   }
@@ -125,12 +132,27 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
       onPageChanged: widget.onSpreadChanged,
       itemBuilder: (context, spreadIdx) {
         final spread = widget.spreads[spreadIdx];
-        return MangaZoomViewer(
+        final page = MangaZoomViewer(
           pageIndex: spreadIdx,
           pageController: _pageController,
           animatePageTurns: widget.animatePageTurns,
           onZoomChanged: widget.onZoomChanged,
           child: _buildSpread(context, spread),
+        );
+        if (widget.pageTurnAnimation != PageTurnAnimation.fade) return page;
+        return AnimatedBuilder(
+          animation: _pageController,
+          child: page,
+          builder: (context, child) {
+            final pagePosition = _pageController.hasClients
+                ? (_pageController.page ?? spreadIdx.toDouble())
+                : spreadIdx.toDouble();
+            final distance = (pagePosition - spreadIdx).abs().clamp(0.0, 1.0);
+            return Opacity(
+              opacity: (1 - distance).clamp(0.0, 1.0).toDouble(),
+              child: child,
+            );
+          },
         );
       },
     );
