@@ -16,7 +16,7 @@ enum HomeTab {
 }
 
 /// The most tabs the bottom bar shows at once; more crowd the labels.
-const maxVisibleHomeTabs = 5;
+const maxVisibleHomeTabs = 7;
 
 /// The bottom bar's layout: every tab in the user's order, and which of
 /// them are hidden.
@@ -72,27 +72,27 @@ class HomeTabLayout {
 
   HomeTabLayout._(this.order, this.hidden, this.visible);
 
-  /// Library, Files, Recent, Browse and You show by default. Folders remains
-  /// available from the navigation-bar settings.
+  /// First install: Library, Files, Recent, Browse and You. Saved user layouts
+  /// take precedence through [decode] and are not reset by this default.
   factory HomeTabLayout.defaults() => HomeTabLayout(
     const [
       HomeTab.library,
-      HomeTab.folders,
       HomeTab.files,
       HomeTab.recent,
       HomeTab.freeBooks,
       HomeTab.you,
+      HomeTab.folders,
       HomeTab.dictionary,
       HomeTab.vocabulary,
       HomeTab.stats,
       HomeTab.settings,
     ],
     const {
-      HomeTab.folders,
       HomeTab.dictionary,
       HomeTab.vocabulary,
       HomeTab.stats,
       HomeTab.settings,
+      HomeTab.folders,
     },
   );
 

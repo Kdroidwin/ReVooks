@@ -17,6 +17,7 @@ import 'package:mekuru/features/settings/presentation/screens/navigation_bar_set
 import 'package:mekuru/features/settings/presentation/widgets/home_tab_ui.dart';
 import 'package:mekuru/features/library/presentation/providers/library_providers.dart';
 import 'package:mekuru/features/settings/presentation/widgets/low_ram_mode_prompts.dart';
+import 'package:mekuru/features/settings/presentation/widgets/settings_search_delegate.dart';
 import 'package:mekuru/features/sync/presentation/screens/server_settings_screen.dart';
 import 'package:mekuru/features/wanikani/presentation/providers/wanikani_providers.dart';
 import 'package:mekuru/features/wanikani/presentation/screens/wanikani_settings_screen.dart';
@@ -42,12 +43,124 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  final Map<String, GlobalKey> _searchKeys = {};
+
+  GlobalKey _searchKey(String title) =>
+      _searchKeys.putIfAbsent(title, GlobalKey.new);
+
   @override
   void initState() {
     super.initState();
     unawaited(
       ref.read(libraryCategoryHandlesVisibleProvider.notifier).loadPersisted(),
     );
+  }
+
+  Future<void> _searchSettings({
+    required AppLanguage appLanguage,
+    required ThemeMode themeMode,
+    required AppColorTheme colorTheme,
+    required int libraryColumns,
+    required int filesColumns,
+    required StartupScreen startupScreen,
+  }) async {
+    final entry = await showSearch<SettingsSearchEntry?>(
+      context: context,
+      delegate: SettingsSearchDelegate(context.l10n),
+    );
+    if (!mounted || entry == null) return;
+    AppHaptics.light();
+    if (entry.destination == SettingsSearchDestination.settingsHome) {
+      final target = _searchKeys[entry.title]?.currentContext;
+      if (target != null && target.mounted) {
+        unawaited(
+          Scrollable.ensureVisible(
+            target,
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+            alignment: 0.24,
+          ),
+        );
+      }
+      return;
+    }
+    switch (entry.destination) {
+      case SettingsSearchDestination.settingsHome:
+        return;
+      case SettingsSearchDestination.language:
+        _showAppLanguagePicker(appLanguage);
+      case SettingsSearchDestination.startup:
+        _showStartupScreenPicker(startupScreen);
+      case SettingsSearchDestination.theme:
+        _showThemeModePicker(themeMode);
+      case SettingsSearchDestination.colorTheme:
+        _showColorThemePicker(colorTheme);
+      case SettingsSearchDestination.filesColumns:
+        showSettingsOptionPickerSheet(
+          context: context,
+          title: context.l10n.settingsFilesColumnsTitle,
+          values: filesColumnChoices,
+          selected: filesColumns,
+          labelOf: (columns) => _libraryColumnsLabel(context.l10n, columns),
+          onSelected: ref.read(filesColumnsProvider.notifier).setColumns,
+        );
+      case SettingsSearchDestination.libraryColumns:
+        showSettingsOptionPickerSheet(
+          context: context,
+          title: context.l10n.settingsLibraryColumnsTitle,
+          values: libraryColumnChoices,
+          selected: libraryColumns,
+          labelOf: (columns) => _libraryColumnsLabel(context.l10n, columns),
+          onSelected: ref.read(libraryColumnsProvider.notifier).setColumns,
+        );
+      case SettingsSearchDestination.navigation:
+        Navigator.of(context).push(
+          namedRoute(
+            'navigation_bar',
+            (_) => const NavigationBarSettingsScreen(),
+          ),
+        );
+      case SettingsSearchDestination.reading:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const ReadingSettingsScreen(),
+          ),
+        );
+      case SettingsSearchDestination.backup:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const BackupSettingsScreen()),
+        );
+      case SettingsSearchDestination.downloads:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const DownloadsScreen()),
+        );
+      case SettingsSearchDestination.dictionary:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const DictionaryManagerScreen(),
+          ),
+        );
+      case SettingsSearchDestination.serverSync:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const ServerSettingsScreen()),
+        );
+      case SettingsSearchDestination.wanikani:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const WanikaniSettingsScreen(),
+          ),
+        );
+      case SettingsSearchDestination.anki:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const AnkidroidSettingsScreen(),
+          ),
+        );
+      case SettingsSearchDestination.about:
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const AboutScreen()));
+    }
   }
 
   @override
@@ -74,7 +187,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final resolvedLocale = Localizations.localeOf(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.settingsTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.settingsSearchTitle,
+            icon: const Icon(Icons.search),
+            onPressed: () => _searchSettings(
+              appLanguage: appLanguage,
+              themeMode: themeMode,
+              colorTheme: colorTheme,
+              libraryColumns: libraryColumns,
+              filesColumns: filesColumns,
+              startupScreen: startupScreen,
+            ),
+          ),
+        ],
+      ),
       body: ListView(
         children: [
           // ── Hidden tabs: the pages the bar no longer leads to ──
@@ -96,6 +225,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── General ──
           SettingsSectionHeader(title: l10n.settingsSectionGeneral),
           ListTile(
+            key: _searchKey(l10n.settingsAppLanguageTitle),
             leading: Icon(
               Icons.translate_outlined,
               color: theme.colorScheme.primary,
@@ -111,6 +241,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.settingsFilesColumnsTitle),
             leading: Icon(
               Icons.view_module_outlined,
               color: theme.colorScheme.primary,
@@ -132,6 +263,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           const Divider(),
           ListTile(
+            key: _searchKey(l10n.settingsStartupScreenTitle),
             leading: Icon(
               Icons.home_outlined,
               color: theme.colorScheme.primary,
@@ -145,6 +277,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.settingsNavBarTitle),
             leading: Icon(
               Icons.call_to_action_outlined,
               color: theme.colorScheme.primary,
@@ -168,6 +301,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           if (defaultTargetPlatform == TargetPlatform.android)
             SwitchListTile(
+              key: _searchKey(l10n.settingsLowRamModeTitle),
               secondary: Icon(
                 Icons.memory_outlined,
                 color: theme.colorScheme.primary,
@@ -185,6 +319,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── Appearance ──
           SettingsSectionHeader(title: l10n.settingsSectionAppearance),
           ListTile(
+            key: _searchKey(l10n.settingsThemeTitle),
             leading: Icon(
               _themeModeIcon(themeMode),
               color: theme.colorScheme.primary,
@@ -198,6 +333,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           SwitchListTile(
+            key: _searchKey(l10n.settingsPureBlackTitle),
             secondary: Icon(Icons.contrast, color: theme.colorScheme.primary),
             title: Text(l10n.settingsPureBlackTitle),
             subtitle: Text(l10n.settingsPureBlackSubtitle),
@@ -208,6 +344,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.settingsColorThemeTitle),
             leading: Icon(Icons.palette_outlined, color: colorTheme.seedColor),
             title: Text(l10n.settingsColorThemeTitle),
             subtitle: Text(_colorThemeLabel(l10n, colorTheme)),
@@ -218,6 +355,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.settingsLibraryColumnsTitle),
             leading: Icon(
               Icons.grid_view_outlined,
               color: theme.colorScheme.primary,
@@ -240,6 +378,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           SwitchListTile(
+            key: _searchKey(l10n.settingsLibraryCategoryHandlesTitle),
             secondary: Icon(
               Icons.drag_indicator,
               color: theme.colorScheme.primary,
@@ -255,6 +394,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           SwitchListTile(
+            key: _searchKey(l10n.settingsHideContinueReadingTitle),
             secondary: Icon(
               Icons.visibility_off_outlined,
               color: theme.colorScheme.primary,
@@ -272,6 +412,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── Reading ──
           SettingsSectionHeader(title: l10n.settingsSectionReading),
           ListTile(
+            key: _searchKey(l10n.settingsReadingTitle),
             leading: Icon(
               Icons.menu_book_outlined,
               color: theme.colorScheme.primary,
@@ -290,6 +431,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.readerFuriganaWanikani),
             leading: Icon(Icons.link, color: theme.colorScheme.primary),
             title: Text(l10n.readerFuriganaWanikani),
             subtitle: Text(
@@ -315,6 +457,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── Dictionary ──
           SettingsSectionHeader(title: l10n.settingsSectionDictionary),
           ListTile(
+            key: _searchKey(l10n.commonManageDictionaries),
             leading: Icon(
               Icons.book_outlined,
               color: theme.colorScheme.primary,
@@ -333,6 +476,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.settingsLookupFontSizeTitle),
             leading: Icon(Icons.text_fields, color: theme.colorScheme.primary),
             title: Text(l10n.settingsLookupFontSizeTitle),
             subtitle: Text(
@@ -355,6 +499,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           if (!lowRamMode)
             ListTile(
+              key: _searchKey(l10n.settingsSentenceTranslationTitle),
               leading: Icon(
                 Icons.g_translate_outlined,
                 color: theme.colorScheme.primary,
@@ -376,6 +521,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           if (GemmaTranslation.supported && !lowRamMode)
             ListTile(
+              key: _searchKey(l10n.settingsTranslationModelTitle),
               leading: Icon(
                 Icons.auto_awesome_outlined,
                 color: theme.colorScheme.primary,
@@ -406,6 +552,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               },
             ),
           SwitchListTile(
+            key: _searchKey(l10n.settingsFilterRomanLetterEntriesTitle),
             secondary: Icon(Icons.abc, color: theme.colorScheme.primary),
             title: Text(l10n.settingsFilterRomanLetterEntriesTitle),
             subtitle: Text(l10n.settingsFilterRomanLetterEntriesSubtitle),
@@ -416,6 +563,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           SwitchListTile(
+            key: _searchKey(l10n.settingsAutoFocusSearchTitle),
             secondary: Icon(
               Icons.keyboard_outlined,
               color: theme.colorScheme.primary,
@@ -434,6 +582,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           if (ref.watch(ankidroidAvailableProvider)) ...[
             SettingsSectionHeader(title: l10n.settingsSectionVocabularyExport),
             ListTile(
+              key: _searchKey(
+                l10n.settingsAnkiDroidIntegrationTitle(app: ankiAppName),
+              ),
               leading: Icon(
                 Icons.electric_bolt_outlined,
                 color: theme.colorScheme.primary,
@@ -459,6 +610,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── Server sync ──
           SettingsSectionHeader(title: l10n.settingsSectionServerSync),
           ListTile(
+            key: _searchKey(l10n.settingsServerSyncTitle),
             leading: Icon(Icons.dns_outlined, color: theme.colorScheme.primary),
             title: Text(l10n.settingsServerSyncTitle),
             subtitle: Text(l10n.settingsServerSyncSubtitle),
@@ -478,6 +630,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── Downloads ──
           SettingsSectionHeader(title: l10n.settingsSectionDownloads),
           ListTile(
+            key: _searchKey(l10n.downloadsTitle),
             leading: Icon(
               Icons.download_outlined,
               color: theme.colorScheme.primary,
@@ -497,6 +650,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── Backup & Restore ──
           SettingsSectionHeader(title: l10n.settingsSectionBackupRestore),
           ListTile(
+            key: _searchKey(l10n.settingsBackupRestoreTitle),
             leading: Icon(
               Icons.backup_outlined,
               color: theme.colorScheme.primary,
@@ -519,6 +673,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // ── Feedback & About ──
           SettingsSectionHeader(title: l10n.settingsSectionAboutFeedback),
           ListTile(
+            key: _searchKey(l10n.feedbackTitle),
             leading: Icon(
               Icons.feedback_outlined,
               color: theme.colorScheme.primary,
@@ -552,6 +707,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.settingsDocumentationTitle),
             leading: Icon(
               Icons.menu_book_outlined,
               color: theme.colorScheme.primary,
@@ -568,6 +724,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             },
           ),
           ListTile(
+            key: _searchKey(l10n.settingsAboutMekuruTitle),
             leading: Icon(Icons.info_outline, color: theme.colorScheme.primary),
             title: Text(l10n.settingsAboutMekuruTitle),
             subtitle: Text(l10n.settingsAboutMekuruSubtitle),
