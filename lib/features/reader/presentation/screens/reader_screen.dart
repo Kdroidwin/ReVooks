@@ -1313,8 +1313,14 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         image.index,
         ref.read(readerSettingsProvider).readingDirection ==
             ReaderDirection.rtl,
+        image.imageHref,
       ));
-      if (images == null || !mounted) return;
+      if (images == null || images.isEmpty || !mounted) {
+        if (openBubbleMagnifier && mounted) {
+          _showReaderMessage(context.l10n.readerEpubBubbleNoImage);
+        }
+        return;
+      }
       final imageSettings = ref.read(readerSettingsProvider);
       if (openBubbleMagnifier) {
         await _openEpubBubbleMagnifier(

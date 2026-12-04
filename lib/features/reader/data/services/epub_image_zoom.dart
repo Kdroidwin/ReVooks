@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:mekuru/features/library/data/services/epub_manga_converter.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
@@ -8,9 +10,11 @@ import 'package:path/path.dart' as p;
 typedef ZoomImage = ({String path, int width, int height});
 
 /// [epubZoomImages] as a compute() entry point: (contentDir, sectionHref,
-/// imageIndex, rtl).
-Future<List<ZoomImage>?> epubZoomImagesJob((String, String, int, bool) args) =>
-    epubZoomImages(args.$1, args.$2, args.$3, rtl: args.$4);
+/// imageIndex, rtl, imageHref).
+Future<List<ZoomImage>?> epubZoomImagesJob(
+  (String, String, int, bool, String?) args,
+) =>
+    epubZoomImages(args.$1, args.$2, args.$3, rtl: args.$4, imageHref: args.$5);
 
 /// The pictures to zoom into for the [imageIndex]th image (`img`, or
 /// `image` inside an `svg`, in document order) of the section [sectionHref]
@@ -32,15 +36,31 @@ Future<List<ZoomImage>?> epubZoomImages(
   String sectionHref,
   int imageIndex, {
   required bool rtl,
+  String? imageHref,
 }) async {
   try {
     final opfPath = await EpubParser.findOpfPath(contentDir);
     if (opfPath == null) return null;
     final docPath = resolveEpubHref(p.posix.dirname(opfPath), sectionHref);
     if (docPath == null) return null;
-    final images = await epubDocImages(contentDir, docPath);
-    if (imageIndex < 0 || imageIndex >= images.length) return null;
-    final image = images[imageIndex];
+    // Prefer the original URL reported by the live DOM. epub.js can rewrite
+    // or insert image nodes after loading, so its element index may differ
+    // from the static XHTML order used by the filesystem parser.
+    var image = imageHref == null
+        ? null
+        : resolveEpubHref(p.posix.dirname(docPath), imageHref);
+    if (image != null) {
+      final imageFile = p.join(contentDir, image);
+      if (!p.isWithin(contentDir, imageFile) ||
+          !await File(imageFile).exists()) {
+        image = null;
+      }
+    }
+    if (image == null) {
+      final images = await epubDocImages(contentDir, docPath);
+      if (imageIndex < 0 || imageIndex >= images.length) return null;
+      image = images[imageIndex];
+    }
     if (image == null) return null;
 
     var paths = [image];

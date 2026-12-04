@@ -54,9 +54,10 @@ class EpubSelectionData {
   const EpubSelectionData({required this.cfi, required this.text, this.rect});
 }
 
-/// An image in the book: its section's spine href and its place among the
-/// section's images (`img, svg image`).
-typedef EpubImageRef = ({String href, int index});
+/// An image in the book: its section href, DOM position, and original asset
+/// reference. The asset reference avoids mismatches when epub.js rewrites the
+/// live DOM before sending the image action to Dart.
+typedef EpubImageRef = ({String href, int index, String? imageHref});
 
 /// Custom EPUB viewer backed by InAppWebView + epub.js.
 ///
@@ -383,14 +384,19 @@ class _CustomEpubViewerState extends State<CustomEpubViewer> {
     super.dispose();
   }
 
-  /// An image as the bridge names it (`{href, index}`), or null when
-  /// [message] names none.
+  /// An image as the bridge names it (`{href, index, imageHref}`), or null
+  /// when [message] names none.
   static EpubImageRef? _imageRef(Object? message) {
     if (message is! Map) return null;
     final href = message['href'];
     final index = message['index'];
+    final imageHref = message['imageHref'];
     return href is String && href.isNotEmpty && index is num && index >= 0
-        ? (href: href, index: index.toInt())
+        ? (
+            href: href,
+            index: index.toInt(),
+            imageHref: imageHref is String ? imageHref : null,
+          )
         : null;
   }
 

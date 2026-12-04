@@ -1931,7 +1931,16 @@ function imageRef(contents, image) {
   var images = contents.document.querySelectorAll('img, svg image');
   var index = Array.prototype.indexOf.call(images, image);
   var section = book.spine.get(contents.sectionIndex);
-  return index < 0 || !section ? null : { href: section.href, index: index };
+  if (index < 0 || !section) return null;
+  var imageHref = image.getAttribute('src') || image.getAttribute('href');
+  if (!imageHref && image.getAttributeNS) {
+    imageHref = image.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+  }
+  return {
+    href: section.href,
+    index: index,
+    imageHref: imageHref || null
+  };
 }
 
 // Asks Dart to open the zoom viewer on [image].
@@ -1949,35 +1958,50 @@ function getVisibleImageRefs() {
   if (!rendition || !book) return '[]';
   var candidates = [];
   var seen = Object.create(null);
-  rendition.getContents().forEach(function (contents) {
+  var location = currentStart();
+  var currentSectionIndex = location ? location.index : null;
+  var contentsList = rendition.getContents();
+  contentsList.forEach(function (contents) {
     var doc = contents && contents.document;
     if (!doc) return;
+    var isCurrentSection = currentSectionIndex != null &&
+      contents.sectionIndex === currentSectionIndex;
     var frame = doc.defaultView && doc.defaultView.frameElement;
-    if (!frame) return;
-    var frameRect = frame.getBoundingClientRect();
-    var frameWidth = Math.max(0,
+    var frameRect = frame && frame.getBoundingClientRect();
+    var frameArea = frameRect && frameRect.width > 0 && frameRect.height > 0
+      ? frameRect.width * frameRect.height
+      : 0;
+    var frameWidth = frameRect && frameArea > 0 ? Math.max(0,
       Math.min(frameRect.right, window.innerWidth) -
-      Math.max(frameRect.left, 0));
-    var frameHeight = Math.max(0,
+      Math.max(frameRect.left, 0)) : 0;
+    var frameHeight = frameRect && frameArea > 0 ? Math.max(0,
       Math.min(frameRect.bottom, window.innerHeight) -
-      Math.max(frameRect.top, 0));
-    var frameArea = frameRect.width * frameRect.height;
+      Math.max(frameRect.top, 0)) : 0;
     var frameVisibleFraction = frameArea > 0
       ? (frameWidth * frameHeight) / frameArea
-      : 0;
-    if (frameVisibleFraction <= 0) return;
+      : (isCurrentSection ? 1 : 0);
+    // Android WebView can return no iframe element or stale frame bounds
+    // while epub.js is laying out a spread. The current spine item is still
+    // authoritative, so inspect its images instead of reporting no image.
+    if (frameVisibleFraction <= 0 && !isCurrentSection) return;
     var width = doc.documentElement.clientWidth || doc.defaultView.innerWidth;
     var height = doc.documentElement.clientHeight || doc.defaultView.innerHeight;
     Array.prototype.forEach.call(
       doc.querySelectorAll('img, svg image'),
       function (image) {
         var rect = image.getBoundingClientRect();
-        if (rect.width < 64 || rect.height < 64 ||
-            rect.right <= 0 || rect.bottom <= 0 ||
-            rect.left >= width || rect.top >= height) return;
         var style = doc.defaultView.getComputedStyle(image);
         if (style.display === 'none' || style.visibility === 'hidden' ||
             Number(style.opacity) === 0) return;
+        var naturalWidth = image.naturalWidth || 0;
+        var naturalHeight = image.naturalHeight || 0;
+        var imageWidth = Math.max(rect.width, naturalWidth);
+        var imageHeight = Math.max(rect.height, naturalHeight);
+        if (imageWidth < 64 || imageHeight < 64) return;
+        var intersectsDocument = rect.width > 0 && rect.height > 0 &&
+          rect.right > 0 && rect.bottom > 0 &&
+          rect.left < width && rect.top < height;
+        if (!intersectsDocument && !isCurrentSection) return;
         var ref = imageRef(contents, image);
         if (!ref) return;
         var key = ref.href + '#' + ref.index;
@@ -1985,7 +2009,8 @@ function getVisibleImageRefs() {
         seen[key] = true;
         candidates.push({
           ref: ref,
-          visibleArea: rect.width * rect.height * frameVisibleFraction
+          visibleArea: Math.max(1, rect.width * rect.height) *
+            frameVisibleFraction
         });
       }
     );

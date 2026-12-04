@@ -39,6 +39,7 @@ Future<void> showMangaBubbleMagnifier(
   ];
   if (magnifierEntries.isEmpty || !context.mounted) return;
 
+  Future<void>? magnifierDialog;
   await showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
@@ -78,9 +79,13 @@ Future<void> showMangaBubbleMagnifier(
                               total: book.pages.length,
                             ),
                           ),
-                    onTap: () async {
+                    onTap: () {
                       Navigator.of(sheetContext).pop();
-                      await showDialog<void>(
+                      // Keep the call alive until this dialog closes. EPUB
+                      // magnification uses a temporary extracted image dir;
+                      // its owner cleans that directory after this future
+                      // resolves.
+                      magnifierDialog = showDialog<void>(
                         context: context,
                         builder: (_) => _BubbleMagnifierDialog(
                           book: book,
@@ -100,6 +105,8 @@ Future<void> showMangaBubbleMagnifier(
       ),
     ),
   );
+  final dialog = magnifierDialog;
+  if (dialog != null) await dialog;
 }
 
 class _BubbleMagnifierDialog extends StatelessWidget {
