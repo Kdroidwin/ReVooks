@@ -2867,7 +2867,27 @@
   "backupWrongKindFullBackup": "Ini adalah file .zip, bukan cadangan data bacaan. Jika ini cadangan lengkap Mekuru, gunakan Pulihkan cadangan lengkap.",
   "backupWrongKindReadingData": "Ini adalah cadangan data bacaan (.mekuru), bukan cadangan lengkap. Gunakan Impor data bacaan.",
   "backupFullSectionTitle": "Cadangan lengkap",
-  "backupFullScopeBody": "Semuanya dalam satu file .zip berukuran besar: buku, manga, kamus, font, pengaturan, dan data bacaan. Memulihkannya akan mengganti semua yang ada di Mekuru pada perangkat ini; aplikasi dan file lain tidak tersentuh. Hanya manual.",
+  "backupFullScopeBody": "Semua data dalam satu file .zip besar: buku, manga, kamus, font, pengaturan, dan data membaca. Pemulihan mengganti semua data Mekuru di perangkat ini; aplikasi dan file lain tidak berubah. Cadangan dapat dibuat manual atau dijadwalkan.",
+  "backupFullAutoSubtitle": "Saat aplikasi dibuka, interval akan diperiksa dan cadangan penuh .zip disimpan ke folder di bawah.",
+  "@backupFullAutoSubtitle": {
+    "description": "Explains when a scheduled full backup is checked and where it is saved."
+  },
+  "backupFullAutoFolderTitle": "Simpan cadangan penuh otomatis ke",
+  "@backupFullAutoFolderTitle": {
+    "description": "Title of the destination-folder setting for scheduled full backups."
+  },
+  "backupFullAutoFolderSet": "Folder tujuan sudah dipilih",
+  "@backupFullAutoFolderSet": {
+    "description": "Subtitle shown when a destination folder is selected."
+  },
+  "backupFullAutoFolderUnset": "Pilih folder tujuan",
+  "@backupFullAutoFolderUnset": {
+    "description": "Subtitle prompting the user to choose a destination folder."
+  },
+  "backupFullAutoIntervalTitle": "Interval cadangan penuh",
+  "@backupFullAutoIntervalTitle": {
+    "description": "Title of the full-backup schedule setting."
+  },
   "backupFullNotIncluded": "Tidak disertakan: data urutan goresan KanjiVG, model OCR, dan model terjemahan yang diunduh (unduh lagi dari Pengaturan), serta riwayat cadangan data bacaan.",
   "backupFullNotIncludedIos": "Tidak disertakan: data urutan goresan KanjiVG dan model OCR yang diunduh (unduh lagi dari Pengaturan), serta riwayat cadangan data bacaan.",
   "backupFullExportTitle": "Ekspor cadangan lengkap (.zip)…",
@@ -3064,6 +3084,37 @@
   "ankiMobileCouldNotOpen": "Tidak dapat membuka AnkiMobile. Pastikan aplikasinya terpasang di perangkat ini.",
   "readerScrollViewTitle": "Tampilan Gulir",
   "readerScrollViewSubtitle": "Geser di sepanjang setiap bab, bukan membalik halaman",
+  "readerAutoScrollTitle": "Gulir otomatis",
+  "@readerAutoScrollTitle": {
+    "description": "Title of the EPUB reader auto-scroll quick setting."
+  },
+  "readerAutoScrollSubtitle": "Gulir buku perlahan; mengaktifkan Tampilan Gulir",
+  "@readerAutoScrollSubtitle": {
+    "description": "Subtitle of the EPUB reader auto-scroll quick setting."
+  },
+  "readerTtsTitle": "Bacakan",
+  "@readerTtsTitle": {
+    "description": "Title of the EPUB reader text-to-speech action."
+  },
+  "readerTtsPlay": "Bacakan halaman ini",
+  "@readerTtsPlay": {
+    "description": "Action label to start reading the current EPUB page aloud."
+  },
+  "readerTtsStop": "Hentikan bacaan",
+  "@readerTtsStop": {
+    "description": "Action label to stop text-to-speech."
+  },
+  "readerTtsNoText": "Tidak ada teks yang dapat dibacakan di halaman ini",
+  "@readerTtsNoText": {
+    "description": "Message shown when the current EPUB page has no readable text."
+  },
+  "readerTtsError": "Tidak dapat memulai pembacaan: {details}",
+  "@readerTtsError": {
+    "description": "Error shown when device text-to-speech cannot start.",
+    "placeholders": {
+      "details": { "type": "String" }
+    }
+  },
   "catalogTitle": "Kamus Lainnya",
   "catalogEntrySubtitle": "Nama, Jepang–Jepang, bahasa lain, dan lainnya",
   "catalogSectionJapaneseEnglish": "Jepang–Inggris",
@@ -3333,6 +3384,10 @@
   "settingsPureBlackSubtitle": "Untuk layar AMOLED: latar hitam di mode gelap dan di halaman gelap pembaca",
   "settingsLibraryColumnsTitle": "Kolom perpustakaan",
   "settingsLibraryColumnsAuto": "Otomatis",
+  "settingsFilesColumnsTitle": "Kolom tab File",
+  "@settingsFilesColumnsTitle": {
+    "description": "Title of the File tab columns setting."
+  },
   "wordAudioPlayTooltip": "Putar audio kata",
   "wordAudioFailed": "Tidak dapat memutar audio kata ini.",
   "wordAudioMobileBody": "Audio kata memerlukan daftar kata berukuran {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
@@ -3354,5 +3409,17 @@
   "wordAudioPackWarning": "Unduhan ini berukuran {size} dan disimpan di perangkat Anda. Audio kata tetap berfungsi tanpanya: tiap kata diunduh saat Anda mengetuk ikon speakernya.",
   "wordAudioPackMobileBody": "Ukuran paket offline {size}. Anda sedang memakai data seluler atau hotspot, jadi mengunduhnya mungkin memakai kuota data Anda.",
   "wordAudioPackFailedTitle": "Unduhan audio kata gagal",
-  "backgroundWorkWordAudio": "Mengunduh audio kata"
+  "backgroundWorkWordAudio": "Mengunduh audio kata",
+  "readerLineSpacingTitle": "Jarak baris",
+  "readerLineSpacingSubtitle": "Sesuaikan jarak baris buku. 1,00 mempertahankan nilai asal.",
+  "readerImageContrastTitle": "Kontras",
+  "readerImageGammaTitle": "Koreksi gamma",
+  "libraryBookRatingTitle": "Peringkat bintang",
+  "libraryBookInfoTitle": "Info buku",
+  "libraryBookFileName": "Nama file",
+  "libraryBookFilePath": "Lokasi file",
+  "libraryBookFileSize": "Ukuran",
+  "libraryBookFileType": "Format",
+  "libraryBookAddedDate": "Ditambahkan",
+  "libraryBookInfoUnavailable": "Tidak tersedia"
 }

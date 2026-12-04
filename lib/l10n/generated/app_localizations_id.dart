@@ -188,7 +188,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
 
   @override
-  String get readerEpubBubbleMagnifier => 'Bubble magnifier';
+  String get readerEpubBubbleMagnifier => 'Magnify image-page speech bubbles';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';
@@ -1223,6 +1223,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsLibraryColumnsAuto => 'Otomatis';
 
   @override
+  String get settingsFilesColumnsTitle => 'Kolom tab File';
+
+  @override
   String get settingsColorThemeMekuruRed => 'Mekuru Merah';
 
   @override
@@ -1916,6 +1919,31 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get readerScrollViewSubtitle =>
       'Geser di sepanjang setiap bab, bukan membalik halaman';
+
+  @override
+  String get readerAutoScrollTitle => 'Gulir otomatis';
+
+  @override
+  String get readerAutoScrollSubtitle =>
+      'Gulir buku perlahan; mengaktifkan Tampilan Gulir';
+
+  @override
+  String get readerTtsTitle => 'Bacakan';
+
+  @override
+  String get readerTtsPlay => 'Bacakan halaman ini';
+
+  @override
+  String get readerTtsStop => 'Hentikan bacaan';
+
+  @override
+  String get readerTtsNoText =>
+      'Tidak ada teks yang dapat dibacakan di halaman ini';
+
+  @override
+  String readerTtsError({required String details}) {
+    return 'Tidak dapat memulai pembacaan: $details';
+  }
 
   @override
   String get readerThisBook => 'Buku ini';
@@ -3189,7 +3217,23 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backupFullScopeBody =>
-      'Semuanya dalam satu file .zip berukuran besar: buku, manga, kamus, font, pengaturan, dan data bacaan. Memulihkannya akan mengganti semua yang ada di Mekuru pada perangkat ini; aplikasi dan file lain tidak tersentuh. Hanya manual.';
+      'Semua data dalam satu file .zip besar: buku, manga, kamus, font, pengaturan, dan data membaca. Pemulihan mengganti semua data Mekuru di perangkat ini; aplikasi dan file lain tidak berubah. Cadangan dapat dibuat manual atau dijadwalkan.';
+
+  @override
+  String get backupFullAutoSubtitle =>
+      'Saat aplikasi dibuka, interval akan diperiksa dan cadangan penuh .zip disimpan ke folder di bawah.';
+
+  @override
+  String get backupFullAutoFolderTitle => 'Simpan cadangan penuh otomatis ke';
+
+  @override
+  String get backupFullAutoFolderSet => 'Folder tujuan sudah dipilih';
+
+  @override
+  String get backupFullAutoFolderUnset => 'Pilih folder tujuan';
+
+  @override
+  String get backupFullAutoIntervalTitle => 'Interval cadangan penuh';
 
   @override
   String get backupFullNotIncluded =>
@@ -5073,4 +5117,41 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backgroundWorkWordAudio => 'Mengunduh audio kata';
+
+  @override
+  String get readerLineSpacingTitle => 'Jarak baris';
+
+  @override
+  String get readerLineSpacingSubtitle =>
+      'Sesuaikan jarak baris buku. 1,00 mempertahankan nilai asal.';
+
+  @override
+  String get readerImageContrastTitle => 'Kontras';
+
+  @override
+  String get readerImageGammaTitle => 'Koreksi gamma';
+
+  @override
+  String get libraryBookRatingTitle => 'Peringkat bintang';
+
+  @override
+  String get libraryBookInfoTitle => 'Info buku';
+
+  @override
+  String get libraryBookFileName => 'Nama file';
+
+  @override
+  String get libraryBookFilePath => 'Lokasi file';
+
+  @override
+  String get libraryBookFileSize => 'Ukuran';
+
+  @override
+  String get libraryBookFileType => 'Format';
+
+  @override
+  String get libraryBookAddedDate => 'Ditambahkan';
+
+  @override
+  String get libraryBookInfoUnavailable => 'Tidak tersedia';
 }

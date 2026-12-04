@@ -8,6 +8,10 @@ var displayed;
 var chapters = [];
 var hasSelection = false;
 var currentMargins = { horizontal: 28, vertical: 28 };
+var _lineSpacingFactor = 1.0;
+var _imageContrast = 1.0;
+var _imageGamma = 1.0;
+var _lineSpacingOriginals = new WeakMap();
 var _lastTappedBlock = null;       // block element from last getTextAtPoint
 var _lastTappedDoc = null;         // document from last getTextAtPoint
 var _currentWordHighlightCfi = null; // CFI of current word highlight
@@ -21,6 +25,8 @@ var _originalSvgImageViewBoxes = new WeakMap();
 // Scroll view: each chapter is one strip scrolled natively (epub.js
 // 'scrolled' flow) instead of pages. Set by loadBook from its flow argument.
 var _scrollView = false;
+var _autoScrollTimer = null;
+var _autoScrollEnabled = false;
 var _scrollCountedEnd = null;
 var _pageCharsRequestId = 0;
 var _displayedProgressSeekToken = 0;
@@ -502,6 +508,8 @@ function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customC
     // Furigana: inject visibility style and (lazily) generate ruby for kanji.
     applyFuriganaStyleToDoc(doc);
     processSectionForFurigana(doc);
+    applyLineSpacingToDoc(doc);
+    applyImageAdjustmentsToDoc(doc);
     fitImagePage(contents);
 
     if (_scrollView) addScrollEndSpace(contents);
@@ -1962,6 +1970,179 @@ function setMargins(horizontal, vertical) {
   }
 }
 
+var LINE_SPACING_SELECTOR =
+  'p, li, blockquote, h1, h2, h3, h4, h5, h6, pre, td, th, dt, dd, figcaption';
+
+function applyLineSpacingToDoc(doc) {
+  if (!doc || !doc.documentElement) return;
+  var elements = [];
+  if (doc.body) elements.push(doc.body);
+  var blocks = doc.querySelectorAll(LINE_SPACING_SELECTOR);
+  for (var i = 0; i < blocks.length; i++) elements.push(blocks[i]);
+
+  if (_lineSpacingFactor === 1) {
+    for (var r = 0; r < elements.length; r++) {
+      var original = _lineSpacingOriginals.get(elements[r]);
+      if (!original) continue;
+      if (original.inlineValue) {
+        elements[r].style.setProperty(
+          'line-height', original.inlineValue, original.inlinePriority
+        );
+      } else {
+        elements[r].style.removeProperty('line-height');
+      }
+      _lineSpacingOriginals.delete(elements[r]);
+    }
+    return;
+  }
+
+  // Read all untouched computed values first. Capturing them in a separate
+  // pass prevents a parent's adjusted line-height from becoming a child's
+  // baseline when both inherit from the publisher's stylesheet.
+  var pending = [];
+  for (var j = 0; j < elements.length; j++) {
+    var element = elements[j];
+    if (_lineSpacingOriginals.has(element)) continue;
+    var computed = doc.defaultView.getComputedStyle(element);
+    var computedHeight = parseFloat(computed.lineHeight);
+    if (!Number.isFinite(computedHeight)) {
+      computedHeight = (parseFloat(computed.fontSize) || 16) * 1.2;
+    }
+    pending.push({
+      element: element,
+      computedHeight: computedHeight,
+      inlineValue: element.style.getPropertyValue('line-height'),
+      inlinePriority: element.style.getPropertyPriority('line-height')
+    });
+  }
+  for (var k = 0; k < pending.length; k++) {
+    var item = pending[k];
+    _lineSpacingOriginals.set(item.element, {
+      computedHeight: item.computedHeight,
+      inlineValue: item.inlineValue,
+      inlinePriority: item.inlinePriority
+    });
+  }
+  for (var m = 0; m < elements.length; m++) {
+    var baseline = _lineSpacingOriginals.get(elements[m]);
+    if (!baseline) continue;
+    elements[m].style.setProperty(
+      'line-height',
+      (baseline.computedHeight * _lineSpacingFactor) + 'px',
+      'important'
+    );
+  }
+}
+
+function _ensureImageAdjustmentsInDoc(doc) {
+  var filterId = 'revooks-image-adjustment';
+  var filter = doc.getElementById(filterId);
+  if (filter) return filter;
+
+  var svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('id', 'revooks-image-adjustment-defs');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('width', '0');
+  svg.setAttribute('height', '0');
+  svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  var defs = doc.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  filter = doc.createElementNS('http://www.w3.org/2000/svg', 'filter');
+  filter.setAttribute('id', filterId);
+  filter.setAttribute('color-interpolation-filters', 'sRGB');
+
+  var gamma = doc.createElementNS(
+    'http://www.w3.org/2000/svg', 'feComponentTransfer'
+  );
+  gamma.setAttribute('in', 'SourceGraphic');
+  gamma.setAttribute('result', 'gammaAdjusted');
+  for (var channelIndex = 0; channelIndex < 3; channelIndex++) {
+    var channel = ['R', 'G', 'B'][channelIndex];
+    var gammaFunction = doc.createElementNS(
+      'http://www.w3.org/2000/svg', 'feFunc' + channel
+    );
+    gammaFunction.setAttribute('type', 'gamma');
+    gammaFunction.setAttribute('amplitude', '1');
+    gammaFunction.setAttribute('exponent', '1');
+    gammaFunction.setAttribute('offset', '0');
+    gamma.appendChild(gammaFunction);
+  }
+  var alpha = doc.createElementNS('http://www.w3.org/2000/svg', 'feFuncA');
+  alpha.setAttribute('type', 'identity');
+  gamma.appendChild(alpha);
+  filter.appendChild(gamma);
+
+  var contrast = doc.createElementNS(
+    'http://www.w3.org/2000/svg', 'feComponentTransfer'
+  );
+  contrast.setAttribute('in', 'gammaAdjusted');
+  for (var contrastIndex = 0; contrastIndex < 3; contrastIndex++) {
+    var contrastChannel = ['R', 'G', 'B'][contrastIndex];
+    var contrastFunction = doc.createElementNS(
+      'http://www.w3.org/2000/svg', 'feFunc' + contrastChannel
+    );
+    contrastFunction.setAttribute('type', 'linear');
+    contrastFunction.setAttribute('slope', '1');
+    contrastFunction.setAttribute('intercept', '0');
+    contrast.appendChild(contrastFunction);
+  }
+  var contrastAlpha = doc.createElementNS(
+    'http://www.w3.org/2000/svg', 'feFuncA'
+  );
+  contrastAlpha.setAttribute('type', 'identity');
+  contrast.appendChild(contrastAlpha);
+  filter.appendChild(contrast);
+  defs.appendChild(filter);
+  svg.appendChild(defs);
+  (doc.body || doc.documentElement).appendChild(svg);
+
+  var style = doc.createElement('style');
+  style.id = 'revooks-image-adjustment-style';
+  style.textContent =
+    'img, svg image, video, canvas {' +
+    'filter:url(#' + filterId + ') !important;' +
+    '}';
+  (doc.head || doc.documentElement).appendChild(style);
+  return filter;
+}
+
+function applyImageAdjustmentsToDoc(doc) {
+  if (!doc || !doc.documentElement) return;
+  var filter = _ensureImageAdjustmentsInDoc(doc);
+  var gamma = filter.firstElementChild;
+  var contrast = filter.lastElementChild;
+  var exponent = (1 / Math.max(0.5, Math.min(2.0, _imageGamma))).toString();
+  var slope = Math.max(0.5, Math.min(1.8, _imageContrast));
+  var intercept = ((1 - slope) * 0.5).toString();
+  for (var i = 0; i < 3; i++) {
+    gamma.children[i].setAttribute('exponent', exponent);
+    contrast.children[i].setAttribute('slope', slope.toString());
+    contrast.children[i].setAttribute('intercept', intercept);
+  }
+}
+
+function setReaderLineSpacing(factor) {
+  var parsed = Number(factor);
+  _lineSpacingFactor = Number.isFinite(parsed)
+    ? Math.max(0.7, Math.min(2.0, parsed))
+    : 1.0;
+  _renderedIframeDocs().forEach(applyLineSpacingToDoc);
+  if (rendition && rendition.manager) {
+    rendition.resize();
+  }
+}
+
+function setReaderImageAdjustments(contrast, gamma) {
+  var parsedContrast = Number(contrast);
+  var parsedGamma = Number(gamma);
+  _imageContrast = Number.isFinite(parsedContrast)
+    ? Math.max(0.5, Math.min(1.8, parsedContrast))
+    : 1.0;
+  _imageGamma = Number.isFinite(parsedGamma)
+    ? Math.max(0.5, Math.min(2.0, parsedGamma))
+    : 1.0;
+  _renderedIframeDocs().forEach(applyImageAdjustmentsToDoc);
+}
+
 // ── Search ────────────────────────────────────────────────────────────
 
 // The search in progress; searchBook() stops when a newer one replaces it.
@@ -2383,6 +2564,33 @@ function scrollStrip(px, silent) {
   } else {
     manager.scrollBy(px, 0, silent);
   }
+}
+
+// Slowly advances the EPUB scroll strip. Page mode is left to the reader's
+// normal navigation; Dart switches to scroll view when this is enabled.
+function setReaderAutoScroll(enabled) {
+  _autoScrollEnabled = !!enabled;
+  if (_autoScrollTimer !== null) {
+    clearInterval(_autoScrollTimer);
+    _autoScrollTimer = null;
+  }
+  if (!_autoScrollEnabled || !_scrollView || !rendition || !rendition.manager) {
+    return;
+  }
+  var lastTick = Date.now();
+  _autoScrollTimer = setInterval(function () {
+    if (!_autoScrollEnabled || !_scrollView || !rendition || !rendition.manager) {
+      clearInterval(_autoScrollTimer);
+      _autoScrollTimer = null;
+      return;
+    }
+    var now = Date.now();
+    var elapsed = Math.min(100, now - lastTick);
+    lastTick = now;
+    // About 24 CSS pixels per second; progress events keep the position bar
+    // and reading-position persistence in sync with the moving strip.
+    scrollStrip(24 * elapsed / 1000);
+  }, 100);
 }
 
 // One screen along the strip's scroll axis, for edge taps.

@@ -14,6 +14,8 @@ class LinkedPdfPageImage extends StatefulWidget {
     this.cacheWidth,
     this.colorizeMonochrome = false,
     this.lanczos3 = false,
+    this.contrast = 1,
+    this.gamma = 1,
   });
 
   final String path;
@@ -22,6 +24,8 @@ class LinkedPdfPageImage extends StatefulWidget {
   final int? cacheWidth;
   final bool colorizeMonochrome;
   final bool lanczos3;
+  final double contrast;
+  final double gamma;
 
   @override
   State<LinkedPdfPageImage> createState() => _LinkedPdfPageImageState();
@@ -72,27 +76,28 @@ class _LinkedPdfPageImageState extends State<LinkedPdfPageImage> {
         null,
         MemoryImage(bytes),
       );
-      if (widget.colorizeMonochrome || widget.lanczos3) {
+      if (widget.colorizeMonochrome ||
+          widget.lanczos3 ||
+          widget.contrast != 1 ||
+          widget.gamma != 1) {
         return ColorizedImage(
           image: image,
           fit: widget.fit,
           filterQuality: FilterQuality.medium,
           colorizeMonochrome: widget.colorizeMonochrome,
           lanczos3: widget.lanczos3,
-          errorBuilder:
-              (_, _, _) => const Center(
-                child: Icon(Icons.broken_image_outlined, size: 48),
-              ),
+          contrast: widget.contrast,
+          gamma: widget.gamma,
+          errorBuilder: (_, _, _) =>
+              const Center(child: Icon(Icons.broken_image_outlined, size: 48)),
         );
       }
       return Image(
         image: image,
         fit: widget.fit,
         filterQuality: FilterQuality.medium,
-        errorBuilder:
-            (_, _, _) => const Center(
-              child: Icon(Icons.broken_image_outlined, size: 48),
-            ),
+        errorBuilder: (_, _, _) =>
+            const Center(child: Icon(Icons.broken_image_outlined, size: 48)),
       );
     },
   );

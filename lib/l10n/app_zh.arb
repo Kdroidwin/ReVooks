@@ -2867,7 +2867,27 @@
   "backupWrongKindFullBackup": "这是一个 .zip 文件，不是阅读数据备份。如果它是 Mekuru 的完整备份，请改用“恢复完整备份”。",
   "backupWrongKindReadingData": "这是阅读数据备份（.mekuru），不是完整备份。请改用“导入阅读数据”。",
   "backupFullSectionTitle": "完整备份",
-  "backupFullScopeBody": "所有内容都在一个较大的 .zip 文件中：书籍、漫画、词典、字体、设置和阅读数据。恢复时会替换此设备上 Mekuru 中的所有内容；其他应用和文件不受影响。仅支持手动操作。",
+  "backupFullScopeBody": "所有内容保存在一个较大的 .zip 文件中：书籍、漫画、词典、字体、设置和阅读数据。恢复会替换此设备上 Mekuru 中的所有内容；其他应用和文件不受影响。可手动创建，也可设置自动备份间隔。",
+  "backupFullAutoSubtitle": "每次启动应用时检查所选间隔，并将完整 .zip 备份保存到下方文件夹。",
+  "@backupFullAutoSubtitle": {
+    "description": "Explains when a scheduled full backup is checked and where it is saved."
+  },
+  "backupFullAutoFolderTitle": "自动完整备份保存到",
+  "@backupFullAutoFolderTitle": {
+    "description": "Title of the destination-folder setting for scheduled full backups."
+  },
+  "backupFullAutoFolderSet": "已选择目标文件夹",
+  "@backupFullAutoFolderSet": {
+    "description": "Subtitle shown when a destination folder is selected."
+  },
+  "backupFullAutoFolderUnset": "选择目标文件夹",
+  "@backupFullAutoFolderUnset": {
+    "description": "Subtitle prompting the user to choose a destination folder."
+  },
+  "backupFullAutoIntervalTitle": "完整备份间隔",
+  "@backupFullAutoIntervalTitle": {
+    "description": "Title of the full-backup schedule setting."
+  },
   "backupFullNotIncluded": "不包含：已下载的 KanjiVG 笔顺数据、OCR 模型和翻译模型（可在设置中重新下载），以及阅读数据备份历史。",
   "backupFullNotIncludedIos": "不包含：已下载的 KanjiVG 笔顺数据和 OCR 模型（可在设置中重新下载），以及阅读数据备份历史。",
   "backupFullExportTitle": "导出完整备份（.zip）…",
@@ -3064,6 +3084,37 @@
   "ankiMobileCouldNotOpen": "无法打开 AnkiMobile。请确认本设备已安装该应用。",
   "readerScrollViewTitle": "滚动视图",
   "readerScrollViewSubtitle": "滑动浏览每一章，而不是翻页",
+  "readerAutoScrollTitle": "自动滚动",
+  "@readerAutoScrollTitle": {
+    "description": "Title of the EPUB reader auto-scroll quick setting."
+  },
+  "readerAutoScrollSubtitle": "缓慢滚动阅读内容；此功能会启用滚动视图",
+  "@readerAutoScrollSubtitle": {
+    "description": "Subtitle of the EPUB reader auto-scroll quick setting."
+  },
+  "readerTtsTitle": "朗读",
+  "@readerTtsTitle": {
+    "description": "Title of the EPUB reader text-to-speech action."
+  },
+  "readerTtsPlay": "朗读当前页",
+  "@readerTtsPlay": {
+    "description": "Action label to start reading the current EPUB page aloud."
+  },
+  "readerTtsStop": "停止朗读",
+  "@readerTtsStop": {
+    "description": "Action label to stop text-to-speech."
+  },
+  "readerTtsNoText": "此页没有可朗读的正文",
+  "@readerTtsNoText": {
+    "description": "Message shown when the current EPUB page has no readable text."
+  },
+  "readerTtsError": "无法开始朗读：{details}",
+  "@readerTtsError": {
+    "description": "Error shown when device text-to-speech cannot start.",
+    "placeholders": {
+      "details": { "type": "String" }
+    }
+  },
   "catalogTitle": "更多词典",
   "catalogEntrySubtitle": "专有名词、日日词典、其他语言等",
   "catalogSectionJapaneseEnglish": "日英词典",
@@ -3333,6 +3384,10 @@
   "settingsPureBlackSubtitle": "适用于 AMOLED 屏幕：深色模式和阅读器深色页面使用纯黑背景",
   "settingsLibraryColumnsTitle": "书库列数",
   "settingsLibraryColumnsAuto": "自动",
+  "settingsFilesColumnsTitle": "文件标签列数",
+  "@settingsFilesColumnsTitle": {
+    "description": "Title of the File tab columns setting."
+  },
   "wordAudioPlayTooltip": "播放单词音频",
   "wordAudioFailed": "无法播放这个单词的音频。",
   "wordAudioMobileBody": "单词音频需要大小为 {size} 的单词列表。你正在使用移动数据或热点，下载可能会消耗你的流量。",
@@ -3354,5 +3409,17 @@
   "wordAudioPackWarning": "此下载大小为 {size}，会保存在你的设备上。没有它也能使用单词音频：点按扬声器时才下载对应单词的音频。",
   "wordAudioPackMobileBody": "离线包大小为 {size}。你正在使用移动数据或热点，下载可能会消耗你的流量。",
   "wordAudioPackFailedTitle": "单词音频下载失败",
-  "backgroundWorkWordAudio": "正在下载单词音频"
+  "backgroundWorkWordAudio": "正在下载单词音频",
+  "readerLineSpacingTitle": "行距",
+  "readerLineSpacingSubtitle": "按书籍原有行距进行调整。1.00 保持原样。",
+  "readerImageContrastTitle": "对比度",
+  "readerImageGammaTitle": "伽马校正",
+  "libraryBookRatingTitle": "星级评分",
+  "libraryBookInfoTitle": "书籍信息",
+  "libraryBookFileName": "文件名",
+  "libraryBookFilePath": "文件路径",
+  "libraryBookFileSize": "大小",
+  "libraryBookFileType": "格式",
+  "libraryBookAddedDate": "添加时间",
+  "libraryBookInfoUnavailable": "无法获取"
 }

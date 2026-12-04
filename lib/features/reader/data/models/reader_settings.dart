@@ -99,7 +99,7 @@ VolumeKeyPageTurn volumeKeyPageTurnFromString(String? value) {
   return switch (value) {
     'off' => VolumeKeyPageTurn.off,
     'upNext' => VolumeKeyPageTurn.upNext,
-    _ => VolumeKeyPageTurn.downNext,
+    _ => VolumeKeyPageTurn.off,
   };
 }
 
@@ -163,9 +163,22 @@ class ReaderSettings {
   /// of turning pages. Global, like [splitVerticalText].
   final bool scrollView;
 
+  /// Automatically scroll the EPUB strip at a gentle, fixed pace. Off by
+  /// default; enabling it also switches the reader to scroll view.
+  final bool autoScroll;
+
   final ReaderDirection readingDirection;
   final int horizontalPadding;
   final int verticalPadding;
+
+  /// EPUB text line-height scale. 1.0 preserves the publisher's spacing.
+  final double lineSpacing;
+
+  /// Contrast applied to manga pages and EPUB images. 1.0 is unchanged.
+  final double imageContrast;
+
+  /// Gamma applied to manga pages and EPUB images. 1.0 is unchanged.
+  final double imageGamma;
 
   /// Swipe sensitivity as a fraction of screen dimension (0.01–0.20).
   /// Lower values require less finger movement to trigger a swipe.
@@ -268,9 +281,13 @@ class ReaderSettings {
     this.verticalText = true,
     this.splitVerticalText = false,
     this.scrollView = false,
+    this.autoScroll = false,
     this.readingDirection = ReaderDirection.rtl,
     this.horizontalPadding = 28,
     this.verticalPadding = 28,
+    this.lineSpacing = 1.0,
+    this.imageContrast = 1.0,
+    this.imageGamma = 1.0,
     this.swipeSensitivity = 0.05,
     this.mangaPageTurnEdgeZoneWidthFraction =
         kDefaultMangaPageTurnEdgeZoneWidthFraction,
@@ -294,7 +311,7 @@ class ReaderSettings {
     this.mangaDetectSpreads = true,
     this.mangaSplitDoublePages = false,
     this.readerAnimations = true,
-    this.volumeKeyPageTurn = VolumeKeyPageTurn.downNext,
+    this.volumeKeyPageTurn = VolumeKeyPageTurn.off,
   });
 
   ReaderSettings copyWith({
@@ -305,9 +322,13 @@ class ReaderSettings {
     bool? verticalText,
     bool? splitVerticalText,
     bool? scrollView,
+    bool? autoScroll,
     ReaderDirection? readingDirection,
     int? horizontalPadding,
     int? verticalPadding,
+    double? lineSpacing,
+    double? imageContrast,
+    double? imageGamma,
     double? swipeSensitivity,
     double? mangaPageTurnEdgeZoneWidthFraction,
     ColorMode? colorMode,
@@ -336,14 +357,19 @@ class ReaderSettings {
     return ReaderSettings(
       fontSize: fontSize ?? this.fontSize,
       fontFamily: fontFamily ?? this.fontFamily,
-      customFontFile:
-          clearCustomFontFile ? null : (customFontFile ?? this.customFontFile),
+      customFontFile: clearCustomFontFile
+          ? null
+          : (customFontFile ?? this.customFontFile),
       verticalText: verticalText ?? this.verticalText,
       splitVerticalText: splitVerticalText ?? this.splitVerticalText,
       scrollView: scrollView ?? this.scrollView,
+      autoScroll: autoScroll ?? this.autoScroll,
       readingDirection: readingDirection ?? this.readingDirection,
       horizontalPadding: horizontalPadding ?? this.horizontalPadding,
       verticalPadding: verticalPadding ?? this.verticalPadding,
+      lineSpacing: lineSpacing ?? this.lineSpacing,
+      imageContrast: imageContrast ?? this.imageContrast,
+      imageGamma: imageGamma ?? this.imageGamma,
       swipeSensitivity: swipeSensitivity ?? this.swipeSensitivity,
       mangaPageTurnEdgeZoneWidthFraction:
           mangaPageTurnEdgeZoneWidthFraction ??

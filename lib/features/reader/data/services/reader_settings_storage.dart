@@ -13,6 +13,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   static const _customFontKey = 'reader.custom_font';
   static const _horizontalPaddingKey = 'reader.horizontal_padding';
   static const _verticalPaddingKey = 'reader.vertical_padding';
+  static const _lineSpacingKey = 'reader.line_spacing';
+  static const _imageContrastKey = 'reader.image_contrast';
+  static const _imageGammaKey = 'reader.image_gamma';
   static const _swipeSensitivityKey = 'reader.swipe_sensitivity';
   static const _mangaPageTurnEdgeZoneWidthKey =
       'reader.manga_page_turn_edge_zone_width';
@@ -29,6 +32,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       'reader.furigana_wanikani_min_stage';
   static const _splitVerticalTextKey = 'reader.split_vertical_text';
   static const _scrollViewKey = 'reader.scroll_view';
+  static const _autoScrollKey = 'reader.auto_scroll';
   static const _brightnessKey = 'reader.brightness';
   static const _mangaViewModeKey = 'reader.manga_view_mode';
   static const _mangaReadingDirectionKey = 'reader.manga_reading_direction';
@@ -52,6 +56,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _customFontKey,
     _horizontalPaddingKey,
     _verticalPaddingKey,
+    _lineSpacingKey,
+    _imageContrastKey,
+    _imageGammaKey,
     _swipeSensitivityKey,
     _mangaPageTurnEdgeZoneWidthKey,
     _colorModeKey,
@@ -66,6 +73,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _furiganaWanikaniMinStageKey,
     _splitVerticalTextKey,
     _scrollViewKey,
+    _autoScrollKey,
     _brightnessKey,
     _mangaViewModeKey,
     _mangaReadingDirectionKey,
@@ -96,6 +104,15 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       // Books table — not loaded from global preferences. Use class defaults.
       horizontalPadding: prefs.getInt(_horizontalPaddingKey) ?? 28,
       verticalPadding: prefs.getInt(_verticalPaddingKey) ?? 28,
+      lineSpacing: (prefs.getDouble(_lineSpacingKey) ?? 1.0)
+          .clamp(0.7, 2.0)
+          .toDouble(),
+      imageContrast: (prefs.getDouble(_imageContrastKey) ?? 1.0)
+          .clamp(0.5, 1.8)
+          .toDouble(),
+      imageGamma: (prefs.getDouble(_imageGammaKey) ?? 1.0)
+          .clamp(0.5, 2.0)
+          .toDouble(),
       swipeSensitivity: prefs.getDouble(_swipeSensitivityKey) ?? 0.05,
       mangaPageTurnEdgeZoneWidthFraction:
           clampMangaPageTurnEdgeZoneWidthFraction(
@@ -115,6 +132,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
           (prefs.getInt(_furiganaWanikaniMinStageKey) ?? 9).clamp(1, 9),
       splitVerticalText: prefs.getBool(_splitVerticalTextKey) ?? false,
       scrollView: prefs.getBool(_scrollViewKey) ?? false,
+      autoScroll:
+          (prefs.getBool(_autoScrollKey) ?? false) &&
+          (prefs.getBool(_scrollViewKey) ?? false),
       brightness: prefs.getDouble(_brightnessKey),
       mangaViewMode: mangaViewModeFromString(
         prefs.getString(_mangaViewModeKey),
@@ -130,9 +150,13 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       mangaDetectSpreads: prefs.getBool(_mangaDetectSpreadsKey) ?? true,
       mangaSplitDoublePages: prefs.getBool(_mangaSplitDoublePagesKey) ?? false,
       readerAnimations: prefs.getBool(_readerAnimationsKey) ?? true,
-      volumeKeyPageTurn: volumeKeyPageTurnFromString(
-        prefs.getString(_volumeKeyPageTurnKey),
-      ),
+      // `downNext` was the old implicit default and was persisted whenever
+      // any unrelated reader setting changed. Treat it as unset on upgrade;
+      // a deliberate new choice is saved again from the setting control.
+      volumeKeyPageTurn: switch (prefs.getString(_volumeKeyPageTurnKey)) {
+        null || 'downNext' => VolumeKeyPageTurn.off,
+        final value => volumeKeyPageTurnFromString(value),
+      },
     );
   }
 
@@ -150,6 +174,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     // verticalText and readingDirection are per-book — not saved globally.
     await prefs.setInt(_horizontalPaddingKey, settings.horizontalPadding);
     await prefs.setInt(_verticalPaddingKey, settings.verticalPadding);
+    await prefs.setDouble(_lineSpacingKey, settings.lineSpacing);
+    await prefs.setDouble(_imageContrastKey, settings.imageContrast);
+    await prefs.setDouble(_imageGammaKey, settings.imageGamma);
     await prefs.setDouble(_swipeSensitivityKey, settings.swipeSensitivity);
     await prefs.setDouble(
       _mangaPageTurnEdgeZoneWidthKey,
@@ -170,6 +197,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     );
     await prefs.setBool(_splitVerticalTextKey, settings.splitVerticalText);
     await prefs.setBool(_scrollViewKey, settings.scrollView);
+    await prefs.setBool(_autoScrollKey, settings.autoScroll);
     await prefs.setString(
       _mangaViewModeKey,
       settings.mangaViewMode.storageValue,

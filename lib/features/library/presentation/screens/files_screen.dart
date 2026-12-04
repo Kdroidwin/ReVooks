@@ -15,6 +15,7 @@ import 'package:mekuru/core/database/database_provider.dart' show Book;
 import 'package:mekuru/features/library/data/services/file_browser_cache.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/library/presentation/providers/library_providers.dart';
+import 'package:mekuru/features/settings/presentation/providers/app_settings_providers.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
 import 'package:mekuru/features/manga/data/services/pdf_pages.dart';
 import 'package:mekuru/l10n/l10n.dart';
@@ -282,10 +283,7 @@ Future<Uint8List?> _makeSvgCoverThumbnail(Uint8List bytes) async {
     image = await pictureInfo.picture.toImage(width, height);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     if (data == null) return null;
-    final png = data.buffer.asUint8List(
-      data.offsetInBytes,
-      data.lengthInBytes,
-    );
+    final png = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
     return compute(_makeCoverThumbnail, png);
   } catch (_) {
     return null;
@@ -799,6 +797,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   @override
   Widget build(BuildContext context) {
     final path = _currentPath;
+    final configuredColumns = ref.watch(filesColumnsProvider);
     final theme = Theme.of(context);
     final hasParent =
         path != null && !p.equals(path, Directory(path).parent.path);
@@ -861,9 +860,12 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                         ? Center(child: Text(context.l10n.foldersFolderEmpty))
                         : LayoutBuilder(
                             builder: (context, constraints) {
-                              final columns = (constraints.maxWidth / 132)
-                                  .floor()
-                                  .clamp(2, 5);
+                              final columns = configuredColumns == 0
+                                  ? (constraints.maxWidth / 132).floor().clamp(
+                                      2,
+                                      5,
+                                    )
+                                  : configuredColumns;
                               return GridView.builder(
                                 padding: const EdgeInsets.fromLTRB(
                                   12,

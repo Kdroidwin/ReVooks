@@ -386,6 +386,13 @@ class RestoreService {
             : const Value.absent(),
       ),
     );
+    if (entry.rating != null) {
+      await _db.customStatement(
+        'INSERT INTO book_ratings (book_id, rating) VALUES (?, ?) '
+        'ON CONFLICT(book_id) DO UPDATE SET rating = excluded.rating',
+        [bookId, entry.rating!.clamp(0, 5).toInt()],
+      );
+    }
 
     // Insert bookmarks, skip duplicates by CFI
     for (final bm in entry.bookmarks) {

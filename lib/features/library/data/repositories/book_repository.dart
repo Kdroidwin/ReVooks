@@ -1849,6 +1849,22 @@ class BookRepository {
         BooksCompanion(isFavorite: Value(favorite)),
       );
 
+  Future<int> getRating(int bookId) async {
+    final row = await _db
+        .customSelect(
+          'SELECT rating FROM book_ratings WHERE book_id = ?',
+          variables: [Variable.withInt(bookId)],
+        )
+        .getSingleOrNull();
+    return (row?.read<int>('rating') ?? 0).clamp(0, 5).toInt();
+  }
+
+  Future<void> setRating(int bookId, int rating) => _db.customStatement(
+    'INSERT INTO book_ratings (book_id, rating) VALUES (?, ?) '
+    'ON CONFLICT(book_id) DO UPDATE SET rating = excluded.rating',
+    [bookId, rating.clamp(0, 5).toInt()],
+  );
+
   /// Save per-book display overrides (verticalText, readingDirection,
   /// and furiganaMode).
   ///
@@ -2118,6 +2134,10 @@ class BookRepository {
     await (_db.delete(
       _db.highlights,
     )..where((t) => t.bookId.equals(bookId))).go();
+
+    await _db.customStatement('DELETE FROM book_ratings WHERE book_id = ?', [
+      bookId,
+    ]);
 
     await (_db.delete(_db.books)..where((t) => t.id.equals(bookId))).go();
   }

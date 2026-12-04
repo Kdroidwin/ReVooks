@@ -115,6 +115,7 @@ String? readerStartCfi(String? requested, String? saved) {
 
 class _ReaderScreenState extends ConsumerState<ReaderScreen>
     with WidgetsBindingObserver {
+  static const _ttsChannel = MethodChannel('mekuru/reader_tts');
   final _epubController = CustomEpubController();
   final _epubFileResolver = EpubFileResolver();
 
@@ -152,6 +153,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   // reader; a center tap or swipe down brings the controls up.
   bool _showControls = false;
   bool _isEpubLoaded = false;
+  bool _ttsSpeaking = false;
+  bool _ttsStarting = false;
+  final ValueNotifier<bool> _ttsActiveNotifier = ValueNotifier(false);
+  int _ttsGeneration = 0;
+  String? _ttsLastUtteranceId;
   bool _isRebuildingForDirection = false;
 
   // Viewer rebuilds tear down and recreate the WebView, which never completes
@@ -222,6 +228,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   @override
   void initState() {
     super.initState();
+    _ttsChannel.setMethodCallHandler(_handleTtsEvent);
     WidgetsBinding.instance.addObserver(this);
     GestureBinding.instance.pointerRouter.addGlobalRoute(_onPointer);
 
@@ -311,6 +318,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
 
   @override
   void dispose() {
+    _ttsGeneration++;
+    unawaited(_ttsChannel.invokeMethod<void>('stop').catchError((_) {}));
+    _ttsChannel.setMethodCallHandler(null);
     _emitSessionSummary('closed');
     WidgetsBinding.instance.removeObserver(this);
     _loadWatchdog?.cancel();
@@ -318,6 +328,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     _imageTap?.cancel();
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_onPointer);
     _epubController.detach();
+    _ttsActiveNotifier.dispose();
     unawaited(_deleteLinkedEpubTemporary());
     unawaited(_progressPersistence.dispose());
     unawaited(_brightnessNotifier.resetBrightness());
@@ -423,6 +434,19 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         );
       }
 
+      if (previous.lineSpacing != next.lineSpacing && _isEpubLoaded) {
+        _epubController.setLineSpacing(next.lineSpacing);
+      }
+
+      if ((previous.imageContrast != next.imageContrast ||
+              previous.imageGamma != next.imageGamma) &&
+          _isEpubLoaded) {
+        _epubController.setImageAdjustments(
+          next.imageContrast,
+          next.imageGamma,
+        );
+      }
+
       if (previous.disableLinks != next.disableLinks && _isEpubLoaded) {
         _epubController.setDisableLinks(next.disableLinks);
       }
@@ -436,6 +460,10 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         _epubController.setTwoPageSpread(
           next.epubTwoPageSpread && !next.scrollView,
         );
+      }
+
+      if (previous.autoScroll != next.autoScroll && _isEpubLoaded) {
+        _epubController.setAutoScroll(next.autoScroll);
       }
 
       // A JLPT-level change while in aboveLevel re-pushes the mode: the JS
@@ -529,6 +557,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                             customCss: readerTheme.customCss,
                             horizontalMargin: settings.horizontalPadding,
                             verticalMargin: settings.verticalPadding,
+                            lineSpacing: settings.lineSpacing,
+                            imageContrast: settings.imageContrast,
+                            imageGamma: settings.imageGamma,
                             // When vertical text is disabled, epub.js still reads
                             // the section's original writing-mode CSS and sets axis
                             // to vertical. This flag tells the JS bridge to force
@@ -558,6 +589,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                 _isLoading = false;
                                 _isEpubLoaded = true;
                               });
+                              _epubController.setAutoScroll(
+                                ref.read(readerSettingsProvider).autoScroll,
+                              );
                               if (_fontFallbackPending) {
                                 _fontFallbackPending = false;
                                 _showFontFallback();
@@ -1229,13 +1263,20 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
             ReaderDirection.rtl,
       ));
       if (images == null || !mounted) return;
+      final imageSettings = ref.read(readerSettingsProvider);
       await Navigator.of(context).push(
         namedRoute(
           'epub_image_zoom',
           (_) => EpubImageZoomView(
             images: images,
             initialScale: initialScale,
-            onBubbleMagnifier: () => _openEpubBubbleMagnifier(images),
+            imageContrast: imageSettings.imageContrast,
+            imageGamma: imageSettings.imageGamma,
+            onBubbleMagnifier: () => _openEpubBubbleMagnifier(
+              images,
+              imageContrast: imageSettings.imageContrast,
+              imageGamma: imageSettings.imageGamma,
+            ),
           ),
           fullscreenDialog: true,
         ),
@@ -1252,10 +1293,16 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     }
   }
 
-  /// Runs OCR only on the image(s) the reader opened, then reuses the manga
-  /// bubble magnifier UI. Android uses the already-installed on-device OCR
+  /// Runs local OCR only on the image page(s) opened from this EPUB, then
+  /// reuses the manga bubble magnifier UI to crop and enlarge each speech
+  /// bubble from the source pixels. EPUB reflow text is never sent to OCR.
+  /// Android uses the already-installed on-device OCR
   /// pack; iOS uses Apple's on-device Vision API. No image is uploaded.
-  Future<void> _openEpubBubbleMagnifier(List<ZoomImage> sourceImages) async {
+  Future<void> _openEpubBubbleMagnifier(
+    List<ZoomImage> sourceImages, {
+    required double imageContrast,
+    required double imageGamma,
+  }) async {
     if (!mounted || sourceImages.isEmpty) return;
 
     final isAndroid = defaultTargetPlatform == TargetPlatform.android;
@@ -1447,6 +1494,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
           context,
           manga,
           List.generate(manga.pages.length, (index) => index),
+          imageContrast: imageContrast,
+          imageGamma: imageGamma,
         );
       }
     } catch (error) {
@@ -2408,6 +2457,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       context: context,
       builder: (sheetContext) => EpubReaderSettingsSheet(
         bookLanguage: _bookLanguage,
+        ttsActive: _ttsActiveNotifier,
+        onToggleTts: _toggleTts,
         onOpenAllSettings: () {
           AppHaptics.light();
           Navigator.of(sheetContext).pop();
@@ -2415,6 +2466,132 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         },
       ),
     );
+  }
+
+  Future<void> _toggleTts() async {
+    if (_ttsSpeaking || _ttsStarting) {
+      _ttsGeneration++;
+      _ttsLastUtteranceId = null;
+      await _ttsChannel.invokeMethod<void>('stop').catchError((_) {});
+      if (mounted) {
+        setState(() {
+          _ttsStarting = false;
+          _ttsSpeaking = false;
+        });
+        _ttsActiveNotifier.value = false;
+      }
+      return;
+    }
+    if (!_isEpubLoaded) return;
+
+    final generation = ++_ttsGeneration;
+    setState(() => _ttsStarting = true);
+    _ttsActiveNotifier.value = true;
+    try {
+      final text = (await _epubController.getCurrentPageText())
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      if (!mounted || generation != _ttsGeneration) return;
+      if (text.isEmpty) {
+        setState(() => _ttsStarting = false);
+        _ttsActiveNotifier.value = false;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.readerTtsNoText)));
+        return;
+      }
+
+      final chunks = _ttsChunks(text);
+      final utterancePrefix = 'reader-$generation';
+      _ttsLastUtteranceId = '$utterancePrefix-${chunks.length - 1}';
+      setState(() {
+        _ttsStarting = false;
+        _ttsSpeaking = true;
+      });
+      _ttsActiveNotifier.value = true;
+      for (var i = 0; i < chunks.length; i++) {
+        if (!mounted || generation != _ttsGeneration) return;
+        await _ttsChannel.invokeMethod<void>('speak', {
+          'text': chunks[i],
+          'language': _bookLanguage ?? 'ja',
+          'queue': i > 0,
+          'utteranceId': '$utterancePrefix-$i',
+          'notifyCompletion': i == chunks.length - 1,
+        });
+      }
+    } on PlatformException catch (error) {
+      if (!mounted || generation != _ttsGeneration) return;
+      setState(() {
+        _ttsStarting = false;
+        _ttsSpeaking = false;
+      });
+      _ttsActiveNotifier.value = false;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            context.l10n.readerTtsError(details: error.message ?? error.code),
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted || generation != _ttsGeneration) return;
+      setState(() {
+        _ttsStarting = false;
+        _ttsSpeaking = false;
+      });
+      _ttsActiveNotifier.value = false;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.readerTtsError(details: '$error'))),
+      );
+    }
+  }
+
+  Future<dynamic> _handleTtsEvent(MethodCall call) async {
+    if (call.method == 'completed' && call.arguments == _ttsLastUtteranceId) {
+      _ttsLastUtteranceId = null;
+      if (mounted) {
+        setState(() => _ttsSpeaking = false);
+        _ttsActiveNotifier.value = false;
+      }
+    } else if (call.method == 'error' && mounted) {
+      final event = call.arguments;
+      if (event is Map && event['utteranceId'] != _ttsLastUtteranceId) {
+        return null;
+      }
+      _ttsLastUtteranceId = null;
+      setState(() {
+        _ttsStarting = false;
+        _ttsSpeaking = false;
+      });
+      _ttsActiveNotifier.value = false;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            context.l10n.readerTtsError(details: '${call.arguments ?? ''}'),
+          ),
+        ),
+      );
+      return null;
+    }
+    return null;
+  }
+
+  List<String> _ttsChunks(String text) {
+    const maxRunes = 3000;
+    final chunks = <String>[];
+    final current = StringBuffer();
+    var count = 0;
+    for (final rune in text.runes) {
+      current.writeCharCode(rune);
+      count += rune > 0xFFFF ? 2 : 1;
+      if (count >= maxRunes) {
+        chunks.add(current.toString().trim());
+        current.clear();
+        count = 0;
+      }
+    }
+    if (current.isNotEmpty) chunks.add(current.toString().trim());
+    return chunks.where((chunk) => chunk.isNotEmpty).toList(growable: false);
   }
 }
 

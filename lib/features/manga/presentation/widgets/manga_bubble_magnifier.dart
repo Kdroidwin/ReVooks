@@ -7,6 +7,7 @@ import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
 import 'package:mekuru/features/manga/data/services/pdf_pages.dart';
+import 'package:mekuru/features/manga/presentation/widgets/colorized_image.dart';
 import 'package:mekuru/l10n/l10n.dart';
 import 'package:mekuru/shared/widgets/android_saf_image.dart';
 import 'package:path/path.dart' as p;
@@ -14,8 +15,10 @@ import 'package:path/path.dart' as p;
 Future<void> showMangaBubbleMagnifier(
   BuildContext context,
   MokuroBook book,
-  Iterable<int> visiblePageIndexes,
-) async {
+  Iterable<int> visiblePageIndexes, {
+  double imageContrast = 1,
+  double imageGamma = 1,
+}) async {
   final entries = <({MokuroPage page, MokuroTextBlock block})>[];
   final fallbackPages = <MokuroPage>[];
   for (final index in visiblePageIndexes.toSet()) {
@@ -83,6 +86,8 @@ Future<void> showMangaBubbleMagnifier(
                           book: book,
                           page: entry.page,
                           block: entry.block,
+                          imageContrast: imageContrast,
+                          imageGamma: imageGamma,
                         ),
                       );
                     },
@@ -102,11 +107,15 @@ class _BubbleMagnifierDialog extends StatelessWidget {
     required this.book,
     required this.page,
     required this.block,
+    required this.imageContrast,
+    required this.imageGamma,
   });
 
   final MokuroBook book;
   final MokuroPage page;
   final MokuroTextBlock? block;
+  final double imageContrast;
+  final double imageGamma;
 
   @override
   Widget build(BuildContext context) {
@@ -138,7 +147,13 @@ class _BubbleMagnifierDialog extends StatelessWidget {
               child: InteractiveViewer(
                 minScale: 1,
                 maxScale: 6,
-                child: _BubbleCropImage(book: book, page: page, block: block),
+                child: _BubbleCropImage(
+                  book: book,
+                  page: page,
+                  block: block,
+                  imageContrast: imageContrast,
+                  imageGamma: imageGamma,
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -161,11 +176,15 @@ class _BubbleCropImage extends StatefulWidget {
     required this.book,
     required this.page,
     required this.block,
+    required this.imageContrast,
+    required this.imageGamma,
   });
 
   final MokuroBook book;
   final MokuroPage page;
   final MokuroTextBlock? block;
+  final double imageContrast;
+  final double imageGamma;
 
   @override
   State<_BubbleCropImage> createState() => _BubbleCropImageState();
@@ -326,15 +345,27 @@ class _BubbleCropImageState extends State<_BubbleCropImage> {
 
         Widget image;
         if (bytes != null) {
-          image = Image.memory(
-            bytes,
-            width: displayWidth,
-            height: displayHeight,
-            fit: BoxFit.fill,
-            cacheWidth: cacheWidth,
-            cacheHeight: cacheHeight,
-            filterQuality: FilterQuality.high,
+          final provider = ResizeImage.resizeIfNeeded(
+            cacheWidth,
+            cacheHeight,
+            MemoryImage(bytes),
           );
+          image = widget.imageContrast != 1 || widget.imageGamma != 1
+              ? ColorizedImage(
+                  image: provider,
+                  fit: BoxFit.fill,
+                  colorizeMonochrome: false,
+                  lanczos3: false,
+                  contrast: widget.imageContrast,
+                  gamma: widget.imageGamma,
+                )
+              : Image(
+                  image: provider,
+                  width: displayWidth,
+                  height: displayHeight,
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.high,
+                );
         } else {
           final safRelativePath = widget.book.safImagePathFor(page);
           final ImageProvider<Object> provider =
@@ -346,19 +377,31 @@ class _BubbleCropImageState extends State<_BubbleCropImage> {
               : FileImage(
                   File(p.join(widget.book.imageDirPath, page.imageFileName)),
                 );
-          image = Image(
-            image: ResizeImage.resizeIfNeeded(
-              cacheWidth,
-              cacheHeight,
-              provider,
-            ),
-            width: displayWidth,
-            height: displayHeight,
-            fit: BoxFit.fill,
-            filterQuality: FilterQuality.high,
-            errorBuilder: (_, _, _) =>
-                const Center(child: Icon(Icons.broken_image_outlined)),
+          final resized = ResizeImage.resizeIfNeeded(
+            cacheWidth,
+            cacheHeight,
+            provider,
           );
+          image = widget.imageContrast != 1 || widget.imageGamma != 1
+              ? ColorizedImage(
+                  image: resized,
+                  fit: BoxFit.fill,
+                  colorizeMonochrome: false,
+                  lanczos3: false,
+                  contrast: widget.imageContrast,
+                  gamma: widget.imageGamma,
+                  errorBuilder: (_, _, _) =>
+                      const Center(child: Icon(Icons.broken_image_outlined)),
+                )
+              : Image(
+                  image: resized,
+                  width: displayWidth,
+                  height: displayHeight,
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.high,
+                  errorBuilder: (_, _, _) =>
+                      const Center(child: Icon(Icons.broken_image_outlined)),
+                );
         }
 
         return ClipRect(

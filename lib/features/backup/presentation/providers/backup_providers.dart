@@ -361,7 +361,6 @@ class RestoreNotifier extends Notifier<RestoreState> {
         errors: errors,
       );
 
-
       if (booksResult.conflicts.isNotEmpty) {
         state = RestoreState(
           result: result,
@@ -455,11 +454,12 @@ class RestoreNotifier extends Notifier<RestoreState> {
     await ref.refresh(readerSettingsProvider.notifier).loadPersistedSettings();
     await ref.refresh(librarySortProvider.notifier).loadPersistedSort();
     await ref.refresh(libraryColumnsProvider.notifier).loadPersistedSettings();
+    await ref.refresh(filesColumnsProvider.notifier).loadPersistedSettings();
 
     // FutureProvider state is derived directly from SharedPreferences.
     ref.invalidate(autoBackupIntervalProvider);
+    ref.invalidate(fullAutoBackupPreferencesProvider);
   }
-
 }
 
 final restoreNotifierProvider = NotifierProvider<RestoreNotifier, RestoreState>(
@@ -549,6 +549,24 @@ class FullBackupNotifier extends Notifier<FullBackupState> {
     );
   }
 
+  /// Runs a full backup into a previously selected destination. Automatic
+  /// callers skip the picker and save the due time only after the job commits.
+  Future<void> exportToTarget(
+    FullBackupTarget target, {
+    bool isAuto = false,
+  }) async {
+    if (state.busy) return;
+    final scheduler = ref.read(backupSchedulerProvider);
+    if (isAuto) await scheduler.markFullBackupAutoStarted();
+    final committed = await _commitJob(
+      FullBackupJobKind.export,
+      (api) => api.prepareExport(target),
+    );
+    if (!committed && isAuto) {
+      await scheduler.completeFullAutoBackup(success: false);
+    }
+  }
+
   /// Document picker → manifest validation. Returns what the confirmation
   /// dialogs show, or null when the picker was dismissed or the file refused.
   Future<FullBackupPreview?> pickAndInspect() async {
@@ -581,7 +599,7 @@ class FullBackupNotifier extends Notifier<FullBackupState> {
   /// not gate the job; a denial only hides the progress notification), runs
   /// the Dart-side preparation and hands the job to the service. A refusal
   /// before commit releases the app and becomes a snackbar.
-  Future<void> _commitJob(
+  Future<bool> _commitJob(
     FullBackupJobKind kind,
     Future<void> Function(FullBackupApi api) prepare,
   ) async {
@@ -593,11 +611,13 @@ class FullBackupNotifier extends Notifier<FullBackupState> {
       await prepare(await ref.read(fullBackupServiceProvider.future));
       await job.jobCommitted(kind);
       state = const FullBackupState();
+      return true;
     } catch (e, st) {
       job.preparationFailed();
       state = FullBackupState(
         error: _messageFor(e, st, restoring: kind == FullBackupJobKind.restore),
       );
+      return false;
     }
   }
 
@@ -629,8 +649,7 @@ class FullBackupNotifier extends Notifier<FullBackupState> {
             : BackupMessage.fullFailed(error.toString()),
     };
     if (message.kind == BackupMessageKind.fullFailed ||
-        message.kind == BackupMessageKind.fullRestoreFailed) {
-    }
+        message.kind == BackupMessageKind.fullRestoreFailed) {}
     return message;
   }
 }
@@ -662,6 +681,29 @@ final autoBackupIntervalProvider = FutureProvider<BackupInterval>((ref) async {
   return ref.watch(backupSchedulerProvider).getInterval();
 });
 
+class FullAutoBackupPreferences {
+  final BackupInterval interval;
+  final bool hasDestination;
+
+  const FullAutoBackupPreferences({
+    required this.interval,
+    required this.hasDestination,
+  });
+}
+
+final fullAutoBackupPreferencesProvider =
+    FutureProvider<FullAutoBackupPreferences>((ref) async {
+      final scheduler = ref.watch(backupSchedulerProvider);
+      final values = await Future.wait([
+        scheduler.getFullBackupInterval(),
+        scheduler.getFullBackupTreeUri(),
+      ]);
+      return FullAutoBackupPreferences(
+        interval: values[0] as BackupInterval,
+        hasDestination: (values[1] as String?)?.isNotEmpty ?? false,
+      );
+    });
+
 /// Runs once at startup: checks if auto-backup is due and performs it.
 final autoBackupCheckerProvider = FutureProvider<void>((ref) async {
   final scheduler = ref.read(backupSchedulerProvider);
@@ -672,7 +714,18 @@ final autoBackupCheckerProvider = FutureProvider<void>((ref) async {
       final manifest = await service.createBackup();
       await fileManager.createBackupFile(manifest, isAuto: true);
       await scheduler.recordAutoBackup();
-    } catch (e, st) {
+    } catch (e, st) {}
+  }
+  // Like the reading-data backup, scheduled full backups are checked at app
+  // startup. The committed native job continues in the background.
+  final treeUri = await scheduler.getFullBackupTreeUri();
+  if (treeUri != null && await scheduler.isFullBackupDue()) {
+    try {
+      await ref
+          .read(fullBackupNotifierProvider.notifier)
+          .exportToTarget(FullBackupTarget.tree(treeUri), isAuto: true);
+    } catch (_) {
+      // A missing SAF permission or a busy backup must not interrupt startup.
     }
   }
 });

@@ -140,6 +140,18 @@ class CustomEpubController {
     _eval('setMargins($horizontal, $vertical)');
   }
 
+  void setLineSpacing(double factor) {
+    _eval('setReaderLineSpacing($factor)');
+  }
+
+  void setImageAdjustments(double contrast, double gamma) {
+    _eval('setReaderImageAdjustments($contrast, $gamma)');
+  }
+
+  void setAutoScroll(bool enabled) {
+    _eval('setReaderAutoScroll($enabled)');
+  }
+
   void setBodyBackground(Color color) {
     final hex = _colorToHex(color);
     _eval('setBodyBackground("$hex")');

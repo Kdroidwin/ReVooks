@@ -408,7 +408,7 @@ abstract class AppLocalizations {
   /// Tooltip for running local OCR on EPUB images and opening the bubble magnifier.
   ///
   /// In en, this message translates to:
-  /// **'Bubble magnifier'**
+  /// **'Magnify image-page speech bubbles'**
   String get readerEpubBubbleMagnifier;
 
   /// Title of the opt-in EPUB scripting security setting.
@@ -2145,6 +2145,12 @@ abstract class AppLocalizations {
   /// **'Auto'**
   String get settingsLibraryColumnsAuto;
 
+  /// Title of the File tab columns setting.
+  ///
+  /// In en, this message translates to:
+  /// **'File tab columns'**
+  String get settingsFilesColumnsTitle;
+
   /// Color theme label for Mekuru Red.
   ///
   /// In en, this message translates to:
@@ -3284,6 +3290,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Slide through each chapter instead of turning pages'**
   String get readerScrollViewSubtitle;
+
+  /// Title of the EPUB reader auto-scroll quick setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-scroll'**
+  String get readerAutoScrollTitle;
+
+  /// Subtitle of the EPUB reader auto-scroll quick setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Slowly scroll through the book; enables Scroll View'**
+  String get readerAutoScrollSubtitle;
+
+  /// Title of the EPUB reader text-to-speech action.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud'**
+  String get readerTtsTitle;
+
+  /// Action label to start reading the current EPUB page aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the current page'**
+  String get readerTtsPlay;
+
+  /// Action label to stop text-to-speech.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop speaking'**
+  String get readerTtsStop;
+
+  /// Message shown when the current EPUB page has no readable text.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no readable text on this page'**
+  String get readerTtsNoText;
+
+  /// Error shown when device text-to-speech cannot start.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start text-to-speech: {details}'**
+  String readerTtsError({required String details});
 
   /// Label indicating a reader setting applies to the current book.
   ///
@@ -5334,8 +5382,38 @@ abstract class AppLocalizations {
   /// Summary text on the full backup card.
   ///
   /// In en, this message translates to:
-  /// **'Everything in one large .zip file: books, manga, dictionaries, fonts, settings and reading data. Restoring it replaces everything in Mekuru on this device; other apps and files are untouched. Manual only.'**
+  /// **'Everything in one large .zip file: books, manga, dictionaries, fonts, settings and reading data. Restoring it replaces everything in Mekuru on this device; other apps and files are untouched. You can create it manually or schedule it to run automatically.'**
   String get backupFullScopeBody;
+
+  /// Explains when a scheduled full backup is checked and where it is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'At app startup, check the selected interval and save a full .zip backup to the folder below.'**
+  String get backupFullAutoSubtitle;
+
+  /// Title of the destination-folder setting for scheduled full backups.
+  ///
+  /// In en, this message translates to:
+  /// **'Save automatic full backups to'**
+  String get backupFullAutoFolderTitle;
+
+  /// Subtitle shown when a destination folder is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'A destination folder is selected'**
+  String get backupFullAutoFolderSet;
+
+  /// Subtitle prompting the user to choose a destination folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a destination folder'**
+  String get backupFullAutoFolderUnset;
+
+  /// Title of the full-backup schedule setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Full backup interval'**
+  String get backupFullAutoIntervalTitle;
 
   /// Limitations text on the full backup card (Android). The OCR models are the on-device manga-ocr pack and the NDL scanned-book model; the translation models are the offline translation downloads.
   ///
@@ -8233,6 +8311,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Downloading word audio'**
   String get backgroundWorkWordAudio;
+
+  /// EPUB line-spacing control in reader settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Line spacing'**
+  String get readerLineSpacingTitle;
+
+  /// Explains the EPUB line-spacing multiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusts the book’s original spacing. 1.00 keeps it unchanged.'**
+  String get readerLineSpacingSubtitle;
+
+  /// Contrast adjustment for reader images.
+  ///
+  /// In en, this message translates to:
+  /// **'Contrast'**
+  String get readerImageContrastTitle;
+
+  /// Gamma adjustment for reader images.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamma correction'**
+  String get readerImageGammaTitle;
+
+  /// Five-star rating control in a book's long-press menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Star rating'**
+  String get libraryBookRatingTitle;
+
+  /// Title for the book file information popup.
+  ///
+  /// In en, this message translates to:
+  /// **'Book information'**
+  String get libraryBookInfoTitle;
+
+  /// File name field in the book information popup.
+  ///
+  /// In en, this message translates to:
+  /// **'File name'**
+  String get libraryBookFileName;
+
+  /// File path field in the book information popup.
+  ///
+  /// In en, this message translates to:
+  /// **'File path'**
+  String get libraryBookFilePath;
+
+  /// File size field in the book information popup.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get libraryBookFileSize;
+
+  /// File type field in the book information popup.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get libraryBookFileType;
+
+  /// Book-added date field in the book information popup.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get libraryBookAddedDate;
+
+  /// Value shown when file metadata cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get libraryBookInfoUnavailable;
 }
 
 class _AppLocalizationsDelegate

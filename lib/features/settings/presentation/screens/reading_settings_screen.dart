@@ -53,10 +53,9 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
           SettingsSwitchRow(
             icon: Icons.animation,
             title: l10n.readerAnimationsTitle,
-            subtitle:
-                lowRamMode
-                    ? l10n.lowRamModeOffHere
-                    : l10n.readerAnimationsSubtitle,
+            subtitle: lowRamMode
+                ? l10n.lowRamModeOffHere
+                : l10n.readerAnimationsSubtitle,
             value: settings.readerAnimations && !lowRamMode,
             onChanged: lowRamMode ? null : notifier.setReaderAnimations,
           ),
@@ -150,8 +149,8 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
                   min: 0,
                   max: 100,
                   divisions: 20,
-                  onChanged:
-                      (value) => notifier.setHorizontalPadding(value.round()),
+                  onChanged: (value) =>
+                      notifier.setHorizontalPadding(value.round()),
                 ),
                 SettingsSliderRow(
                   label: l10n.settingsVerticalMarginValue(
@@ -161,8 +160,18 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
                   min: 0,
                   max: 100,
                   divisions: 20,
-                  onChanged:
-                      (value) => notifier.setVerticalPadding(value.round()),
+                  onChanged: (value) =>
+                      notifier.setVerticalPadding(value.round()),
+                ),
+                SettingsSliderRow(
+                  icon: Icons.format_line_spacing,
+                  label: l10n.readerLineSpacingTitle,
+                  valueLabel: '${settings.lineSpacing.toStringAsFixed(2)}×',
+                  value: settings.lineSpacing,
+                  min: 0.7,
+                  max: 2.0,
+                  divisions: 26,
+                  onChanged: notifier.setLineSpacing,
                 ),
                 SettingsSliderRow(
                   icon: Icons.swipe,
@@ -194,8 +203,9 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
             subtitle: l10n.readerSplitVerticalTextSubtitle,
             value: settings.splitVerticalText,
             // Split text only lays out pages; scroll view has none.
-            onChanged:
-                settings.scrollView ? null : notifier.setSplitVerticalText,
+            onChanged: settings.scrollView
+                ? null
+                : notifier.setSplitVerticalText,
           ),
           SettingsSwitchRow(
             icon: Icons.link_off,
@@ -266,12 +276,11 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
                 final usesBuiltInServer = isUnsetOrBuiltInOcrServerUrl(
                   currentOcrServerUrl,
                 );
-                final subtitle =
-                    usesBuiltInServer
-                        ? l10n.settingsCustomOcrServerNotConfigured
-                        : l10n.settingsCustomOcrServerConfigured(
-                          url: currentOcrServerUrl,
-                        );
+                final subtitle = usesBuiltInServer
+                    ? l10n.settingsCustomOcrServerNotConfigured
+                    : l10n.settingsCustomOcrServerConfigured(
+                        url: currentOcrServerUrl,
+                      );
 
                 return ListTile(
                   leading: Icon(
@@ -309,9 +318,8 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
       selected: currentMode,
       labelOf: (mode) => colorModeLabel(l10n, mode),
       iconOf: colorModeIcon,
-      onSelected:
-          (mode) =>
-              ref.read(readerSettingsProvider.notifier).setColorMode(mode),
+      onSelected: (mode) =>
+          ref.read(readerSettingsProvider.notifier).setColorMode(mode),
     );
   }
 
@@ -320,23 +328,24 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
     final container = ProviderScope.containerOf(context, listen: false);
     final savedCustomBearerKey = await ocrCustomServerSecretStore.load() ?? '';
     final currentUrl = container.read(ocrServerUrlProvider);
-    final initialUrl =
-        isUnsetOrBuiltInOcrServerUrl(currentUrl) ? '' : currentUrl;
+    final initialUrl = isUnsetOrBuiltInOcrServerUrl(currentUrl)
+        ? ''
+        : currentUrl;
     final allowSelfSigned = container.read(ocrServerAllowSelfSignedProvider);
 
     if (!mounted) return;
 
-    final result = await showDialog<
-      ({String url, String? bearerKey, bool allowSelfSigned})
-    >(
-      context: context,
-      builder:
-          (_) => OcrServerUrlDialog(
+    final result =
+        await showDialog<
+          ({String url, String? bearerKey, bool allowSelfSigned})
+        >(
+          context: context,
+          builder: (_) => OcrServerUrlDialog(
             initialUrl: initialUrl,
             initialBearerKey: savedCustomBearerKey,
             initialAllowSelfSigned: allowSelfSigned,
           ),
-    );
+        );
 
     if (result != null) {
       await ocrCustomServerSecretStore.save(result.bearerKey!);

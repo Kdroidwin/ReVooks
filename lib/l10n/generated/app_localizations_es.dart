@@ -189,7 +189,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
 
   @override
-  String get readerEpubBubbleMagnifier => 'Bubble magnifier';
+  String get readerEpubBubbleMagnifier => 'Magnify image-page speech bubbles';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';
@@ -1235,6 +1235,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsLibraryColumnsAuto => 'Automático';
 
   @override
+  String get settingsFilesColumnsTitle => 'Columnas de la pestaña Archivos';
+
+  @override
   String get settingsColorThemeMekuruRed => 'Rojo Mekuru';
 
   @override
@@ -1932,6 +1935,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get readerScrollViewSubtitle =>
       'Desliza por cada capítulo en lugar de pasar páginas';
+
+  @override
+  String get readerAutoScrollTitle => 'Desplazamiento automático';
+
+  @override
+  String get readerAutoScrollSubtitle =>
+      'Desplaza el libro lentamente; activa la vista de desplazamiento';
+
+  @override
+  String get readerTtsTitle => 'Leer en voz alta';
+
+  @override
+  String get readerTtsPlay => 'Leer la página actual';
+
+  @override
+  String get readerTtsStop => 'Detener lectura';
+
+  @override
+  String get readerTtsNoText => 'Esta página no contiene texto para leer';
+
+  @override
+  String readerTtsError({required String details}) {
+    return 'No se pudo iniciar la lectura: $details';
+  }
 
   @override
   String get readerThisBook => 'Este libro';
@@ -3213,7 +3240,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backupFullScopeBody =>
-      'Todo en un único archivo .zip de gran tamaño: libros, manga, diccionarios, fuentes, configuración y datos de lectura. Al restaurarla, se reemplaza todo lo que hay en Mekuru en este dispositivo; las demás apps y archivos no se tocan. Solo manual.';
+      'Todo en un archivo .zip grande: libros, manga, diccionarios, fuentes, ajustes y datos de lectura. Al restaurarlo, se reemplaza todo lo de Mekuru en este dispositivo; las demás apps y archivos no se modifican. Puedes crearla manualmente o programarla.';
+
+  @override
+  String get backupFullAutoSubtitle =>
+      'Al iniciar la app, comprueba el intervalo elegido y guarda una copia .zip completa en la carpeta siguiente.';
+
+  @override
+  String get backupFullAutoFolderTitle =>
+      'Guardar copias completas automáticas en';
+
+  @override
+  String get backupFullAutoFolderSet =>
+      'Hay una carpeta de destino seleccionada';
+
+  @override
+  String get backupFullAutoFolderUnset => 'Elige una carpeta de destino';
+
+  @override
+  String get backupFullAutoIntervalTitle => 'Intervalo de copia completa';
 
   @override
   String get backupFullNotIncluded =>
@@ -5111,4 +5156,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backgroundWorkWordAudio => 'Descargando audio de palabras';
+
+  @override
+  String get readerLineSpacingTitle => 'Interlineado';
+
+  @override
+  String get readerLineSpacingSubtitle =>
+      'Ajusta el interlineado original del libro. 1,00 lo conserva.';
+
+  @override
+  String get readerImageContrastTitle => 'Contraste';
+
+  @override
+  String get readerImageGammaTitle => 'Corrección gamma';
+
+  @override
+  String get libraryBookRatingTitle => 'Valoración por estrellas';
+
+  @override
+  String get libraryBookInfoTitle => 'Información del libro';
+
+  @override
+  String get libraryBookFileName => 'Nombre del archivo';
+
+  @override
+  String get libraryBookFilePath => 'Ruta del archivo';
+
+  @override
+  String get libraryBookFileSize => 'Tamaño';
+
+  @override
+  String get libraryBookFileType => 'Formato';
+
+  @override
+  String get libraryBookAddedDate => 'Añadido';
+
+  @override
+  String get libraryBookInfoUnavailable => 'No disponible';
 }

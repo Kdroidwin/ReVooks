@@ -57,6 +57,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final colorTheme = ref.watch(appColorThemeProvider);
     final pureBlack = ref.watch(pureBlackProvider);
     final libraryColumns = ref.watch(libraryColumnsProvider);
+    final filesColumns = ref.watch(filesColumnsProvider);
     final libraryCategoryHandlesVisible = ref.watch(
       libraryCategoryHandlesVisibleProvider,
     );
@@ -107,6 +108,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onTap: () {
               AppHaptics.light();
               _showAppLanguagePicker(appLanguage);
+            },
+          ),
+          ListTile(
+            leading: Icon(
+              Icons.view_module_outlined,
+              color: theme.colorScheme.primary,
+            ),
+            title: Text(l10n.settingsFilesColumnsTitle),
+            subtitle: Text(_libraryColumnsLabel(l10n, filesColumns)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              AppHaptics.light();
+              showSettingsOptionPickerSheet(
+                context: context,
+                title: l10n.settingsFilesColumnsTitle,
+                values: filesColumnChoices,
+                selected: filesColumns,
+                labelOf: (columns) => _libraryColumnsLabel(l10n, columns),
+                onSelected: ref.read(filesColumnsProvider.notifier).setColumns,
+              );
             },
           ),
           const Divider(),

@@ -80,7 +80,7 @@
   "@readerEpubTwoPageSpreadTitle": {"description": "Quick reader setting that displays two EPUB pages side by side."},
   "readerEpubTwoPageSpreadSubtitle": "Show two pages side by side on wide displays. This is unavailable in scroll mode.",
   "@readerEpubTwoPageSpreadSubtitle": {"description": "Explains when EPUB two-page spread mode is active."},
-  "readerEpubBubbleMagnifier": "Bubble magnifier",
+  "readerEpubBubbleMagnifier": "Magnify image-page speech bubbles",
   "@readerEpubBubbleMagnifier": {"description": "Tooltip for running local OCR on EPUB images and opening the bubble magnifier."},
   "readerAllowEpubScriptsTitle": "Allow EPUB scripts",
   "@readerAllowEpubScriptsTitle": {"description": "Title of the opt-in EPUB scripting security setting."},
@@ -1498,6 +1498,10 @@
     "description": "Settings › Appearance: title of the option that sets how many columns of book covers the Library grid shows. The choices are Auto and the numbers 2 to 6."
   },
   "settingsLibraryColumnsAuto": "Auto",
+  "settingsFilesColumnsTitle": "File tab columns",
+  "@settingsFilesColumnsTitle": {
+    "description": "Title of the File tab columns setting."
+  },
   "@settingsLibraryColumnsAuto": {
     "description": "Choice for the Library columns setting (settingsLibraryColumnsTitle): Mekuru picks the number of columns from the screen width."
   },
@@ -2393,6 +2397,37 @@
     "description": "Title for the EPUB setting that shows each chapter as one strip the reader slides through (sideways for vertical text, up and down for horizontal text) instead of pages."
   },
   "readerScrollViewSubtitle": "Slide through each chapter instead of turning pages",
+  "readerAutoScrollTitle": "Auto-scroll",
+  "@readerAutoScrollTitle": {
+    "description": "Title of the EPUB reader auto-scroll quick setting."
+  },
+  "readerAutoScrollSubtitle": "Slowly scroll through the book; enables Scroll View",
+  "@readerAutoScrollSubtitle": {
+    "description": "Subtitle of the EPUB reader auto-scroll quick setting."
+  },
+  "readerTtsTitle": "Read aloud",
+  "@readerTtsTitle": {
+    "description": "Title of the EPUB reader text-to-speech action."
+  },
+  "readerTtsPlay": "Read the current page",
+  "@readerTtsPlay": {
+    "description": "Action label to start reading the current EPUB page aloud."
+  },
+  "readerTtsStop": "Stop speaking",
+  "@readerTtsStop": {
+    "description": "Action label to stop text-to-speech."
+  },
+  "readerTtsNoText": "There is no readable text on this page",
+  "@readerTtsNoText": {
+    "description": "Message shown when the current EPUB page has no readable text."
+  },
+  "readerTtsError": "Could not start text-to-speech: {details}",
+  "@readerTtsError": {
+    "description": "Error shown when device text-to-speech cannot start.",
+    "placeholders": {
+      "details": { "type": "String" }
+    }
+  },
   "@readerScrollViewSubtitle": {
     "description": "Subtitle for the scroll view setting."
   },
@@ -4021,7 +4056,27 @@
   "@backupFullSectionTitle": {
     "description": "Header of the full backup card."
   },
-  "backupFullScopeBody": "Everything in one large .zip file: books, manga, dictionaries, fonts, settings and reading data. Restoring it replaces everything in Mekuru on this device; other apps and files are untouched. Manual only.",
+  "backupFullScopeBody": "Everything in one large .zip file: books, manga, dictionaries, fonts, settings and reading data. Restoring it replaces everything in Mekuru on this device; other apps and files are untouched. You can create it manually or schedule it to run automatically.",
+  "backupFullAutoSubtitle": "At app startup, check the selected interval and save a full .zip backup to the folder below.",
+  "@backupFullAutoSubtitle": {
+    "description": "Explains when a scheduled full backup is checked and where it is saved."
+  },
+  "backupFullAutoFolderTitle": "Save automatic full backups to",
+  "@backupFullAutoFolderTitle": {
+    "description": "Title of the destination-folder setting for scheduled full backups."
+  },
+  "backupFullAutoFolderSet": "A destination folder is selected",
+  "@backupFullAutoFolderSet": {
+    "description": "Subtitle shown when a destination folder is selected."
+  },
+  "backupFullAutoFolderUnset": "Choose a destination folder",
+  "@backupFullAutoFolderUnset": {
+    "description": "Subtitle prompting the user to choose a destination folder."
+  },
+  "backupFullAutoIntervalTitle": "Full backup interval",
+  "@backupFullAutoIntervalTitle": {
+    "description": "Title of the full-backup schedule setting."
+  },
   "@backupFullScopeBody": {
     "description": "Summary text on the full backup card."
   },
@@ -6389,5 +6444,29 @@
   "backgroundWorkWordAudio": "Downloading word audio",
   "@backgroundWorkWordAudio": {
     "description": "iOS Live Activity text while the offline pack downloads"
-  }
+  },
+  "readerLineSpacingTitle": "Line spacing",
+  "readerLineSpacingSubtitle": "Adjusts the book’s original spacing. 1.00 keeps it unchanged.",
+  "readerImageContrastTitle": "Contrast",
+  "readerImageGammaTitle": "Gamma correction",
+  "libraryBookRatingTitle": "Star rating",
+  "libraryBookInfoTitle": "Book information",
+  "libraryBookFileName": "File name",
+  "libraryBookFilePath": "File path",
+  "libraryBookFileSize": "Size",
+  "libraryBookFileType": "Format",
+  "libraryBookAddedDate": "Added",
+  "libraryBookInfoUnavailable": "Unavailable",
+  "@readerLineSpacingTitle": {"description": "EPUB line-spacing control in reader settings."},
+  "@readerLineSpacingSubtitle": {"description": "Explains the EPUB line-spacing multiplier."},
+  "@readerImageContrastTitle": {"description": "Contrast adjustment for reader images."},
+  "@readerImageGammaTitle": {"description": "Gamma adjustment for reader images."},
+  "@libraryBookRatingTitle": {"description": "Five-star rating control in a book's long-press menu."},
+  "@libraryBookInfoTitle": {"description": "Title for the book file information popup."},
+  "@libraryBookFileName": {"description": "File name field in the book information popup."},
+  "@libraryBookFilePath": {"description": "File path field in the book information popup."},
+  "@libraryBookFileSize": {"description": "File size field in the book information popup."},
+  "@libraryBookFileType": {"description": "File type field in the book information popup."},
+  "@libraryBookAddedDate": {"description": "Book-added date field in the book information popup."},
+  "@libraryBookInfoUnavailable": {"description": "Value shown when file metadata cannot be read."}
 }

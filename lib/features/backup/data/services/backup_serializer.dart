@@ -263,6 +263,7 @@ class BackupSerializer {
       'furiganaMode': entry.furiganaMode,
       'mangaSpreadShift': entry.mangaSpreadShift,
       'favorite': entry.favorite,
+      'rating': entry.rating,
       'collections': entry.collections
           .map((c) => {'name': c.name, 'position': c.position})
           .toList(),
@@ -412,6 +413,7 @@ class BackupSerializer {
       furiganaMode: item['furiganaMode'] as String?,
       mangaSpreadShift: item['mangaSpreadShift'] as bool?,
       favorite: item['favorite'] as bool?,
+      rating: item['rating'] as int?,
       collections: [
         for (final c in item['collections'] as List? ?? const [])
           _decodeCollectionRef(c),

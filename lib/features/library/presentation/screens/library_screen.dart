@@ -48,6 +48,7 @@ import 'package:mekuru/features/sync/presentation/screens/server_browse_screen.d
 import 'package:mekuru/l10n/l10n.dart';
 import 'package:mekuru/shared/theme/app_theme.dart';
 import 'package:mekuru/shared/utils/haptics.dart';
+import 'package:mekuru/shared/utils/format_bytes.dart';
 import 'package:mekuru/shared/utils/pending_drag_order.dart';
 import 'package:mekuru/shared/widgets/settings/settings_rows.dart';
 import 'package:mekuru/shared/utils/app_routes.dart';
@@ -61,12 +62,149 @@ import 'package:url_launcher/url_launcher.dart';
 /// Android keeps three at any width. [chosen] is the Library Columns setting
 /// and wins when it is not 0 (Auto).
 @visibleForTesting
-int libraryGridColumns(double width, [int chosen = 0]) =>
-    chosen > 0
-        ? chosen
-        : defaultTargetPlatform == TargetPlatform.iOS
-        ? max(3, width ~/ 180)
-        : 3;
+int libraryGridColumns(double width, [int chosen = 0]) => chosen > 0
+    ? chosen
+    : defaultTargetPlatform == TargetPlatform.iOS
+    ? max(3, width ~/ 180)
+    : 3;
+
+int? _measureLocalBookPath(String path) {
+  try {
+    final type = FileSystemEntity.typeSync(path, followLinks: false);
+    if (type == FileSystemEntityType.file) return File(path).lengthSync();
+    if (type != FileSystemEntityType.directory) return null;
+
+    var bytes = 0;
+    var visited = 0;
+    for (final entity in Directory(
+      path,
+    ).listSync(recursive: true, followLinks: false)) {
+      if (++visited > 100000) return null;
+      if (entity is File) {
+        try {
+          bytes += entity.lengthSync();
+        } on FileSystemException {
+          // An unreadable entry does not prevent the rest of the size scan.
+        }
+      }
+    }
+    return bytes;
+  } on FileSystemException {
+    return null;
+  }
+}
+
+String _bookInfoDisplayPath(Book book, {MokuroBook? manga}) {
+  if (manga?.linkedArchiveFilePath != null) {
+    return manga!.linkedArchiveFilePath!;
+  }
+  if (manga?.linkedPdfFilePath != null) return manga!.linkedPdfFilePath!;
+  if (manga?.safArchiveRelativePath != null) {
+    return '${manga!.safTreeUri}/${manga.safArchiveRelativePath}';
+  }
+  if (manga?.safImageDirRelativePath != null) {
+    return '${manga!.safTreeUri}/${manga.safImageDirRelativePath}';
+  }
+  final external = ExternalBookReference.decode(book.filePath);
+  if (external != null) return external.path;
+  final saf = SafBookReference.decode(book.filePath);
+  if (saf != null) return '${saf.treeUri}/${saf.relativePath}';
+
+  // Imported EPUB rows point at the extracted content directory. Prefer the
+  // original EPUB next to it for the file name, path and size fields.
+  var isContentDirectory = false;
+  try {
+    isContentDirectory =
+        FileSystemEntity.typeSync(book.filePath, followLinks: false) ==
+            FileSystemEntityType.directory &&
+        p.basename(book.filePath) == 'content';
+  } on FileSystemException {
+    // Fall back to the registered path below.
+  }
+  if (book.bookType != 'manga' && isContentDirectory) {
+    try {
+      final parent = Directory(p.dirname(book.filePath));
+      final source = parent
+          .listSync(followLinks: false)
+          .whereType<File>()
+          .where(
+            (file) => const {
+              '.epub',
+              '.txt',
+            }.contains(p.extension(file.path).toLowerCase()),
+          )
+          .firstOrNull;
+      if (source != null) return source.path;
+    } on FileSystemException {
+      // Show the registered content path if the copied source is unavailable.
+    }
+  }
+  return book.filePath;
+}
+
+Future<int?> _bookInfoFileSize(
+  String path, {
+  String? safTreeUri,
+  String? safRelativePath,
+}) async {
+  final saf = SafBookReference.decode(path);
+  final treeUri = safTreeUri ?? saf?.treeUri;
+  final relativePath = safRelativePath ?? saf?.relativePath;
+  if (treeUri != null && relativePath != null) {
+    return _measureSafBookPath(treeUri, relativePath);
+  }
+  return compute(_measureLocalBookPath, path);
+}
+
+Future<int?> _measureSafBookPath(String treeUri, String relativePath) async {
+  try {
+    final parent = p.posix.dirname(relativePath);
+    final fileName = p.posix.basename(relativePath);
+    final files = await AndroidSafService.listFilesInTreeDir(
+      treeUri,
+      parent == '.' ? '' : parent,
+      throwOnError: true,
+    );
+    final directFile = files.where((file) => file.name == fileName).firstOrNull;
+    if (directFile != null) {
+      return directFile.size < 0 ? null : directFile.size;
+    }
+
+    // A linked image folder has no single document size. Sum its child files
+    // through SAF so the app never opens or copies their contents.
+    final pendingDirectories = <String>[relativePath];
+    var visitedEntries = 0;
+    var totalBytes = 0;
+    while (pendingDirectories.isNotEmpty) {
+      final directory = pendingDirectories.removeLast();
+      final names = await AndroidSafService.listNamesInTreeDir(
+        treeUri,
+        relativePath: directory,
+        throwOnError: true,
+      );
+      final directFiles = await AndroidSafService.listFilesInTreeDir(
+        treeUri,
+        directory,
+        throwOnError: true,
+      );
+      final filesByName = {for (final file in directFiles) file.name: file};
+      for (final name in names) {
+        if (++visitedEntries > 50000) return null;
+        final file = filesByName[name];
+        if (file == null) {
+          pendingDirectories.add(p.posix.join(directory, name));
+        } else if (file.size < 0) {
+          return null;
+        } else {
+          totalBytes += file.size;
+        }
+      }
+    }
+    return totalBytes;
+  } catch (_) {
+    return null;
+  }
+}
 
 /// The cover grid of the library page and of a folder: the same columns,
 /// spacing and cover shape in both.
@@ -177,8 +315,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       _pageSyncScheduled = false;
       if (!mounted) return;
       if (!_libraryPageController.hasClients) return;
-      final target =
-          _desiredLibraryPage.clamp(0, _libraryPageCount - 1).toInt();
+      final target = _desiredLibraryPage
+          .clamp(0, _libraryPageCount - 1)
+          .toInt();
       if ((_libraryPageController.page?.round() ?? 0) != target) {
         _libraryPageController.jumpToPage(target);
       }
@@ -284,29 +423,24 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       actions: [
         IconButton(
           icon: Icon(allSelected ? Icons.deselect : Icons.select_all),
-          tooltip:
-              allSelected
-                  ? l10n.libraryDeselectAllTooltip
-                  : l10n.librarySelectAllTooltip,
-          onPressed:
-              () => setState(() {
-                allSelected
-                    ? _selectedIds.clear()
-                    : _selectedIds.addAll(looseBooks.map((b) => b.id));
-              }),
+          tooltip: allSelected
+              ? l10n.libraryDeselectAllTooltip
+              : l10n.librarySelectAllTooltip,
+          onPressed: () => setState(() {
+            allSelected
+                ? _selectedIds.clear()
+                : _selectedIds.addAll(looseBooks.map((b) => b.id));
+          }),
         ),
         IconButton(
           icon: const Icon(Icons.drive_file_move_outline),
           tooltip: l10n.librarySpaceMoveAction,
-          onPressed:
-              _selectedIds.isEmpty
-                  ? null
-                  : () async {
-                    await showLibraryAssignmentSheet(context, {
-                      ..._selectedIds,
-                    });
-                    if (mounted) _exitSelectionMode();
-                  },
+          onPressed: _selectedIds.isEmpty
+              ? null
+              : () async {
+                  await showLibraryAssignmentSheet(context, {..._selectedIds});
+                  if (mounted) _exitSelectionMode();
+                },
         ),
         IconButton(
           icon: const Icon(Icons.create_new_folder_outlined),
@@ -316,13 +450,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         IconButton(
           icon: const Icon(Icons.sell_outlined),
           tooltip: l10n.libraryTagsTitle,
-          onPressed:
-              _selectedIds.isEmpty
-                  ? null
-                  : () async {
-                    await showTagAssignSheet(context, {..._selectedIds});
-                    if (mounted) _exitSelectionMode();
-                  },
+          onPressed: _selectedIds.isEmpty
+              ? null
+              : () async {
+                  await showTagAssignSheet(context, {..._selectedIds});
+                  if (mounted) _exitSelectionMode();
+                },
         ),
       ],
     );
@@ -346,13 +479,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final memberships =
         ref.watch(bookCollectionsProvider).value ?? const <BookCollection>[];
     final requestedLibraryId = ref.watch(activeLibraryCategoryProvider);
-    final selectedLibraryId =
-        !collectionsAsync.hasValue
-            ? null
-            : requestedLibraryId == null ||
-                libraryCategoryIds.contains(requestedLibraryId)
-            ? requestedLibraryId
-            : null;
+    final selectedLibraryId = !collectionsAsync.hasValue
+        ? null
+        : requestedLibraryId == null ||
+              libraryCategoryIds.contains(requestedLibraryId)
+        ? requestedLibraryId
+        : null;
 
     if (collectionsAsync.hasValue &&
         requestedLibraryId != null &&
@@ -413,16 +545,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
     final books = booksByLibrary[selectedLibraryId] ?? const <Book>[];
     final query = _searchQuery.trim().toLowerCase();
-    final searchedBooks =
-        query.isEmpty
-            ? books
-            : [
-              for (final book in books)
-                if (book.title.toLowerCase().contains(query) ||
-                    (bookTags[book.id]?.any((tag) => tag.contains(query)) ??
-                        false))
-                  book,
-            ];
+    final searchedBooks = query.isEmpty
+        ? books
+        : [
+            for (final book in books)
+              if (book.title.toLowerCase().contains(query) ||
+                  (bookTags[book.id]?.any((tag) => tag.contains(query)) ??
+                      false))
+                book,
+          ];
     final inAnyFolder = {for (final m in regularMemberships) m.bookId};
     final looseBooks = [
       for (final b in books)
@@ -441,107 +572,95 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
 
     return Scaffold(
-      appBar:
-          _isSelectionMode
-              ? _buildSelectionAppBar(selectionBooks)
-              : AppBar(
-                leading: IconButton(
-                  icon: Icon(_isSearchOpen ? Icons.close : Icons.search),
-                  tooltip: _isSearchOpen ? l10n.commonClose : l10n.commonSearch,
-                  onPressed: _isSearchOpen ? _closeSearch : _openSearch,
-                ),
-                title:
-                    _isSearchOpen
-                        ? TextField(
-                          controller: _searchController,
-                          autofocus: true,
-                          textInputAction: TextInputAction.search,
-                          decoration: InputDecoration(
-                            hintText: l10n.librarySearchHint,
-                            border: InputBorder.none,
-                          ),
-                          onChanged:
-                              (value) => setState(() => _searchQuery = value),
-                          onSubmitted:
-                              (_) =>
-                                  FocusManager.instance.primaryFocus?.unfocus(),
-                        )
-                        : Text(l10n.navLibrary),
-                actions: [
-                  IconButton(
-                    icon: Icon(
-                      _isReorderMode ? Icons.check : Icons.drag_indicator,
-                    ),
-                    tooltip:
-                        _isReorderMode
-                            ? l10n.libraryReorderDone
-                            : l10n.libraryReorderStart,
-                    onPressed:
-                        _searchQuery.trim().isEmpty
-                            ? _toggleLibraryReorderMode
-                            : null,
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.help_outline),
-                    tooltip: l10n.commonHelp,
-                    onPressed: () => _showHelpDialog(context),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.checklist),
-                    tooltip: l10n.librarySelectTooltip,
-                    onPressed: _enterSelectionMode,
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.sort),
-                    tooltip: l10n.librarySortTooltip(
-                      label: librarySortLabel(l10n, sortOrder),
-                    ),
-                    onPressed: () {
-                      AppHaptics.light();
-                      _showSortPicker(context, ref, sortOrder);
-                    },
-                  ),
-                  // The way into Settings (and back to its tabs) when the bar
-                  // has none.
-                  if (!ref.watch(
-                    homeTabsProvider.select((layout) => layout.settingsInBar),
-                  ))
-                    IconButton(
-                      icon: const Icon(Icons.settings_outlined),
-                      tooltip: l10n.settingsTitle,
-                      onPressed:
-                          () => Navigator.of(context).push(
-                            namedRoute(
-                              'settings',
-                              (_) => const SettingsScreen(),
-                            ),
-                          ),
-                    ),
-                ],
+      appBar: _isSelectionMode
+          ? _buildSelectionAppBar(selectionBooks)
+          : AppBar(
+              leading: IconButton(
+                icon: Icon(_isSearchOpen ? Icons.close : Icons.search),
+                tooltip: _isSearchOpen ? l10n.commonClose : l10n.commonSearch,
+                onPressed: _isSearchOpen ? _closeSearch : _openSearch,
               ),
-      floatingActionButton:
-          _isSelectionMode
-              ? null
-              : Padding(
-                padding: EdgeInsets.only(bottom: glassTabBarInset(context)),
-                child: FloatingActionButton(
-                  onPressed:
-                      importState.isImporting
-                          ? null
-                          : () => _showImportChoice(context, ref),
-                  tooltip: l10n.commonImport,
-                  child: const Icon(Icons.add),
+              title: _isSearchOpen
+                  ? TextField(
+                      controller: _searchController,
+                      autofocus: true,
+                      textInputAction: TextInputAction.search,
+                      decoration: InputDecoration(
+                        hintText: l10n.librarySearchHint,
+                        border: InputBorder.none,
+                      ),
+                      onChanged: (value) =>
+                          setState(() => _searchQuery = value),
+                      onSubmitted: (_) =>
+                          FocusManager.instance.primaryFocus?.unfocus(),
+                    )
+                  : Text(l10n.navLibrary),
+              actions: [
+                IconButton(
+                  icon: Icon(
+                    _isReorderMode ? Icons.check : Icons.drag_indicator,
+                  ),
+                  tooltip: _isReorderMode
+                      ? l10n.libraryReorderDone
+                      : l10n.libraryReorderStart,
+                  onPressed: _searchQuery.trim().isEmpty
+                      ? _toggleLibraryReorderMode
+                      : null,
                 ),
+                IconButton(
+                  icon: const Icon(Icons.help_outline),
+                  tooltip: l10n.commonHelp,
+                  onPressed: () => _showHelpDialog(context),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.checklist),
+                  tooltip: l10n.librarySelectTooltip,
+                  onPressed: _enterSelectionMode,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.sort),
+                  tooltip: l10n.librarySortTooltip(
+                    label: librarySortLabel(l10n, sortOrder),
+                  ),
+                  onPressed: () {
+                    AppHaptics.light();
+                    _showSortPicker(context, ref, sortOrder);
+                  },
+                ),
+                // The way into Settings (and back to its tabs) when the bar
+                // has none.
+                if (!ref.watch(
+                  homeTabsProvider.select((layout) => layout.settingsInBar),
+                ))
+                  IconButton(
+                    icon: const Icon(Icons.settings_outlined),
+                    tooltip: l10n.settingsTitle,
+                    onPressed: () => Navigator.of(context).push(
+                      namedRoute('settings', (_) => const SettingsScreen()),
+                    ),
+                  ),
+              ],
+            ),
+      floatingActionButton: _isSelectionMode
+          ? null
+          : Padding(
+              padding: EdgeInsets.only(bottom: glassTabBarInset(context)),
+              child: FloatingActionButton(
+                onPressed: importState.isImporting
+                    ? null
+                    : () => _showImportChoice(context, ref),
+                tooltip: l10n.commonImport,
+                child: const Icon(Icons.add),
               ),
+            ),
       body: Column(
         children: [
           LibraryCategoryStrip(
             selectedId: selectedLibraryId,
             reorderMode: _isReorderMode,
             onSelected: (id) => _animateToLibrary(libraryPages, id),
-            onCreated:
-                (id) =>
-                    ref.read(activeLibraryCategoryProvider.notifier).select(id),
+            onCreated: (id) =>
+                ref.read(activeLibraryCategoryProvider.notifier).select(id),
           ),
           if (importState.isImporting) ...[
             LinearProgressIndicator(value: importState.progress),
@@ -567,8 +686,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               color: Theme.of(context).colorScheme.errorContainer,
               textColor: Theme.of(context).colorScheme.onErrorContainer,
               message: importState.error!(l10n),
-              onDismiss:
-                  () => ref.read(bookImportProvider.notifier).clearState(),
+              onDismiss: () =>
+                  ref.read(bookImportProvider.notifier).clearState(),
             ),
           if (importState.successMessage != null)
             _buildBanner(
@@ -577,136 +696,123 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               color: Colors.green.withValues(alpha: 0.1),
               textColor: Theme.of(context).colorScheme.success,
               message: importState.successMessage!(l10n),
-              actionLabel:
-                  importState.importedBook != null ? l10n.commonOpenNow : null,
-              onAction:
-                  importState.importedBook == null
-                      ? null
-                      : () {
-                        final book = importState.importedBook!;
-                        ref.read(bookImportProvider.notifier).clearState();
-                        openBookReader(Navigator.of(context), book);
-                      },
-              onDismiss:
-                  () => ref.read(bookImportProvider.notifier).clearState(),
+              actionLabel: importState.importedBook != null
+                  ? l10n.commonOpenNow
+                  : null,
+              onAction: importState.importedBook == null
+                  ? null
+                  : () {
+                      final book = importState.importedBook!;
+                      ref.read(bookImportProvider.notifier).clearState();
+                      openBookReader(Navigator.of(context), book);
+                    },
+              onDismiss: () =>
+                  ref.read(bookImportProvider.notifier).clearState(),
             ),
           Expanded(
             child: booksAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error:
-                  (err, _) => Center(
-                    child: Text(
-                      l10n.commonErrorWithDetails(details: err.toString()),
+              error: (err, _) => Center(
+                child: Text(
+                  l10n.commonErrorWithDetails(details: err.toString()),
+                ),
+              ),
+              data: (dataBooks) => PageView.builder(
+                controller: _libraryPageController,
+                itemCount: libraryPages.length,
+                findChildIndexCallback: (key) {
+                  if (key is! ValueKey<int>) return null;
+                  final libraryId = key.value == 0 ? null : key.value;
+                  final index = libraryPages.indexWhere(
+                    (page) => page?.id == libraryId,
+                  );
+                  return index < 0 ? null : index;
+                },
+                onPageChanged: (index) {
+                  final nextId = libraryPages[index]?.id;
+                  if (!collectionsAsync.hasValue && nextId == null) return;
+                  if (ref.read(activeLibraryCategoryProvider) != nextId) {
+                    ref
+                        .read(activeLibraryCategoryProvider.notifier)
+                        .select(nextId);
+                  }
+                  if (_isSelectionMode) {
+                    setState(_selectedIds.clear);
+                  }
+                },
+                itemBuilder: (context, index) {
+                  final libraryId = libraryPages[index]?.id;
+                  final pageKey = ValueKey<int>(libraryId ?? 0);
+                  final unfilteredPageBooks =
+                      booksByLibrary[libraryId] ?? const <Book>[];
+                  final pageBooks = query.isEmpty
+                      ? unfilteredPageBooks
+                      : [
+                          for (final book in unfilteredPageBooks)
+                            if (book.title.toLowerCase().contains(query) ||
+                                (bookTags[book.id]?.any(
+                                      (tag) => tag.contains(query),
+                                    ) ??
+                                    false))
+                              book,
+                        ];
+                  final pageBookIds = {for (final book in pageBooks) book.id};
+                  final pageCollections = query.isNotEmpty
+                      ? const <Collection>[]
+                      : [
+                          for (final collection in regularCollections)
+                            if ((membershipsByCollection[collection.id]
+                                        ?.isEmpty ??
+                                    true) ||
+                                membershipsByCollection[collection.id]!.any(
+                                  (membership) =>
+                                      pageBookIds.contains(membership.bookId),
+                                ))
+                              collection,
+                        ];
+                  if (pageBooks.isEmpty && pageCollections.isEmpty) {
+                    return KeyedSubtree(
+                      key: pageKey,
+                      child: query.isNotEmpty
+                          ? Center(child: Text(l10n.librarySearchNoResults))
+                          : _buildEmptyState(context, ref),
+                    );
+                  }
+                  // Normal collection folders are scoped to the selected
+                  // library; library-category memberships are not folders.
+                  return KeyedSubtree(
+                    key: pageKey,
+                    child: _buildBookGrid(
+                      context,
+                      ref,
+                      libraryId: libraryId,
+                      isReorderMode: _isReorderMode,
+                      collections: pageCollections,
+                      folderBooks: {
+                        for (final collection in pageCollections)
+                          collection.id: booksInCollectionOrder(
+                            collectionId: collection.id,
+                            books: pageBooks,
+                            memberships:
+                                membershipsByCollection[collection.id] ??
+                                const <BookCollection>[],
+                          ),
+                      },
+                      looseBooks: [
+                        for (final book in pageBooks)
+                          if (query.isNotEmpty ||
+                              !(collectionPositionsByBook[book.id]
+                                      ?.isNotEmpty ??
+                                  false))
+                            book,
+                      ],
+                      recent: query.isEmpty
+                          ? mostRecentlyReadBook(pageBooks)
+                          : null,
                     ),
-                  ),
-              data:
-                  (dataBooks) => PageView.builder(
-                    controller: _libraryPageController,
-                    itemCount: libraryPages.length,
-                    findChildIndexCallback: (key) {
-                      if (key is! ValueKey<int>) return null;
-                      final libraryId = key.value == 0 ? null : key.value;
-                      final index = libraryPages.indexWhere(
-                        (page) => page?.id == libraryId,
-                      );
-                      return index < 0 ? null : index;
-                    },
-                    onPageChanged: (index) {
-                      final nextId = libraryPages[index]?.id;
-                      if (!collectionsAsync.hasValue && nextId == null) return;
-                      if (ref.read(activeLibraryCategoryProvider) != nextId) {
-                        ref
-                            .read(activeLibraryCategoryProvider.notifier)
-                            .select(nextId);
-                      }
-                      if (_isSelectionMode) {
-                        setState(_selectedIds.clear);
-                      }
-                    },
-                    itemBuilder: (context, index) {
-                      final libraryId = libraryPages[index]?.id;
-                      final pageKey = ValueKey<int>(libraryId ?? 0);
-                      final unfilteredPageBooks =
-                          booksByLibrary[libraryId] ?? const <Book>[];
-                      final pageBooks =
-                          query.isEmpty
-                              ? unfilteredPageBooks
-                              : [
-                                for (final book in unfilteredPageBooks)
-                                  if (book.title.toLowerCase().contains(
-                                        query,
-                                      ) ||
-                                      (bookTags[book.id]?.any(
-                                            (tag) => tag.contains(query),
-                                          ) ??
-                                          false))
-                                    book,
-                              ];
-                      final pageBookIds = {
-                        for (final book in pageBooks) book.id,
-                      };
-                      final pageCollections =
-                          query.isNotEmpty
-                              ? const <Collection>[]
-                              : [
-                                for (final collection in regularCollections)
-                                  if ((membershipsByCollection[collection.id]
-                                              ?.isEmpty ??
-                                          true) ||
-                                      membershipsByCollection[collection.id]!
-                                          .any(
-                                            (membership) => pageBookIds
-                                                .contains(membership.bookId),
-                                          ))
-                                    collection,
-                              ];
-                      if (pageBooks.isEmpty && pageCollections.isEmpty) {
-                        return KeyedSubtree(
-                          key: pageKey,
-                          child:
-                              query.isNotEmpty
-                                  ? Center(
-                                    child: Text(l10n.librarySearchNoResults),
-                                  )
-                                  : _buildEmptyState(context, ref),
-                        );
-                      }
-                      // Normal collection folders are scoped to the selected
-                      // library; library-category memberships are not folders.
-                      return KeyedSubtree(
-                        key: pageKey,
-                        child: _buildBookGrid(
-                          context,
-                          ref,
-                          libraryId: libraryId,
-                          isReorderMode: _isReorderMode,
-                          collections: pageCollections,
-                          folderBooks: {
-                            for (final collection in pageCollections)
-                              collection.id: booksInCollectionOrder(
-                                collectionId: collection.id,
-                                books: pageBooks,
-                                memberships:
-                                    membershipsByCollection[collection.id] ??
-                                    const <BookCollection>[],
-                              ),
-                          },
-                          looseBooks: [
-                            for (final book in pageBooks)
-                              if (query.isNotEmpty ||
-                                  !(collectionPositionsByBook[book.id]
-                                          ?.isNotEmpty ??
-                                      false))
-                                book,
-                          ],
-                          recent:
-                              query.isEmpty
-                                  ? mostRecentlyReadBook(pageBooks)
-                                  : null,
-                        ),
-                      );
-                    },
-                  ),
+                  );
+                },
+              ),
             ),
           ),
         ],
@@ -951,84 +1057,75 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               if (!isReorderMode) return tile();
               final entryKey = libraryGridEntryKey(entry);
               return LayoutBuilder(
-                builder:
-                    (context, constraints) => DragTarget<String>(
-                      onWillAcceptWithDetails:
-                          (details) => details.data != entryKey,
-                      onAcceptWithDetails:
-                          (details) => _reorderLibraryEntries(
-                            libraryId,
-                            entries,
-                            details.data,
-                            entryKey,
+                builder: (context, constraints) => DragTarget<String>(
+                  onWillAcceptWithDetails: (details) =>
+                      details.data != entryKey,
+                  onAcceptWithDetails: (details) => _reorderLibraryEntries(
+                    libraryId,
+                    entries,
+                    details.data,
+                    entryKey,
+                  ),
+                  builder: (context, candidates, rejected) => Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      LongPressDraggable<String>(
+                        data: entryKey,
+                        feedback: Material(
+                          elevation: 8,
+                          color: Colors.transparent,
+                          borderRadius: BorderRadius.circular(8),
+                          child: SizedBox(
+                            width: constraints.maxWidth,
+                            height: constraints.maxHeight,
+                            child: tile(forDragging: true),
                           ),
-                      builder:
-                          (context, candidates, rejected) => Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              LongPressDraggable<String>(
-                                data: entryKey,
-                                feedback: Material(
-                                  elevation: 8,
-                                  color: Colors.transparent,
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: SizedBox(
-                                    width: constraints.maxWidth,
-                                    height: constraints.maxHeight,
-                                    child: tile(forDragging: true),
-                                  ),
-                                ),
-                                childWhenDragging: Opacity(
-                                  opacity: 0.25,
-                                  child: tile(forDragging: true),
-                                ),
-                                child: tile(forDragging: true),
-                              ),
-                              IgnorePointer(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                      color:
-                                          candidates.isNotEmpty
-                                              ? Theme.of(
-                                                context,
-                                              ).colorScheme.primary
-                                              : Colors.transparent,
-                                      width: 2,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                top: 4,
-                                right: 4,
-                                child: IgnorePointer(
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .surfaceContainerHighest
-                                          .withValues(alpha: 0.92),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(3),
-                                      child: Icon(
-                                        Icons.drag_handle,
-                                        size: 18,
-                                        color:
-                                            Theme.of(
-                                              context,
-                                            ).colorScheme.primary,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
+                        ),
+                        childWhenDragging: Opacity(
+                          opacity: 0.25,
+                          child: tile(forDragging: true),
+                        ),
+                        child: tile(forDragging: true),
+                      ),
+                      IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: candidates.isNotEmpty
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Colors.transparent,
+                              width: 2,
+                            ),
                           ),
-                    ),
+                        ),
+                      ),
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .surfaceContainerHighest
+                                  .withValues(alpha: 0.92),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(3),
+                              child: Icon(
+                                Icons.drag_handle,
+                                size: 18,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               );
             }, childCount: entries.length),
           ),
@@ -1042,75 +1139,73 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
     showDialog(
       context: context,
-      builder:
-          (_) => AlertDialog(
-            title: Text(l10n.librarySupportedMediaTitle),
-            content: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // EPUB section
-                  Text(
-                    l10n.libraryEpubBooksTitle,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(l10n.libraryEpubBooksDescription),
-                  const SizedBox(height: 16),
-
-                  // Mokuro Manga section
-                  Text(
-                    l10n.libraryMokuroTitle,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(l10n.libraryMokuroDescription),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color:
-                          Theme.of(context).colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: const Text(
-                      '.mokuro format:\n'
-                      '  manga_title.mokuro  <-- choose this from the folder sheet\n'
-                      '  manga_title/\n'
-                      '  |-- 001.jpg\n'
-                      '  `-- ...\n'
-                      '\n'
-                      'Legacy format:\n'
-                      '  manga_title.html    <-- or choose this\n'
-                      '  manga_title/\n'
-                      '  |-- 001.jpg\n'
-                      '  `-- ...\n'
-                      '  _ocr/manga_title/\n'
-                      '  |-- 001.json\n'
-                      '  `-- ...',
-                      style: TextStyle(fontFamily: 'monospace', fontSize: 12),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(l10n.libraryMokuroFormatDescription),
-                  const SizedBox(height: 12),
-                  TextButton.icon(
-                    onPressed: () => _launchMokuroProject(context),
-                    icon: const Icon(Icons.open_in_new),
-                    label: Text(l10n.libraryLearnHowToCreateMokuroFiles),
-                  ),
-                ],
+      builder: (_) => AlertDialog(
+        title: Text(l10n.librarySupportedMediaTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // EPUB section
+              Text(
+                l10n.libraryEpubBooksTitle,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(l10n.commonGotIt),
+              const SizedBox(height: 4),
+              Text(l10n.libraryEpubBooksDescription),
+              const SizedBox(height: 16),
+
+              // Mokuro Manga section
+              Text(
+                l10n.libraryMokuroTitle,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 4),
+              Text(l10n.libraryMokuroDescription),
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Text(
+                  '.mokuro format:\n'
+                  '  manga_title.mokuro  <-- choose this from the folder sheet\n'
+                  '  manga_title/\n'
+                  '  |-- 001.jpg\n'
+                  '  `-- ...\n'
+                  '\n'
+                  'Legacy format:\n'
+                  '  manga_title.html    <-- or choose this\n'
+                  '  manga_title/\n'
+                  '  |-- 001.jpg\n'
+                  '  `-- ...\n'
+                  '  _ocr/manga_title/\n'
+                  '  |-- 001.json\n'
+                  '  `-- ...',
+                  style: TextStyle(fontFamily: 'monospace', fontSize: 12),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(l10n.libraryMokuroFormatDescription),
+              const SizedBox(height: 12),
+              TextButton.icon(
+                onPressed: () => _launchMokuroProject(context),
+                icon: const Icon(Icons.open_in_new),
+                label: Text(l10n.libraryLearnHowToCreateMokuroFiles),
               ),
             ],
           ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.commonGotIt),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1159,90 +1254,89 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     showModalBottomSheet(
       context: context,
       // Scrolls on short screens: three rows plus one per server.
-      builder:
-          (sheetContext) => SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      l10n.libraryImportTitle,
-                      style: Theme.of(sheetContext).textTheme.titleMedium,
-                    ),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.book),
-                    title: Text(l10n.libraryImportEpub),
-                    subtitle: Text(l10n.libraryImportEpubSubtitle),
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      _importEpub(context, ref);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.photo_library),
-                    title: Text(l10n.libraryImportManga),
-                    subtitle: Text(l10n.libraryImportMangaSubtitle),
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (context.mounted) {
-                          _showMangaImportTypeChoice(context, ref);
-                        }
-                      });
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.picture_as_pdf_outlined),
-                    title: Text(l10n.libraryImportPdf),
-                    subtitle: Text(l10n.libraryImportPdfSubtitle),
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      _importPdf(ref);
-                    },
-                  ),
-                  // One row per enabled Komga/Kavita server. Servers are a source
-                  // of books, so they live under "+" rather than as library chrome.
-                  Consumer(
-                    builder: (_, sheetRef, _) {
-                      final servers =
-                          sheetRef
-                              .watch(serverConnectionsProvider)
-                              .value
-                              ?.where((c) => c.enabled) ??
-                          const <ServerConnection>[];
-                      return Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (final server in servers)
-                            ListTile(
-                              leading: const Icon(Icons.dns_outlined),
-                              title: Text(
-                                l10n.libraryImportFromServer(
-                                  serverName: server.name,
-                                ),
-                              ),
-                              subtitle: Text(
-                                server.baseUrl,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              onTap: () {
-                                Navigator.of(sheetContext).pop();
-                                _openServer(context, server);
-                              },
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                ],
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  l10n.libraryImportTitle,
+                  style: Theme.of(sheetContext).textTheme.titleMedium,
+                ),
               ),
-            ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.book),
+                title: Text(l10n.libraryImportEpub),
+                subtitle: Text(l10n.libraryImportEpubSubtitle),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _importEpub(context, ref);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library),
+                title: Text(l10n.libraryImportManga),
+                subtitle: Text(l10n.libraryImportMangaSubtitle),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (context.mounted) {
+                      _showMangaImportTypeChoice(context, ref);
+                    }
+                  });
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.picture_as_pdf_outlined),
+                title: Text(l10n.libraryImportPdf),
+                subtitle: Text(l10n.libraryImportPdfSubtitle),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _importPdf(ref);
+                },
+              ),
+              // One row per enabled Komga/Kavita server. Servers are a source
+              // of books, so they live under "+" rather than as library chrome.
+              Consumer(
+                builder: (_, sheetRef, _) {
+                  final servers =
+                      sheetRef
+                          .watch(serverConnectionsProvider)
+                          .value
+                          ?.where((c) => c.enabled) ??
+                      const <ServerConnection>[];
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final server in servers)
+                        ListTile(
+                          leading: const Icon(Icons.dns_outlined),
+                          title: Text(
+                            l10n.libraryImportFromServer(
+                              serverName: server.name,
+                            ),
+                          ),
+                          subtitle: Text(
+                            server.baseUrl,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          onTap: () {
+                            Navigator.of(sheetContext).pop();
+                            _openServer(context, server);
+                          },
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
           ),
+        ),
+      ),
     );
   }
 
@@ -1351,10 +1445,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final filePaths = await _pickFilePaths(const ['epub', 'txt']);
     if (filePaths.isEmpty || !context.mounted) return;
 
-    final epubPaths =
-        filePaths
-            .where((path) => p.extension(path).toLowerCase() == '.epub')
-            .toList();
+    final epubPaths = filePaths
+        .where((path) => p.extension(path).toLowerCase() == '.epub')
+        .toList();
     if (epubPaths.isNotEmpty &&
         !await confirmLargeEpubImportOnLowRamDevice(context, epubPaths)) {
       return;
@@ -1365,9 +1458,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         .importFiles(
           filePaths,
           format: 'epub',
-          formatForPath:
-              (path) =>
-                  p.extension(path).toLowerCase() == '.txt' ? 'txt' : 'epub',
+          formatForPath: (path) =>
+              p.extension(path).toLowerCase() == '.txt' ? 'txt' : 'epub',
         );
   }
 
@@ -1432,9 +1524,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     if (folder == null) return;
 
     final names = await AndroidSafService.listNamesInTreeDir(folder.treeUri);
-    final candidates =
-        names.where(isMangaManifestName).toList()
-          ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    final candidates = names.where(isMangaManifestName).toList()
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 
     if (candidates.isEmpty) {
       if (!context.mounted) return;
@@ -1526,8 +1617,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     if (documentId == null || documentId.isEmpty) {
       return context.l10n.librarySelectedFolder;
     }
-    final afterColon =
-        documentId.contains(':') ? documentId.split(':').last : documentId;
+    final afterColon = documentId.contains(':')
+        ? documentId.split(':').last
+        : documentId;
     final normalized = afterColon.replaceAll('\\', '/');
     final base = normalized.isEmpty ? documentId : p.posix.basename(normalized);
     return base.isEmpty ? context.l10n.librarySelectedFolder : base;
@@ -1669,6 +1761,102 @@ class _BookTileState extends ConsumerState<_BookTile>
 
   void _openOptions() => _showBookOptions(context, ref);
 
+  void _showBookInfoPopup(BuildContext context) {
+    unawaited(_showBookInfoPopupWhenReady(context));
+  }
+
+  Future<void> _showBookInfoPopupWhenReady(BuildContext context) async {
+    MokuroBook? manga;
+    if (book.bookType == 'manga') {
+      try {
+        manga = await MangaCacheStore.read(
+          p.join(book.filePath, mangaPagesCacheFileName),
+        );
+      } catch (_) {
+        // Keep the registered cache path visible if the metadata is damaged.
+      }
+    }
+    final displayPath = _bookInfoDisplayPath(book, manga: manga);
+    final safBook = SafBookReference.decode(book.filePath);
+    final size = _bookInfoFileSize(
+      safBook == null ? displayPath : book.filePath,
+      safTreeUri:
+          manga?.safArchiveRelativePath != null ||
+              manga?.safImageDirRelativePath != null
+          ? manga?.safTreeUri
+          : null,
+      safRelativePath:
+          manga?.safArchiveRelativePath ?? manga?.safImageDirRelativePath,
+    );
+    final fileName = p.basename(displayPath);
+    final extension = p.extension(fileName).replaceFirst('.', '').toUpperCase();
+    final fileType = extension.isEmpty
+        ? book.bookType.toUpperCase()
+        : extension;
+
+    if (!context.mounted) return;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(dialogContext.l10n.libraryBookInfoTitle),
+        content: FutureBuilder<int?>(
+          future: size,
+          builder: (context, snapshot) {
+            final sizeText = snapshot.connectionState != ConnectionState.done
+                ? context.l10n.commonLoading
+                : snapshot.data == null
+                ? context.l10n.libraryBookInfoUnavailable
+                : formatBytes(snapshot.data!);
+            Widget detail(
+              String label,
+              String value, {
+              bool selectable = false,
+            }) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: Theme.of(context).textTheme.labelSmall),
+                    const SizedBox(height: 3),
+                    if (selectable) SelectableText(value) else Text(value),
+                  ],
+                ),
+              );
+            }
+
+            return SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  detail(dialogContext.l10n.libraryBookFileName, fileName),
+                  detail(
+                    dialogContext.l10n.libraryBookFilePath,
+                    displayPath,
+                    selectable: true,
+                  ),
+                  detail(dialogContext.l10n.libraryBookFileSize, sizeText),
+                  detail(dialogContext.l10n.libraryBookFileType, fileType),
+                  detail(
+                    dialogContext.l10n.libraryBookAddedDate,
+                    _formatDate(book.dateAdded),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(dialogContext.l10n.commonClose),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _handlePointerCancel(PointerCancelEvent e) {
     if (!mounted) return; // see _handlePointerUp
 
@@ -1688,20 +1876,19 @@ class _BookTileState extends ConsumerState<_BookTile>
       container: true,
       button: true,
       selected: widget.isSelectionMode ? widget.isSelected : null,
-      value:
-          percentRead > 0
-              ? l10n.readingProgressPercent(percent: percentRead)
-              : null,
+      value: percentRead > 0
+          ? l10n.readingProgressPercent(percent: percentRead)
+          : null,
       onTap: widget.isReorderMode ? null : _activate,
-      onLongPress:
-          widget.isSelectionMode || widget.isReorderMode ? null : _openOptions,
-      customSemanticsActions:
-          widget.isSelectionMode || widget.isReorderMode
-              ? null
-              : {
-                CustomSemanticsAction(label: l10n.libraryBookOptions):
-                    _openOptions,
-              },
+      onLongPress: widget.isSelectionMode || widget.isReorderMode
+          ? null
+          : _openOptions,
+      customSemanticsActions: widget.isSelectionMode || widget.isReorderMode
+          ? null
+          : {
+              CustomSemanticsAction(label: l10n.libraryBookOptions):
+                  _openOptions,
+            },
       child: Listener(
         onPointerDown: _handlePointerDown,
         onPointerUp: _handlePointerUp,
@@ -1770,10 +1957,9 @@ class _BookTileState extends ConsumerState<_BookTile>
                                       ? Icons.check_circle
                                       : Icons.circle_outlined,
                                   size: 22,
-                                  color:
-                                      widget.isSelected
-                                          ? theme.colorScheme.primary
-                                          : Colors.white,
+                                  color: widget.isSelected
+                                      ? theme.colorScheme.primary
+                                      : Colors.white,
                                   // Keeps the circle visible on light covers.
                                   shadows: const [
                                     Shadow(
@@ -1811,209 +1997,253 @@ class _BookTileState extends ConsumerState<_BookTile>
     // Resolved before the sheet opens: the tile can unmount while it's up.
     final container = ProviderScope.containerOf(context, listen: false);
     final deleteOcrFuture = book.bookType == 'manga' ? _loadDeleteOcr() : null;
-    final isSafLinkedArchive =
-        File(p.join(book.filePath, safArchiveLinkMarkerFileName)).existsSync();
+    final isSafLinkedArchive = File(
+      p.join(book.filePath, safArchiveLinkMarkerFileName),
+    ).existsSync();
     final isSafLinked =
         SafBookReference.decode(book.filePath) != null ||
         ExternalBookReference.decode(book.filePath) != null ||
         isSafLinkedArchive;
     final lowRamMode = ref.read(lowRamModeProvider);
+    final ratingFuture = container
+        .read(bookRepositoryProvider)
+        .getRating(book.id);
     showModalBottomSheet(
       context: context,
       // The sheet can exceed the default max height on small screens
       // (EPUB block + export + rename/cover/delete), so it scrolls.
-      builder:
-          (sheetContext) => SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.info_outline),
-                    title: Text(book.title),
-                    subtitle: Text(
-                      context.l10n.vocabularyAddedOn(
-                        date: _formatDate(book.dateAdded),
-                      ),
-                    ),
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: IconButton(
+                  tooltip: context.l10n.libraryBookInfoTitle,
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () {
+                    Navigator.of(sheetContext).pop();
+                    _showBookInfoPopup(context);
+                  },
+                ),
+                title: Text(book.title),
+                subtitle: Text(
+                  context.l10n.vocabularyAddedOn(
+                    date: _formatDate(book.dateAdded),
                   ),
-                  const Divider(),
+                ),
+              ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.bookmark_outline),
+                title: Text(context.l10n.libraryBookmarksTitle),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _showBookBookmarks(context);
+                },
+              ),
+              if (book.bookType != 'manga') ...[
+                ListTile(
+                  leading: const Icon(Icons.highlight),
+                  title: Text(context.l10n.readerHighlightsTooltip),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _showBookHighlights(context);
+                  },
+                ),
+                if (!isSafLinked) ...[
                   ListTile(
-                    leading: const Icon(Icons.bookmark_outline),
-                    title: Text(context.l10n.libraryBookmarksTitle),
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      _showBookBookmarks(context);
-                    },
-                  ),
-                  if (book.bookType != 'manga') ...[
-                    ListTile(
-                      leading: const Icon(Icons.highlight),
-                      title: Text(context.l10n.readerHighlightsTooltip),
-                      onTap: () {
-                        Navigator.of(sheetContext).pop();
-                        _showBookHighlights(context);
-                      },
-                    ),
-                    if (!isSafLinked) ...[
-                      ListTile(
-                        leading: const Icon(Icons.ios_share_outlined),
-                        title: Text(context.l10n.libraryExportFuriganaTitle),
-                        onTap: () {
-                          AppHaptics.light();
-                          Navigator.of(sheetContext).pop();
-                          runFuriganaExport(context, ref, book);
-                        },
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.auto_stories_outlined),
-                        title: Text(context.l10n.libraryConvertToMangaTitle),
-                        subtitle: Text(
-                          context.l10n.libraryConvertToMangaSubtitle,
-                        ),
-                        onTap: () {
-                          AppHaptics.light();
-                          Navigator.of(sheetContext).pop();
-                          runEpubMangaConversion(context, ref, book);
-                        },
-                      ),
-                    ],
-                  ],
-                  // Manga-only features
-                  if (book.bookType == 'manga') ...[
-                    if (!isSafLinkedArchive)
-                      FutureBuilder<_DeleteOcr?>(
-                        future: deleteOcrFuture,
-                        builder: (ctx, snapshot) {
-                          final deleteOcr = snapshot.data;
-                          return Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (!lowRamMode)
-                                ListTile(
-                                  leading: const Icon(Icons.document_scanner),
-                                  title: Text(context.l10n.localOcrRecognize),
-                                  subtitle: Text(
-                                    defaultTargetPlatform == TargetPlatform.iOS
-                                        ? context
-                                            .l10n
-                                            .localOcrOnDeviceSubtitleIos
-                                        : context.l10n.localOcrOnDeviceSubtitle,
-                                  ),
-                                  onTap: () {
-                                    Navigator.of(sheetContext).pop();
-                                    showOcrActionSheet(context, book);
-                                  },
-                                ),
-                              if (deleteOcr != null)
-                                ListTile(
-                                  leading: const Icon(
-                                    Icons.delete_sweep_outlined,
-                                  ),
-                                  title: Text(
-                                    context.l10n.ocrRemoveActionTitle,
-                                  ),
-                                  subtitle: Text(switch (deleteOcr) {
-                                    _DeleteOcr.clear =>
-                                      context.l10n.ocrRemoveSubtitle,
-                                    _DeleteOcr.restoreMokuro =>
-                                      context
-                                          .l10n
-                                          .ocrRestoreOriginalMokuroSubtitle,
-                                    _DeleteOcr.restorePdf =>
-                                      context.l10n.ocrRemovePdfSubtitle,
-                                  }),
-                                  onTap: () {
-                                    Navigator.of(sheetContext).pop();
-                                    _removeOcr(context, container, deleteOcr);
-                                  },
-                                ),
-                            ],
-                          );
-                        },
-                      ),
-                    if (!isSafLinkedArchive)
-                      ListTile(
-                        leading: const Icon(Icons.folder_zip_outlined),
-                        title: Text(context.l10n.libraryExportCbzTitle),
-                        subtitle: Text(context.l10n.libraryExportCbzSubtitle),
-                        onTap: () {
-                          AppHaptics.light();
-                          Navigator.of(sheetContext).pop();
-                          runMangaCbzExport(context, ref, book);
-                        },
-                      ),
-                  ],
-                  const Divider(),
-                  if (!widget.inFolder)
-                    FavoriteToggleTile(
-                      isFavorite: book.isFavorite,
-                      onToggle: () {
-                        Navigator.of(sheetContext).pop();
-                        container
-                            .read(bookRepositoryProvider)
-                            .setFavorite(book.id, !book.isFavorite);
-                      },
-                    ),
-                  ListTile(
-                    leading: const Icon(Icons.drive_file_move_outline),
-                    title: Text(context.l10n.librarySpaceMoveAction),
+                    leading: const Icon(Icons.ios_share_outlined),
+                    title: Text(context.l10n.libraryExportFuriganaTitle),
                     onTap: () {
                       AppHaptics.light();
                       Navigator.of(sheetContext).pop();
-                      showLibraryAssignmentSheet(context, {book.id});
+                      runFuriganaExport(context, ref, book);
                     },
                   ),
                   ListTile(
-                    leading: const Icon(Icons.collections_bookmark_outlined),
-                    title: Text(context.l10n.libraryAddToCollectionAction),
+                    leading: const Icon(Icons.auto_stories_outlined),
+                    title: Text(context.l10n.libraryConvertToMangaTitle),
+                    subtitle: Text(context.l10n.libraryConvertToMangaSubtitle),
                     onTap: () {
                       AppHaptics.light();
                       Navigator.of(sheetContext).pop();
-                      showCollectionAssignSheet(context, book);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.sell_outlined),
-                    title: Text(context.l10n.libraryTagsTitle),
-                    onTap: () {
-                      AppHaptics.light();
-                      Navigator.of(sheetContext).pop();
-                      showTagAssignSheet(context, {book.id});
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.edit_outlined),
-                    title: Text(context.l10n.commonRename),
-                    onTap: () {
-                      AppHaptics.light();
-                      Navigator.of(sheetContext).pop();
-                      _showRenameDialog(context);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.image_outlined),
-                    title: Text(context.l10n.libraryChangeCoverAction),
-                    onTap: () {
-                      AppHaptics.light();
-                      Navigator.of(sheetContext).pop();
-                      _changeCover(context);
-                    },
-                  ),
-                  ListTile(
-                    iconColor: Theme.of(context).colorScheme.error,
-                    textColor: Theme.of(context).colorScheme.error,
-                    leading: const Icon(Icons.delete_outline),
-                    title: Text(context.l10n.libraryDeleteBookTitle),
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      _confirmDelete(context);
+                      runEpubMangaConversion(context, ref, book);
                     },
                   ),
                 ],
+              ],
+              // Manga-only features
+              if (book.bookType == 'manga') ...[
+                if (!isSafLinkedArchive)
+                  FutureBuilder<_DeleteOcr?>(
+                    future: deleteOcrFuture,
+                    builder: (ctx, snapshot) {
+                      final deleteOcr = snapshot.data;
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!lowRamMode)
+                            ListTile(
+                              leading: const Icon(Icons.document_scanner),
+                              title: Text(context.l10n.localOcrRecognize),
+                              subtitle: Text(
+                                defaultTargetPlatform == TargetPlatform.iOS
+                                    ? context.l10n.localOcrOnDeviceSubtitleIos
+                                    : context.l10n.localOcrOnDeviceSubtitle,
+                              ),
+                              onTap: () {
+                                Navigator.of(sheetContext).pop();
+                                showOcrActionSheet(context, book);
+                              },
+                            ),
+                          if (deleteOcr != null)
+                            ListTile(
+                              leading: const Icon(Icons.delete_sweep_outlined),
+                              title: Text(context.l10n.ocrRemoveActionTitle),
+                              subtitle: Text(switch (deleteOcr) {
+                                _DeleteOcr.clear =>
+                                  context.l10n.ocrRemoveSubtitle,
+                                _DeleteOcr.restoreMokuro =>
+                                  context.l10n.ocrRestoreOriginalMokuroSubtitle,
+                                _DeleteOcr.restorePdf =>
+                                  context.l10n.ocrRemovePdfSubtitle,
+                              }),
+                              onTap: () {
+                                Navigator.of(sheetContext).pop();
+                                _removeOcr(context, container, deleteOcr);
+                              },
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                if (!isSafLinkedArchive)
+                  ListTile(
+                    leading: const Icon(Icons.folder_zip_outlined),
+                    title: Text(context.l10n.libraryExportCbzTitle),
+                    subtitle: Text(context.l10n.libraryExportCbzSubtitle),
+                    onTap: () {
+                      AppHaptics.light();
+                      Navigator.of(sheetContext).pop();
+                      runMangaCbzExport(context, ref, book);
+                    },
+                  ),
+              ],
+              const Divider(),
+              if (!widget.inFolder)
+                FavoriteToggleTile(
+                  isFavorite: book.isFavorite,
+                  onToggle: () {
+                    Navigator.of(sheetContext).pop();
+                    container
+                        .read(bookRepositoryProvider)
+                        .setFavorite(book.id, !book.isFavorite);
+                  },
+                ),
+              ListTile(
+                leading: const Icon(Icons.drive_file_move_outline),
+                title: Text(context.l10n.librarySpaceMoveAction),
+                onTap: () {
+                  AppHaptics.light();
+                  Navigator.of(sheetContext).pop();
+                  showLibraryAssignmentSheet(context, {book.id});
+                },
               ),
-            ),
+              ListTile(
+                leading: const Icon(Icons.collections_bookmark_outlined),
+                title: Text(context.l10n.libraryAddToCollectionAction),
+                onTap: () {
+                  AppHaptics.light();
+                  Navigator.of(sheetContext).pop();
+                  showCollectionAssignSheet(context, book);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.sell_outlined),
+                title: Text(context.l10n.libraryTagsTitle),
+                onTap: () {
+                  AppHaptics.light();
+                  Navigator.of(sheetContext).pop();
+                  showTagAssignSheet(context, {book.id});
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.star_outline),
+                title: Text(context.l10n.libraryBookRatingTitle),
+                trailing: FutureBuilder<int>(
+                  future: ratingFuture,
+                  builder: (context, snapshot) {
+                    final rating = snapshot.data ?? 0;
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var star = 1; star <= 5; star++)
+                          IconButton(
+                            tooltip: '$star',
+                            visualDensity: VisualDensity.compact,
+                            constraints: const BoxConstraints.tightFor(
+                              width: 32,
+                              height: 40,
+                            ),
+                            padding: EdgeInsets.zero,
+                            icon: Icon(
+                              star <= rating ? Icons.star : Icons.star_border,
+                              color: star <= rating
+                                  ? Colors.amber
+                                  : Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                              size: 19,
+                            ),
+                            onPressed: () {
+                              AppHaptics.light();
+                              final nextRating = rating == star ? 0 : star;
+                              unawaited(
+                                container
+                                    .read(bookRepositoryProvider)
+                                    .setRating(book.id, nextRating),
+                              );
+                              Navigator.of(sheetContext).pop();
+                            },
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(context.l10n.commonRename),
+                onTap: () {
+                  AppHaptics.light();
+                  Navigator.of(sheetContext).pop();
+                  _showRenameDialog(context);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.image_outlined),
+                title: Text(context.l10n.libraryChangeCoverAction),
+                onTap: () {
+                  AppHaptics.light();
+                  Navigator.of(sheetContext).pop();
+                  _changeCover(context);
+                },
+              ),
+              ListTile(
+                iconColor: Theme.of(context).colorScheme.error,
+                textColor: Theme.of(context).colorScheme.error,
+                leading: const Icon(Icons.delete_outline),
+                title: Text(context.l10n.libraryDeleteBookTitle),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _confirmDelete(context);
+                },
+              ),
+            ],
           ),
+        ),
+      ),
     );
   }
 
@@ -2023,12 +2253,10 @@ class _BookTileState extends ConsumerState<_BookTile>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder:
-          (context) => BookmarksSheet(
-            bookId: book.id,
-            onNavigate:
-                (cfi) => openBookReader(navigator, book, initialCfi: cfi),
-          ),
+      builder: (context) => BookmarksSheet(
+        bookId: book.id,
+        onNavigate: (cfi) => openBookReader(navigator, book, initialCfi: cfi),
+      ),
     );
   }
 
@@ -2037,13 +2265,11 @@ class _BookTileState extends ConsumerState<_BookTile>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder:
-          (context) => HighlightsSheet(
-            bookId: book.id,
-            onNavigate:
-                (cfiRange) =>
-                    openBookReader(navigator, book, initialCfi: cfiRange),
-          ),
+      builder: (context) => HighlightsSheet(
+        bookId: book.id,
+        onNavigate: (cfiRange) =>
+            openBookReader(navigator, book, initialCfi: cfiRange),
+      ),
     );
   }
 
@@ -2053,37 +2279,36 @@ class _BookTileState extends ConsumerState<_BookTile>
     final controller = TextEditingController(text: book.title);
     showDialog(
       context: context,
-      builder:
-          (ctx) => AlertDialog(
-            title: Text(ctx.l10n.libraryRenameBookTitle),
-            content: TextField(
-              controller: controller,
-              autofocus: true,
-              decoration: InputDecoration(
-                labelText: ctx.l10n.commonTitleLabel,
-                border: OutlineInputBorder(),
-              ),
-              textCapitalization: TextCapitalization.words,
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(ctx.l10n.commonCancel),
-              ),
-              TextButton(
-                onPressed: () {
-                  final newTitle = controller.text.trim();
-                  if (newTitle.isNotEmpty && newTitle != book.title) {
-                    container
-                        .read(bookRepositoryProvider)
-                        .updateTitle(book.id, newTitle);
-                  }
-                  Navigator.of(ctx).pop();
-                },
-                child: Text(ctx.l10n.commonRename),
-              ),
-            ],
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l10n.libraryRenameBookTitle),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: ctx.l10n.commonTitleLabel,
+            border: OutlineInputBorder(),
           ),
+          textCapitalization: TextCapitalization.words,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(ctx.l10n.commonCancel),
+          ),
+          TextButton(
+            onPressed: () {
+              final newTitle = controller.text.trim();
+              if (newTitle.isNotEmpty && newTitle != book.title) {
+                container
+                    .read(bookRepositoryProvider)
+                    .updateTitle(book.id, newTitle);
+              }
+              Navigator.of(ctx).pop();
+            },
+            child: Text(ctx.l10n.commonRename),
+          ),
+        ],
+      ),
     );
   }
 
@@ -2099,16 +2324,15 @@ class _BookTileState extends ConsumerState<_BookTile>
       final isLinked =
           SafBookReference.decode(book.filePath) != null ||
           ExternalBookReference.decode(book.filePath) != null;
-      final bookDir =
-          !isLinked
-              ? Directory(book.filePath).parent
-              : Directory(
-                p.join(
-                  (await getApplicationSupportDirectory()).path,
-                  'linked_covers',
-                  '${book.id}',
-                ),
-              );
+      final bookDir = !isLinked
+          ? Directory(book.filePath).parent
+          : Directory(
+              p.join(
+                (await getApplicationSupportDirectory()).path,
+                'linked_covers',
+                '${book.id}',
+              ),
+            );
       await bookDir.create(recursive: true);
       final ext = p.extension(pickedPath);
       final timestamp = DateTime.now().millisecondsSinceEpoch;
@@ -2138,26 +2362,25 @@ class _BookTileState extends ConsumerState<_BookTile>
     if (!context.mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder:
-          (dialogContext) => AlertDialog(
-            title: Text(dialogContext.l10n.ocrRemoveActionTitle),
-            content: Text(switch (deleteOcr) {
-              _DeleteOcr.clear => dialogContext.l10n.ocrRemoveBody,
-              _DeleteOcr.restoreMokuro =>
-                dialogContext.l10n.ocrRestoreOriginalMokuroBody,
-              _DeleteOcr.restorePdf => dialogContext.l10n.ocrRemovePdfBody,
-            }),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(dialogContext.l10n.commonCancel),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(dialogContext.l10n.ocrRemoveActionTitle),
-              ),
-            ],
+      builder: (dialogContext) => AlertDialog(
+        title: Text(dialogContext.l10n.ocrRemoveActionTitle),
+        content: Text(switch (deleteOcr) {
+          _DeleteOcr.clear => dialogContext.l10n.ocrRemoveBody,
+          _DeleteOcr.restoreMokuro =>
+            dialogContext.l10n.ocrRestoreOriginalMokuroBody,
+          _DeleteOcr.restorePdf => dialogContext.l10n.ocrRemovePdfBody,
+        }),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(dialogContext.l10n.commonCancel),
           ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(dialogContext.l10n.ocrRemoveActionTitle),
+          ),
+        ],
+      ),
     );
     if (confirmed != true) return;
 
@@ -2197,10 +2420,9 @@ class _BookTileState extends ConsumerState<_BookTile>
   /// What Delete OCR would do for this manga; null when there is nothing
   /// to delete.
   Future<_DeleteOcr?> _loadDeleteOcr() async {
-    final hasOriginal =
-        await File(
-          p.join(book.filePath, BookRepository.originalMokuroOcrBackupFileName),
-        ).exists();
+    final hasOriginal = await File(
+      p.join(book.filePath, BookRepository.originalMokuroOcrBackupFileName),
+    ).exists();
     final MokuroBook manga;
     try {
       manga = await MangaCacheStore.read(
@@ -2227,29 +2449,26 @@ class _BookTileState extends ConsumerState<_BookTile>
     final container = ProviderScope.containerOf(context, listen: false);
     showDialog(
       context: context,
-      builder:
-          (ctx) => AlertDialog(
-            title: Text(ctx.l10n.libraryDeleteBookTitle),
-            content: Text(ctx.l10n.libraryDeleteBookBody(title: book.title)),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(ctx.l10n.commonCancel),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.of(ctx).pop();
-                  container
-                      .read(bookImportProvider.notifier)
-                      .deleteBook(book.id);
-                },
-                child: Text(
-                  ctx.l10n.commonDelete,
-                  style: TextStyle(color: Theme.of(ctx).colorScheme.error),
-                ),
-              ),
-            ],
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l10n.libraryDeleteBookTitle),
+        content: Text(ctx.l10n.libraryDeleteBookBody(title: book.title)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(ctx.l10n.commonCancel),
           ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              container.read(bookImportProvider.notifier).deleteBook(book.id);
+            },
+            child: Text(
+              ctx.l10n.commonDelete,
+              style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -2326,25 +2545,23 @@ class _CollectionFolderTile extends ConsumerWidget {
     // as one unit can't help jumping, because the two are different
     // layouts with no item-to-item correspondence.
     return GestureDetector(
-      onTap:
-          reorderMode
-              ? null
-              : () {
-                AppHaptics.light();
-                Navigator.of(context).push(
-                  _folderRoute(
-                    collection.id,
-                    instant: ref.read(lowRamModeProvider),
-                  ),
-                );
-              },
-      onLongPress:
-          reorderMode
-              ? null
-              : () {
-                AppHaptics.heavy();
-                showCollectionManageSheet(context, collection);
-              },
+      onTap: reorderMode
+          ? null
+          : () {
+              AppHaptics.light();
+              Navigator.of(context).push(
+                _folderRoute(
+                  collection.id,
+                  instant: ref.read(lowRamModeProvider),
+                ),
+              );
+            },
+      onLongPress: reorderMode
+          ? null
+          : () {
+              AppHaptics.heavy();
+              showCollectionManageSheet(context, collection);
+            },
       child: Column(
         children: [
           Expanded(
@@ -2431,14 +2648,9 @@ Widget _coverFlightShuttle(
 }
 
 /// Wraps [child] in a Hero when [tag] is set.
-Widget _maybeHero(String? tag, Widget child) =>
-    tag == null
-        ? child
-        : Hero(
-          tag: tag,
-          flightShuttleBuilder: _coverFlightShuttle,
-          child: child,
-        );
+Widget _maybeHero(String? tag, Widget child) => tag == null
+    ? child
+    : Hero(tag: tag, flightShuttleBuilder: _coverFlightShuttle, child: child);
 
 /// Fades the folder screen in while the covers fly to their places. The
 /// default route slides the page, which fights the flights. [instant]
@@ -2449,13 +2661,11 @@ Route<void> _folderRoute(int collectionId, {required bool instant}) {
     settings: const RouteSettings(name: 'collection'),
     transitionDuration: duration,
     reverseTransitionDuration: duration,
-    pageBuilder:
-        (_, _, _) => VerticalBarInset(
-          child: CollectionFolderScreen(collectionId: collectionId),
-        ),
-    transitionsBuilder:
-        (_, animation, _, child) =>
-            FadeTransition(opacity: animation, child: child),
+    pageBuilder: (_, _, _) => VerticalBarInset(
+      child: CollectionFolderScreen(collectionId: collectionId),
+    ),
+    transitionsBuilder: (_, animation, _, child) =>
+        FadeTransition(opacity: animation, child: child),
   );
 }
 
@@ -2481,33 +2691,32 @@ class _FolderPreview extends StatelessWidget {
         color: theme.colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(_folderCornerRadius),
       ),
-      child:
-          books.isEmpty
-              ? Center(
-                child: Icon(
-                  Icons.collections_bookmark_outlined,
-                  size: 32,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              )
-              : GridView.count(
-                crossAxisCount: 2,
-                mainAxisSpacing: 6,
-                crossAxisSpacing: 6,
-                childAspectRatio: 0.65,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  for (final book in books.take(previewCount))
-                    Hero(
-                      tag: folderCoverHeroTag(collectionId, book.id),
-                      flightShuttleBuilder: _coverFlightShuttle,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: BookCoverImage(book: book),
-                      ),
-                    ),
-                ],
+      child: books.isEmpty
+          ? Center(
+              child: Icon(
+                Icons.collections_bookmark_outlined,
+                size: 32,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
+            )
+          : GridView.count(
+              crossAxisCount: 2,
+              mainAxisSpacing: 6,
+              crossAxisSpacing: 6,
+              childAspectRatio: 0.65,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                for (final book in books.take(previewCount))
+                  Hero(
+                    tag: folderCoverHeroTag(collectionId, book.id),
+                    flightShuttleBuilder: _coverFlightShuttle,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: BookCoverImage(book: book),
+                    ),
+                  ),
+              ],
+            ),
     );
   }
 }
@@ -2640,25 +2849,24 @@ class _CollectionFolderScreenState
     if (_selectedIds.length > 1) {
       final confirmed = await showDialog<bool>(
         context: context,
-        builder:
-            (ctx) => AlertDialog(
-              title: Text(
-                ctx.l10n.libraryRemoveFromFolderConfirmTitle(
-                  count: _selectedIds.length,
-                ),
-              ),
-              content: Text(ctx.l10n.libraryRemoveFromFolderConfirmBody),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(ctx).pop(false),
-                  child: Text(ctx.l10n.commonCancel),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(ctx).pop(true),
-                  child: Text(ctx.l10n.commonRemove),
-                ),
-              ],
+        builder: (ctx) => AlertDialog(
+          title: Text(
+            ctx.l10n.libraryRemoveFromFolderConfirmTitle(
+              count: _selectedIds.length,
             ),
+          ),
+          content: Text(ctx.l10n.libraryRemoveFromFolderConfirmBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(ctx.l10n.commonCancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(ctx.l10n.commonRemove),
+            ),
+          ],
+        ),
       );
       if (confirmed != true) return;
     }
@@ -2676,10 +2884,9 @@ class _CollectionFolderScreenState
       key: index < _FolderPreview.previewCount ? key : null,
       book: members[index],
       // Covers the face showed have a hero partner to fly from.
-      coverHeroTag:
-          index < _FolderPreview.previewCount
-              ? folderCoverHeroTag(collectionId, members[index].id)
-              : null,
+      coverHeroTag: index < _FolderPreview.previewCount
+          ? folderCoverHeroTag(collectionId, members[index].id)
+          : null,
       isSelectionMode: _isSelectionMode,
       isSelected: _selectedIds.contains(members[index].id),
       onToggleSelection: () => _toggleSelection(members[index].id),
@@ -2708,29 +2915,24 @@ class _CollectionFolderScreenState
       actions: [
         IconButton(
           icon: Icon(allSelected ? Icons.deselect : Icons.select_all),
-          tooltip:
-              allSelected
-                  ? l10n.libraryDeselectAllTooltip
-                  : l10n.librarySelectAllTooltip,
-          onPressed:
-              () => setState(() {
-                allSelected
-                    ? _selectedIds.clear()
-                    : _selectedIds.addAll(members.map((b) => b.id));
-              }),
+          tooltip: allSelected
+              ? l10n.libraryDeselectAllTooltip
+              : l10n.librarySelectAllTooltip,
+          onPressed: () => setState(() {
+            allSelected
+                ? _selectedIds.clear()
+                : _selectedIds.addAll(members.map((b) => b.id));
+          }),
         ),
         IconButton(
           icon: const Icon(Icons.drive_file_move_outline),
           tooltip: l10n.librarySpaceMoveAction,
-          onPressed:
-              _selectedIds.isEmpty
-                  ? null
-                  : () async {
-                    await showLibraryAssignmentSheet(context, {
-                      ..._selectedIds,
-                    });
-                    if (mounted) _exitSelectionMode();
-                  },
+          onPressed: _selectedIds.isEmpty
+              ? null
+              : () async {
+                  await showLibraryAssignmentSheet(context, {..._selectedIds});
+                  if (mounted) _exitSelectionMode();
+                },
         ),
         IconButton(
           icon: const Icon(Icons.playlist_remove),
@@ -2795,72 +2997,65 @@ class _CollectionFolderScreenState
         ModalRoute.of(context)?.animation ?? kAlwaysCompleteAnimation;
 
     return Scaffold(
-      appBar:
-          _isSelectionMode
-              ? _buildSelectionAppBar(members)
-              : AppBar(
-                title: Text(managed.name),
-                actions: [
-                  IconButton(
-                    icon: const Icon(Icons.checklist),
-                    tooltip: context.l10n.librarySelectTooltip,
-                    onPressed: _enterSelectionMode,
+      appBar: _isSelectionMode
+          ? _buildSelectionAppBar(members)
+          : AppBar(
+              title: Text(managed.name),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.checklist),
+                  tooltip: context.l10n.librarySelectTooltip,
+                  onPressed: _enterSelectionMode,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.more_vert),
+                  tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+                  onPressed: () {
+                    AppHaptics.light();
+                    showCollectionManageSheet(context, managed);
+                  },
+                ),
+              ],
+            ),
+      body: members.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Text(
+                  context.l10n.libraryFolderEmpty,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.more_vert),
-                    tooltip:
-                        MaterialLocalizations.of(context).moreButtonTooltip,
-                    onPressed: () {
-                      AppHaptics.light();
-                      showCollectionManageSheet(context, managed);
-                    },
-                  ),
-                ],
+                ),
               ),
-      body:
-          members.isEmpty
-              ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(
-                    context.l10n.libraryFolderEmpty,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              )
-              : ReorderableBuilder<Book>.builder(
-                key: const Key('folder-reorderable'),
-                // No new-child fade-in: on the screen's first build every tile
-                // is "new", and the default 500ms fade outlives the 320ms
-                // route transition — the hero shuttle would land on a
-                // still-fading tile and the cover flashed bright -> dim.
-                // Entrances are the route fade + _StaggeredEntrance's job.
-                animationConfig: const ReorderableAnimationConfig(
-                  fadeInDuration: Duration.zero,
-                ),
-                scrollController: _scrollController,
+            )
+          : ReorderableBuilder<Book>.builder(
+              key: const Key('folder-reorderable'),
+              // No new-child fade-in: on the screen's first build every tile
+              // is "new", and the default 500ms fade outlives the 320ms
+              // route transition — the hero shuttle would land on a
+              // still-fading tile and the cover flashed bright -> dim.
+              // Entrances are the route fade + _StaggeredEntrance's job.
+              animationConfig: const ReorderableAnimationConfig(
+                fadeInDuration: Duration.zero,
+              ),
+              scrollController: _scrollController,
+              itemCount: members.length,
+              // One edit mode = select + drag; outside it this is a plain
+              // grid and all existing gestures apply.
+              enableDraggable: _isSelectionMode,
+              onReorder: (reorderFn) => _handleReorder(reorderFn, members),
+              childBuilder: (itemBuilder) => GridView.builder(
+                key: _gridKey,
+                controller: _scrollController,
+                padding: const EdgeInsets.all(16),
+                gridDelegate: _libraryGridDelegate(context, ref),
                 itemCount: members.length,
-                // One edit mode = select + drag; outside it this is a plain
-                // grid and all existing gestures apply.
-                enableDraggable: _isSelectionMode,
-                onReorder: (reorderFn) => _handleReorder(reorderFn, members),
-                childBuilder:
-                    (itemBuilder) => GridView.builder(
-                      key: _gridKey,
-                      controller: _scrollController,
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: _libraryGridDelegate(context, ref),
-                      itemCount: members.length,
-                      itemBuilder:
-                          (context, index) => itemBuilder(
-                            _tile(members, index, routeAnimation),
-                            index,
-                          ),
-                    ),
+                itemBuilder: (context, index) =>
+                    itemBuilder(_tile(members, index, routeAnimation), index),
               ),
+            ),
     );
   }
 }

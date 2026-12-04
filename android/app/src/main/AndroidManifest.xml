@@ -74,5 +74,8 @@
             <data android:mimeType="text/plain" />
         </intent>
         <package android:name="com.ichi2.anki" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 </manifest>

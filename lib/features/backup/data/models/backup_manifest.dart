@@ -194,6 +194,9 @@ class BackupBookEntry {
   /// Favorite on the library page (Books.isFavorite); null in backups made
   /// before favorites existed, which a restore leaves as it is.
   final bool? favorite;
+
+  /// Five-star rating; null in backups predating ratings, which restores keep.
+  final int? rating;
   final List<BackupBookmarkEntry> bookmarks;
   final List<BackupHighlightEntry> highlights;
 
@@ -219,6 +222,7 @@ class BackupBookEntry {
     this.furiganaMode,
     this.mangaSpreadShift,
     this.favorite,
+    this.rating,
     required this.bookmarks,
     required this.highlights,
     this.collections = const [],
@@ -243,6 +247,7 @@ class BackupBookEntry {
         furiganaMode: furiganaMode,
         mangaSpreadShift: mangaSpreadShift,
         favorite: favorite,
+        rating: rating,
         bookmarks: bookmarks,
         highlights: highlights,
         collections: collections,

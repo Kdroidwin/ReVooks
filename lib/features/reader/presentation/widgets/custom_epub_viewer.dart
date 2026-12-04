@@ -77,6 +77,9 @@ class CustomEpubViewer extends StatefulWidget {
     this.customCss,
     this.horizontalMargin = 28,
     this.verticalMargin = 28,
+    this.lineSpacing = 1,
+    this.imageContrast = 1,
+    this.imageGamma = 1,
     this.forceHorizontalAxis = false,
     this.verticalTextBlocks = 1,
     this.scrollView = false,
@@ -130,6 +133,9 @@ class CustomEpubViewer extends StatefulWidget {
   final Map<String, dynamic>? customCss;
   final int horizontalMargin;
   final int verticalMargin;
+  final double lineSpacing;
+  final double imageContrast;
+  final double imageGamma;
   final bool forceHorizontalAxis;
 
   /// Number of stacked text blocks per page for vertical writing modes
@@ -870,6 +876,11 @@ class _CustomEpubViewerState extends State<CustomEpubViewer> {
     final cachedLocations = await EpubLocationsCache.read(widget.epubPath);
 
     await _runJavascript('setExpandEpubImages(${widget.expandEpubImages})');
+    await _runJavascript('setReaderLineSpacing(${widget.lineSpacing})');
+    await _runJavascript(
+      'setReaderImageAdjustments('
+      '${widget.imageContrast}, ${widget.imageGamma})',
+    );
 
     // Paint the WebView's outer document before epub.js creates the first
     // iframe. This avoids a white flash on dark and AMOLED themes.

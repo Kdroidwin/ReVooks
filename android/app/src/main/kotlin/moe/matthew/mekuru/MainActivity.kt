@@ -72,6 +72,7 @@ class MainActivity : FlutterActivity() {
     private val fullBackupBridge = FullBackupJobBridge(this)
     private var fullBackupRecovered = false
     private val gemmaBridge = GemmaBridge()
+    private var readerTtsBridge: ReaderTtsBridge? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -101,6 +102,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         gemmaBridge.dispose()
+        readerTtsBridge?.dispose()
+        readerTtsBridge = null
         super.onDestroy()
     }
 
@@ -123,6 +126,10 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         fullBackupBridge.attach(flutterEngine.dartExecutor.binaryMessenger)
         gemmaBridge.attach(flutterEngine.dartExecutor.binaryMessenger)
+        readerTtsBridge = ReaderTtsBridge(
+            this,
+            flutterEngine.dartExecutor.binaryMessenger,
+        )
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SAF_CHANNEL_NAME)
             .setMethodCallHandler { call, result ->

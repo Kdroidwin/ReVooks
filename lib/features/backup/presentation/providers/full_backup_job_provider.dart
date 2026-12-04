@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mekuru/core/platform/full_backup_job_api.dart';
+import 'package:mekuru/features/backup/data/services/backup_scheduler.dart';
 import 'package:mekuru/features/backup/data/services/ios_full_backup.dart';
 import 'package:mekuru/main.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -105,6 +106,13 @@ class FullBackupJobNotifier extends Notifier<FullBackupJobState> {
     };
     final before = state;
     if (next != state) state = next;
+    if (before.stage == FullBackupJobStage.active &&
+        next.stage == FullBackupJobStage.terminal &&
+        next.status.kind == FullBackupJobKind.export) {
+      await BackupScheduler().completeFullAutoBackup(
+        success: next.status.lifecycle == FullBackupJobLifecycle.done,
+      );
+    }
     if (defaultTargetPlatform == TargetPlatform.iOS) {
       await _followOnIos(before, next);
     }

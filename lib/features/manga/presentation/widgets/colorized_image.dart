@@ -12,6 +12,8 @@ class ColorizedImage extends StatefulWidget {
     this.filterQuality = FilterQuality.medium,
     this.colorizeMonochrome = true,
     this.lanczos3 = false,
+    this.contrast = 1,
+    this.gamma = 1,
     this.errorBuilder,
   });
 
@@ -21,6 +23,8 @@ class ColorizedImage extends StatefulWidget {
   final FilterQuality filterQuality;
   final bool colorizeMonochrome;
   final bool lanczos3;
+  final double contrast;
+  final double gamma;
   final ImageErrorWidgetBuilder? errorBuilder;
 
   @override
@@ -29,8 +33,8 @@ class ColorizedImage extends StatefulWidget {
 
 class _ColorizedImageState extends State<ColorizedImage> {
   static const _shaderAsset = 'assets/shaders/manga_colorize.frag';
-  static final Future<ui.FragmentProgram> _program = ui
-      .FragmentProgram.fromAsset(_shaderAsset);
+  static final Future<ui.FragmentProgram> _program =
+      ui.FragmentProgram.fromAsset(_shaderAsset);
 
   ImageStream? _imageStream;
   ImageStreamListener? _imageListener;
@@ -141,6 +145,8 @@ class _ColorizedImageState extends State<ColorizedImage> {
             devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
             colorizeMonochrome: widget.colorizeMonochrome,
             lanczos3: widget.lanczos3,
+            contrast: widget.contrast,
+            gamma: widget.gamma,
           ),
           child: const SizedBox.expand(),
         );
@@ -158,6 +164,8 @@ class _ColorizedImagePainter extends CustomPainter {
     required this.devicePixelRatio,
     required this.colorizeMonochrome,
     required this.lanczos3,
+    required this.contrast,
+    required this.gamma,
   });
 
   final ui.Image image;
@@ -167,6 +175,8 @@ class _ColorizedImagePainter extends CustomPainter {
   final double devicePixelRatio;
   final bool colorizeMonochrome;
   final bool lanczos3;
+  final double contrast;
+  final double gamma;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -195,6 +205,8 @@ class _ColorizedImagePainter extends CustomPainter {
     shader.setFloat(12, devicePixelRatio);
     shader.setFloat(13, lanczos3 ? 1 : 0);
     shader.setFloat(14, colorizeMonochrome ? 1 : 0);
+    shader.setFloat(15, contrast);
+    shader.setFloat(16, gamma);
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
@@ -206,5 +218,7 @@ class _ColorizedImagePainter extends CustomPainter {
       alignment != oldDelegate.alignment ||
       devicePixelRatio != oldDelegate.devicePixelRatio ||
       colorizeMonochrome != oldDelegate.colorizeMonochrome ||
-      lanczos3 != oldDelegate.lanczos3;
+      lanczos3 != oldDelegate.lanczos3 ||
+      contrast != oldDelegate.contrast ||
+      gamma != oldDelegate.gamma;
 }

@@ -641,6 +641,35 @@ final libraryColumnsProvider = NotifierProvider<LibraryColumnsNotifier, int>(
   LibraryColumnsNotifier.new,
 );
 
+/// The File tab column choices. Zero keeps the width-based layout.
+const filesColumnChoices = [0, 2, 3, 4, 5, 6];
+
+class FilesColumnsNotifier extends Notifier<int> {
+  bool _hasLoadedPersistedSettings = false;
+
+  @override
+  int build() => 0;
+
+  Future<void> loadPersistedSettings() async {
+    if (_hasLoadedPersistedSettings) return;
+    _hasLoadedPersistedSettings = true;
+    final persisted = await ref
+        .read(appSettingsStorageProvider)
+        .loadFilesColumns();
+    if (filesColumnChoices.contains(persisted)) state = persisted!;
+  }
+
+  void setColumns(int columns) {
+    if (!filesColumnChoices.contains(columns)) return;
+    state = columns;
+    unawaited(ref.read(appSettingsStorageProvider).saveFilesColumns(columns));
+  }
+}
+
+final filesColumnsProvider = NotifierProvider<FilesColumnsNotifier, int>(
+  FilesColumnsNotifier.new,
+);
+
 /// Low RAM mode (Android): Mekuru keeps less in memory, for e-ink readers
 /// and devices with 4 GB of RAM or less. Starts from the value `main`
 /// preloaded, so the first frame already follows it. Off by default.

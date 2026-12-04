@@ -94,14 +94,13 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
 
   void _loadLinkedArchiveImage() {
     final archivePath = widget.linkedArchivePath;
-    _linkedArchiveImage =
-        archivePath == null
-            ? null
-            : CbzParser.readImageEntryBytes(
-              archivePath,
-              widget.page.imageFileName,
-              maxBytes: 128 * 1024 * 1024,
-            );
+    _linkedArchiveImage = archivePath == null
+        ? null
+        : CbzParser.readImageEntryBytes(
+            archivePath,
+            widget.page.imageFileName,
+            maxBytes: 128 * 1024 * 1024,
+          );
   }
 
   @override
@@ -114,18 +113,24 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
     final lanczos3 = ref.watch(
       readerSettingsProvider.select((settings) => settings.mangaLanczos3),
     );
+    final imageContrast = ref.watch(
+      readerSettingsProvider.select((settings) => settings.imageContrast),
+    );
+    final imageGamma = ref.watch(
+      readerSettingsProvider.select((settings) => settings.imageGamma),
+    );
     final imagePath = '${widget.imageDirPath}/${widget.page.imageFileName}';
     final safImageRelPath =
         widget.safTreeUri != null && widget.safImageDirRelativePath != null
-            ? widget.page.imageFileName.startsWith(
-                  '${widget.safImageDirRelativePath!}/',
-                )
-                ? widget.page.imageFileName
-                : p.posix.join(
+        ? widget.page.imageFileName.startsWith(
+                '${widget.safImageDirRelativePath!}/',
+              )
+              ? widget.page.imageFileName
+              : p.posix.join(
                   widget.safImageDirRelativePath!,
                   widget.page.imageFileName,
                 )
-            : null;
+        : null;
 
     return MangaZoomViewer(
       pageIndex: widget.pageIndex,
@@ -149,8 +154,10 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
               fit: BoxFit.contain,
               colorizeMonochrome: colorizeMonochrome,
               lanczos3: lanczos3,
-              cacheWidth:
-                  (containerW * MediaQuery.devicePixelRatioOf(context)).toInt(),
+              contrast: imageContrast,
+              gamma: imageGamma,
+              cacheWidth: (containerW * MediaQuery.devicePixelRatioOf(context))
+                  .toInt(),
             );
           }
 
@@ -224,6 +231,8 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
                             safImageRelPath: safImageRelPath,
                             colorizeMonochrome: colorizeMonochrome,
                             lanczos3: lanczos3,
+                            contrast: imageContrast,
+                            gamma: imageGamma,
                             cacheWidth: decodeCacheWidth,
                           ),
                         ),
@@ -233,23 +242,26 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
                 )
               else
                 Positioned.fill(
-                  child:
-                      widget.page.sourceImageCrop == null
-                          ? _buildImage(
-                            imagePath,
-                            safImageRelPath: safImageRelPath,
-                            fit: BoxFit.contain,
-                            colorizeMonochrome: colorizeMonochrome,
-                            lanczos3: lanczos3,
-                            cacheWidth: decodeCacheWidth,
-                          )
-                          : _buildSplitImage(
-                            imagePath,
-                            safImageRelPath: safImageRelPath,
-                            cacheWidth: decodeCacheWidth,
-                            colorizeMonochrome: colorizeMonochrome,
-                            lanczos3: lanczos3,
-                          ),
+                  child: widget.page.sourceImageCrop == null
+                      ? _buildImage(
+                          imagePath,
+                          safImageRelPath: safImageRelPath,
+                          fit: BoxFit.contain,
+                          colorizeMonochrome: colorizeMonochrome,
+                          lanczos3: lanczos3,
+                          contrast: imageContrast,
+                          gamma: imageGamma,
+                          cacheWidth: decodeCacheWidth,
+                        )
+                      : _buildSplitImage(
+                          imagePath,
+                          safImageRelPath: safImageRelPath,
+                          cacheWidth: decodeCacheWidth,
+                          colorizeMonochrome: colorizeMonochrome,
+                          lanczos3: lanczos3,
+                          contrast: imageContrast,
+                          gamma: imageGamma,
+                        ),
                 ),
 
               // Word tap targets (hidden during active OCR)
@@ -288,11 +300,14 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
     int? cacheWidth,
     bool colorizeMonochrome = false,
     bool lanczos3 = false,
+    double contrast = 1,
+    double gamma = 1,
   }) {
     // Retain a little more source detail for the Lanczos reconstruction pass
     // without decoding full-resolution comic pages into memory.
-    final processedCacheWidth =
-        cacheWidth == null || !lanczos3 ? cacheWidth : cacheWidth * 2;
+    final processedCacheWidth = cacheWidth == null || !lanczos3
+        ? cacheWidth
+        : cacheWidth * 2;
     if (widget.linkedArchivePath != null) {
       final future = _linkedArchiveImage;
       if (future == null) return _buildImageError(context);
@@ -316,6 +331,8 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
             fit: fit,
             colorizeMonochrome: colorizeMonochrome,
             lanczos3: lanczos3,
+            contrast: contrast,
+            gamma: gamma,
             errorBuilder: (_, error, _) => _buildImageError(context),
           );
         },
@@ -331,6 +348,8 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
         cacheWidth: processedCacheWidth,
         colorizeMonochrome: colorizeMonochrome,
         lanczos3: lanczos3,
+        contrast: contrast,
+        gamma: gamma,
       );
     }
 
@@ -347,6 +366,8 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
         fit: fit,
         colorizeMonochrome: colorizeMonochrome,
         lanczos3: lanczos3,
+        contrast: contrast,
+        gamma: gamma,
         errorBuilder: (_, error, _) => _buildImageError(context),
       );
     }
@@ -356,6 +377,8 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
       fit: fit,
       colorizeMonochrome: colorizeMonochrome,
       lanczos3: lanczos3,
+      contrast: contrast,
+      gamma: gamma,
       errorBuilder: (_, error, _) => _buildImageError(context),
     );
   }
@@ -365,15 +388,19 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
     required BoxFit fit,
     required bool colorizeMonochrome,
     required bool lanczos3,
+    required double contrast,
+    required double gamma,
     required ImageErrorWidgetBuilder errorBuilder,
   }) {
-    if (colorizeMonochrome || lanczos3) {
+    if (colorizeMonochrome || lanczos3 || contrast != 1 || gamma != 1) {
       return ColorizedImage(
         image: provider,
         fit: fit,
         filterQuality: FilterQuality.medium,
         colorizeMonochrome: colorizeMonochrome,
         lanczos3: lanczos3,
+        contrast: contrast,
+        gamma: gamma,
         errorBuilder: errorBuilder,
       );
     }
@@ -391,6 +418,8 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
     required int cacheWidth,
     required bool colorizeMonochrome,
     required bool lanczos3,
+    required double contrast,
+    required double gamma,
   }) {
     final crop = widget.page.sourceImageCrop!;
     final sourceWidth = widget.page.splitImageWidth!.toDouble();
@@ -419,6 +448,8 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
                   fit: BoxFit.fill,
                   colorizeMonochrome: colorizeMonochrome,
                   lanczos3: lanczos3,
+                  contrast: contrast,
+                  gamma: gamma,
                   cacheWidth:
                       (sourceWidth * MediaQuery.devicePixelRatioOf(context))
                           .toInt(),

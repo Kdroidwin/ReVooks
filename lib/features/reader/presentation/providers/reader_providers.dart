@@ -57,8 +57,9 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     }
 
     _hasLoadedPersistedSettings = true;
-    final persistedSettings =
-        await ref.read(readerSettingsStorageProvider).load();
+    final persistedSettings = await ref
+        .read(readerSettingsStorageProvider)
+        .load();
     if (persistedSettings != null) {
       state = persistedSettings;
       _defaultFuriganaMode = persistedSettings.furiganaMode;
@@ -98,7 +99,21 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
   }
 
   void setScrollView(bool enabled) {
-    _update(state.copyWith(scrollView: enabled));
+    _update(
+      state.copyWith(
+        scrollView: enabled,
+        autoScroll: enabled ? state.autoScroll : false,
+      ),
+    );
+  }
+
+  void setAutoScroll(bool enabled) {
+    _update(
+      state.copyWith(
+        autoScroll: enabled,
+        scrollView: enabled || state.scrollView,
+      ),
+    );
   }
 
   void setReadingDirection(ReaderDirection direction) {
@@ -111,6 +126,18 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
 
   void setVerticalPadding(int padding) {
     _update(state.copyWith(verticalPadding: padding));
+  }
+
+  void setLineSpacing(double spacing) {
+    _update(state.copyWith(lineSpacing: spacing.clamp(0.7, 2.0).toDouble()));
+  }
+
+  void setImageContrast(double contrast) {
+    _update(state.copyWith(imageContrast: contrast.clamp(0.5, 1.8).toDouble()));
+  }
+
+  void setImageGamma(double gamma) {
+    _update(state.copyWith(imageGamma: gamma.clamp(0.5, 2.0).toDouble()));
   }
 
   void setSwipeSensitivity(double sensitivity) {
@@ -189,10 +216,9 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     if (state.customFontFile != fileName) return;
     _update(
       state.copyWith(
-        fontFamily:
-            state.fontFamily == ReaderFontFamily.custom
-                ? ReaderFontFamily.book
-                : null,
+        fontFamily: state.fontFamily == ReaderFontFamily.custom
+            ? ReaderFontFamily.book
+            : null,
         clearCustomFontFile: true,
       ),
     );
@@ -274,18 +300,16 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     _nativeVerticalText = nativeVerticalText;
     final effectiveVerticalText = overrideVerticalText ?? nativeVerticalText;
 
-    final effectiveDirection =
-        overrideReadingDirection != null
-            ? readerDirectionFromString(overrideReadingDirection)
-            : defaultReaderDirection(
-              language: language,
-              pageProgressionDirection: pageProgressionDirection,
-            );
+    final effectiveDirection = overrideReadingDirection != null
+        ? readerDirectionFromString(overrideReadingDirection)
+        : defaultReaderDirection(
+            language: language,
+            pageProgressionDirection: pageProgressionDirection,
+          );
 
-    final effectiveFuriganaMode =
-        overrideFuriganaMode != null
-            ? furiganaModeFromString(overrideFuriganaMode)
-            : _defaultFuriganaMode;
+    final effectiveFuriganaMode = overrideFuriganaMode != null
+        ? furiganaModeFromString(overrideFuriganaMode)
+        : _defaultFuriganaMode;
 
     state = state.copyWith(
       verticalText: effectiveVerticalText,

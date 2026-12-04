@@ -186,7 +186,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
 
   @override
-  String get readerEpubBubbleMagnifier => 'Bubble magnifier';
+  String get readerEpubBubbleMagnifier => 'Magnify image-page speech bubbles';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';
@@ -1217,6 +1217,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLibraryColumnsAuto => 'Auto';
 
   @override
+  String get settingsFilesColumnsTitle => 'File tab columns';
+
+  @override
   String get settingsColorThemeMekuruRed => 'Mekuru Red';
 
   @override
@@ -1909,6 +1912,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readerScrollViewSubtitle =>
       'Slide through each chapter instead of turning pages';
+
+  @override
+  String get readerAutoScrollTitle => 'Auto-scroll';
+
+  @override
+  String get readerAutoScrollSubtitle =>
+      'Slowly scroll through the book; enables Scroll View';
+
+  @override
+  String get readerTtsTitle => 'Read aloud';
+
+  @override
+  String get readerTtsPlay => 'Read the current page';
+
+  @override
+  String get readerTtsStop => 'Stop speaking';
+
+  @override
+  String get readerTtsNoText => 'There is no readable text on this page';
+
+  @override
+  String readerTtsError({required String details}) {
+    return 'Could not start text-to-speech: $details';
+  }
 
   @override
   String get readerThisBook => 'This book';
@@ -3176,7 +3203,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupFullScopeBody =>
-      'Everything in one large .zip file: books, manga, dictionaries, fonts, settings and reading data. Restoring it replaces everything in Mekuru on this device; other apps and files are untouched. Manual only.';
+      'Everything in one large .zip file: books, manga, dictionaries, fonts, settings and reading data. Restoring it replaces everything in Mekuru on this device; other apps and files are untouched. You can create it manually or schedule it to run automatically.';
+
+  @override
+  String get backupFullAutoSubtitle =>
+      'At app startup, check the selected interval and save a full .zip backup to the folder below.';
+
+  @override
+  String get backupFullAutoFolderTitle => 'Save automatic full backups to';
+
+  @override
+  String get backupFullAutoFolderSet => 'A destination folder is selected';
+
+  @override
+  String get backupFullAutoFolderUnset => 'Choose a destination folder';
+
+  @override
+  String get backupFullAutoIntervalTitle => 'Full backup interval';
 
   @override
   String get backupFullNotIncluded =>
@@ -5049,4 +5092,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backgroundWorkWordAudio => 'Downloading word audio';
+
+  @override
+  String get readerLineSpacingTitle => 'Line spacing';
+
+  @override
+  String get readerLineSpacingSubtitle =>
+      'Adjusts the book’s original spacing. 1.00 keeps it unchanged.';
+
+  @override
+  String get readerImageContrastTitle => 'Contrast';
+
+  @override
+  String get readerImageGammaTitle => 'Gamma correction';
+
+  @override
+  String get libraryBookRatingTitle => 'Star rating';
+
+  @override
+  String get libraryBookInfoTitle => 'Book information';
+
+  @override
+  String get libraryBookFileName => 'File name';
+
+  @override
+  String get libraryBookFilePath => 'File path';
+
+  @override
+  String get libraryBookFileSize => 'Size';
+
+  @override
+  String get libraryBookFileType => 'Format';
+
+  @override
+  String get libraryBookAddedDate => 'Added';
+
+  @override
+  String get libraryBookInfoUnavailable => 'Unavailable';
 }

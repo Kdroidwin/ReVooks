@@ -117,7 +117,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// The schema this build writes. Static so code that must not open a
   /// database (the boot-time full restore) can still compare versions.
-  static const int latestSchemaVersion = 27;
+  static const int latestSchemaVersion = 28;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -233,8 +233,8 @@ class AppDatabase extends _$AppDatabase {
       }
       // v18 (search_text), v20 (has_vertical_css), v23 (server sync), v24
       // (dictionary revision, dictionary_media), v25 (books.source_id), v26
-      // (books.manga_spread_shift) and v27 (is_favorite on books and
-      // collections) have no migration blocks: the repair
+      // (books.manga_spread_shift), v27 (is_favorite on books and
+      // collections), and v28 (book_ratings) have no migration blocks: repair
       // pass in beforeOpen adds the columns via the repair-column maps and
       // creates the tables, which also covers databases that missed
       // migrations entirely.
@@ -257,6 +257,12 @@ class AppDatabase extends _$AppDatabase {
         _dictionaryMetasRepairColumns,
       );
       await createMigrator().createTable(dictionaryMedia);
+      await customStatement(
+        'CREATE TABLE IF NOT EXISTS book_ratings ('
+        'book_id INTEGER PRIMARY KEY, '
+        'rating INTEGER NOT NULL DEFAULT 0 '
+        'CHECK (rating BETWEEN 0 AND 5))',
+      );
       await _ensureGlossaryFtsIfNeeded();
     },
   );

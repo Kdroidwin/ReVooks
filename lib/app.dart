@@ -137,6 +137,7 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
     unawaited(
       ref.read(libraryColumnsProvider.notifier).loadPersistedSettings(),
     );
+    unawaited(ref.read(filesColumnsProvider.notifier).loadPersistedSettings());
     unawaited(ref.read(lowRamModeProvider.notifier).loadPersistedSettings());
     unawaited(
       ref.read(autoCropWhiteThresholdProvider.notifier).loadPersistedSettings(),
@@ -166,11 +167,9 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
         ref
             .read(serverDownloadProvider.notifier)
             .resumeBackgroundDownloads()
-            .catchError(
-              (Object e, StackTrace st) {
-                debugPrint('Background download resume failed.');
-              },
-            ),
+            .catchError((Object e, StackTrace st) {
+              debugPrint('Background download resume failed.');
+            }),
       );
       // A Gemma download job outlives the app: the notifier takes one that
       // finished while Mekuru was closed (choosing High) and follows one
@@ -178,10 +177,7 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
       if (GemmaTranslation.supported) ref.read(gemmaDownloadProvider);
       // Refresh WaniKani quietly in the background; failures do not interrupt
       // the current screen.
-      unawaited(
-        ref.read(wanikaniProvider.notifier).refreshIfDue(),
-      );
-
+      unawaited(ref.read(wanikaniProvider.notifier).refreshIfDue());
     });
   }
 
@@ -220,9 +216,7 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
       // SAF-only folders cannot emit filesystem notifications, so refresh
       // their indexes whenever Mekuru returns to the foreground.
       unawaited(ref.read(linkedLibraryFolderSyncProvider).syncAll());
-      unawaited(
-        ref.read(wanikaniProvider.notifier).refreshIfDue(),
-      );
+      unawaited(ref.read(wanikaniProvider.notifier).refreshIfDue());
       // A full backup may have finished (or paused) while the app was away.
       unawaited(ref.read(fullBackupJobProvider.notifier).refresh());
     }
@@ -245,15 +239,14 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
     final pureBlack = ref.watch(pureBlackProvider);
     final lowRamMode = ref.watch(lowRamModeProvider);
     // Low RAM mode: no ink ripples, and Android pages change at once.
-    ThemeData applyLowRamMode(ThemeData theme) =>
-        lowRamMode
-            ? theme.copyWith(
-              splashFactory: NoSplash.splashFactory,
-              pageTransitionsTheme: const PageTransitionsTheme(
-                builders: {TargetPlatform.android: _InstantPageTransitions()},
-              ),
-            )
-            : theme;
+    ThemeData applyLowRamMode(ThemeData theme) => lowRamMode
+        ? theme.copyWith(
+            splashFactory: NoSplash.splashFactory,
+            pageTransitionsTheme: const PageTransitionsTheme(
+              builders: {TargetPlatform.android: _InstantPageTransitions()},
+            ),
+          )
+        : theme;
 
     return MaterialApp(
       onGenerateTitle: (context) => context.l10n.appTitle,
@@ -290,13 +283,10 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
           // Covers every route and dialog while a full backup or restore
           // runs.
           child: FullBackupJobGate(
-            child:
-                usesGlassTabBar
-                    // Moves the glass tab bar into iPhone Duo's strip.
-                    ? GlassNavigationShell(
-                      child: child ?? const SizedBox.shrink(),
-                    )
-                    : child ?? const SizedBox.shrink(),
+            child: usesGlassTabBar
+                // Moves the glass tab bar into iPhone Duo's strip.
+                ? GlassNavigationShell(child: child ?? const SizedBox.shrink())
+                : child ?? const SizedBox.shrink(),
           ),
         );
       },
@@ -469,79 +459,72 @@ class _MainShellState extends ConsumerState<_MainShell> {
       ),
       // The glass bar floats over the tabs, which scroll under it.
       extendBody: showBar && usesGlassTabBar,
-      bottomNavigationBar:
-          !showBar || barInStrip
-              ? null
-              : usesGlassTabBar
-              ? glassBar
-              : floatingBottomNavigation
-              ? SafeArea(
-                top: false,
-                minimum: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-                child: Material(
-                  color:
-                      floatingBottomNavigationRaised
-                          ? Theme.of(context).colorScheme.surfaceContainerHigh
-                          : Theme.of(context).colorScheme.surface,
-                  elevation: floatingBottomNavigationRaised ? 12 : 0,
-                  shadowColor:
-                      Theme.of(context).brightness == Brightness.dark
-                          ? Theme.of(
+      bottomNavigationBar: !showBar || barInStrip
+          ? null
+          : usesGlassTabBar
+          ? glassBar
+          : floatingBottomNavigation
+          ? SafeArea(
+              top: false,
+              minimum: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+              child: Material(
+                color: floatingBottomNavigationRaised
+                    ? Theme.of(context).colorScheme.surfaceContainerHigh
+                    : Theme.of(context).colorScheme.surface,
+                elevation: floatingBottomNavigationRaised ? 12 : 0,
+                shadowColor: Theme.of(context).brightness == Brightness.dark
+                    ? Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.28)
+                    : Theme.of(
+                        context,
+                      ).colorScheme.shadow.withValues(alpha: 0.36),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(28),
+                  side: floatingBottomNavigationRaised
+                      ? BorderSide(
+                          color: Theme.of(
                             context,
-                          ).colorScheme.onSurface.withValues(alpha: 0.28)
-                          : Theme.of(
-                            context,
-                          ).colorScheme.shadow.withValues(alpha: 0.36),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(28),
-                    side:
-                        floatingBottomNavigationRaised
-                            ? BorderSide(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .outlineVariant
-                                  .withValues(alpha: 0.82),
-                            )
-                            : BorderSide.none,
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: NavigationBar(
-                    selectedIndex: selectedIndex,
-                    backgroundColor: Colors.transparent,
-                    elevation: 0,
-                    surfaceTintColor: Colors.transparent,
-                    labelBehavior:
-                        navigationBarLabelsVisible
-                            ? null
-                            : NavigationDestinationLabelBehavior.alwaysHide,
-                    onDestinationSelected: (index) => _selectTab(tabs[index]),
-                    destinations: [
-                      for (final tab in tabs)
-                        NavigationDestination(
-                          icon: Icon(tab.icon),
-                          selectedIcon: Icon(tab.selectedIcon),
-                          label: tab.label(l10n),
-                        ),
-                    ],
-                  ),
+                          ).colorScheme.outlineVariant.withValues(alpha: 0.82),
+                        )
+                      : BorderSide.none,
                 ),
-              )
-              : NavigationBar(
-                selectedIndex: selectedIndex,
-                labelBehavior:
-                    navigationBarLabelsVisible
-                        ? null
-                        : NavigationDestinationLabelBehavior.alwaysHide,
-                onDestinationSelected: (index) => _selectTab(tabs[index]),
-                destinations: [
-                  for (final tab in tabs)
-                    NavigationDestination(
-                      icon: Icon(tab.icon),
-                      selectedIcon: Icon(tab.selectedIcon),
-                      label: tab.label(l10n),
-                    ),
-                ],
+                clipBehavior: Clip.antiAlias,
+                child: NavigationBar(
+                  selectedIndex: selectedIndex,
+                  backgroundColor: Colors.transparent,
+                  elevation: 0,
+                  surfaceTintColor: Colors.transparent,
+                  labelBehavior: navigationBarLabelsVisible
+                      ? null
+                      : NavigationDestinationLabelBehavior.alwaysHide,
+                  onDestinationSelected: (index) => _selectTab(tabs[index]),
+                  destinations: [
+                    for (final tab in tabs)
+                      NavigationDestination(
+                        icon: Icon(tab.icon),
+                        selectedIcon: Icon(tab.selectedIcon),
+                        label: tab.label(l10n),
+                      ),
+                  ],
+                ),
               ),
+            )
+          : NavigationBar(
+              selectedIndex: selectedIndex,
+              labelBehavior: navigationBarLabelsVisible
+                  ? null
+                  : NavigationDestinationLabelBehavior.alwaysHide,
+              onDestinationSelected: (index) => _selectTab(tabs[index]),
+              destinations: [
+                for (final tab in tabs)
+                  NavigationDestination(
+                    icon: Icon(tab.icon),
+                    selectedIcon: Icon(tab.selectedIcon),
+                    label: tab.label(l10n),
+                  ),
+              ],
+            ),
     );
   }
 

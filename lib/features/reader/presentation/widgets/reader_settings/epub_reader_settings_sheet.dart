@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mekuru/features/reader/data/models/book_reading_config.dart';
 import 'package:mekuru/features/reader/data/models/reader_settings.dart';
@@ -19,11 +20,16 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
   const EpubReaderSettingsSheet({
     super.key,
     required this.bookLanguage,
+    required this.ttsActive,
+    this.onToggleTts,
     this.onOpenAllSettings,
   });
 
   /// The current book's language, used to gate vertical-text support.
   final String? bookLanguage;
+
+  final ValueListenable<bool> ttsActive;
+  final VoidCallback? onToggleTts;
 
   final VoidCallback? onOpenAllSettings;
 
@@ -158,6 +164,38 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
           onChanged: notifier.setFontSize,
         ),
         const SizedBox(height: 8),
+        SettingsSliderRow(
+          label: l10n.settingsHorizontalMarginValue(
+            pixels: settings.horizontalPadding,
+          ),
+          value: settings.horizontalPadding.toDouble(),
+          min: 0,
+          max: 100,
+          divisions: 100,
+          onChanged: (value) => notifier.setHorizontalPadding(value.round()),
+        ),
+        SettingsSliderRow(
+          label: l10n.settingsVerticalMarginValue(
+            pixels: settings.verticalPadding,
+          ),
+          value: settings.verticalPadding.toDouble(),
+          min: 0,
+          max: 100,
+          divisions: 100,
+          onChanged: (value) => notifier.setVerticalPadding(value.round()),
+        ),
+        SettingsSliderRow(
+          icon: Icons.format_line_spacing,
+          label: l10n.readerLineSpacingTitle,
+          valueLabel: '${settings.lineSpacing.toStringAsFixed(2)}×',
+          value: settings.lineSpacing,
+          min: 0.7,
+          max: 2.0,
+          divisions: 26,
+          helperText: l10n.readerLineSpacingSubtitle,
+          onChanged: notifier.setLineSpacing,
+        ),
+        const SizedBox(height: 8),
         ListTile(
           key: const Key('reader-font'),
           leading: const Icon(Icons.font_download_outlined),
@@ -185,6 +223,26 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
           value: settings.mangaLanczos3,
           onChanged: notifier.setMangaLanczos3,
         ),
+        SettingsSliderRow(
+          icon: Icons.contrast,
+          label: l10n.readerImageContrastTitle,
+          valueLabel: settings.imageContrast.toStringAsFixed(2),
+          value: settings.imageContrast,
+          min: 0.5,
+          max: 1.8,
+          divisions: 26,
+          onChanged: notifier.setImageContrast,
+        ),
+        SettingsSliderRow(
+          icon: Icons.tonality_outlined,
+          label: l10n.readerImageGammaTitle,
+          valueLabel: settings.imageGamma.toStringAsFixed(2),
+          value: settings.imageGamma,
+          min: 0.5,
+          max: 2.0,
+          divisions: 30,
+          onChanged: notifier.setImageGamma,
+        ),
         const SizedBox(height: 8),
         SettingsSegmentedRow<ColorMode>(
           segments: colorModeSegments(l10n),
@@ -207,6 +265,35 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
 
         // ── Behavior ──
         SettingsSectionHeader.sheet(title: l10n.readerSettingsSectionBehavior),
+        if (defaultTargetPlatform == TargetPlatform.android &&
+            onToggleTts != null)
+          ValueListenableBuilder<bool>(
+            valueListenable: ttsActive,
+            builder: (context, isSpeaking, _) => ListTile(
+              leading: Icon(
+                isSpeaking
+                    ? Icons.stop_circle_outlined
+                    : Icons.volume_up_outlined,
+              ),
+              title: Text(l10n.readerTtsTitle),
+              subtitle: Text(
+                isSpeaking ? l10n.readerTtsStop : l10n.readerTtsPlay,
+              ),
+              trailing: IconButton(
+                tooltip: isSpeaking ? l10n.readerTtsStop : l10n.readerTtsPlay,
+                onPressed: onToggleTts,
+                icon: Icon(isSpeaking ? Icons.stop : Icons.play_arrow),
+              ),
+              onTap: onToggleTts,
+            ),
+          ),
+        SettingsSwitchRow(
+          icon: Icons.slow_motion_video,
+          title: l10n.readerAutoScrollTitle,
+          subtitle: l10n.readerAutoScrollSubtitle,
+          value: settings.autoScroll,
+          onChanged: notifier.setAutoScroll,
+        ),
         SettingsSwitchRow(
           icon: Icons.swipe_outlined,
           title: l10n.readerScrollViewTitle,

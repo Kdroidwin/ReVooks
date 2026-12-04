@@ -9,6 +9,8 @@ uniform vec2 uImageSize;
 uniform float uPixelRatio;
 uniform float uLanczos3;
 uniform float uColorizeMonochrome;
+uniform float uContrast;
+uniform float uGamma;
 
 out vec4 fragColor;
 
@@ -75,32 +77,41 @@ void main() {
 
   vec2 uv = uSourceRect.xy + local * uSourceRect.zw;
   vec4 original = uLanczos3 > 0.5 ? sampleLanczos3(uv) : texture(uImage, uv);
+  vec4 result = original;
   if (uColorizeMonochrome <= 0.5) {
-    fragColor = original;
-    return;
-  }
-  float high = max(max(original.r, original.g), original.b);
-  float low = min(min(original.r, original.g), original.b);
-  float luma = dot(original.rgb, vec3(0.2126, 0.7152, 0.0722));
-  if (high - low > 0.085) {
-    fragColor = original;
-    return;
+    result = original;
+  } else {
+    float high = max(max(original.r, original.g), original.b);
+    float low = min(min(original.r, original.g), original.b);
+    float luma = dot(original.rgb, vec3(0.2126, 0.7152, 0.0722));
+    if (high - low <= 0.085) {
+      // Four soft ink-to-paper tones, inspired by comic colorization palettes.
+      vec3 ink = vec3(0.12, 0.18, 0.27);
+      vec3 shadow = vec3(0.35, 0.48, 0.57);
+      vec3 light = vec3(0.78, 0.68, 0.55);
+      vec3 paper = vec3(0.98, 0.94, 0.84);
+      vec3 tone;
+      if (luma < 0.25) {
+        tone = ink;
+      } else if (luma < 0.5) {
+        tone = shadow;
+      } else if (luma < 0.76) {
+        tone = light;
+      } else {
+        tone = paper;
+      }
+      result = vec4(tone * original.a, original.a);
+    }
   }
 
-  // Four soft ink-to-paper tones, inspired by comic colorization palettes.
-  vec3 ink = vec3(0.12, 0.18, 0.27);
-  vec3 shadow = vec3(0.35, 0.48, 0.57);
-  vec3 light = vec3(0.78, 0.68, 0.55);
-  vec3 paper = vec3(0.98, 0.94, 0.84);
-  vec3 tone;
-  if (luma < 0.25) {
-    tone = ink;
-  } else if (luma < 0.5) {
-    tone = shadow;
-  } else if (luma < 0.76) {
-    tone = light;
-  } else {
-    tone = paper;
+  if (result.a <= 0.0) {
+    fragColor = result;
+    return;
   }
-  fragColor = vec4(tone * original.a, original.a);
+  // Image samplers return premultiplied color. Unpremultiply while applying
+  // the two non-identity adjustments, then restore alpha before painting.
+  vec3 rgb = result.rgb / result.a;
+  rgb = clamp((rgb - vec3(0.5)) * uContrast + vec3(0.5), 0.0, 1.0);
+  rgb = pow(max(rgb, vec3(0.0)), vec3(1.0 / max(uGamma, 0.001)));
+  fragColor = vec4(rgb * result.a, result.a);
 }

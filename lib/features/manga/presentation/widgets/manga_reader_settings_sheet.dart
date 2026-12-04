@@ -59,16 +59,15 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
         if (settings.mangaViewMode == MangaViewMode.twoPageSpread)
           ValueListenableBuilder(
             valueListenable: spreadShift,
-            builder:
-                (_, shift, _) => SettingsSwitchRow(
-                  icon: Icons.swap_horiz,
-                  title: l10n.mangaShiftSpreadsTitle,
-                  subtitle: l10n.mangaShiftSpreadsSubtitle,
-                  value: shift,
-                  onChanged: (value) {
-                    spreadShift.value = value;
-                  },
-                ),
+            builder: (_, shift, _) => SettingsSwitchRow(
+              icon: Icons.swap_horiz,
+              title: l10n.mangaShiftSpreadsTitle,
+              subtitle: l10n.mangaShiftSpreadsSubtitle,
+              value: shift,
+              onChanged: (value) {
+                spreadShift.value = value;
+              },
+            ),
           ),
 
         // ── Display ──
@@ -82,10 +81,9 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
           title: l10n.mangaSplitDoublePagesTitle,
           subtitle: l10n.mangaSplitDoublePagesSubtitle,
           value: settings.mangaSplitDoublePages,
-          onChanged:
-              ref
-                  .read(readerSettingsProvider.notifier)
-                  .setMangaSplitDoublePages,
+          onChanged: ref
+              .read(readerSettingsProvider.notifier)
+              .setMangaSplitDoublePages,
         ),
 
         // ── Reading ──
@@ -108,10 +106,9 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
           title: l10n.mangaColorizeMonochromeTitle,
           subtitle: l10n.mangaColorizeMonochromeSubtitle,
           value: settings.mangaColorizeMonochrome,
-          onChanged:
-              ref
-                  .read(readerSettingsProvider.notifier)
-                  .setMangaColorizeMonochrome,
+          onChanged: ref
+              .read(readerSettingsProvider.notifier)
+              .setMangaColorizeMonochrome,
         ),
         SettingsSwitchRow(
           icon: Icons.high_quality_outlined,
@@ -119,6 +116,26 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
           subtitle: l10n.mangaLanczos3Subtitle,
           value: settings.mangaLanczos3,
           onChanged: ref.read(readerSettingsProvider.notifier).setMangaLanczos3,
+        ),
+        SettingsSliderRow(
+          icon: Icons.contrast,
+          label: l10n.readerImageContrastTitle,
+          valueLabel: settings.imageContrast.toStringAsFixed(2),
+          value: settings.imageContrast,
+          min: 0.5,
+          max: 1.8,
+          divisions: 26,
+          onChanged: ref.read(readerSettingsProvider.notifier).setImageContrast,
+        ),
+        SettingsSliderRow(
+          icon: Icons.tonality_outlined,
+          label: l10n.readerImageGammaTitle,
+          valueLabel: settings.imageGamma.toStringAsFixed(2),
+          value: settings.imageGamma,
+          min: 0.5,
+          max: 2.0,
+          divisions: 30,
+          onChanged: ref.read(readerSettingsProvider.notifier).setImageGamma,
         ),
         if (settings.mangaAutoCrop && hasComputedAutoCrop)
           ListTile(

@@ -174,7 +174,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '画面幅が十分あるとき、見開きで2ページ表示します（スクロール表示では無効）。';
 
   @override
-  String get readerEpubBubbleMagnifier => '吹き出し拡大鏡';
+  String get readerEpubBubbleMagnifier => '画像ページの吹き出しを拡大';
 
   @override
   String get readerAllowEpubScriptsTitle => 'EPUB内のスクリプトを許可';
@@ -1179,6 +1179,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLibraryColumnsAuto => '自動';
 
   @override
+  String get settingsFilesColumnsTitle => 'ファイルタブの列数';
+
+  @override
   String get settingsColorThemeMekuruRed => 'Mekuruレッド';
 
   @override
@@ -1845,6 +1848,29 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get readerScrollViewSubtitle => 'ページをめくらず、章をスクロールして読む';
+
+  @override
+  String get readerAutoScrollTitle => '自動スクロール';
+
+  @override
+  String get readerAutoScrollSubtitle => '本をゆっくり自動でスクロールします（スクロール表示を有効にします）';
+
+  @override
+  String get readerTtsTitle => '音声読み上げ';
+
+  @override
+  String get readerTtsPlay => '現在のページを読み上げ';
+
+  @override
+  String get readerTtsStop => '読み上げを停止';
+
+  @override
+  String get readerTtsNoText => 'このページに読み上げられる本文がありません';
+
+  @override
+  String readerTtsError({required String details}) {
+    return '読み上げを開始できません: $details';
+  }
 
   @override
   String get readerThisBook => 'この本';
@@ -3083,7 +3109,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupFullScopeBody =>
-      '本、マンガ、辞書、フォント、設定、読書データをすべて1つの大きな.zipファイルにまとめます。復元すると、この端末のMekuruのデータがすべて置き換えられます。他のアプリやファイルには影響しません。手動でのみ作成できます。';
+      '本、マンガ、辞書、フォント、設定、読書データを大きな.zipファイルにまとめます。復元すると、この端末のMekuru内のデータが置き換わります。他のアプリやファイルには影響しません。手動実行のほか、間隔を指定した自動実行もできます。';
+
+  @override
+  String get backupFullAutoSubtitle =>
+      'アプリ起動時に設定した間隔を確認し、下のフォルダへ完全バックアップ（.zip）を保存します。';
+
+  @override
+  String get backupFullAutoFolderTitle => '自動バックアップの保存先';
+
+  @override
+  String get backupFullAutoFolderSet => '保存先フォルダを選択済み';
+
+  @override
+  String get backupFullAutoFolderUnset => 'タップして保存先フォルダを選択';
+
+  @override
+  String get backupFullAutoIntervalTitle => '完全バックアップの自動間隔';
 
   @override
   String get backupFullNotIncluded =>
@@ -4902,4 +4944,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backgroundWorkWordAudio => '単語の音声をダウンロード中';
+
+  @override
+  String get readerLineSpacingTitle => '行間';
+
+  @override
+  String get readerLineSpacingSubtitle => '本の行間を基準に調整します。1.00で元の設定になります。';
+
+  @override
+  String get readerImageContrastTitle => 'コントラスト';
+
+  @override
+  String get readerImageGammaTitle => 'ガンマ補正';
+
+  @override
+  String get libraryBookRatingTitle => '星評価';
+
+  @override
+  String get libraryBookInfoTitle => '本の情報';
+
+  @override
+  String get libraryBookFileName => 'ファイル名';
+
+  @override
+  String get libraryBookFilePath => 'ファイルパス';
+
+  @override
+  String get libraryBookFileSize => 'サイズ';
+
+  @override
+  String get libraryBookFileType => '形式';
+
+  @override
+  String get libraryBookAddedDate => '登録日';
+
+  @override
+  String get libraryBookInfoUnavailable => '取得できません';
 }

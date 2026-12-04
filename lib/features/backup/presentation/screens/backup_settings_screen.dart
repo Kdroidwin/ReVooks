@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mekuru/features/backup/data/models/backup_kind.dart';
+import 'package:mekuru/features/backup/data/models/full_backup_endpoints.dart';
 import 'package:mekuru/features/backup/data/services/backup_file_manager.dart';
 import 'package:mekuru/features/backup/data/services/backup_scheduler.dart';
 import 'package:mekuru/features/backup/data/services/backup_serializer.dart';
@@ -40,6 +41,7 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
     );
     final backupHistory = ref.watch(backupHistoryProvider);
     final autoInterval = ref.watch(autoBackupIntervalProvider);
+    final fullAutoPreferences = ref.watch(fullAutoBackupPreferencesProvider);
 
     ref.listen(restoreNotifierProvider, (prev, next) {
       if (next.pendingConflicts != null &&
@@ -79,6 +81,7 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
         l10n: l10n,
         isWorking: isWorking,
         autoInterval: autoInterval,
+        fullAutoPreferences: fullAutoPreferences,
         backupHistory: backupHistory,
       ),
     );
@@ -90,6 +93,7 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
     required AppLocalizations l10n,
     required bool isWorking,
     required AsyncValue<BackupInterval> autoInterval,
+    required AsyncValue<FullAutoBackupPreferences> fullAutoPreferences,
     required AsyncValue<List<BackupFileInfo>> backupHistory,
   }) {
     return ListView(
@@ -259,6 +263,48 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
                 style: theme.textTheme.bodySmall,
               ),
             ),
+            if (defaultTargetPlatform != TargetPlatform.iOS) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                child: Text(l10n.backupFullAutoSubtitle),
+              ),
+              ListTile(
+                leading: Icon(
+                  Icons.folder_outlined,
+                  color: theme.colorScheme.primary,
+                ),
+                title: Text(l10n.backupFullAutoFolderTitle),
+                subtitle: fullAutoPreferences.when(
+                  data: (preferences) => Text(
+                    preferences.hasDestination
+                        ? l10n.backupFullAutoFolderSet
+                        : l10n.backupFullAutoFolderUnset,
+                  ),
+                  loading: () => Text(l10n.commonLoading),
+                  error: (_, _) => Text(l10n.commonError),
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: isWorking ? null : _pickFullAutoBackupFolder,
+              ),
+              ListTile(
+                leading: Icon(
+                  Icons.schedule_outlined,
+                  color: theme.colorScheme.primary,
+                ),
+                title: Text(l10n.backupFullAutoIntervalTitle),
+                subtitle: fullAutoPreferences.when(
+                  data: (preferences) =>
+                      Text(_backupIntervalLabel(l10n, preferences.interval)),
+                  loading: () => Text(l10n.commonLoading),
+                  error: (_, _) => Text(l10n.commonError),
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: isWorking
+                    ? null
+                    : () => _showIntervalPicker(context, fullBackup: true),
+              ),
+              const Divider(height: 1),
+            ],
             ListTile(
               leading: Icon(
                 Icons.drive_folder_upload_outlined,
@@ -600,7 +646,26 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
     );
   }
 
-  void _showIntervalPicker(BuildContext context) {
+  Future<void> _pickFullAutoBackupFolder() async {
+    final l10n = context.l10n;
+    try {
+      final target = await ref
+          .read(fullBackupPickersProvider)
+          .pickExportTarget();
+      if (target is! FullBackupTreeTarget || !mounted) return;
+      await ref
+          .read(backupSchedulerProvider)
+          .setFullBackupTreeUri(target.treeUri);
+      ref.invalidate(fullAutoBackupPreferencesProvider);
+    } catch (error) {
+      _showSnackbar(
+        l10n.backupCouldNotOpenFile(details: '$error'),
+        isError: true,
+      );
+    }
+  }
+
+  void _showIntervalPicker(BuildContext context, {bool fullBackup = false}) {
     final l10n = context.l10n;
     // Resolved before the dialog opens: the screen can unmount while it's up.
     final container = ProviderScope.containerOf(context, listen: false);
@@ -608,15 +673,26 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => SimpleDialog(
-        title: Text(l10n.backupAutoBackupIntervalTitle),
+        title: Text(
+          fullBackup
+              ? l10n.backupFullAutoIntervalTitle
+              : l10n.backupAutoBackupIntervalTitle,
+        ),
         children: BackupInterval.values.map((interval) {
           return SimpleDialogOption(
             onPressed: () async {
               Navigator.of(ctx).pop();
-              await container
-                  .read(backupSchedulerProvider)
-                  .setInterval(interval);
-              container.invalidate(autoBackupIntervalProvider);
+              if (fullBackup) {
+                await container
+                    .read(backupSchedulerProvider)
+                    .setFullBackupInterval(interval);
+                container.invalidate(fullAutoBackupPreferencesProvider);
+              } else {
+                await container
+                    .read(backupSchedulerProvider)
+                    .setInterval(interval);
+                container.invalidate(autoBackupIntervalProvider);
+              }
             },
             child: Text(_backupIntervalLabel(l10n, interval)),
           );

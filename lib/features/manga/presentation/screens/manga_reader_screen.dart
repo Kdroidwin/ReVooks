@@ -250,8 +250,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                 ),
           );
     });
-    final sourceIndexes =
-        indexes.map((index) => pages[index].sourcePageIndex ?? index).toSet();
+    final sourceIndexes = indexes
+        .map((index) => pages[index].sourcePageIndex ?? index)
+        .toSet();
     _sessionTracker.recordCharactersRead(
       characters,
       pageKey: 'manga:${sourceIndexes.join(',')}',
@@ -309,10 +310,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
   void _onPageChanged(int page, int totalPages, {List<int>? displayedPages}) {
     if (page != _currentPage) _sessionTracker.recordPageTurn();
     setState(() => _currentPage = page);
-    final currentDisplayPage =
-        page >= 0 && page < _activeDisplayPages.length
-            ? _activeDisplayPages[page]
-            : null;
+    final currentDisplayPage = page >= 0 && page < _activeDisplayPages.length
+        ? _activeDisplayPages[page]
+        : null;
     _currentSourcePage = currentDisplayPage?.sourcePageIndex ?? page;
     _currentSplitPart = currentDisplayPage?.splitPart;
     _recordPageCharacters(displayedPages ?? [page], _activeDisplayPages);
@@ -358,8 +358,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     // so instant (no-animation) back-taps also have pixels ready. Kept small:
     // decoded pages are large relative to the image cache budget. Low RAM
     // mode's smaller budget holds only the next page.
-    final offsets =
-        ref.read(lowRamModeProvider) ? const [1] : const [1, 2, 3, -1];
+    final offsets = ref.read(lowRamModeProvider)
+        ? const [1]
+        : const [1, 2, 3, -1];
     final screenWidth = MediaQuery.sizeOf(context).width;
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final cacheWidth = (screenWidth * dpr).toInt();
@@ -371,19 +372,18 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       final page = mokuroBook.pages[idx];
       final safImagePath = mokuroBook.safImagePathFor(page);
       // Same keys as the page views build, so a precached page is a hit.
-      final provider =
-          safImagePath != null
-              ? ResizeImage(
-                AndroidSafImageProvider(
-                  treeUri: mokuroBook.safTreeUri,
-                  relativePath: safImagePath,
-                ),
-                width: cacheWidth,
-              )
-              : fileImage(
-                File('${mokuroBook.imageDirPath}/${page.imageFileName}'),
-                cacheWidth: cacheWidth,
-              );
+      final provider = safImagePath != null
+          ? ResizeImage(
+              AndroidSafImageProvider(
+                treeUri: mokuroBook.safTreeUri,
+                relativePath: safImagePath,
+              ),
+              width: cacheWidth,
+            )
+          : fileImage(
+              File('${mokuroBook.imageDirPath}/${page.imageFileName}'),
+              cacheWidth: cacheWidth,
+            );
 
       precacheImage(
         provider,
@@ -629,15 +629,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
         );
     if (!mounted || requestId != _lookupRequestId) return;
 
-    final sheet =
-        showAtTop
-            ? _showTopSheet(highlight, lookup, transparent, restoredLookupTerm)
-            : _showBottomSheet(
-              highlight,
-              lookup,
-              transparent,
-              restoredLookupTerm,
-            );
+    final sheet = showAtTop
+        ? _showTopSheet(highlight, lookup, transparent, restoredLookupTerm)
+        : _showBottomSheet(highlight, lookup, transparent, restoredLookupTerm);
     await sheet;
     if (!mounted || requestId != _lookupRequestId) return;
     _clearHighlight();
@@ -681,29 +675,29 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       isScrollControlled: true,
       backgroundColor: transparent ? Colors.transparent : null,
       barrierColor: transparent ? Colors.black.withAlpha(30) : null,
-      sheetAnimationStyle:
-          _animatePageTurns ? null : AnimationStyle.noAnimation,
-      builder:
-          (_) => LookupSheet(
-            selectedText: lookup.dictionaryForm,
-            surfaceForm: lookup.surfaceForm,
-            sentenceContext: lookup.sentenceContext,
-            initialEditedText: restoredLookupTerm,
-            editable: true,
-            transparent: transparent,
-            saveSource: 'manga',
-            onLookupResolved: _recordLookupResolved,
-            onWordSaved: _sessionTracker.recordWordSaved,
-            onTermSubmitted: (value) {
-              unawaited(_saveLookupOverride(lookup, value));
-            },
-            onEditingStarted: () {
-              setState(() => _highlight = highlight);
-            },
-            onEditingEnded: () {
-              // Keep highlight while sheet is still open
-            },
-          ),
+      sheetAnimationStyle: _animatePageTurns
+          ? null
+          : AnimationStyle.noAnimation,
+      builder: (_) => LookupSheet(
+        selectedText: lookup.dictionaryForm,
+        surfaceForm: lookup.surfaceForm,
+        sentenceContext: lookup.sentenceContext,
+        initialEditedText: restoredLookupTerm,
+        editable: true,
+        transparent: transparent,
+        saveSource: 'manga',
+        onLookupResolved: _recordLookupResolved,
+        onWordSaved: _sessionTracker.recordWordSaved,
+        onTermSubmitted: (value) {
+          unawaited(_saveLookupOverride(lookup, value));
+        },
+        onEditingStarted: () {
+          setState(() => _highlight = highlight);
+        },
+        onEditingEnded: () {
+          // Keep highlight while sheet is still open
+        },
+      ),
     );
   }
 
@@ -718,8 +712,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       barrierDismissible: true,
       barrierLabel: context.l10n.readerDismiss,
       barrierColor: transparent ? Colors.black.withAlpha(30) : Colors.black54,
-      transitionDuration:
-          _animatePageTurns ? const Duration(milliseconds: 300) : Duration.zero,
+      transitionDuration: _animatePageTurns
+          ? const Duration(milliseconds: 300)
+          : Duration.zero,
       pageBuilder: (context, animation, secondaryAnimation) {
         return Align(
           alignment: Alignment.topCenter,
@@ -751,12 +746,10 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         return SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0, -1),
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-          ),
+          position: Tween<Offset>(begin: const Offset(0, -1), end: Offset.zero)
+              .animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+              ),
           child: child,
         );
       },
@@ -793,14 +786,12 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     if (_isZoomed) return; // Don't navigate when zoomed
 
     final screenSize = MediaQuery.sizeOf(context);
-    final normalizedX =
-        (details.globalPosition.dx / screenSize.width)
-            .clamp(0.0, 1.0)
-            .toDouble();
-    final normalizedY =
-        (details.globalPosition.dy / screenSize.height)
-            .clamp(0.0, 1.0)
-            .toDouble();
+    final normalizedX = (details.globalPosition.dx / screenSize.width)
+        .clamp(0.0, 1.0)
+        .toDouble();
+    final normalizedY = (details.globalPosition.dy / screenSize.height)
+        .clamp(0.0, 1.0)
+        .toDouble();
 
     final readerSettings = ref.read(readerSettingsProvider);
     final intent = resolveTapIntent(
@@ -864,20 +855,19 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
   void _showSettingsSheet(MokuroBook mokuroBook) {
     showReaderSettingsSheet(
       context: context,
-      builder:
-          (sheetContext) => MangaReaderSettingsSheet(
-            hasComputedAutoCrop: mokuroBook.hasAutoCropBounds,
-            onAutoCropToggled:
-                (value) => _handleAutoCropToggle(ref, mokuroBook, value),
-            onAutoCropRerun: () => _handleAutoCropRerun(ref),
-            onOpenAllSettings: () {
-              AppHaptics.light();
-              Navigator.of(sheetContext).pop();
-              unawaited(_openAllSettingsFromReader());
-            },
-            bookDirection: _bookDirection,
-            spreadShift: _spreadShift,
-          ),
+      builder: (sheetContext) => MangaReaderSettingsSheet(
+        hasComputedAutoCrop: mokuroBook.hasAutoCropBounds,
+        onAutoCropToggled: (value) =>
+            _handleAutoCropToggle(ref, mokuroBook, value),
+        onAutoCropRerun: () => _handleAutoCropRerun(ref),
+        onOpenAllSettings: () {
+          AppHaptics.light();
+          Navigator.of(sheetContext).pop();
+          unawaited(_openAllSettingsFromReader());
+        },
+        bookDirection: _bookDirection,
+        spreadShift: _spreadShift,
+      ),
     );
   }
 
@@ -941,36 +931,32 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     final l10n = context.l10n;
     final whiteThreshold = ref.read(autoCropWhiteThresholdProvider);
 
-    final dialogTitle =
-        force
-            ? l10n.mangaAutoCropRerunDialogTitle
-            : l10n.mangaAutoCropComputeTitle;
-    final dialogBody =
-        force
-            ? l10n.mangaAutoCropRerunDialogBody
-            : l10n.mangaAutoCropComputeBody;
-    final progressBody =
-        force
-            ? l10n.mangaAutoCropRecomputingProgress
-            : l10n.mangaAutoCropComputingProgress;
+    final dialogTitle = force
+        ? l10n.mangaAutoCropRerunDialogTitle
+        : l10n.mangaAutoCropComputeTitle;
+    final dialogBody = force
+        ? l10n.mangaAutoCropRerunDialogBody
+        : l10n.mangaAutoCropComputeBody;
+    final progressBody = force
+        ? l10n.mangaAutoCropRecomputingProgress
+        : l10n.mangaAutoCropComputingProgress;
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder:
-          (dialogContext) => AlertDialog(
-            title: Text(dialogTitle),
-            content: Text(dialogBody),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(l10n.commonCancel),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(l10n.commonContinue),
-              ),
-            ],
+      builder: (dialogContext) => AlertDialog(
+        title: Text(dialogTitle),
+        content: Text(dialogBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.commonCancel),
           ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.commonContinue),
+          ),
+        ],
+      ),
     );
     if (confirmed != true || !mounted) return;
 
@@ -1100,17 +1086,15 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
           manga,
           backend: backend,
           pages: targets,
-          policy:
-              replace
-                  ? OcrExistingPolicy.replace
-                  : OcrExistingPolicy.missingOnly,
+          policy: replace
+              ? OcrExistingPolicy.replace
+              : OcrExistingPolicy.missingOnly,
         );
         if (!started || !mounted) return;
         final l = context.l10n;
-        final receipt =
-            backend == OcrBackend.remote
-                ? l.localOcrQuickStartedRemote
-                : l.localOcrQuickStartedOnDevice;
+        final receipt = backend == OcrBackend.remote
+            ? l.localOcrQuickStartedRemote
+            : l.localOcrQuickStartedOnDevice;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             persist: false,
@@ -1238,54 +1222,47 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
         backgroundColor: Colors.black,
         body: pagesAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error:
-              (error, _) => Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(32),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.error_outline,
-                        size: 48,
-                        color: Colors.red,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        context.l10n.mangaReaderFailedToLoad,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleMedium?.copyWith(color: Colors.white),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        error.toString(),
-                        style: const TextStyle(color: Colors.white70),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+          error: (error, _) => Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(32),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                  const SizedBox(height: 16),
+                  Text(
+                    context.l10n.mangaReaderFailedToLoad,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(color: Colors.white),
                   ),
-                ),
+                  const SizedBox(height: 8),
+                  Text(
+                    error.toString(),
+                    style: const TextStyle(color: Colors.white70),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
+            ),
+          ),
           data: (mokuroBook) {
             final direction = _bookDirection.value ?? globalDirection;
             final isRtl = direction == ReaderDirection.rtl;
-            final displayBook =
-                splitDoublePages
-                    ? splitWideMangaPages(mokuroBook, isRtl: isRtl)
-                    : mokuroBook;
+            final displayBook = splitDoublePages
+                ? splitWideMangaPages(mokuroBook, isRtl: isRtl)
+                : mokuroBook;
             if (_lastDoublePageSplit != splitDoublePages) {
               final lastDisplayIndex = displayBook.pages.length - 1;
-              _currentPage =
-                  splitDoublePages
-                      ? virtualPageForSource(
-                        displayBook.pages,
-                        _currentSourcePage,
-                        splitPart: _currentSplitPart,
-                      )
-                      : lastDisplayIndex < 0
-                      ? 0
-                      : _currentSourcePage.clamp(0, lastDisplayIndex).toInt();
+              _currentPage = splitDoublePages
+                  ? virtualPageForSource(
+                      displayBook.pages,
+                      _currentSourcePage,
+                      splitPart: _currentSplitPart,
+                    )
+                  : lastDisplayIndex < 0
+                  ? 0
+                  : _currentSourcePage.clamp(0, lastDisplayIndex).toInt();
               _lastDoublePageSplit = splitDoublePages;
               final resume = _scrollResume;
               if (resume != null) {
@@ -1363,20 +1340,19 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
               });
             }
 
-            final spreads =
-                viewMode == MangaViewMode.twoPageSpread
-                    ? computeSpreads(
-                      displayBook.pages,
-                      isRtl: isRtl,
-                      bookRtl: switch (widget.book.pageProgressionDirection) {
-                        'rtl' => true,
-                        'ltr' => false,
-                        _ => null,
-                      },
-                      detectWidePages: detectSpreads,
-                      shift: _spreadShift.value,
-                    )
-                    : <PageSpread>[];
+            final spreads = viewMode == MangaViewMode.twoPageSpread
+                ? computeSpreads(
+                    displayBook.pages,
+                    isRtl: isRtl,
+                    bookRtl: switch (widget.book.pageProgressionDirection) {
+                      'rtl' => true,
+                      'ltr' => false,
+                      _ => null,
+                    },
+                    detectWidePages: detectSpreads,
+                    shift: _spreadShift.value,
+                  )
+                : <PageSpread>[];
 
             _visiblePages = _sourcePageIndexes(
               _visiblePageIndexes(viewMode, spreads),
@@ -1389,36 +1365,35 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
               showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
-                builder:
-                    (_) => BookmarksSheet(
-                      bookId: widget.book.id,
-                      onNavigate: (cfi) {
-                        if (!cfi.startsWith('manga:')) return;
-                        final sourcePage = int.tryParse(
-                          cfi.substring('manga:'.length),
+                builder: (_) => BookmarksSheet(
+                  bookId: widget.book.id,
+                  onNavigate: (cfi) {
+                    if (!cfi.startsWith('manga:')) return;
+                    final sourcePage = int.tryParse(
+                      cfi.substring('manga:'.length),
+                    );
+                    if (sourcePage == null) return;
+                    final page = virtualPageForSource(
+                      displayBook.pages,
+                      sourcePage,
+                    );
+                    if (page < 0 || page >= totalPages) return;
+                    switch (viewMode) {
+                      case MangaViewMode.singlePage:
+                        _goToPage(page, totalPages);
+                      case MangaViewMode.twoPageSpread:
+                        _spreadViewKey.currentState?.goToSpread(
+                          spreadIndexForPage(spreads, page),
+                          animate: _animatePageTurns,
                         );
-                        if (sourcePage == null) return;
-                        final page = virtualPageForSource(
-                          displayBook.pages,
-                          sourcePage,
+                      case MangaViewMode.scroll:
+                        _scrollViewKey.currentState?.scrollToPage(
+                          page,
+                          animate: _animatePageTurns,
                         );
-                        if (page < 0 || page >= totalPages) return;
-                        switch (viewMode) {
-                          case MangaViewMode.singlePage:
-                            _goToPage(page, totalPages);
-                          case MangaViewMode.twoPageSpread:
-                            _spreadViewKey.currentState?.goToSpread(
-                              spreadIndexForPage(spreads, page),
-                              animate: _animatePageTurns,
-                            );
-                          case MangaViewMode.scroll:
-                            _scrollViewKey.currentState?.scrollToPage(
-                              page,
-                              animate: _animatePageTurns,
-                            );
-                        }
-                      },
-                    ),
+                    }
+                  },
+                ),
               );
             }
 
@@ -1444,32 +1419,28 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                     ),
                     onIntent: onIntent,
                     child: Listener(
-                      onPointerDown:
-                          animatePageTurns ? null : _onEreaderPointerDown,
-                      onPointerCancel:
-                          animatePageTurns ? null : _onEreaderPointerCancel,
-                      onPointerUp:
-                          animatePageTurns
-                              ? null
-                              : (event) => _onEreaderPointerUp(
-                                event,
-                                viewMode,
-                                direction,
-                                totalPages,
-                                spreads,
-                              ),
+                      onPointerDown: animatePageTurns
+                          ? null
+                          : _onEreaderPointerDown,
+                      onPointerCancel: animatePageTurns
+                          ? null
+                          : _onEreaderPointerCancel,
+                      onPointerUp: animatePageTurns
+                          ? null
+                          : (event) => _onEreaderPointerUp(
+                              event,
+                              viewMode,
+                              direction,
+                              totalPages,
+                              spreads,
+                            ),
                       child: GestureDetector(
                         // A screen reader's tap arrives at (0,0), which reads as
                         // an edge tap and turns the page; ReaderPageSemantics
                         // handles those instead.
                         excludeFromSemantics: true,
-                        onTapUp:
-                            (details) => _handleTap(
-                              details,
-                              totalPages,
-                              direction,
-                              spreads,
-                            ),
+                        onTapUp: (details) =>
+                            _handleTap(details, totalPages, direction, spreads),
                         child: _buildViewContent(
                           displayBook,
                           viewMode,
@@ -1519,27 +1490,20 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                                 ),
                               ),
                               IconButton(
-                                tooltip:
-                                    currentPageBookmarked
-                                        ? context
-                                            .l10n
-                                            .readerRemoveBookmarkTooltip
-                                        : context
-                                            .l10n
-                                            .readerBookmarkPageTooltip,
+                                tooltip: currentPageBookmarked
+                                    ? context.l10n.readerRemoveBookmarkTooltip
+                                    : context.l10n.readerBookmarkPageTooltip,
                                 icon: Icon(
                                   currentPageBookmarked
                                       ? Icons.bookmark
                                       : Icons.bookmark_border,
-                                  color:
-                                      currentPageBookmarked
-                                          ? Colors.amber
-                                          : Colors.white,
+                                  color: currentPageBookmarked
+                                      ? Colors.amber
+                                      : Colors.white,
                                 ),
-                                onPressed:
-                                    () => _togglePageBookmark(
-                                      sourcePageCount: mokuroBook.pages.length,
-                                    ),
+                                onPressed: () => _togglePageBookmark(
+                                  sourcePageCount: mokuroBook.pages.length,
+                                ),
                               ),
                               IconButton(
                                 tooltip:
@@ -1556,12 +1520,17 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                                   Icons.zoom_in_map,
                                   color: Colors.white,
                                 ),
-                                onPressed:
-                                    () => showMangaBubbleMagnifier(
-                                      context,
-                                      mokuroBook,
-                                      _visiblePages,
-                                    ),
+                                onPressed: () => showMangaBubbleMagnifier(
+                                  context,
+                                  mokuroBook,
+                                  _visiblePages,
+                                  imageContrast: ref
+                                      .read(readerSettingsProvider)
+                                      .imageContrast,
+                                  imageGamma: ref
+                                      .read(readerSettingsProvider)
+                                      .imageGamma,
+                                ),
                               ),
                               if (!lowRamMode &&
                                   mokuroBook.safArchiveRelativePath == null &&
@@ -1572,14 +1541,12 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                                     Icons.document_scanner,
                                     color: Colors.white,
                                   ),
-                                  onPressed:
-                                      () =>
-                                          _quickOcr(mokuroBook, _visiblePages),
-                                  onLongPress:
-                                      () => _showOcrOptions(
-                                        mokuroBook,
-                                        _visiblePages,
-                                      ),
+                                  onPressed: () =>
+                                      _quickOcr(mokuroBook, _visiblePages),
+                                  onLongPress: () => _showOcrOptions(
+                                    mokuroBook,
+                                    _visiblePages,
+                                  ),
                                 ),
                               IconButton(
                                 tooltip: context.l10n.settingsTitle,
@@ -1608,11 +1575,10 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                         divisions: totalPages > 1 ? totalPages - 1 : null,
                         leadingLabel: (value) => '${value.round() + 1}',
                         trailingLabel: '$totalPages',
-                        semanticValue:
-                            (value) => context.l10n.readerPageOf(
-                              page: value.round() + 1,
-                              total: totalPages,
-                            ),
+                        semanticValue: (value) => context.l10n.readerPageOf(
+                          page: value.round() + 1,
+                          total: totalPages,
+                        ),
                         onChanged: (value) {
                           final page = value.round();
                           _holdPrecacheDuringSeek();
@@ -1655,6 +1621,12 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     bool animatePageTurns,
   ) {
     final debugOverlay = ref.watch(mangaDebugWordOverlayProvider);
+    final imageContrast = ref.watch(
+      readerSettingsProvider.select((s) => s.imageContrast),
+    );
+    final imageGamma = ref.watch(
+      readerSettingsProvider.select((s) => s.imageGamma),
+    );
     _recordPageCharacters(
       _visiblePageIndexes(viewMode, spreads),
       mokuroBook.pages,
@@ -1721,6 +1693,8 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
           animatePageTurns: animatePageTurns,
           debugOverlay: debugOverlay,
           autoCrop: autoCrop,
+          imageContrast: imageContrast,
+          imageGamma: imageGamma,
           highlightedRects: _highlight?.rects ?? const [],
           highlightedPageIndex: _highlight?.pageIndex,
           onWordTapped: _onWordTapped,
@@ -1746,13 +1720,12 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
           key: _scrollViewKey,
           mokuroBook: mokuroBook,
           bookId: widget.book.id,
-          initialScrollOffset:
-              _scrollResume?.page == _currentPage
-                  ? _scrollResume!.offset
-                  : mangaScrollPageTops(
-                    mokuroBook.pages,
-                    MediaQuery.sizeOf(context).width,
-                  )[_currentPage],
+          initialScrollOffset: _scrollResume?.page == _currentPage
+              ? _scrollResume!.offset
+              : mangaScrollPageTops(
+                  mokuroBook.pages,
+                  MediaQuery.sizeOf(context).width,
+                )[_currentPage],
           debugOverlay: debugOverlay,
           autoCrop: autoCrop,
           highlightedRects: _highlight?.rects ?? const [],
@@ -1762,10 +1735,9 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
             if (page != _currentPage) {
               _sessionTracker.recordPageTurn();
               setState(() => _currentPage = page);
-              final visible =
-                  page >= 0 && page < mokuroBook.pages.length
-                      ? mokuroBook.pages[page]
-                      : null;
+              final visible = page >= 0 && page < mokuroBook.pages.length
+                  ? mokuroBook.pages[page]
+                  : null;
               if (visible != null) {
                 _currentSourcePage = visible.sourcePageIndex ?? page;
                 _currentSplitPart = visible.splitPart;

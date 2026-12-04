@@ -10,6 +10,7 @@ import 'package:mekuru/features/manga/presentation/utils/crop_display_geometry.d
 import 'package:mekuru/features/manga/presentation/widgets/manga_word_highlight_overlay.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_word_overlay.dart';
 import 'package:mekuru/features/manga/presentation/widgets/manga_zoom_viewer.dart';
+import 'package:mekuru/features/manga/presentation/widgets/colorized_image.dart';
 import 'package:mekuru/features/manga/presentation/widgets/linked_pdf_page_image.dart';
 import 'package:mekuru/shared/widgets/android_saf_image.dart';
 
@@ -33,6 +34,8 @@ class MangaSpreadView extends StatefulWidget {
   final bool animatePageTurns;
   final bool debugOverlay;
   final bool autoCrop;
+  final double imageContrast;
+  final double imageGamma;
   final bool enableWordOverlays;
   final List<Rect> highlightedRects;
   final int? highlightedPageIndex;
@@ -49,6 +52,8 @@ class MangaSpreadView extends StatefulWidget {
     this.animatePageTurns = true,
     this.debugOverlay = false,
     this.autoCrop = false,
+    this.imageContrast = 1,
+    this.imageGamma = 1,
     this.enableWordOverlays = true,
     this.highlightedRects = const [],
     this.highlightedPageIndex,
@@ -240,6 +245,8 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
         pageIndex: pageIndex,
         safImageRelPath: safImageRelPath,
         fit: BoxFit.contain,
+        imageContrast: widget.imageContrast,
+        imageGamma: widget.imageGamma,
       );
     }
 
@@ -325,6 +332,8 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
                           safImageRelPath: safImageRelPath,
                           fit: BoxFit.fill,
                           cacheWidth: decodeCacheWidth,
+                          imageContrast: widget.imageContrast,
+                          imageGamma: widget.imageGamma,
                         ),
                       ),
                     ),
@@ -340,6 +349,8 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
                         safImageRelPath: safImageRelPath,
                         fit: BoxFit.contain,
                         cacheWidth: decodeCacheWidth,
+                        imageContrast: widget.imageContrast,
+                        imageGamma: widget.imageGamma,
                       )
                     : _buildSplitImage(
                         page,
@@ -347,6 +358,8 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
                         pageIndex: pageIndex,
                         safImageRelPath: safImageRelPath,
                         cacheWidth: decodeCacheWidth,
+                        imageContrast: widget.imageContrast,
+                        imageGamma: widget.imageGamma,
                       ),
               ),
 
@@ -384,6 +397,8 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
     required String? safImageRelPath,
     required BoxFit fit,
     int? cacheWidth,
+    required double imageContrast,
+    required double imageGamma,
   }) {
     final linkedPdfPath = widget.mokuroBook.linkedPdfFilePath;
     if (linkedPdfPath != null) {
@@ -393,10 +408,30 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
             widget.mokuroBook.pages[pageIndex].sourcePageIndex ?? pageIndex,
         fit: fit,
         cacheWidth: cacheWidth,
+        contrast: imageContrast,
+        gamma: imageGamma,
       );
     }
 
     if (widget.mokuroBook.safTreeUri != null && safImageRelPath != null) {
+      if (imageContrast != 1 || imageGamma != 1) {
+        return ColorizedImage(
+          image: ResizeImage.resizeIfNeeded(
+            cacheWidth,
+            null,
+            AndroidSafImageProvider(
+              treeUri: widget.mokuroBook.safTreeUri,
+              relativePath: safImageRelPath,
+            ),
+          ),
+          fit: fit,
+          filterQuality: FilterQuality.medium,
+          colorizeMonochrome: false,
+          lanczos3: false,
+          contrast: imageContrast,
+          gamma: imageGamma,
+        );
+      }
       return AndroidSafImage(
         treeUri: widget.mokuroBook.safTreeUri,
         relativePath: safImageRelPath,
@@ -406,11 +441,19 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
       );
     }
 
-    return Image(
-      image: fileImage(File(imagePath), cacheWidth: cacheWidth),
-      fit: fit,
-      filterQuality: FilterQuality.medium,
-    );
+    final image = fileImage(File(imagePath), cacheWidth: cacheWidth);
+    if (imageContrast != 1 || imageGamma != 1) {
+      return ColorizedImage(
+        image: image,
+        fit: fit,
+        filterQuality: FilterQuality.medium,
+        colorizeMonochrome: false,
+        lanczos3: false,
+        contrast: imageContrast,
+        gamma: imageGamma,
+      );
+    }
+    return Image(image: image, fit: fit, filterQuality: FilterQuality.medium);
   }
 
   Widget _buildSplitImage(
@@ -419,6 +462,8 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
     required int pageIndex,
     required String? safImageRelPath,
     required int cacheWidth,
+    required double imageContrast,
+    required double imageGamma,
   }) {
     final crop = page.sourceImageCrop!;
     final sourceWidth = page.splitImageWidth!.toDouble();
@@ -449,6 +494,8 @@ class MangaSpreadViewState extends State<MangaSpreadView> {
                   cacheWidth:
                       (sourceWidth * MediaQuery.devicePixelRatioOf(context))
                           .toInt(),
+                  imageContrast: imageContrast,
+                  imageGamma: imageGamma,
                 ),
               ),
             ],

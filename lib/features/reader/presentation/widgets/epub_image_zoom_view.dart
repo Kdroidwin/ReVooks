@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:mekuru/core/platform/image_convert.dart';
+import 'package:mekuru/features/manga/presentation/widgets/colorized_image.dart';
 import 'package:mekuru/features/reader/data/services/epub_image_zoom.dart';
 import 'package:mekuru/l10n/l10n.dart';
 import 'package:mekuru/shared/utils/haptics.dart';
@@ -16,11 +17,15 @@ class EpubImageZoomView extends StatefulWidget {
     super.key,
     required this.images,
     this.initialScale = 1,
+    this.imageContrast = 1,
+    this.imageGamma = 1,
     this.onBubbleMagnifier,
   });
 
   final List<ZoomImage> images;
   final double initialScale;
+  final double imageContrast;
+  final double imageGamma;
   final VoidCallback? onBubbleMagnifier;
 
   @override
@@ -72,10 +77,21 @@ class _EpubImageZoomViewState extends State<EpubImageZoomView> {
                           SizedBox(
                             width: image.width * height / image.height,
                             height: height,
-                            child: Image(
-                              image: fileImage(File(image.path)),
-                              fit: BoxFit.contain,
-                            ),
+                            child:
+                                widget.imageContrast != 1 ||
+                                    widget.imageGamma != 1
+                                ? ColorizedImage(
+                                    image: fileImage(File(image.path)),
+                                    fit: BoxFit.contain,
+                                    colorizeMonochrome: false,
+                                    lanczos3: false,
+                                    contrast: widget.imageContrast,
+                                    gamma: widget.imageGamma,
+                                  )
+                                : Image(
+                                    image: fileImage(File(image.path)),
+                                    fit: BoxFit.contain,
+                                  ),
                           ),
                       ],
                     ),

@@ -176,7 +176,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Show two pages side by side on wide displays. This is unavailable in scroll mode.';
 
   @override
-  String get readerEpubBubbleMagnifier => 'Bubble magnifier';
+  String get readerEpubBubbleMagnifier => 'Magnify image-page speech bubbles';
 
   @override
   String get readerAllowEpubScriptsTitle => 'Allow EPUB scripts';
@@ -1167,6 +1167,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLibraryColumnsAuto => '自动';
 
   @override
+  String get settingsFilesColumnsTitle => '文件标签列数';
+
+  @override
   String get settingsColorThemeMekuruRed => 'Mekuru红';
 
   @override
@@ -1823,6 +1826,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerScrollViewSubtitle => '滑动浏览每一章，而不是翻页';
+
+  @override
+  String get readerAutoScrollTitle => '自动滚动';
+
+  @override
+  String get readerAutoScrollSubtitle => '缓慢滚动阅读内容；此功能会启用滚动视图';
+
+  @override
+  String get readerTtsTitle => '朗读';
+
+  @override
+  String get readerTtsPlay => '朗读当前页';
+
+  @override
+  String get readerTtsStop => '停止朗读';
+
+  @override
+  String get readerTtsNoText => '此页没有可朗读的正文';
+
+  @override
+  String readerTtsError({required String details}) {
+    return '无法开始朗读：$details';
+  }
 
   @override
   String get readerThisBook => '本书';
@@ -3043,7 +3069,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupFullScopeBody =>
-      '所有内容都在一个较大的 .zip 文件中：书籍、漫画、词典、字体、设置和阅读数据。恢复时会替换此设备上 Mekuru 中的所有内容；其他应用和文件不受影响。仅支持手动操作。';
+      '所有内容保存在一个较大的 .zip 文件中：书籍、漫画、词典、字体、设置和阅读数据。恢复会替换此设备上 Mekuru 中的所有内容；其他应用和文件不受影响。可手动创建，也可设置自动备份间隔。';
+
+  @override
+  String get backupFullAutoSubtitle => '每次启动应用时检查所选间隔，并将完整 .zip 备份保存到下方文件夹。';
+
+  @override
+  String get backupFullAutoFolderTitle => '自动完整备份保存到';
+
+  @override
+  String get backupFullAutoFolderSet => '已选择目标文件夹';
+
+  @override
+  String get backupFullAutoFolderUnset => '选择目标文件夹';
+
+  @override
+  String get backupFullAutoIntervalTitle => '完整备份间隔';
 
   @override
   String get backupFullNotIncluded =>
@@ -4814,6 +4855,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backgroundWorkWordAudio => '正在下载单词音频';
+
+  @override
+  String get readerLineSpacingTitle => '行距';
+
+  @override
+  String get readerLineSpacingSubtitle => '按书籍原有行距进行调整。1.00 保持原样。';
+
+  @override
+  String get readerImageContrastTitle => '对比度';
+
+  @override
+  String get readerImageGammaTitle => '伽马校正';
+
+  @override
+  String get libraryBookRatingTitle => '星级评分';
+
+  @override
+  String get libraryBookInfoTitle => '书籍信息';
+
+  @override
+  String get libraryBookFileName => '文件名';
+
+  @override
+  String get libraryBookFilePath => '文件路径';
+
+  @override
+  String get libraryBookFileSize => '大小';
+
+  @override
+  String get libraryBookFileType => '格式';
+
+  @override
+  String get libraryBookAddedDate => '添加时间';
+
+  @override
+  String get libraryBookInfoUnavailable => '无法获取';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -5896,6 +5973,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsLibraryColumnsAuto => '自动';
 
   @override
+  String get settingsFilesColumnsTitle => '文件标签列数';
+
+  @override
   String get settingsColorThemeMekuruRed => 'Mekuru红';
 
   @override
@@ -6552,6 +6632,29 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get readerScrollViewSubtitle => '滑动浏览每一章，而不是翻页';
+
+  @override
+  String get readerAutoScrollTitle => '自动滚动';
+
+  @override
+  String get readerAutoScrollSubtitle => '缓慢滚动阅读内容；此功能会启用滚动视图';
+
+  @override
+  String get readerTtsTitle => '朗读';
+
+  @override
+  String get readerTtsPlay => '朗读当前页';
+
+  @override
+  String get readerTtsStop => '停止朗读';
+
+  @override
+  String get readerTtsNoText => '此页没有可朗读的正文';
+
+  @override
+  String readerTtsError({required String details}) {
+    return '无法开始朗读：$details';
+  }
 
   @override
   String get readerThisBook => '本书';
@@ -7752,7 +7855,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get backupFullScopeBody =>
-      '所有内容都在一个较大的 .zip 文件中：书籍、漫画、词典、字体、设置和阅读数据。恢复时会替换此设备上 Mekuru 中的所有内容；其他应用和文件不受影响。仅支持手动操作。';
+      '所有内容保存在一个较大的 .zip 文件中：书籍、漫画、词典、字体、设置和阅读数据。恢复会替换此设备上 Mekuru 中的所有内容；其他应用和文件不受影响。可手动创建，也可设置自动备份间隔。';
+
+  @override
+  String get backupFullAutoSubtitle => '每次启动应用时检查所选间隔，并将完整 .zip 备份保存到下方文件夹。';
+
+  @override
+  String get backupFullAutoFolderTitle => '自动完整备份保存到';
+
+  @override
+  String get backupFullAutoFolderSet => '已选择目标文件夹';
+
+  @override
+  String get backupFullAutoFolderUnset => '选择目标文件夹';
+
+  @override
+  String get backupFullAutoIntervalTitle => '完整备份间隔';
 
   @override
   String get backupFullNotIncluded =>
@@ -9471,4 +9589,40 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get backgroundWorkWordAudio => '正在下载单词音频';
+
+  @override
+  String get readerLineSpacingTitle => '行距';
+
+  @override
+  String get readerLineSpacingSubtitle => '按书籍原有行距进行调整。1.00 保持原样。';
+
+  @override
+  String get readerImageContrastTitle => '对比度';
+
+  @override
+  String get readerImageGammaTitle => '伽马校正';
+
+  @override
+  String get libraryBookRatingTitle => '星级评分';
+
+  @override
+  String get libraryBookInfoTitle => '书籍信息';
+
+  @override
+  String get libraryBookFileName => '文件名';
+
+  @override
+  String get libraryBookFilePath => '文件路径';
+
+  @override
+  String get libraryBookFileSize => '大小';
+
+  @override
+  String get libraryBookFileType => '格式';
+
+  @override
+  String get libraryBookAddedDate => '添加时间';
+
+  @override
+  String get libraryBookInfoUnavailable => '无法获取';
 }

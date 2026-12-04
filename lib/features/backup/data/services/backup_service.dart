@@ -72,6 +72,13 @@ class BackupService {
     ).getUserDefinitions();
     final savedWords = await _db.select(_db.savedWords).get();
     final books = await _db.select(_db.books).get();
+    final ratings = {
+      for (final row
+          in await _db
+              .customSelect('SELECT book_id, rating FROM book_ratings')
+              .get())
+        row.read<int>('book_id'): row.read<int>('rating').clamp(0, 5).toInt(),
+    };
     final serverConnections = await _db.select(_db.serverConnections).get();
 
     final allCollections = await _db.select(_db.collections).get();
@@ -123,6 +130,7 @@ class BackupService {
           furiganaMode: book.furiganaMode,
           mangaSpreadShift: book.mangaSpreadShift,
           favorite: book.isFavorite,
+          rating: ratings[book.id] ?? 0,
           collections: collectionRefsByBook[book.id] ?? const [],
           serverLink: book.serverConnectionId != null && book.remoteIds != null
               ? BackupServerLink(
