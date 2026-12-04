@@ -569,10 +569,14 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       clamped,
       duration: switch (ref.read(readerSettingsProvider).pageTurnAnimation) {
         PageTurnAnimation.current => const Duration(milliseconds: 150),
-        PageTurnAnimation.fade => const Duration(milliseconds: 210),
-        PageTurnAnimation.slide => const Duration(milliseconds: 280),
+        PageTurnAnimation.fade => const Duration(milliseconds: 260),
+        PageTurnAnimation.slide => const Duration(milliseconds: 320),
       },
-      curve: Curves.easeInOut,
+      curve: switch (ref.read(readerSettingsProvider).pageTurnAnimation) {
+        PageTurnAnimation.current => Curves.easeInOut,
+        PageTurnAnimation.fade ||
+        PageTurnAnimation.slide => Curves.easeOutCubic,
+      },
     );
   }
 

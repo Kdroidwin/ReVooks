@@ -2648,25 +2648,49 @@ function _animateRelocatedPage(location) {
   var root = contents && contents.document && contents.document.documentElement;
   if (!root || typeof root.animate !== 'function') return;
 
+  // Animate the actual iframe shown by epub.js. Animating the inner document
+  // root was unreliable on Android WebView because its frame is separately
+  // composited; the page could move underneath while the effect was invisible.
+  var frames = contentsList.map(function (item) {
+    return item.document && item.document.defaultView &&
+      item.document.defaultView.frameElement;
+  }).filter(function (frame) {
+    if (!frame || typeof frame.animate !== 'function') return false;
+    var rect = frame.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0 &&
+      rect.right > 0 && rect.bottom > 0 &&
+      rect.left < window.innerWidth && rect.top < window.innerHeight;
+  });
+  if (!frames.length) frames = [root];
+
   if (_pageTurnAnimation === 'fade') {
-    root.animate(
-      [{ opacity: 0.35 }, { opacity: 1 }],
-      { duration: 190, easing: 'ease-out' }
-    );
+    frames.forEach(function (frame) {
+      frame.animate(
+        [{ opacity: 0.12 }, { opacity: 1 }],
+        { duration: 260, easing: 'ease-out' }
+      );
+    });
     return;
   }
 
-  var rtl = rendition.manager &&
-    rendition.manager.settings &&
-    rendition.manager.settings.direction === 'rtl';
-  var offset = (rtl ? -1 : 1) * _pageTurnAnimationSign * 22;
-  root.animate(
-    [
-      { opacity: 0.65, transform: 'translateX(' + offset + 'px)' },
-      { opacity: 1, transform: 'translateX(0)' }
-    ],
-    { duration: 220, easing: 'ease-out' }
-  );
+  var managerSettings = rendition.manager && rendition.manager.settings;
+  var rtl = managerSettings && managerSettings.direction === 'rtl';
+  var vertical = managerSettings && managerSettings.axis === 'vertical';
+  var offset = (vertical ? 1 : (rtl ? -1 : 1)) *
+    _pageTurnAnimationSign * 52;
+  var startTranslate = vertical ? '0 ' + offset + 'px' : offset + 'px 0';
+  frames.forEach(function (frame) {
+    // `translate` is independent of epub.js's transform used to position its
+    // iframe, so the slide effect composes with page layout instead of
+    // overwriting it.
+    frame.animate(
+      [
+        { opacity: 0.45, translate: startTranslate },
+        { opacity: 1, translate: '0 0' }
+      ],
+      { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+  });
 }
 
 // Moves the strip `px` forward along its scroll axis (back when negative).
