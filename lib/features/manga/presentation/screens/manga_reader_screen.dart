@@ -1643,7 +1643,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
                         trailingLabel: '$totalPages',
                         showPreview: seekPreview,
                         previewBuilder: (value) => MangaSeekPagePreview(
-                          book: mokuroBook,
+                          book: displayBook,
                           pageIndex: value.round(),
                         ),
                         semanticValue: (value) => context.l10n.readerPageOf(

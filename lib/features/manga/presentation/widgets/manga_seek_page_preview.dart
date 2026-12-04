@@ -29,12 +29,18 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
   Future<Uint8List?>? _archiveBytes;
   Future<Uint8List>? _pdfBytes;
   Timer? _pageChangeDebounce;
+  DateTime? _lastExpensiveLoadAt;
   late int _displayedPageIndex;
+
+  bool get _isExpensiveSource =>
+      widget.book.linkedArchiveFilePath != null ||
+      widget.book.linkedPdfFilePath != null;
 
   @override
   void initState() {
     super.initState();
     _displayedPageIndex = widget.pageIndex;
+    if (_isExpensiveSource) _lastExpensiveLoadAt = DateTime.now();
     _loadPage(_displayedPageIndex);
   }
 
@@ -51,22 +57,41 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
     if (sourceChanged) {
       _pageChangeDebounce?.cancel();
       _displayedPageIndex = widget.pageIndex;
+      _lastExpensiveLoadAt = _isExpensiveSource ? DateTime.now() : null;
       _loadPage(_displayedPageIndex);
       return;
     }
     if (oldWidget.pageIndex != widget.pageIndex) {
-      // Avoid repeatedly inflating archives or rendering PDF pages while the
-      // user is moving the seek thumb. Keep the last preview until the thumb
-      // has paused briefly, then decode only its settled target.
-      _pageChangeDebounce?.cancel();
-      _pageChangeDebounce = Timer(const Duration(milliseconds: 110), () {
-        if (!mounted) return;
-        setState(() {
-          _displayedPageIndex = widget.pageIndex;
-          _loadPage(_displayedPageIndex);
-        });
-      });
+      if (_isExpensiveSource) {
+        _scheduleExpensivePageChange();
+      } else {
+        _displayPage(widget.pageIndex);
+      }
     }
+  }
+
+  void _scheduleExpensivePageChange() {
+    // Throttle expensive archive/PDF preview generation instead of trailing
+    // debounce: a continuously moving thumb still receives fresh previews.
+    if (_pageChangeDebounce != null) return;
+    final elapsed = _lastExpensiveLoadAt == null
+        ? const Duration(milliseconds: 180)
+        : DateTime.now().difference(_lastExpensiveLoadAt!);
+    final delay = const Duration(milliseconds: 180) - elapsed;
+    _pageChangeDebounce = Timer(delay.isNegative ? Duration.zero : delay, () {
+      _pageChangeDebounce = null;
+      if (!mounted) return;
+      _lastExpensiveLoadAt = DateTime.now();
+      _displayPage(widget.pageIndex);
+    });
+  }
+
+  void _displayPage(int pageIndex) {
+    if (!mounted) return;
+    setState(() {
+      _displayedPageIndex = pageIndex;
+      _loadPage(pageIndex);
+    });
   }
 
   @override
@@ -86,7 +111,7 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
       _archiveBytes = CbzParser.readImageEntryBytesInBackground(
         archivePath,
         widget.book.pages[pageIndex].imageFileName,
-        maxBytes: 20 * 1024 * 1024,
+        maxBytes: 128 * 1024 * 1024,
       );
     }
     if (pdfPath == null ||
@@ -97,7 +122,7 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
       final page = widget.book.pages[pageIndex];
       _pdfBytes = LinkedPdfPageSource.render(
         pdfPath,
-        page.sourcePageIndex ?? widget.pageIndex,
+        page.sourcePageIndex ?? pageIndex,
         widthPx: 320,
       );
     }
@@ -116,8 +141,12 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
       final future = _pdfBytes;
       if (future == null) return const _SeekPreviewPlaceholder();
       return FutureBuilder<Uint8List>(
+        key: ValueKey('pdf:$pageIndex'),
         future: future,
         builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const _SeekPreviewLoading();
+          }
           final bytes = snapshot.data;
           if (bytes == null) return const _SeekPreviewPlaceholder();
           return Image.memory(
@@ -134,6 +163,7 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
     final treeUri = widget.book.safTreeUri;
     if (treeUri != null && safRelativePath != null) {
       return Image(
+        key: ValueKey('saf:$treeUri:$safRelativePath'),
         image: ResizeImage(
           AndroidSafImageProvider(
             treeUri: treeUri,
@@ -150,8 +180,12 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
       final future = _archiveBytes;
       if (future == null) return const _SeekPreviewPlaceholder();
       return FutureBuilder<Uint8List?>(
+        key: ValueKey('archive:$pageIndex'),
         future: future,
         builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const _SeekPreviewLoading();
+          }
           final bytes = snapshot.data;
           if (bytes == null) return const _SeekPreviewPlaceholder();
           return Image.memory(
@@ -165,6 +199,7 @@ class _MangaSeekPagePreviewState extends State<MangaSeekPagePreview> {
     }
 
     return Image(
+      key: ValueKey('file:$pageIndex:${page.imageFileName}'),
       image: fileImage(
         File('${widget.book.imageDirPath}/${page.imageFileName}'),
         cacheWidth: 208,
@@ -182,5 +217,15 @@ class _SeekPreviewPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) => const ColoredBox(
     color: Color(0xff202020),
     child: Center(child: Icon(Icons.photo_outlined, color: Colors.white54)),
+  );
+}
+
+class _SeekPreviewLoading extends StatelessWidget {
+  const _SeekPreviewLoading();
+
+  @override
+  Widget build(BuildContext context) => const ColoredBox(
+    color: Color(0xff202020),
+    child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
   );
 }

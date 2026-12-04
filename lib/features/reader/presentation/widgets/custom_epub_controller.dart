@@ -69,9 +69,10 @@ class CustomEpubController {
     if (webView == null) return Future.value(null);
     return webView.takeScreenshot(
       screenshotConfiguration: ScreenshotConfiguration(
-        snapshotWidth: 176,
+        snapshotWidth: 240,
         compressFormat: CompressFormat.JPEG,
-        quality: 48,
+        quality: 64,
+        afterScreenUpdates: true,
       ),
     );
   }

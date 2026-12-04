@@ -194,7 +194,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   Timer? _seekSettleFallback;
   Timer? _seekPreviewCaptureTimer;
   int _seekPreviewGeneration = 0;
-  final ValueNotifier<Uint8List?> _seekPreviewImage = ValueNotifier(null);
+  final ValueNotifier<({double progress, Uint8List bytes})?> _seekPreviewImage =
+      ValueNotifier(null);
   static const _kSeekSettleTimeout = Duration(milliseconds: 400);
   String _currentCfi = '';
   bool _isCurrentPageBookmarked = false;
@@ -2039,13 +2040,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         _onSeekSettled();
       });
       _epubController.toDisplayedProgress(novelTarget.progress);
-      _scheduleSeekPreviewCapture();
+      _scheduleSeekPreviewCapture(target);
       return;
     }
 
     if (_seekInFlight) {
       _pendingSeek = target;
-      _scheduleSeekPreviewCapture();
+      _scheduleSeekPreviewCapture(target);
       return;
     }
     _seekInFlight = true;
@@ -2060,34 +2061,46 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       _seekSettleFallback = Timer(_kSeekSettleTimeout, _onSeekSettled);
       _epubController.toProgressPercentage(target);
     }
-    _scheduleSeekPreviewCapture();
+    _scheduleSeekPreviewCapture(target);
   }
 
-  void _scheduleSeekPreviewCapture() {
+  void _scheduleSeekPreviewCapture(double targetProgress) {
     if (!ref.read(readerSettingsProvider).seekPreview || !_isEpubLoaded) {
       return;
     }
     _seekPreviewCaptureTimer?.cancel();
     final generation = ++_seekPreviewGeneration;
-    _seekPreviewCaptureTimer = Timer(const Duration(milliseconds: 180), () {
-      unawaited(_captureSeekPreview(generation));
+    _seekPreviewCaptureTimer = Timer(const Duration(milliseconds: 240), () {
+      unawaited(_captureSeekPreview(generation, targetProgress));
     });
   }
 
-  Future<void> _captureSeekPreview(int generation) async {
+  Future<void> _captureSeekPreview(
+    int generation,
+    double targetProgress,
+  ) async {
     if (!mounted || generation != _seekPreviewGeneration || !_isEpubLoaded) {
       return;
     }
     if (_seekInFlight) {
       _seekPreviewCaptureTimer = Timer(const Duration(milliseconds: 120), () {
-        unawaited(_captureSeekPreview(generation));
+        unawaited(_captureSeekPreview(generation, targetProgress));
       });
       return;
     }
     try {
-      final image = await _epubController.takeSeekPreview();
-      if (mounted && generation == _seekPreviewGeneration) {
-        _seekPreviewImage.value = image;
+      // WebView relocation can precede its image/layout frame. Give it time
+      // to paint, and retry once if the platform screenshot returns no bytes.
+      await Future<void>.delayed(const Duration(milliseconds: 220));
+      if (!mounted || generation != _seekPreviewGeneration) return;
+      var image = await _epubController.takeSeekPreview();
+      if (image == null && mounted && generation == _seekPreviewGeneration) {
+        await Future<void>.delayed(const Duration(milliseconds: 260));
+        if (!mounted || generation != _seekPreviewGeneration) return;
+        image = await _epubController.takeSeekPreview();
+      }
+      if (mounted && generation == _seekPreviewGeneration && image != null) {
+        _seekPreviewImage.value = (progress: targetProgress, bytes: image);
       }
     } catch (_) {
       // A preview is a convenience; screenshot failure must not interrupt
@@ -2440,33 +2453,35 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         _seekPreviewGeneration++;
         _seekPreviewImage.value = null;
       },
-      previewBuilder: (value) => ValueListenableBuilder<Uint8List?>(
-        valueListenable: _seekPreviewImage,
-        builder: (context, image, _) => image == null
-            ? ColoredBox(
-                color: const Color(0xff202020),
-                child: Center(
-                  child: Text(
-                    '${(value * 100).round()}%',
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ),
-              )
-            : Image.memory(
-                image,
-                fit: BoxFit.cover,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) => const ColoredBox(
-                  color: Color(0xff202020),
-                  child: Center(
-                    child: Icon(
-                      Icons.menu_book_outlined,
-                      color: Colors.white54,
+      previewBuilder: (value) =>
+          ValueListenableBuilder<({double progress, Uint8List bytes})?>(
+            valueListenable: _seekPreviewImage,
+            builder: (context, preview, _) =>
+                preview == null || (preview.progress - value).abs() > 0.005
+                ? ColoredBox(
+                    color: const Color(0xff202020),
+                    child: Center(
+                      child: Text(
+                        '${(value * 100).round()}%',
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  )
+                : Image.memory(
+                    preview.bytes,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                    errorBuilder: (_, _, _) => const ColoredBox(
+                      color: Color(0xff202020),
+                      child: Center(
+                        child: Icon(
+                          Icons.menu_book_outlined,
+                          color: Colors.white54,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-      ),
+          ),
       // Live page preview while scrubbing; [_seekToProgress] coalesces the
       // bridge traffic.
       onChanged: _isEpubLoaded ? _seekToProgress : null,
