@@ -10,4 +10,5 @@
     <string name="full_backup_notification_restore_ready">Restore ready. Open ReVooks to finish.</string>
     <string name="full_backup_notification_paused">Paused. Open ReVooks to continue.</string>
     <string name="full_backup_notification_failed">Full backup stopped. Open ReVooks for details.</string>
+    <string name="widget_library_title">Library</string>
 </resources>

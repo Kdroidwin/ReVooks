@@ -3,6 +3,8 @@ package moe.matthew.mekuru
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -12,6 +14,7 @@ import android.provider.DocumentsContract.Document
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.view.View
+import android.view.KeyEvent
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
@@ -24,6 +27,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import moe.matthew.mekuru.ocr.Avif
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 import java.nio.ByteBuffer
 import java.util.concurrent.Executors
@@ -35,6 +40,8 @@ class MainActivity : FlutterActivity() {
         private const val ANKI_CHANNEL_NAME = "mekuru/ankidroid_native"
         private const val SYSTEM_UI_CHANNEL_NAME = "mekuru/android_system_ui"
         private const val IMAGE_CONVERT_CHANNEL_NAME = "mekuru/image_convert"
+        private const val BLUETOOTH_READER_CHANNEL_NAME = "revooks/bluetooth_reader"
+        private const val LIBRARY_WIDGET_CHANNEL_NAME = "revooks/library_widget"
         private const val REQUEST_OPEN_DOCUMENT_TREE = 7312
         private const val REQUEST_OPEN_DOCUMENT = 7313
 
@@ -73,6 +80,8 @@ class MainActivity : FlutterActivity() {
     private var fullBackupRecovered = false
     private val gemmaBridge = GemmaBridge()
     private var readerTtsBridge: ReaderTtsBridge? = null
+    private var bluetoothReaderChannel: MethodChannel? = null
+    private var bluetoothReaderSession: MediaSession? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -101,6 +110,12 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        bluetoothReaderSession?.run {
+            isActive = false
+            release()
+        }
+        bluetoothReaderSession = null
+        bluetoothReaderChannel = null
         gemmaBridge.dispose()
         readerTtsBridge?.dispose()
         readerTtsBridge = null
@@ -130,6 +145,48 @@ class MainActivity : FlutterActivity() {
             this,
             flutterEngine.dartExecutor.binaryMessenger,
         )
+
+        bluetoothReaderChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            BLUETOOTH_READER_CHANNEL_NAME,
+        ).also { channel ->
+            channel.setMethodCallHandler { call, result ->
+                if (call.method != "setEnabled") {
+                    result.notImplemented()
+                } else {
+                    setBluetoothReaderEnabled(
+                        call.argument<Boolean>("enabled") == true,
+                    )
+                    result.success(null)
+                }
+            }
+        }
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            LIBRARY_WIDGET_CHANNEL_NAME,
+        ).setMethodCallHandler { call, result ->
+            if (call.method != "updateLibrary") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            try {
+                val books = JSONArray()
+                val rawBooks: List<Any?> = call.argument("books") ?: emptyList()
+                rawBooks.forEach { raw ->
+                    val book = raw as? Map<*, *> ?: return@forEach
+                    books.put(
+                        JSONObject()
+                            .put("title", book["title"]?.toString().orEmpty())
+                            .put("cover", book["cover"]?.toString()),
+                    )
+                }
+                LibraryAppWidgetProvider.updateAll(this, books)
+                result.success(null)
+            } catch (error: Exception) {
+                result.error("widget_update_failed", error.message, null)
+            }
+        }
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SAF_CHANNEL_NAME)
             .setMethodCallHandler { call, result ->
@@ -208,6 +265,56 @@ class MainActivity : FlutterActivity() {
             }
 
 
+    }
+
+    private fun setBluetoothReaderEnabled(enabled: Boolean) {
+        if (!enabled) {
+            bluetoothReaderSession?.run {
+                isActive = false
+                release()
+            }
+            bluetoothReaderSession = null
+            return
+        }
+        if (bluetoothReaderSession?.isActive == true) return
+        val session = bluetoothReaderSession ?: MediaSession(
+            this,
+            "ReVooksReader",
+        ).also { bluetoothReaderSession = it }
+        session.setFlags(
+            MediaSession.FLAG_HANDLES_MEDIA_BUTTONS or
+                MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS,
+        )
+        session.setCallback(object : MediaSession.Callback() {
+            override fun onMediaButtonEvent(mediaButtonIntent: Intent): Boolean {
+                val event = mediaButtonIntent.getParcelableExtra<KeyEvent>(
+                    Intent.EXTRA_KEY_EVENT,
+                ) ?: return false
+                if (event.action != KeyEvent.ACTION_DOWN || event.repeatCount > 0) {
+                    return true
+                }
+                val page = when (event.keyCode) {
+                    KeyEvent.KEYCODE_MEDIA_NEXT -> "next"
+                    KeyEvent.KEYCODE_MEDIA_PREVIOUS -> "previous"
+                    KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+                    KeyEvent.KEYCODE_HEADSETHOOK -> "next"
+                    else -> null
+                } ?: return super.onMediaButtonEvent(mediaButtonIntent)
+                bluetoothReaderChannel?.invokeMethod("turnPage", page)
+                return true
+            }
+        })
+        session.setPlaybackState(
+            PlaybackState.Builder()
+                .setActions(
+                    PlaybackState.ACTION_SKIP_TO_NEXT or
+                        PlaybackState.ACTION_SKIP_TO_PREVIOUS or
+                        PlaybackState.ACTION_PLAY_PAUSE,
+                )
+                .setState(PlaybackState.STATE_PLAYING, 0, 0f)
+                .build(),
+        )
+        session.isActive = true
     }
 
     private fun hasAllFilesAccess(): Boolean =

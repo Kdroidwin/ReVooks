@@ -16,6 +16,7 @@ import 'package:mekuru/core/database/database_provider.dart';
 import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/features/free_books/presentation/screens/free_books_screen.dart';
 import 'package:mekuru/features/library/data/repositories/book_repository.dart';
+import 'package:mekuru/features/library/data/services/library_widget_bridge.dart';
 import 'package:mekuru/features/library/data/models/collection.dart'
     show isLibraryTagName, libraryTagNameFromStoredName;
 import 'package:mekuru/features/library/data/services/saf_book_reference.dart';
@@ -469,6 +470,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     ref.read(librarySortProvider.notifier).loadPersistedSort();
 
     final booksAsync = ref.watch(booksProvider);
+    final widgetBooks = booksAsync.value;
+    if (widgetBooks != null) LibraryWidgetBridge.update(widgetBooks);
     final importState = ref.watch(bookImportProvider);
     final sortOrder = ref.watch(librarySortProvider);
     final collectionsAsync = ref.watch(collectionsProvider);
