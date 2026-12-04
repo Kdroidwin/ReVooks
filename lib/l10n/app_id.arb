@@ -3433,5 +3433,10 @@
   "readerOrientationPortrait": "Potret",
   "readerOrientationLandscape": "Lanskap",
   "readerSeekPreviewTitle": "Pratinjau halaman",
-  "readerSeekPreviewSubtitle": "Tampilkan pratinjau kecil saat menggeser bilah progres."
+  "readerSeekPreviewSubtitle": "Tampilkan pratinjau kecil saat menggeser bilah progres.",
+  "readerAutoPageTurnTitle": "Ganti halaman otomatis",
+  "readerAutoPageTurnSubtitle": "Berpindah satu halaman atau layar secara otomatis.",
+  "readerAutoPageTurnIntervalTitle": "Jeda pergantian",
+  "readerAutoPageTurnSeconds": "Setiap {seconds} detik",
+  "@readerAutoPageTurnSeconds": {"description": "Automatic page-turn interval value in seconds.", "placeholders": {"seconds": {"type": "int"}}}
 }

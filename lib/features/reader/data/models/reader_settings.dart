@@ -191,6 +191,15 @@ class ReaderSettings {
   /// from [autoScroll] because manga and EPUB have independent view modes.
   final bool mangaAutoScroll;
 
+  /// Periodically advance the EPUB reader by one page or one viewport.
+  final bool epubAutoPageTurn;
+
+  /// Periodically advance the manga reader by one page, spread, or viewport.
+  final bool mangaAutoPageTurn;
+
+  /// Delay between automatic page turns, in seconds.
+  final int autoPageTurnIntervalSeconds;
+
   final ReaderDirection readingDirection;
   final int horizontalPadding;
   final int verticalPadding;
@@ -316,6 +325,9 @@ class ReaderSettings {
     this.scrollView = false,
     this.autoScroll = false,
     this.mangaAutoScroll = false,
+    this.epubAutoPageTurn = false,
+    this.mangaAutoPageTurn = false,
+    this.autoPageTurnIntervalSeconds = 5,
     this.readingDirection = ReaderDirection.rtl,
     this.horizontalPadding = 28,
     this.verticalPadding = 28,
@@ -361,6 +373,9 @@ class ReaderSettings {
     bool? scrollView,
     bool? autoScroll,
     bool? mangaAutoScroll,
+    bool? epubAutoPageTurn,
+    bool? mangaAutoPageTurn,
+    int? autoPageTurnIntervalSeconds,
     ReaderDirection? readingDirection,
     int? horizontalPadding,
     int? verticalPadding,
@@ -406,6 +421,10 @@ class ReaderSettings {
       scrollView: scrollView ?? this.scrollView,
       autoScroll: autoScroll ?? this.autoScroll,
       mangaAutoScroll: mangaAutoScroll ?? this.mangaAutoScroll,
+      epubAutoPageTurn: epubAutoPageTurn ?? this.epubAutoPageTurn,
+      mangaAutoPageTurn: mangaAutoPageTurn ?? this.mangaAutoPageTurn,
+      autoPageTurnIntervalSeconds:
+          autoPageTurnIntervalSeconds ?? this.autoPageTurnIntervalSeconds,
       readingDirection: readingDirection ?? this.readingDirection,
       horizontalPadding: horizontalPadding ?? this.horizontalPadding,
       verticalPadding: verticalPadding ?? this.verticalPadding,

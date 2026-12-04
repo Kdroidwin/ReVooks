@@ -193,6 +193,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   double? _pendingSeek;
   Timer? _seekSettleFallback;
   Timer? _seekPreviewCaptureTimer;
+  Timer? _autoPageTurnTimer;
+  Timer? _autoPageTurnWatchdog;
+  bool _autoPageTurnInFlight = false;
   int _seekPreviewGeneration = 0;
   final ValueNotifier<({double progress, Uint8List bytes})?> _seekPreviewImage =
       ValueNotifier(null);
@@ -286,6 +289,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
           );
 
       final settings = ref.read(readerSettingsProvider);
+      _configureAutoPageTurn();
       unawaited(ReaderOrientationLock.apply(settings.orientation));
       if (settings.keepScreenOn) {
         WakelockPlus.enable();
@@ -332,6 +336,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     _loadWatchdog?.cancel();
     _seekSettleFallback?.cancel();
     _seekPreviewCaptureTimer?.cancel();
+    _autoPageTurnTimer?.cancel();
+    _autoPageTurnWatchdog?.cancel();
     _seekPreviewGeneration++;
     _imageTap?.cancel();
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_onPointer);
@@ -359,9 +365,15 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
+      _autoPageTurnTimer?.cancel();
+      _autoPageTurnTimer = null;
+      _autoPageTurnWatchdog?.cancel();
+      _autoPageTurnWatchdog = null;
+      _autoPageTurnInFlight = false;
       _emitSessionSummary('backgrounded');
     } else if (state == AppLifecycleState.resumed) {
       _sessionTracker.resume();
+      _configureAutoPageTurn();
     }
   }
 
@@ -479,6 +491,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       if (previous.pageTurnAnimation != next.pageTurnAnimation &&
           _isEpubLoaded) {
         _epubController.setPageTurnAnimation(next.pageTurnAnimation.name);
+      }
+
+      if (previous.epubAutoPageTurn != next.epubAutoPageTurn ||
+          previous.autoPageTurnIntervalSeconds !=
+              next.autoPageTurnIntervalSeconds) {
+        _configureAutoPageTurn();
       }
 
       if (previous.orientation != next.orientation) {
@@ -617,6 +635,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                     .pageTurnAnimation
                                     .name,
                               );
+                              _configureAutoPageTurn();
                               if (_fontFallbackPending) {
                                 _fontFallbackPending = false;
                                 _showFontFallback();
@@ -688,6 +707,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                             },
                             onRelocated: (location) {
                               if (!mounted) return;
+
+                              // Auto-turn waits for the EPUB relocation to
+                              // settle before scheduling another page. Without
+                              // this, a slow section render could queue turns.
+                              _autoPageTurnWatchdog?.cancel();
+                              _autoPageTurnWatchdog = null;
+                              _autoPageTurnInFlight = false;
 
                               if (!_displayedSeekInFlight) _onSeekSettled();
 
@@ -1918,6 +1944,43 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         volumeKeys: VolumeKeyPageTurn.off,
         shift: shift,
       ),
+    );
+  }
+
+  void _configureAutoPageTurn() {
+    _autoPageTurnTimer?.cancel();
+    _autoPageTurnWatchdog?.cancel();
+    _autoPageTurnWatchdog = null;
+    _autoPageTurnInFlight = false;
+    _autoPageTurnTimer = null;
+    if (!mounted) return;
+    final settings = ref.read(readerSettingsProvider);
+    if (!settings.epubAutoPageTurn) return;
+
+    _autoPageTurnTimer = Timer.periodic(
+      Duration(seconds: settings.autoPageTurnIntervalSeconds),
+      (_) {
+        if (!mounted ||
+            !_isEpubLoaded ||
+            _seekInFlight ||
+            _displayedSeekInFlight ||
+            _hasActiveSelection ||
+            _ttsSpeaking ||
+            _openingImage ||
+            _autoPageTurnInFlight ||
+            !(ModalRoute.isCurrentOf(context) ?? true)) {
+          return;
+        }
+        _autoPageTurnInFlight = true;
+        _autoPageTurnWatchdog = Timer(
+          Duration(seconds: settings.autoPageTurnIntervalSeconds * 2),
+          () {
+            _autoPageTurnInFlight = false;
+            _autoPageTurnWatchdog = null;
+          },
+        );
+        _goForward();
+      },
     );
   }
 

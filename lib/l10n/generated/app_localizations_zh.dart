@@ -4928,6 +4928,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerSeekPreviewSubtitle => '拖动进度条时显示目标页面的小预览。';
+
+  @override
+  String get readerAutoPageTurnTitle => '自动翻页';
+
+  @override
+  String get readerAutoPageTurnSubtitle => '按设定间隔自动前进一页或一屏。';
+
+  @override
+  String get readerAutoPageTurnIntervalTitle => '翻页间隔';
+
+  @override
+  String readerAutoPageTurnSeconds({required int seconds}) {
+    return '每 $seconds 秒';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -9699,4 +9713,18 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get readerSeekPreviewSubtitle => '拖动进度条时显示目标页面的小预览。';
+
+  @override
+  String get readerAutoPageTurnTitle => '自动翻页';
+
+  @override
+  String get readerAutoPageTurnSubtitle => '按设定间隔自动前进一页或一屏。';
+
+  @override
+  String get readerAutoPageTurnIntervalTitle => '翻页间隔';
+
+  @override
+  String readerAutoPageTurnSeconds({required int seconds}) {
+    return '每 $seconds 秒';
+  }
 }

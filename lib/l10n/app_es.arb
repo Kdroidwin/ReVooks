@@ -3433,5 +3433,10 @@
   "readerOrientationPortrait": "Vertical",
   "readerOrientationLandscape": "Horizontal",
   "readerSeekPreviewTitle": "Vista previa al buscar",
-  "readerSeekPreviewSubtitle": "Muestra una vista pequeña de la página al arrastrar la barra de progreso."
+  "readerSeekPreviewSubtitle": "Muestra una vista pequeña de la página al arrastrar la barra de progreso.",
+  "readerAutoPageTurnTitle": "Pasar página automáticamente",
+  "readerAutoPageTurnSubtitle": "Avanza automáticamente una página o pantalla.",
+  "readerAutoPageTurnIntervalTitle": "Intervalo de paso",
+  "readerAutoPageTurnSeconds": "Cada {seconds} s",
+  "@readerAutoPageTurnSeconds": {"description": "Automatic page-turn interval value in seconds.", "placeholders": {"seconds": {"type": "int"}}}
 }

@@ -3433,5 +3433,10 @@
   "readerOrientationPortrait": "竖屏",
   "readerOrientationLandscape": "横屏",
   "readerSeekPreviewTitle": "页面预览",
-  "readerSeekPreviewSubtitle": "拖动进度条时显示目标页面的小预览。"
+  "readerSeekPreviewSubtitle": "拖动进度条时显示目标页面的小预览。",
+  "readerAutoPageTurnTitle": "自动翻页",
+  "readerAutoPageTurnSubtitle": "按设定间隔自动前进一页或一屏。",
+  "readerAutoPageTurnIntervalTitle": "翻页间隔",
+  "readerAutoPageTurnSeconds": "每 {seconds} 秒",
+  "@readerAutoPageTurnSeconds": {"description": "Automatic page-turn interval value in seconds.", "placeholders": {"seconds": {"type": "int"}}}
 }

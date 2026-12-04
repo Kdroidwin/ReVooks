@@ -100,6 +100,30 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
               .setMangaAutoScroll,
         ),
         SettingsSwitchRow(
+          icon: Icons.skip_next_outlined,
+          title: l10n.readerAutoPageTurnTitle,
+          subtitle: l10n.readerAutoPageTurnSubtitle,
+          value: settings.mangaAutoPageTurn,
+          onChanged: ref
+              .read(readerSettingsProvider.notifier)
+              .setMangaAutoPageTurn,
+        ),
+        if (settings.mangaAutoPageTurn)
+          SettingsSliderRow(
+            icon: Icons.timer_outlined,
+            label: l10n.readerAutoPageTurnIntervalTitle,
+            valueLabel: l10n.readerAutoPageTurnSeconds(
+              seconds: settings.autoPageTurnIntervalSeconds,
+            ),
+            value: settings.autoPageTurnIntervalSeconds.toDouble(),
+            min: 1,
+            max: 60,
+            divisions: 59,
+            onChanged: (value) => ref
+                .read(readerSettingsProvider.notifier)
+                .setAutoPageTurnIntervalSeconds(value.round()),
+          ),
+        SettingsSwitchRow(
           icon: Icons.image_search_outlined,
           title: l10n.readerSeekPreviewTitle,
           subtitle: l10n.readerSeekPreviewSubtitle,

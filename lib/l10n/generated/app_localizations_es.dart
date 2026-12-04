@@ -5232,4 +5232,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get readerSeekPreviewSubtitle =>
       'Muestra una vista pequeña de la página al arrastrar la barra de progreso.';
+
+  @override
+  String get readerAutoPageTurnTitle => 'Pasar página automáticamente';
+
+  @override
+  String get readerAutoPageTurnSubtitle =>
+      'Avanza automáticamente una página o pantalla.';
+
+  @override
+  String get readerAutoPageTurnIntervalTitle => 'Intervalo de paso';
+
+  @override
+  String readerAutoPageTurnSeconds({required int seconds}) {
+    return 'Cada $seconds s';
+  }
 }

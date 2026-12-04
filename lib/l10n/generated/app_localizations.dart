@@ -8455,6 +8455,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show a small preview of the page while dragging the progress bar.'**
   String get readerSeekPreviewSubtitle;
+
+  /// Reader setting: readerAutoPageTurnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto page turn'**
+  String get readerAutoPageTurnTitle;
+
+  /// Reader setting: readerAutoPageTurnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance by one page or screen automatically.'**
+  String get readerAutoPageTurnSubtitle;
+
+  /// Reader setting: readerAutoPageTurnIntervalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn interval'**
+  String get readerAutoPageTurnIntervalTitle;
+
+  /// Automatic page-turn interval value in seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {seconds} sec'**
+  String readerAutoPageTurnSeconds({required int seconds});
 }
 
 class _AppLocalizationsDelegate

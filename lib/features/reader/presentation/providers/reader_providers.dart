@@ -112,6 +112,16 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
       state.copyWith(
         autoScroll: enabled,
         scrollView: enabled || state.scrollView,
+        epubAutoPageTurn: enabled ? false : state.epubAutoPageTurn,
+      ),
+    );
+  }
+
+  void setEpubAutoPageTurn(bool enabled) {
+    _update(
+      state.copyWith(
+        epubAutoPageTurn: enabled,
+        autoScroll: enabled ? false : state.autoScroll,
       ),
     );
   }
@@ -120,9 +130,23 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     _update(
       state.copyWith(
         mangaAutoScroll: enabled,
+        mangaAutoPageTurn: enabled ? false : state.mangaAutoPageTurn,
         mangaViewMode: enabled ? MangaViewMode.scroll : state.mangaViewMode,
       ),
     );
+  }
+
+  void setMangaAutoPageTurn(bool enabled) {
+    _update(
+      state.copyWith(
+        mangaAutoPageTurn: enabled,
+        mangaAutoScroll: enabled ? false : state.mangaAutoScroll,
+      ),
+    );
+  }
+
+  void setAutoPageTurnIntervalSeconds(int seconds) {
+    _update(state.copyWith(autoPageTurnIntervalSeconds: seconds.clamp(1, 60)));
   }
 
   void setPageTurnAnimation(PageTurnAnimation animation) {

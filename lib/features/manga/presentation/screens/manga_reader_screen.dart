@@ -99,6 +99,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
   /// [_holdPrecacheDuringSeek].
   Timer? _seekPrecacheHoldTimer;
   Timer? _adjacentPrecacheTimer;
+  Timer? _autoPageTurnTimer;
   bool _adjacentPrecacheInFlight = false;
   bool _adjacentPrecacheRequested = false;
 
@@ -175,6 +176,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       // Idempotent — app startup usually hydrated these already.
       await ref.read(readerSettingsProvider.notifier).loadPersistedSettings();
       if (!mounted) return;
+      _configureAutoPageTurn();
       unawaited(
         ReaderOrientationLock.apply(
           ref.read(readerSettingsProvider).orientation,
@@ -200,6 +202,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     WidgetsBinding.instance.removeObserver(this);
     _seekPrecacheHoldTimer?.cancel();
     _adjacentPrecacheTimer?.cancel();
+    _autoPageTurnTimer?.cancel();
     unawaited(ReaderOrientationLock.reset());
     _pageController.dispose();
     _bookDirection.dispose();
@@ -217,9 +220,12 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
+      _autoPageTurnTimer?.cancel();
+      _autoPageTurnTimer = null;
       _emitSessionSummary('backgrounded');
     } else if (state == AppLifecycleState.resumed) {
       _sessionTracker.resume();
+      _configureAutoPageTurn();
     }
   }
 
@@ -236,6 +242,54 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
 
   void _recordLookupResolved(bool hit) {
     _sessionTracker.recordLookup(hit: hit);
+  }
+
+  void _configureAutoPageTurn() {
+    _autoPageTurnTimer?.cancel();
+    _autoPageTurnTimer = null;
+    if (!mounted) return;
+    final settings = ref.read(readerSettingsProvider);
+    if (!settings.mangaAutoPageTurn) return;
+    _autoPageTurnTimer = Timer.periodic(
+      Duration(seconds: settings.autoPageTurnIntervalSeconds),
+      (_) => _advanceMangaAutomatically(),
+    );
+  }
+
+  void _advanceMangaAutomatically() {
+    if (!mounted || _isZoomed || !(ModalRoute.isCurrentOf(context) ?? true)) {
+      return;
+    }
+    final asyncBook = ref.read(mangaPagesProvider(widget.book.id));
+    final sourceBook = switch (asyncBook) {
+      AsyncData<MokuroBook>(:final value) => value,
+      _ => null,
+    };
+    if (sourceBook == null) return;
+
+    final settings = ref.read(readerSettingsProvider);
+    final direction = _bookDirection.value ?? settings.mangaReadingDirection;
+    final isRtl = direction == ReaderDirection.rtl;
+    final displayBook = settings.mangaSplitDoublePages
+        ? splitWideMangaPages(sourceBook, isRtl: isRtl)
+        : sourceBook;
+    final totalPages = displayBook.pages.length;
+    if (totalPages <= 1 || _currentPage >= totalPages - 1) return;
+
+    final spreads = settings.mangaViewMode == MangaViewMode.twoPageSpread
+        ? computeSpreads(
+            displayBook.pages,
+            isRtl: isRtl,
+            bookRtl: switch (widget.book.pageProgressionDirection) {
+              'rtl' => true,
+              'ltr' => false,
+              _ => null,
+            },
+            detectWidePages: settings.mangaDetectSpreads,
+            shift: _spreadShift.value,
+          )
+        : const <PageSpread>[];
+    _navigate(1, totalPages, spreads);
   }
 
   void _recordPageCharacters(
@@ -1264,6 +1318,11 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
     ref.listen(readerSettingsProvider, (previous, next) {
       if (previous?.orientation != next.orientation) {
         unawaited(ReaderOrientationLock.apply(next.orientation));
+      }
+      if (previous?.mangaAutoPageTurn != next.mangaAutoPageTurn ||
+          previous?.autoPageTurnIntervalSeconds !=
+              next.autoPageTurnIntervalSeconds) {
+        _configureAutoPageTurn();
       }
     });
 

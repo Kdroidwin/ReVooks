@@ -5017,4 +5017,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get readerSeekPreviewSubtitle => '進捗バーを動かすと、移動先のページを小さく表示します。';
+
+  @override
+  String get readerAutoPageTurnTitle => '自動ページめくり';
+
+  @override
+  String get readerAutoPageTurnSubtitle => '指定した間隔で次のページまたは画面へ進みます。';
+
+  @override
+  String get readerAutoPageTurnIntervalTitle => 'めくり間隔';
+
+  @override
+  String readerAutoPageTurnSeconds({required int seconds}) {
+    return '$seconds秒ごと';
+  }
 }

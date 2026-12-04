@@ -5193,4 +5193,19 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get readerSeekPreviewSubtitle =>
       'Tampilkan pratinjau kecil saat menggeser bilah progres.';
+
+  @override
+  String get readerAutoPageTurnTitle => 'Ganti halaman otomatis';
+
+  @override
+  String get readerAutoPageTurnSubtitle =>
+      'Berpindah satu halaman atau layar secara otomatis.';
+
+  @override
+  String get readerAutoPageTurnIntervalTitle => 'Jeda pergantian';
+
+  @override
+  String readerAutoPageTurnSeconds({required int seconds}) {
+    return 'Setiap $seconds detik';
+  }
 }

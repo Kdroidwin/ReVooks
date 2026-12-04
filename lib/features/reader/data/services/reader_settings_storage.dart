@@ -34,6 +34,10 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   static const _scrollViewKey = 'reader.scroll_view';
   static const _autoScrollKey = 'reader.auto_scroll';
   static const _mangaAutoScrollKey = 'reader.manga_auto_scroll';
+  static const _epubAutoPageTurnKey = 'reader.epub_auto_page_turn';
+  static const _mangaAutoPageTurnKey = 'reader.manga_auto_page_turn';
+  static const _autoPageTurnIntervalSecondsKey =
+      'reader.auto_page_turn_interval_seconds';
   static const _brightnessKey = 'reader.brightness';
   static const _mangaViewModeKey = 'reader.manga_view_mode';
   static const _mangaReadingDirectionKey = 'reader.manga_reading_direction';
@@ -79,6 +83,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _scrollViewKey,
     _autoScrollKey,
     _mangaAutoScrollKey,
+    _epubAutoPageTurnKey,
+    _mangaAutoPageTurnKey,
+    _autoPageTurnIntervalSecondsKey,
     _brightnessKey,
     _mangaViewModeKey,
     _mangaReadingDirectionKey,
@@ -144,6 +151,10 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
           (prefs.getBool(_autoScrollKey) ?? false) &&
           (prefs.getBool(_scrollViewKey) ?? false),
       mangaAutoScroll: prefs.getBool(_mangaAutoScrollKey) ?? false,
+      epubAutoPageTurn: prefs.getBool(_epubAutoPageTurnKey) ?? false,
+      mangaAutoPageTurn: prefs.getBool(_mangaAutoPageTurnKey) ?? false,
+      autoPageTurnIntervalSeconds:
+          (prefs.getInt(_autoPageTurnIntervalSecondsKey) ?? 5).clamp(1, 60),
       brightness: prefs.getDouble(_brightnessKey),
       mangaViewMode: mangaViewModeFromString(
         prefs.getString(_mangaViewModeKey),
@@ -215,6 +226,12 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     await prefs.setBool(_scrollViewKey, settings.scrollView);
     await prefs.setBool(_autoScrollKey, settings.autoScroll);
     await prefs.setBool(_mangaAutoScrollKey, settings.mangaAutoScroll);
+    await prefs.setBool(_epubAutoPageTurnKey, settings.epubAutoPageTurn);
+    await prefs.setBool(_mangaAutoPageTurnKey, settings.mangaAutoPageTurn);
+    await prefs.setInt(
+      _autoPageTurnIntervalSecondsKey,
+      settings.autoPageTurnIntervalSeconds,
+    );
     await prefs.setString(
       _mangaViewModeKey,
       settings.mangaViewMode.storageValue,

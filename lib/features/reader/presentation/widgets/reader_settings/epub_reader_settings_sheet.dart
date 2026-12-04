@@ -305,6 +305,27 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
           onChanged: notifier.setAutoScroll,
         ),
         SettingsSwitchRow(
+          icon: Icons.skip_next_outlined,
+          title: l10n.readerAutoPageTurnTitle,
+          subtitle: l10n.readerAutoPageTurnSubtitle,
+          value: settings.epubAutoPageTurn,
+          onChanged: notifier.setEpubAutoPageTurn,
+        ),
+        if (settings.epubAutoPageTurn)
+          SettingsSliderRow(
+            icon: Icons.timer_outlined,
+            label: l10n.readerAutoPageTurnIntervalTitle,
+            valueLabel: l10n.readerAutoPageTurnSeconds(
+              seconds: settings.autoPageTurnIntervalSeconds,
+            ),
+            value: settings.autoPageTurnIntervalSeconds.toDouble(),
+            min: 1,
+            max: 60,
+            divisions: 59,
+            onChanged: (value) =>
+                notifier.setAutoPageTurnIntervalSeconds(value.round()),
+          ),
+        SettingsSwitchRow(
           icon: Icons.image_search_outlined,
           title: l10n.readerSeekPreviewTitle,
           subtitle: l10n.readerSeekPreviewSubtitle,

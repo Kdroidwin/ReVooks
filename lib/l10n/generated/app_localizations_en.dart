@@ -5168,4 +5168,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readerSeekPreviewSubtitle =>
       'Show a small preview of the page while dragging the progress bar.';
+
+  @override
+  String get readerAutoPageTurnTitle => 'Auto page turn';
+
+  @override
+  String get readerAutoPageTurnSubtitle =>
+      'Advance by one page or screen automatically.';
+
+  @override
+  String get readerAutoPageTurnIntervalTitle => 'Turn interval';
+
+  @override
+  String readerAutoPageTurnSeconds({required int seconds}) {
+    return 'Every $seconds sec';
+  }
 }

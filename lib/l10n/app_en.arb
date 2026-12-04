@@ -6492,5 +6492,14 @@
   "readerSeekPreviewTitle": "Seek preview",
   "@readerSeekPreviewTitle": {"description": "Reader quick setting or message: readerSeekPreviewTitle."},
   "readerSeekPreviewSubtitle": "Show a small preview of the page while dragging the progress bar.",
-  "@readerSeekPreviewSubtitle": {"description": "Reader quick setting or message: readerSeekPreviewSubtitle."}
+  "@readerSeekPreviewSubtitle": {"description": "Reader quick setting or message: readerSeekPreviewSubtitle."},
+  "readerAutoPageTurnTitle": "Auto page turn",
+  "@readerAutoPageTurnTitle": {"description": "Reader setting: readerAutoPageTurnTitle."},
+  "readerAutoPageTurnSubtitle": "Advance by one page or screen automatically.",
+  "@readerAutoPageTurnSubtitle": {"description": "Reader setting: readerAutoPageTurnSubtitle."},
+  "readerAutoPageTurnIntervalTitle": "Turn interval",
+  "@readerAutoPageTurnIntervalTitle": {"description": "Reader setting: readerAutoPageTurnIntervalTitle."},
+  "readerAutoPageTurnSeconds": "Every {seconds} sec",
+  "@readerAutoPageTurnSeconds": {"description": "Reader setting: readerAutoPageTurnSeconds."},
+  "@readerAutoPageTurnSeconds": {"description": "Automatic page-turn interval value in seconds.", "placeholders": {"seconds": {"type": "int"}}}
 }
