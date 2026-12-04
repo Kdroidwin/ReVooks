@@ -1134,6 +1134,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
+  String get settingsSearchTitle => 'Search settings';
+
+  @override
+  String get settingsSearchHint => 'Search settings';
+
+  @override
+  String get settingsSearchNoResults => 'No matching settings';
+
+  @override
   String get settingsSectionGeneral => 'General';
 
   @override
@@ -4533,6 +4542,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerVolumeKeysUpNext => 'Up: next';
+
+  @override
+  String get readerBluetoothPageTurnTitle => 'Bluetooth buttons turn pages';
+
+  @override
+  String get readerBluetoothPageTurnSubtitle =>
+      'Use media buttons on earbuds and remote controls while reading. Off by default.';
 
   @override
   String get ndlTextModelTitle => 'Scanned-book reader — NDLOCR-Lite';

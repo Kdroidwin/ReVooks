@@ -316,6 +316,9 @@ class ReaderSettings {
   /// Whether and which way the volume buttons turn pages in both readers.
   final VolumeKeyPageTurn volumeKeyPageTurn;
 
+  /// Whether Bluetooth media buttons turn pages while a reader is open.
+  final bool bluetoothPageTurn;
+
   const ReaderSettings({
     this.fontSize = 18,
     this.fontFamily = ReaderFontFamily.book,
@@ -361,6 +364,7 @@ class ReaderSettings {
     this.seekPreview = true,
     this.orientation = ReaderOrientation.system,
     this.volumeKeyPageTurn = VolumeKeyPageTurn.off,
+    this.bluetoothPageTurn = false,
   });
 
   ReaderSettings copyWith({
@@ -409,6 +413,7 @@ class ReaderSettings {
     bool? seekPreview,
     ReaderOrientation? orientation,
     VolumeKeyPageTurn? volumeKeyPageTurn,
+    bool? bluetoothPageTurn,
   }) {
     return ReaderSettings(
       fontSize: fontSize ?? this.fontSize,
@@ -464,6 +469,7 @@ class ReaderSettings {
       seekPreview: seekPreview ?? this.seekPreview,
       orientation: orientation ?? this.orientation,
       volumeKeyPageTurn: volumeKeyPageTurn ?? this.volumeKeyPageTurn,
+      bluetoothPageTurn: bluetoothPageTurn ?? this.bluetoothPageTurn,
     );
   }
 }

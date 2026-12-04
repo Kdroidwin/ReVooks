@@ -42,6 +42,7 @@ import 'package:mekuru/features/reader/presentation/widgets/reader_settings/read
 import 'package:mekuru/features/reader/presentation/widgets/highlights_sheet.dart';
 import 'package:mekuru/features/reader/presentation/widgets/lookup_sheet.dart';
 import 'package:mekuru/features/reader/presentation/widgets/reader_page_navigation.dart';
+import 'package:mekuru/features/reader/presentation/widgets/bluetooth_page_turn_listener.dart';
 import 'package:mekuru/features/settings/presentation/providers/app_settings_providers.dart';
 import 'package:mekuru/features/settings/presentation/screens/reading_settings_screen.dart';
 import 'package:mekuru/features/settings/presentation/screens/downloads_screen.dart';
@@ -134,6 +135,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   late final StatsRepository _statsRepository;
   String? _epubPath;
   String? _linkedEpubTemporaryPath;
+  String? _linkedZoomDirectory;
+  Future<String>? _linkedZoomDirectoryFuture;
 
   // The added font sent to the viewer and the CSS family it was registered
   // under; null for the built-in fonts or when the file is missing.
@@ -550,386 +553,397 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         backgroundColor: readerTheme.backgroundColor,
         body: _errorMessage != null
             ? _buildErrorState(context)
-            : ReaderKeyNavigation(
-                focusNode: _keyFocus,
-                direction: settings.readingDirection,
-                volumeKeys: settings.volumeKeyPageTurn,
+            : BluetoothPageTurnListener(
+                enabled: settings.bluetoothPageTurn,
                 onIntent: _executeNavigationIntent,
-                child: Stack(
-                  children: [
-                    if (_epubPath != null)
-                      Positioned(
-                        top: viewerInsets.top,
-                        left: viewerInsets.left,
-                        right: viewerInsets.right,
-                        bottom: 0,
-                        child: ReaderPageSemantics(
-                          label: context.l10n.readingProgressPercent(
-                            percent: (_progress * 100).round(),
-                          ),
-                          onIntent: _executeNavigationIntent,
-                          child: CustomEpubViewer(
-                            key: ValueKey(
-                              'reader-${widget.book.id}-$_viewerEpoch',
+                child: ReaderKeyNavigation(
+                  focusNode: _keyFocus,
+                  direction: settings.readingDirection,
+                  volumeKeys: settings.volumeKeyPageTurn,
+                  onIntent: _executeNavigationIntent,
+                  child: Stack(
+                    children: [
+                      if (_epubPath != null)
+                        Positioned(
+                          top: viewerInsets.top,
+                          left: viewerInsets.left,
+                          right: viewerInsets.right,
+                          bottom: 0,
+                          child: ReaderPageSemantics(
+                            label: context.l10n.readingProgressPercent(
+                              percent: (_progress * 100).round(),
                             ),
-                            controller: _epubController,
-                            epubPath: _epubPath!,
-                            initialCfi: _initialCfi,
-                            // epub.js uses direction to determine its pagination axis:
-                            // 'rtl' → vertical axis (for vertical Japanese text),
-                            // 'ltr' → horizontal axis.
-                            // When vertical text is disabled, we MUST pass 'ltr' so
-                            // epub.js paginates horizontally, regardless of the
-                            // user's reading direction (which only affects tap zones
-                            // and swipe interpretation in Dart).
-                            direction:
-                                settings.verticalText &&
-                                    settings.readingDirection ==
-                                        ReaderDirection.rtl
-                                ? 'rtl'
-                                : 'ltr',
-                            fontSize: settings.fontSize.round(),
-                            foregroundColor: readerTheme.foregroundColor,
-                            backgroundColor: readerTheme.backgroundColor,
-                            customCss: readerTheme.customCss,
-                            horizontalMargin: settings.horizontalPadding,
-                            verticalMargin: settings.verticalPadding,
-                            lineSpacing: settings.lineSpacing,
-                            imageContrast: settings.imageContrast,
-                            imageGamma: settings.imageGamma,
-                            // When vertical text is disabled, epub.js still reads
-                            // the section's original writing-mode CSS and sets axis
-                            // to vertical. This flag tells the JS bridge to force
-                            // the axis back to horizontal after each section loads.
-                            forceHorizontalAxis: !settings.verticalText,
-                            verticalTextBlocks: settings.splitVerticalText
-                                ? 2
-                                : 1,
-                            scrollView: settings.scrollView,
-                            expandEpubImages: settings.expandEpubImages,
-                            twoPageSpread:
-                                settings.epubTwoPageSpread &&
-                                !settings.scrollView,
-                            stableSpineProgress:
-                                widget.book.sourceId?.startsWith('novel:') ??
-                                false,
-                            allowEpubScripts: settings.allowEpubScripts,
-                            furiganaMode: settings.furiganaMode,
-                            furiganaJlptLevel: settings.furiganaJlptLevel,
-                            furiganaKnownKanji: wanikaniKnownKanji,
-                            userFont: _userFont,
-                            onUserFontFailed: _onUserFontFailed,
-                            onLoaded: () {
-                              if (!mounted) return;
-                              _loadWatchdog?.cancel();
-                              setState(() {
-                                _isLoading = false;
-                                _isEpubLoaded = true;
-                              });
-                              _epubController.setAutoScroll(
-                                ref.read(readerSettingsProvider).autoScroll,
-                              );
-                              _epubController.setPageTurnAnimation(
-                                ref
-                                    .read(readerSettingsProvider)
-                                    .pageTurnAnimation
-                                    .name,
-                              );
-                              _configureAutoPageTurn();
-                              if (_fontFallbackPending) {
-                                _fontFallbackPending = false;
-                                _showFontFallback();
-                              }
-                              // A font chosen while this viewer loaded was
-                              // not sent to it.
-                              if (_userFontChoice !=
-                                  _fontChoice(
-                                    ref.read(readerSettingsProvider),
-                                  )) {
-                                _queueFontChange();
-                              }
-                              _restoreHighlights();
-                              // Sync disableLinks setting to the JS bridge
-                              final s = ref.read(readerSettingsProvider);
-                              _epubController.setDisableLinks(s.disableLinks);
-                              _epubController.setExpandEpubImages(
-                                s.expandEpubImages,
-                              );
-                            },
-                            onChaptersLoaded: (chapters) {
-                              if (!mounted) return;
-                              debugPrint(
-                                '[READER] onChaptersLoaded: ${chapters.length} '
-                                'chapters received',
-                              );
-                              setState(() {
-                                _chapters = _flattenChapters(chapters);
-                              });
-                              debugPrint(
-                                '[READER] TOC flattened to ${_chapters.length} '
-                                'entries',
-                              );
-                            },
-                            onLocationsReady: () {
-                              if (!mounted) return;
-                              _locationsReady = true;
-                              _maybeApplyRemoteProgress();
-                              final initialProgress =
-                                  widget.initialDisplayedProgress;
-                              if (initialProgress != null &&
-                                  !_initialDisplayedProgressApplied) {
-                                _initialDisplayedProgressApplied = true;
-                                _epubController.toDisplayedProgress(
-                                  initialProgress.clamp(0.0, 1.0).toDouble(),
-                                );
-                              }
-                            },
-                            onDisplayedProgressSeekSettled: (actualProgress) {
-                              if (!mounted || !_displayedSeekInFlight) return;
-                              _displayedSeekInFlight = false;
-                              if (actualProgress != null &&
-                                  actualProgress.isFinite) {
+                            onIntent: _executeNavigationIntent,
+                            child: CustomEpubViewer(
+                              key: ValueKey(
+                                'reader-${widget.book.id}-$_viewerEpoch',
+                              ),
+                              controller: _epubController,
+                              epubPath: _epubPath!,
+                              initialCfi: _initialCfi,
+                              // epub.js uses direction to determine its pagination axis:
+                              // 'rtl' → vertical axis (for vertical Japanese text),
+                              // 'ltr' → horizontal axis.
+                              // When vertical text is disabled, we MUST pass 'ltr' so
+                              // epub.js paginates horizontally, regardless of the
+                              // user's reading direction (which only affects tap zones
+                              // and swipe interpretation in Dart).
+                              direction:
+                                  settings.verticalText &&
+                                      settings.readingDirection ==
+                                          ReaderDirection.rtl
+                                  ? 'rtl'
+                                  : 'ltr',
+                              fontSize: settings.fontSize.round(),
+                              foregroundColor: readerTheme.foregroundColor,
+                              backgroundColor: readerTheme.backgroundColor,
+                              customCss: readerTheme.customCss,
+                              horizontalMargin: settings.horizontalPadding,
+                              verticalMargin: settings.verticalPadding,
+                              lineSpacing: settings.lineSpacing,
+                              imageContrast: settings.imageContrast,
+                              imageGamma: settings.imageGamma,
+                              // When vertical text is disabled, epub.js still reads
+                              // the section's original writing-mode CSS and sets axis
+                              // to vertical. This flag tells the JS bridge to force
+                              // the axis back to horizontal after each section loads.
+                              forceHorizontalAxis: !settings.verticalText,
+                              verticalTextBlocks: settings.splitVerticalText
+                                  ? 2
+                                  : 1,
+                              scrollView: settings.scrollView,
+                              expandEpubImages: settings.expandEpubImages,
+                              twoPageSpread:
+                                  settings.epubTwoPageSpread &&
+                                  !settings.scrollView,
+                              stableSpineProgress:
+                                  widget.book.sourceId?.startsWith('novel:') ??
+                                  false,
+                              allowEpubScripts: settings.allowEpubScripts,
+                              furiganaMode: settings.furiganaMode,
+                              furiganaJlptLevel: settings.furiganaJlptLevel,
+                              furiganaKnownKanji: wanikaniKnownKanji,
+                              userFont: _userFont,
+                              onUserFontFailed: _onUserFontFailed,
+                              onLoaded: () {
+                                if (!mounted) return;
+                                _loadWatchdog?.cancel();
                                 setState(() {
-                                  _progress = _novelOverallProgress(
-                                    actualProgress.clamp(0.0, 1.0),
-                                  );
+                                  _isLoading = false;
+                                  _isEpubLoaded = true;
                                 });
-                                unawaited(
-                                  _persistDisplayedSeekLocation(actualProgress),
+                                _epubController.setAutoScroll(
+                                  ref.read(readerSettingsProvider).autoScroll,
                                 );
-                              }
-                              _onSeekSettled();
-                            },
-                            // An old bookmark only matches once the section's
-                            // furigana is in (see _bookmarkAtCfi).
-                            onFuriganaApplied: () {
-                              if (mounted) _checkBookmarkState();
-                            },
-                            onRelocated: (location) {
-                              if (!mounted) return;
-
-                              // Auto-turn waits for the EPUB relocation to
-                              // settle before scheduling another page. Without
-                              // this, a slow section render could queue turns.
-                              _autoPageTurnWatchdog?.cancel();
-                              _autoPageTurnWatchdog = null;
-                              _autoPageTurnInFlight = false;
-
-                              if (!_displayedSeekInFlight) _onSeekSettled();
-
-                              final displayedPage = location.displayedPage;
-                              final displayedTotal = location.displayedTotal;
-                              final pageProgress =
-                                  displayedPage != null &&
-                                      displayedPage >= 1 &&
-                                      displayedTotal != null &&
-                                      displayedTotal >= 1
-                                  ? (displayedTotal <= 1
-                                        ? 0.0
-                                        : ((displayedPage - 1) /
-                                                  (displayedTotal - 1))
-                                              .clamp(0.0, 1.0))
-                                  : null;
-                              final spineIndex = location.displayedSpineIndex;
-                              final spineCount = location.displayedSpineCount;
-                              final wholeBookPageProgress =
-                                  pageProgress != null &&
-                                      spineIndex != null &&
-                                      spineCount != null &&
-                                      spineCount > 0
-                                  ? ((spineIndex + pageProgress) / spineCount)
-                                        .clamp(0.0, 1.0)
-                                  : null;
-                              final localProgress =
-                                  widget.progressFromDisplayedPage &&
-                                      wholeBookPageProgress != null
-                                  ? wholeBookPageProgress
-                                  : location.progress.clamp(0.0, 1.0);
-                              final normalizedProgress = _novelOverallProgress(
-                                localProgress,
-                              );
-
-                              // Only trust progress values after epub.js has
-                              // generated locations; before that, percentage is 0.
-                              if (_locationsReady && !_displayedSeekInFlight) {
-                                setState(() => _progress = normalizedProgress);
-                              }
-
-                              final cfi = location.startCfi.trim();
-                              if (_isEpubCfi(cfi)) {
-                                _currentCfi = cfi;
-                                // Mid-scrub relocations (another seek already in
-                                // flight) skip the bookmark lookup; the final one
-                                // runs it.
-                                if (!_seekInFlight) _checkBookmarkState();
-                                // A newer server position is about to be jumped
-                                // to; saving this (restore) location would write
-                                // stale progress over the applied remote state.
-                                if (_pendingRemoteProgress == null &&
-                                    !_displayedSeekInFlight) {
-                                  _progressPersistence.queueSave(
-                                    cfi,
-                                    _locationsReady
-                                        ? normalizedProgress
-                                        : _progress,
-                                    href: location.href,
-                                    hrefProgression: location.hrefProgression,
+                                _epubController.setPageTurnAnimation(
+                                  ref
+                                      .read(readerSettingsProvider)
+                                      .pageTurnAnimation
+                                      .name,
+                                );
+                                _configureAutoPageTurn();
+                                if (_fontFallbackPending) {
+                                  _fontFallbackPending = false;
+                                  _showFontFallback();
+                                }
+                                // A font chosen while this viewer loaded was
+                                // not sent to it.
+                                if (_userFontChoice !=
+                                    _fontChoice(
+                                      ref.read(readerSettingsProvider),
+                                    )) {
+                                  _queueFontChange();
+                                }
+                                _restoreHighlights();
+                                // Sync disableLinks setting to the JS bridge
+                                final s = ref.read(readerSettingsProvider);
+                                _epubController.setDisableLinks(s.disableLinks);
+                                _epubController.setExpandEpubImages(
+                                  s.expandEpubImages,
+                                );
+                              },
+                              onChaptersLoaded: (chapters) {
+                                if (!mounted) return;
+                                debugPrint(
+                                  '[READER] onChaptersLoaded: ${chapters.length} '
+                                  'chapters received',
+                                );
+                                setState(() {
+                                  _chapters = _flattenChapters(chapters);
+                                });
+                                debugPrint(
+                                  '[READER] TOC flattened to ${_chapters.length} '
+                                  'entries',
+                                );
+                              },
+                              onLocationsReady: () {
+                                if (!mounted) return;
+                                _locationsReady = true;
+                                _maybeApplyRemoteProgress();
+                                final initialProgress =
+                                    widget.initialDisplayedProgress;
+                                if (initialProgress != null &&
+                                    !_initialDisplayedProgressApplied) {
+                                  _initialDisplayedProgressApplied = true;
+                                  _epubController.toDisplayedProgress(
+                                    initialProgress.clamp(0.0, 1.0).toDouble(),
                                   );
                                 }
-                              }
-                            },
-                            onPageKey: _onPageKey,
-                            onSearchProgress: _search.onProgress,
-                            onPageCharacters: (count, pageKey, screens) {
-                              _sessionTracker
-                                ..recordCharactersRead(count, pageKey: pageKey)
-                                ..recordScreensScrolled(screens);
-                            },
-                            onSelection: (selection) {
-                              _hasActiveSelection = true;
-                              if (selection.text.isNotEmpty &&
-                                  selection.cfi.isNotEmpty) {
+                              },
+                              onDisplayedProgressSeekSettled: (actualProgress) {
+                                if (!mounted || !_displayedSeekInFlight) return;
+                                _displayedSeekInFlight = false;
+                                if (actualProgress != null &&
+                                    actualProgress.isFinite) {
+                                  setState(() {
+                                    _progress = _novelOverallProgress(
+                                      actualProgress.clamp(0.0, 1.0),
+                                    );
+                                  });
+                                  unawaited(
+                                    _persistDisplayedSeekLocation(
+                                      actualProgress,
+                                    ),
+                                  );
+                                }
+                                _onSeekSettled();
+                              },
+                              // An old bookmark only matches once the section's
+                              // furigana is in (see _bookmarkAtCfi).
+                              onFuriganaApplied: () {
+                                if (mounted) _checkBookmarkState();
+                              },
+                              onRelocated: (location) {
+                                if (!mounted) return;
+
+                                // Auto-turn waits for the EPUB relocation to
+                                // settle before scheduling another page. Without
+                                // this, a slow section render could queue turns.
+                                _autoPageTurnWatchdog?.cancel();
+                                _autoPageTurnWatchdog = null;
+                                _autoPageTurnInFlight = false;
+
+                                if (!_displayedSeekInFlight) _onSeekSettled();
+
+                                final displayedPage = location.displayedPage;
+                                final displayedTotal = location.displayedTotal;
+                                final pageProgress =
+                                    displayedPage != null &&
+                                        displayedPage >= 1 &&
+                                        displayedTotal != null &&
+                                        displayedTotal >= 1
+                                    ? (displayedTotal <= 1
+                                          ? 0.0
+                                          : ((displayedPage - 1) /
+                                                    (displayedTotal - 1))
+                                                .clamp(0.0, 1.0))
+                                    : null;
+                                final spineIndex = location.displayedSpineIndex;
+                                final spineCount = location.displayedSpineCount;
+                                final wholeBookPageProgress =
+                                    pageProgress != null &&
+                                        spineIndex != null &&
+                                        spineCount != null &&
+                                        spineCount > 0
+                                    ? ((spineIndex + pageProgress) / spineCount)
+                                          .clamp(0.0, 1.0)
+                                    : null;
+                                final localProgress =
+                                    widget.progressFromDisplayedPage &&
+                                        wholeBookPageProgress != null
+                                    ? wholeBookPageProgress
+                                    : location.progress.clamp(0.0, 1.0);
+                                final normalizedProgress =
+                                    _novelOverallProgress(localProgress);
+
+                                // Only trust progress values after epub.js has
+                                // generated locations; before that, percentage is 0.
+                                if (_locationsReady &&
+                                    !_displayedSeekInFlight) {
+                                  setState(
+                                    () => _progress = normalizedProgress,
+                                  );
+                                }
+
+                                final cfi = location.startCfi.trim();
+                                if (_isEpubCfi(cfi)) {
+                                  _currentCfi = cfi;
+                                  // Mid-scrub relocations (another seek already in
+                                  // flight) skip the bookmark lookup; the final one
+                                  // runs it.
+                                  if (!_seekInFlight) _checkBookmarkState();
+                                  // A newer server position is about to be jumped
+                                  // to; saving this (restore) location would write
+                                  // stale progress over the applied remote state.
+                                  if (_pendingRemoteProgress == null &&
+                                      !_displayedSeekInFlight) {
+                                    _progressPersistence.queueSave(
+                                      cfi,
+                                      _locationsReady
+                                          ? normalizedProgress
+                                          : _progress,
+                                      href: location.href,
+                                      hrefProgression: location.hrefProgression,
+                                    );
+                                  }
+                                }
+                              },
+                              onPageKey: _onPageKey,
+                              onSearchProgress: _search.onProgress,
+                              onPageCharacters: (count, pageKey, screens) {
+                                _sessionTracker
+                                  ..recordCharactersRead(
+                                    count,
+                                    pageKey: pageKey,
+                                  )
+                                  ..recordScreensScrolled(screens);
+                              },
+                              onSelection: (selection) {
+                                _hasActiveSelection = true;
+                                if (selection.text.isNotEmpty &&
+                                    selection.cfi.isNotEmpty) {
+                                  setState(() {
+                                    _selectionData = selection;
+                                  });
+                                }
+                              },
+                              onSelectionCleared: () {
+                                _hasActiveSelection = false;
                                 setState(() {
-                                  _selectionData = selection;
+                                  _selectionData = null;
                                 });
-                              }
-                            },
-                            onSelectionCleared: () {
-                              _hasActiveSelection = false;
-                              setState(() {
-                                _selectionData = null;
-                              });
-                            },
-                            onTouchDown: (x, y, edges) {
-                              _touchDown = (
-                                x: x.clamp(0.0, 1.0),
-                                y: y.clamp(0.0, 1.0),
-                                edges: edges,
-                              );
-                              debugPrint(
-                                '[READER] touchDown stored '
-                                'x=${x.toStringAsFixed(3)} '
-                                'y=${y.toStringAsFixed(3)}',
-                              );
-                            },
-                            onTouchCancelled: () {
-                              _touchDown = null;
-                            },
-                            onTouchUp:
-                                (
-                                  x,
-                                  y,
-                                  inTopOrBottomMargin,
-                                  scrolledStrip,
-                                  image,
-                                ) {
-                                  _handleTouchUp(
+                              },
+                              onTouchDown: (x, y, edges) {
+                                _touchDown = (
+                                  x: x.clamp(0.0, 1.0),
+                                  y: y.clamp(0.0, 1.0),
+                                  edges: edges,
+                                );
+                                debugPrint(
+                                  '[READER] touchDown stored '
+                                  'x=${x.toStringAsFixed(3)} '
+                                  'y=${y.toStringAsFixed(3)}',
+                                );
+                              },
+                              onTouchCancelled: () {
+                                _touchDown = null;
+                              },
+                              onTouchUp:
+                                  (
                                     x,
                                     y,
                                     inTopOrBottomMargin,
                                     scrolledStrip,
                                     image,
-                                    settings.scrollView,
-                                    settings.readingDirection,
-                                    settings.swipeSensitivity,
-                                  );
-                                },
-                            onImageLongPressed: (image) {
-                              // The bridge swallows the press's lift: drop
-                              // its touchDown too.
-                              _touchDown = null;
-                              unawaited(_openImageZoom(image));
-                            },
-                            onImagePinched: (image, scale) {
-                              _touchDown = null;
-                              unawaited(
-                                _openImageZoom(image, initialScale: scale),
-                              );
-                            },
-                            onContentPinched: _onContentPinched,
-                            onSentenceSelected: (selection) {
-                              if (!mounted) return;
-                              _hasActiveSelection = true;
-                              setState(() {
-                                _selectionData = selection;
-                              });
-                              AppHaptics.medium();
-                            },
-                            onWordTapped:
-                                (
-                                  surroundingText,
-                                  charOffset,
-                                  blockCharOffset,
-                                  tappedChar,
-                                  x,
-                                  y,
-                                ) {
-                                  _handleWordTapped(
+                                  ) {
+                                    _handleTouchUp(
+                                      x,
+                                      y,
+                                      inTopOrBottomMargin,
+                                      scrolledStrip,
+                                      image,
+                                      settings.scrollView,
+                                      settings.readingDirection,
+                                      settings.swipeSensitivity,
+                                    );
+                                  },
+                              onImageLongPressed: (image) {
+                                // The bridge swallows the press's lift: drop
+                                // its touchDown too.
+                                _touchDown = null;
+                                unawaited(_openImageZoom(image));
+                              },
+                              onImagePinched: (image, scale) {
+                                _touchDown = null;
+                                unawaited(
+                                  _openImageZoom(image, initialScale: scale),
+                                );
+                              },
+                              onContentPinched: _onContentPinched,
+                              onSentenceSelected: (selection) {
+                                if (!mounted) return;
+                                _hasActiveSelection = true;
+                                setState(() {
+                                  _selectionData = selection;
+                                });
+                                AppHaptics.medium();
+                              },
+                              onWordTapped:
+                                  (
                                     surroundingText,
                                     charOffset,
                                     blockCharOffset,
                                     tappedChar,
                                     x,
                                     y,
-                                    settings.readingDirection,
-                                    settings.swipeSensitivity,
-                                  );
-                                },
-                            onHighlightPressed: (cfiRange, x, y) {
-                              if (_consumeSwipe(
-                                x,
-                                y,
-                                settings.readingDirection,
-                                settings.swipeSensitivity,
-                              )) {
-                                return;
-                              }
-                              _showHighlightDetails(cfiRange);
-                            },
-                            onLoadError: _onLoadError,
-                            onRendererGone: _onRendererGone,
+                                  ) {
+                                    _handleWordTapped(
+                                      surroundingText,
+                                      charOffset,
+                                      blockCharOffset,
+                                      tappedChar,
+                                      x,
+                                      y,
+                                      settings.readingDirection,
+                                      settings.swipeSensitivity,
+                                    );
+                                  },
+                              onHighlightPressed: (cfiRange, x, y) {
+                                if (_consumeSwipe(
+                                  x,
+                                  y,
+                                  settings.readingDirection,
+                                  settings.swipeSensitivity,
+                                )) {
+                                  return;
+                                }
+                                _showHighlightDetails(cfiRange);
+                              },
+                              onLoadError: _onLoadError,
+                              onRendererGone: _onRendererGone,
+                            ),
                           ),
                         ),
-                      ),
-                    if (_isLoading)
-                      _buildLoadingOverlay(
-                        context,
-                        readerTheme.backgroundColor,
-                      ),
-                    if (_showControls && !_isLoading)
-                      Positioned(
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        child: _buildTopBar(),
-                      ),
-                    if (_showControls && !_isLoading)
-                      Positioned(
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        child: _buildBottomBar(settings),
-                      ),
-                    // Highlight speed-dial FAB — appears when text is selected
-                    if (_selectionData != null)
-                      _HighlightSpeedDial(
-                        isLocked: false,
-                        onColorSelected: (color) => _createHighlight(
-                          _selectionData!.cfi,
-                          _selectionData!.text,
-                          color,
+                      if (_isLoading)
+                        _buildLoadingOverlay(
+                          context,
+                          readerTheme.backgroundColor,
                         ),
-                        onAddNote: () => _createHighlightWithNote(
-                          _selectionData!.cfi,
-                          _selectionData!.text,
+                      if (_showControls && !_isLoading)
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          child: _buildTopBar(),
                         ),
-                        onLockedTap: () {},
-                        onExpandToSentence: () {
-                          _epubController.expandToSentence();
-                          AppHaptics.medium();
-                        },
-                      ),
-                  ],
+                      if (_showControls && !_isLoading)
+                        Positioned(
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          child: _buildBottomBar(settings),
+                        ),
+                      // Highlight speed-dial FAB — appears when text is selected
+                      if (_selectionData != null)
+                        _HighlightSpeedDial(
+                          isLocked: false,
+                          onColorSelected: (color) => _createHighlight(
+                            _selectionData!.cfi,
+                            _selectionData!.text,
+                            color,
+                          ),
+                          onAddNote: () => _createHighlightWithNote(
+                            _selectionData!.cfi,
+                            _selectionData!.text,
+                          ),
+                          onLockedTap: () {},
+                          onExpandToSentence: () {
+                            _epubController.expandToSentence();
+                            AppHaptics.medium();
+                          },
+                        ),
+                    ],
+                  ),
                 ),
               ),
       ),
@@ -1060,6 +1074,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   }
 
   Future<void> _deleteLinkedEpubTemporary() async {
+    await _deleteLinkedZoomDirectory();
     final path = _linkedEpubTemporaryPath;
     _linkedEpubTemporaryPath = null;
     if (path == null) return;
@@ -1068,6 +1083,49 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     } catch (_) {
       // The OS may already have cleared this cache file.
     }
+  }
+
+  Future<void> _deleteLinkedZoomDirectory() async {
+    final directory = _linkedZoomDirectory;
+    _linkedZoomDirectory = null;
+    _linkedZoomDirectoryFuture = null;
+    if (directory == null) return;
+    try {
+      await Directory(directory).delete(recursive: true);
+    } catch (_) {
+      // The OS may already have cleared this cache directory.
+    }
+  }
+
+  Future<String> _epubImageContentDirectory() async {
+    if (await Directory(widget.book.filePath).exists()) {
+      return widget.book.filePath;
+    }
+    final existing = _linkedZoomDirectoryFuture;
+    if (existing != null) return existing;
+    final epubPath = _epubPath;
+    if (epubPath == null) throw StateError('The EPUB source is not ready.');
+    final future = () async {
+      final temporary = await getTemporaryDirectory();
+      final directory = p.join(
+        temporary.path,
+        'linked_zoom_' +
+            widget.book.id.toString() +
+            '_' +
+            DateTime.now().microsecondsSinceEpoch.toString(),
+      );
+      _linkedZoomDirectory = directory;
+      await Directory(directory).create(recursive: true);
+      try {
+        await compute(_parseEpubForLinkedZoom, (epubPath, directory));
+        return directory;
+      } catch (_) {
+        await _deleteLinkedZoomDirectory();
+        rethrow;
+      }
+    }();
+    _linkedZoomDirectoryFuture = future;
+    return future;
   }
 
   /// The added font [s] asks for, by file name; null for a built-in font.
@@ -1286,27 +1344,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     bool openBubbleMagnifier = false,
   }) async {
     _openingImage = true;
-    String? linkedZoomDirectory;
     try {
-      // shortcut: books imported before EPUBs were extracted keep the .epub
-      // itself as their filePath; they have no folder to zoom from.
-      // Off the UI isolate: a novel's chapter can be one large document.
-      var contentPath = widget.book.filePath;
-      if ((SafBookReference.decode(widget.book.filePath) != null ||
-              ExternalBookReference.decode(widget.book.filePath) != null) &&
-          _epubPath != null) {
-        final temporary = await getTemporaryDirectory();
-        linkedZoomDirectory = p.join(
-          temporary.path,
-          'linked_zoom_${widget.book.id}_${DateTime.now().microsecondsSinceEpoch}',
-        );
-        await Directory(linkedZoomDirectory).create(recursive: true);
-        await compute(_parseEpubForLinkedZoom, (
-          _epubPath!,
-          linkedZoomDirectory,
-        ));
-        contentPath = linkedZoomDirectory;
-      }
+      final contentPath = await _epubImageContentDirectory();
       final images = await compute(epubZoomImagesJob, (
         contentPath,
         image.href,
@@ -1348,13 +1387,6 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         ),
       );
     } finally {
-      if (linkedZoomDirectory != null) {
-        try {
-          await Directory(linkedZoomDirectory).delete(recursive: true);
-        } catch (_) {
-          // Temporary extracted pages are disposable.
-        }
-      }
       _openingImage = false;
     }
   }
@@ -2162,7 +2194,28 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       // to paint, and retry once if the platform screenshot returns no bytes.
       await Future<void>.delayed(const Duration(milliseconds: 220));
       if (!mounted || generation != _seekPreviewGeneration) return;
-      var image = await _epubController.takeSeekPreview();
+      Uint8List? image;
+      final imageRefs = await _epubController.getVisibleImageRefs();
+      final pageImage = imageRefs.where((ref) => ref.pageLike).firstOrNull;
+      // Fixed-layout manga EPUBs often render a full page in an accelerated
+      // WebView layer that takeScreenshot omits. Read that original image
+      // from the already-extracted EPUB content directory instead.
+      if (pageImage != null) {
+        try {
+          final contentPath = await _epubImageContentDirectory();
+          image = await compute(epubSeekImagePreviewJob, (
+            contentPath,
+            pageImage.href,
+            pageImage.index,
+            ref.read(readerSettingsProvider).readingDirection ==
+                ReaderDirection.rtl,
+            pageImage.imageHref,
+          ));
+        } catch (_) {
+          // Text EPUBs and nonstandard page assets still use the WebView view.
+        }
+      }
+      image ??= await _epubController.takeSeekPreview();
       if (image == null && mounted && generation == _seekPreviewGeneration) {
         await Future<void>.delayed(const Duration(milliseconds: 260));
         if (!mounted || generation != _seekPreviewGeneration) return;

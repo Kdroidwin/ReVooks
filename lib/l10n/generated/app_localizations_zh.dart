@@ -1086,6 +1086,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTitle => '设置';
 
   @override
+  String get settingsSearchTitle => 'Search settings';
+
+  @override
+  String get settingsSearchHint => 'Search settings';
+
+  @override
+  String get settingsSearchNoResults => 'No matching settings';
+
+  @override
   String get settingsSectionGeneral => '通用';
 
   @override
@@ -4339,6 +4348,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerVolumeKeysUpNext => '上键：下一页';
+
+  @override
+  String get readerBluetoothPageTurnTitle => 'Bluetooth buttons turn pages';
+
+  @override
+  String get readerBluetoothPageTurnSubtitle =>
+      'Use media buttons on earbuds and remote controls while reading. Off by default.';
 
   @override
   String get ndlTextModelTitle => '扫描书籍识别 — NDLOCR-Lite';

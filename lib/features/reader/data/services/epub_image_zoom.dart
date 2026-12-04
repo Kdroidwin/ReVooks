@@ -1,13 +1,44 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:mekuru/features/library/data/services/epub_manga_converter.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
+import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 
 /// A picture for the zoom viewer: its file and pixel size.
 typedef ZoomImage = ({String path, int width, int height});
+
+/// Builds a compact seek preview from the original EPUB image asset. This is
+/// used when WebView screenshots omit fixed-layout images (some Android
+/// WebView renderers cannot snapshot their accelerated image layer).
+Future<Uint8List?> epubSeekImagePreviewJob(
+  (String, String, int, bool, String?) args,
+) async {
+  final images = await epubZoomImages(
+    args.$1,
+    args.$2,
+    args.$3,
+    rtl: args.$4,
+    imageHref: args.$5,
+  );
+  if (images == null || images.isEmpty) return null;
+  try {
+    final source = await File(images.first.path).readAsBytes();
+    final decoded = img.decodeImage(source);
+    if (decoded == null) return null;
+    final thumbnail = img.copyResize(
+      decoded,
+      width: 240,
+      interpolation: img.Interpolation.average,
+    );
+    return Uint8List.fromList(img.encodeJpg(thumbnail, quality: 66));
+  } catch (_) {
+    return null;
+  }
+}
 
 /// [epubZoomImages] as a compute() entry point: (contentDir, sectionHref,
 /// imageIndex, rtl, imageHref).
@@ -46,14 +77,21 @@ Future<List<ZoomImage>?> epubZoomImages(
     // Prefer the original URL reported by the live DOM. epub.js can rewrite
     // or insert image nodes after loading, so its element index may differ
     // from the static XHTML order used by the filesystem parser.
-    var image = imageHref == null
-        ? null
-        : resolveEpubHref(p.posix.dirname(docPath), imageHref);
-    if (image != null) {
-      final imageFile = p.join(contentDir, image);
-      if (!p.isWithin(contentDir, imageFile) ||
-          !await File(imageFile).exists()) {
-        image = null;
+    String? image;
+    if (imageHref != null) {
+      // Live DOM URLs usually stay section-relative. epub.js's archive URL
+      // cache keys, however, are book-root-relative; accept that form too.
+      for (final candidate in {
+        resolveEpubHref(p.posix.dirname(docPath), imageHref),
+        resolveEpubHref('', imageHref),
+      }) {
+        if (candidate == null) continue;
+        final imageFile = p.join(contentDir, candidate);
+        if (p.isWithin(contentDir, imageFile) &&
+            await File(imageFile).exists()) {
+          image = candidate;
+          break;
+        }
       }
     }
     if (image == null) {

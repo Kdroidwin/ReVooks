@@ -33,6 +33,7 @@ import 'package:mekuru/features/manga/presentation/providers/ocr_progress_provid
 import 'package:mekuru/features/reader/presentation/reader_interaction_logic.dart';
 import 'package:mekuru/features/reader/presentation/reader_orientation_lock.dart';
 import 'package:mekuru/features/reader/presentation/widgets/reader_page_navigation.dart';
+import 'package:mekuru/features/reader/presentation/widgets/bluetooth_page_turn_listener.dart';
 import 'package:mekuru/features/reader/presentation/providers/reader_providers.dart';
 import 'package:mekuru/features/reader/presentation/widgets/lookup_sheet.dart';
 import 'package:mekuru/features/reader/presentation/widgets/bookmarks_sheet.dart';
@@ -1283,6 +1284,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
       mangaAutoCropEnabled,
       _, // readerAnimations, read through _animatePageTurns
       volumeKeys,
+      bluetoothPageTurn,
       detectSpreads,
       splitDoublePages,
       pageTurnAnimation,
@@ -1296,6 +1298,7 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
           s.mangaAutoCrop,
           s.readerAnimations,
           s.volumeKeyPageTurn,
+          s.bluetoothPageTurn,
           s.mangaDetectSpreads,
           s.mangaSplitDoublePages,
           s.pageTurnAnimation,
@@ -1529,212 +1532,223 @@ class _MangaReaderScreenState extends ConsumerState<MangaReaderScreen>
               (bookmark) => bookmark.cfi == currentBookmarkCfi,
             );
 
-            return ReaderKeyNavigation(
-              direction: direction,
-              volumeKeys: volumeKeys,
+            return BluetoothPageTurnListener(
+              enabled: bluetoothPageTurn,
               onIntent: onIntent,
-              child: Stack(
-                children: [
-                  // Page content with tap zones. In e-reader mode unzoomed
-                  // swipes are detected from raw pointer events here (no
-                  // gesture-arena entry that could fight pinch-zoom) and turn
-                  // pages instantly; MangaZoomViewer handles every other swipe.
-                  ReaderPageSemantics(
-                    label: context.l10n.readerPageOf(
-                      page: _currentPage + 1,
-                      total: totalPages,
-                    ),
-                    onIntent: onIntent,
-                    child: Listener(
-                      onPointerDown: animatePageTurns
-                          ? null
-                          : _onEreaderPointerDown,
-                      onPointerCancel: animatePageTurns
-                          ? null
-                          : _onEreaderPointerCancel,
-                      onPointerUp: animatePageTurns
-                          ? null
-                          : (event) => _onEreaderPointerUp(
-                              event,
-                              viewMode,
-                              direction,
-                              totalPages,
-                              spreads,
-                            ),
-                      child: GestureDetector(
-                        // A screen reader's tap arrives at (0,0), which reads as
-                        // an edge tap and turns the page; ReaderPageSemantics
-                        // handles those instead.
-                        excludeFromSemantics: true,
-                        onTapUp: (details) =>
-                            _handleTap(details, totalPages, direction, spreads),
-                        child: _buildViewContent(
-                          displayBook,
-                          viewMode,
-                          spreads,
-                          totalPages,
-                          isRtl,
-                          autoCrop,
-                          animatePageTurns,
-                          pageTurnAnimation,
-                          autoScroll,
-                        ),
+              child: ReaderKeyNavigation(
+                direction: direction,
+                volumeKeys: volumeKeys,
+                onIntent: onIntent,
+                child: Stack(
+                  children: [
+                    // Page content with tap zones. In e-reader mode unzoomed
+                    // swipes are detected from raw pointer events here (no
+                    // gesture-arena entry that could fight pinch-zoom) and turn
+                    // pages instantly; MangaZoomViewer handles every other swipe.
+                    ReaderPageSemantics(
+                      label: context.l10n.readerPageOf(
+                        page: _currentPage + 1,
+                        total: totalPages,
                       ),
-                    ),
-                  ),
-
-                  LocalOcrPageOverlay(
-                    bookId: widget.book.id,
-                    visiblePages: _visiblePages,
-                  ),
-
-                  // Top controls bar
-                  if (_showControls)
-                    Positioned(
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      child: ReaderBarScrim(
-                        atTop: true,
-                        child: SafeArea(
-                          bottom: false,
-                          child: Row(
-                            children: [
-                              IconButton(
-                                tooltip: context.l10n.commonBack,
-                                icon: const Icon(
-                                  Icons.arrow_back,
-                                  color: Colors.white,
-                                ),
-                                onPressed: () => Navigator.pop(context),
+                      onIntent: onIntent,
+                      child: Listener(
+                        onPointerDown: animatePageTurns
+                            ? null
+                            : _onEreaderPointerDown,
+                        onPointerCancel: animatePageTurns
+                            ? null
+                            : _onEreaderPointerCancel,
+                        onPointerUp: animatePageTurns
+                            ? null
+                            : (event) => _onEreaderPointerUp(
+                                event,
+                                viewMode,
+                                direction,
+                                totalPages,
+                                spreads,
                               ),
-                              Expanded(
-                                child: Text(
-                                  widget.book.title,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 16,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: currentPageBookmarked
-                                    ? context.l10n.readerRemoveBookmarkTooltip
-                                    : context.l10n.readerBookmarkPageTooltip,
-                                icon: Icon(
-                                  currentPageBookmarked
-                                      ? Icons.bookmark
-                                      : Icons.bookmark_border,
-                                  color: currentPageBookmarked
-                                      ? Colors.amber
-                                      : Colors.white,
-                                ),
-                                onPressed: () => _togglePageBookmark(
-                                  sourcePageCount: mokuroBook.pages.length,
-                                ),
-                              ),
-                              IconButton(
-                                tooltip:
-                                    context.l10n.readerViewBookmarksTooltip,
-                                icon: const Icon(
-                                  Icons.bookmarks_outlined,
-                                  color: Colors.white,
-                                ),
-                                onPressed: showBookmarks,
-                              ),
-                              IconButton(
-                                tooltip: context.l10n.mangaBubbleMagnifierTitle,
-                                icon: const Icon(
-                                  Icons.zoom_in_map,
-                                  color: Colors.white,
-                                ),
-                                onPressed: () => showMangaBubbleMagnifier(
-                                  context,
-                                  mokuroBook,
-                                  _visiblePages,
-                                  imageContrast: ref
-                                      .read(readerSettingsProvider)
-                                      .imageContrast,
-                                  imageGamma: ref
-                                      .read(readerSettingsProvider)
-                                      .imageGamma,
-                                ),
-                              ),
-                              if (!lowRamMode &&
-                                  mokuroBook.safArchiveRelativePath == null &&
-                                  mokuroBook.linkedArchiveFilePath == null)
-                                IconButton(
-                                  tooltip: context.l10n.localOcrRecognizeQuick,
-                                  icon: const Icon(
-                                    Icons.document_scanner,
-                                    color: Colors.white,
-                                  ),
-                                  onPressed: () =>
-                                      _quickOcr(mokuroBook, _visiblePages),
-                                  onLongPress: () => _showOcrOptions(
-                                    mokuroBook,
-                                    _visiblePages,
-                                  ),
-                                ),
-                              IconButton(
-                                tooltip: context.l10n.settingsTitle,
-                                icon: const Icon(
-                                  Icons.settings,
-                                  color: Colors.white,
-                                ),
-                                onPressed: () => _showSettingsSheet(mokuroBook),
-                              ),
-                            ],
+                        child: GestureDetector(
+                          // A screen reader's tap arrives at (0,0), which reads as
+                          // an edge tap and turns the page; ReaderPageSemantics
+                          // handles those instead.
+                          excludeFromSemantics: true,
+                          onTapUp: (details) => _handleTap(
+                            details,
+                            totalPages,
+                            direction,
+                            spreads,
+                          ),
+                          child: _buildViewContent(
+                            displayBook,
+                            viewMode,
+                            spreads,
+                            totalPages,
+                            isRtl,
+                            autoCrop,
+                            animatePageTurns,
+                            pageTurnAnimation,
+                            autoScroll,
                           ),
                         ),
                       ),
                     ),
 
-                  // Bottom controls bar with page slider
-                  if (_showControls)
-                    Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: ReaderSeekBar(
-                        value: _currentPage.toDouble(),
-                        isRtl: isRtl,
-                        max: (totalPages - 1).toDouble(),
-                        divisions: totalPages > 1 ? totalPages - 1 : null,
-                        leadingLabel: (value) => '${value.round() + 1}',
-                        trailingLabel: '$totalPages',
-                        showPreview: seekPreview,
-                        previewBuilder: (value) => MangaSeekPagePreview(
-                          book: displayBook,
-                          pageIndex: value.round(),
-                        ),
-                        semanticValue: (value) => context.l10n.readerPageOf(
-                          page: value.round() + 1,
-                          total: totalPages,
-                        ),
-                        onChanged: (value) {
-                          final page = value.round();
-                          _holdPrecacheDuringSeek();
-                          switch (viewMode) {
-                            case MangaViewMode.singlePage:
-                              _goToPage(page, totalPages);
-                            case MangaViewMode.twoPageSpread:
-                              final si = spreadIndexForPage(spreads, page);
-                              _spreadViewKey.currentState?.goToSpread(
-                                si,
-                                animate: _animatePageTurns,
-                              );
-                            case MangaViewMode.scroll:
-                              _scrollViewKey.currentState?.scrollToPage(
-                                page,
-                                animate: _animatePageTurns,
-                              );
-                          }
-                        },
-                      ),
+                    LocalOcrPageOverlay(
+                      bookId: widget.book.id,
+                      visiblePages: _visiblePages,
                     ),
-                ],
+
+                    // Top controls bar
+                    if (_showControls)
+                      Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        child: ReaderBarScrim(
+                          atTop: true,
+                          child: SafeArea(
+                            bottom: false,
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  tooltip: context.l10n.commonBack,
+                                  icon: const Icon(
+                                    Icons.arrow_back,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () => Navigator.pop(context),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    widget.book.title,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: currentPageBookmarked
+                                      ? context.l10n.readerRemoveBookmarkTooltip
+                                      : context.l10n.readerBookmarkPageTooltip,
+                                  icon: Icon(
+                                    currentPageBookmarked
+                                        ? Icons.bookmark
+                                        : Icons.bookmark_border,
+                                    color: currentPageBookmarked
+                                        ? Colors.amber
+                                        : Colors.white,
+                                  ),
+                                  onPressed: () => _togglePageBookmark(
+                                    sourcePageCount: mokuroBook.pages.length,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip:
+                                      context.l10n.readerViewBookmarksTooltip,
+                                  icon: const Icon(
+                                    Icons.bookmarks_outlined,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: showBookmarks,
+                                ),
+                                IconButton(
+                                  tooltip:
+                                      context.l10n.mangaBubbleMagnifierTitle,
+                                  icon: const Icon(
+                                    Icons.zoom_in_map,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () => showMangaBubbleMagnifier(
+                                    context,
+                                    mokuroBook,
+                                    _visiblePages,
+                                    imageContrast: ref
+                                        .read(readerSettingsProvider)
+                                        .imageContrast,
+                                    imageGamma: ref
+                                        .read(readerSettingsProvider)
+                                        .imageGamma,
+                                  ),
+                                ),
+                                if (!lowRamMode &&
+                                    mokuroBook.safArchiveRelativePath == null &&
+                                    mokuroBook.linkedArchiveFilePath == null)
+                                  IconButton(
+                                    tooltip:
+                                        context.l10n.localOcrRecognizeQuick,
+                                    icon: const Icon(
+                                      Icons.document_scanner,
+                                      color: Colors.white,
+                                    ),
+                                    onPressed: () =>
+                                        _quickOcr(mokuroBook, _visiblePages),
+                                    onLongPress: () => _showOcrOptions(
+                                      mokuroBook,
+                                      _visiblePages,
+                                    ),
+                                  ),
+                                IconButton(
+                                  tooltip: context.l10n.settingsTitle,
+                                  icon: const Icon(
+                                    Icons.settings,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () =>
+                                      _showSettingsSheet(mokuroBook),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+
+                    // Bottom controls bar with page slider
+                    if (_showControls)
+                      Positioned(
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        child: ReaderSeekBar(
+                          value: _currentPage.toDouble(),
+                          isRtl: isRtl,
+                          max: (totalPages - 1).toDouble(),
+                          divisions: totalPages > 1 ? totalPages - 1 : null,
+                          leadingLabel: (value) => '${value.round() + 1}',
+                          trailingLabel: '$totalPages',
+                          showPreview: seekPreview,
+                          previewBuilder: (value) => MangaSeekPagePreview(
+                            book: displayBook,
+                            pageIndex: value.round(),
+                          ),
+                          semanticValue: (value) => context.l10n.readerPageOf(
+                            page: value.round() + 1,
+                            total: totalPages,
+                          ),
+                          onChanged: (value) {
+                            final page = value.round();
+                            _holdPrecacheDuringSeek();
+                            switch (viewMode) {
+                              case MangaViewMode.singlePage:
+                                _goToPage(page, totalPages);
+                              case MangaViewMode.twoPageSpread:
+                                final si = spreadIndexForPage(spreads, page);
+                                _spreadViewKey.currentState?.goToSpread(
+                                  si,
+                                  animate: _animatePageTurns,
+                                );
+                              case MangaViewMode.scroll:
+                                _scrollViewKey.currentState?.scrollToPage(
+                                  page,
+                                  animate: _animatePageTurns,
+                                );
+                            }
+                          },
+                        ),
+                      ),
+                  ],
+                ),
               ),
             );
           },

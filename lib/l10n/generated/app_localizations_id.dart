@@ -1140,6 +1140,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsTitle => 'Pengaturan';
 
   @override
+  String get settingsSearchTitle => 'Search settings';
+
+  @override
+  String get settingsSearchHint => 'Search settings';
+
+  @override
+  String get settingsSearchNoResults => 'No matching settings';
+
+  @override
   String get settingsSectionGeneral => 'Umum';
 
   @override
@@ -4556,6 +4565,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get readerVolumeKeysUpNext => 'Naik: berikutnya';
+
+  @override
+  String get readerBluetoothPageTurnTitle => 'Bluetooth buttons turn pages';
+
+  @override
+  String get readerBluetoothPageTurnSubtitle =>
+      'Use media buttons on earbuds and remote controls while reading. Off by default.';
 
   @override
   String get ndlTextModelTitle => 'Pembaca buku pindaian — NDLOCR-Lite';

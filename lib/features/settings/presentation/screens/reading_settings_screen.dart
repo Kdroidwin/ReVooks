@@ -70,6 +70,14 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
                 onSelected: notifier.setVolumeKeyPageTurn,
               ),
             ),
+          if (defaultTargetPlatform == TargetPlatform.android)
+            SettingsSwitchRow(
+              icon: Icons.bluetooth_audio,
+              title: l10n.readerBluetoothPageTurnTitle,
+              subtitle: l10n.readerBluetoothPageTurnSubtitle,
+              value: settings.bluetoothPageTurn,
+              onChanged: notifier.setBluetoothPageTurn,
+            ),
           const Divider(),
 
           // ── EPUB ──

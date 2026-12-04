@@ -54,6 +54,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   static const _seekPreviewKey = 'reader.seek_preview';
   static const _orientationKey = 'reader.orientation';
   static const _volumeKeyPageTurnKey = 'reader.volume_key_page_turn';
+  static const _bluetoothPageTurnKey = 'reader.bluetooth_page_turn';
 
   /// Every SharedPreferences key this storage reads or writes. The backup
   /// service derives its reader key list from this, so a key added here is
@@ -100,6 +101,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _seekPreviewKey,
     _orientationKey,
     _volumeKeyPageTurnKey,
+    _bluetoothPageTurnKey,
   ];
 
   @override
@@ -184,6 +186,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
         null || 'downNext' => VolumeKeyPageTurn.off,
         final value => volumeKeyPageTurnFromString(value),
       },
+      bluetoothPageTurn: prefs.getBool(_bluetoothPageTurnKey) ?? false,
     );
   }
 
@@ -266,6 +269,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       _volumeKeyPageTurnKey,
       settings.volumeKeyPageTurn.storageValue,
     );
+    await prefs.setBool(_bluetoothPageTurnKey, settings.bluetoothPageTurn);
     // An absent key means "follow the system brightness".
     final brightness = settings.brightness;
     if (brightness == null) {

@@ -1983,6 +1983,24 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsTitle;
 
+  /// Tooltip and heading for searching settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get settingsSearchTitle;
+
+  /// Placeholder shown in the settings search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search settings'**
+  String get settingsSearchHint;
+
+  /// Shown when the settings search has no matches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching settings'**
+  String get settingsSearchNoResults;
+
   /// Settings section header for general preferences.
   ///
   /// In en, this message translates to:
@@ -7423,6 +7441,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Up: next'**
   String get readerVolumeKeysUpNext;
+
+  /// Android reader setting that enables Bluetooth headset media buttons for turning pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth buttons turn pages'**
+  String get readerBluetoothPageTurnTitle;
+
+  /// Explains Bluetooth reader media controls and their default disabled state.
+  ///
+  /// In en, this message translates to:
+  /// **'Use media buttons on earbuds and remote controls while reading. Off by default.'**
+  String get readerBluetoothPageTurnSubtitle;
 
   /// Downloads screen: title of the optional NDL text-line OCR model tile (both platforms). A reader for scanned pages of prose text, as opposed to manga. NDLOCR-Lite is a product name; keep it.
   ///

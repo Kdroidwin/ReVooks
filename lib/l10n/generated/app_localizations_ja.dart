@@ -1096,6 +1096,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTitle => '設定';
 
   @override
+  String get settingsSearchTitle => '設定を検索';
+
+  @override
+  String get settingsSearchHint => '設定項目を検索';
+
+  @override
+  String get settingsSearchNoResults => '一致する設定がありません';
+
+  @override
   String get settingsSectionGeneral => '一般';
 
   @override
@@ -4412,6 +4421,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get readerVolumeKeysUpNext => '上：次へ';
+
+  @override
+  String get readerBluetoothPageTurnTitle => 'Bluetoothボタンでページめくり';
+
+  @override
+  String get readerBluetoothPageTurnSubtitle =>
+      'イヤホンやリモコンのメディアボタンでページをめくります。初期設定ではオフです。';
 
   @override
   String get ndlTextModelTitle => 'スキャン書籍用読み取りモデル — NDLOCR-Lite';

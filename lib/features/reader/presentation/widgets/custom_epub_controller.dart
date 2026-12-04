@@ -50,7 +50,7 @@ class CustomEpubController {
     _eval('setReaderPageTurnAnimation(${jsonEncode(animation)})');
   }
 
-  Future<List<({String href, int index, String? imageHref})>>
+  Future<List<({String href, int index, String? imageHref, bool pageLike})>>
   getVisibleImageRefs() async {
     final raw = await _evaluateJavascript('getVisibleImageRefs()');
     final value = raw is String ? jsonDecode(raw) : raw;
@@ -67,6 +67,7 @@ class CustomEpubController {
             imageHref: item['imageHref'] is String
                 ? item['imageHref'] as String
                 : null,
+            pageLike: item['pageLike'] == true,
           ),
     ];
   }

@@ -1381,6 +1381,12 @@
     "description": "Generic restore action."
   },
   "settingsTitle": "Settings",
+  "settingsSearchTitle": "Search settings",
+  "@settingsSearchTitle": {"description": "Tooltip and heading for searching settings."},
+  "settingsSearchHint": "Search settings",
+  "@settingsSearchHint": {"description": "Placeholder shown in the settings search field."},
+  "settingsSearchNoResults": "No matching settings",
+  "@settingsSearchNoResults": {"description": "Shown when the settings search has no matches."},
   "@settingsTitle": {
     "description": "Title for the settings screen."
   },
@@ -5707,6 +5713,10 @@
   "@readerVolumeKeysUpNext": {
     "description": "Volume buttons option: volume up turns to the next page, volume down to the previous one. Keep short; it sits in a three-part segmented button."
   },
+  "readerBluetoothPageTurnTitle": "Bluetooth buttons turn pages",
+  "@readerBluetoothPageTurnTitle": {"description": "Android reader setting that enables Bluetooth headset media buttons for turning pages."},
+  "readerBluetoothPageTurnSubtitle": "Use media buttons on earbuds and remote controls while reading. Off by default.",
+  "@readerBluetoothPageTurnSubtitle": {"description": "Explains Bluetooth reader media controls and their default disabled state."},
   "ndlTextModelTitle": "Scanned-book reader — NDLOCR-Lite",
   "@ndlTextModelTitle": {
     "description": "Downloads screen: title of the optional NDL text-line OCR model tile (both platforms). A reader for scanned pages of prose text, as opposed to manga. NDLOCR-Lite is a product name; keep it."

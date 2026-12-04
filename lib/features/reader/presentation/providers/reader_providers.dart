@@ -242,6 +242,10 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     _update(state.copyWith(volumeKeyPageTurn: value));
   }
 
+  void setBluetoothPageTurn(bool enabled) {
+    _update(state.copyWith(bluetoothPageTurn: enabled));
+  }
+
   void setFontFamily(ReaderFontFamily family) {
     _update(state.copyWith(fontFamily: family));
   }

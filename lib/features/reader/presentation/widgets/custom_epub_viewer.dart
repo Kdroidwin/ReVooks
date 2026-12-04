@@ -57,7 +57,12 @@ class EpubSelectionData {
 /// An image in the book: its section href, DOM position, and original asset
 /// reference. The asset reference avoids mismatches when epub.js rewrites the
 /// live DOM before sending the image action to Dart.
-typedef EpubImageRef = ({String href, int index, String? imageHref});
+typedef EpubImageRef = ({
+  String href,
+  int index,
+  String? imageHref,
+  bool pageLike,
+});
 
 /// Custom EPUB viewer backed by InAppWebView + epub.js.
 ///
@@ -396,6 +401,7 @@ class _CustomEpubViewerState extends State<CustomEpubViewer> {
             href: href,
             index: index.toInt(),
             imageHref: imageHref is String ? imageHref : null,
+            pageLike: message['pageLike'] == true,
           )
         : null;
   }

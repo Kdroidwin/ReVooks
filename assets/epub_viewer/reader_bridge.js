@@ -1925,21 +1925,40 @@ function zoomableImageAt(doc, x, y) {
 }
 
 // [image] as Dart names it: its section's spine href and its place among
-// the section's `img, svg image` elements. Null for no image.
-function imageRef(contents, image) {
-  if (!image) return null;
+// the section's `img, svg image` elements. CSS background pages carry their
+// original asset href with index 0 for native EPUB archive access.
+function originalEpubAssetHref(href) {
+  if (!href || !book) return href || null;
+  // epub.js replaces archive members with blob/data URLs before they reach
+  // the iframe. Keep the original OPF-relative member path so native tools
+  // (image zoom, OCR, and seek previews) can read the same source image.
+  // epub.js stores archive-member object URLs on Book.archive. Book.resources
+  // creates the replacements, but does not own that URL cache.
+  var cache = book.archive && book.archive.urlCache;
+  if (cache) {
+    var keys = Object.keys(cache);
+    for (var i = 0; i < keys.length; i++) {
+      if (cache[keys[i]] === href) return keys[i];
+    }
+  }
+  return href;
+}
+
+function imageRef(contents, image, explicitHref) {
   var images = contents.document.querySelectorAll('img, svg image');
-  var index = Array.prototype.indexOf.call(images, image);
+  var index = image ? Array.prototype.indexOf.call(images, image) : 0;
   var section = book.spine.get(contents.sectionIndex);
   if (index < 0 || !section) return null;
-  var imageHref = image.getAttribute('src') || image.getAttribute('href');
-  if (!imageHref && image.getAttributeNS) {
+  var imageHref = explicitHref || (image &&
+    (image.getAttribute('src') || image.getAttribute('href')));
+  if (!imageHref && image && image.getAttributeNS) {
     imageHref = image.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
   }
   return {
     href: section.href,
     index: index,
-    imageHref: imageHref || null
+    imageHref: originalEpubAssetHref(imageHref),
+    pageLike: false
   };
 }
 
@@ -2004,6 +2023,7 @@ function getVisibleImageRefs() {
         if (!intersectsDocument && !isCurrentSection) return;
         var ref = imageRef(contents, image);
         if (!ref) return;
+        ref.pageLike = rect.width * rect.height >= width * height * 0.12;
         var key = ref.href + '#' + ref.index;
         if (seen[key]) return;
         seen[key] = true;
@@ -2014,6 +2034,39 @@ function getVisibleImageRefs() {
         });
       }
     );
+
+    // Some fixed-layout manga EPUBs paint their page as a CSS background
+    // instead of an img/SVG node. Those pages were visible in the reader but
+    // invisible to both native image zoom/OCR and image-based seek previews.
+    // Inspect background URLs in the current visible spine item as well.
+    if (isCurrentSection) {
+      Array.prototype.forEach.call(doc.querySelectorAll('*'), function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.width < 64 || rect.height < 64) return;
+        var style = doc.defaultView.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' ||
+            Number(style.opacity) === 0) return;
+        var matches = style.backgroundImage.matchAll(
+          /url\([\s]*(["']?)(.*?)\1[\s]*\)/g
+        );
+        for (var match of matches) {
+          var href = originalEpubAssetHref(match[2]);
+          if (!href || /^(?:linear|radial|conic)-gradient\(/i.test(href)) {
+            continue;
+          }
+          var ref = imageRef(contents, null, href);
+          if (!ref) continue;
+          ref.pageLike = rect.width * rect.height >= width * height * 0.12;
+          var key = ref.href + '#background:' + href;
+          if (seen[key]) continue;
+          seen[key] = true;
+          candidates.push({
+            ref: ref,
+            visibleArea: rect.width * rect.height * frameVisibleFraction
+          });
+        }
+      });
+    }
   });
   candidates.sort(function (a, b) {
     return b.visibleArea - a.visibleArea;
