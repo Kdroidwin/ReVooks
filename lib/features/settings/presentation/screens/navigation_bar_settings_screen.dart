@@ -21,6 +21,7 @@ class NavigationBarSettingsScreen extends ConsumerWidget {
     final labelsVisible = ref.watch(navigationBarLabelsVisibleProvider);
     final floating = ref.watch(floatingBottomNavigationProvider);
     final floatingRaised = ref.watch(floatingBottomNavigationRaisedProvider);
+    final floatingBlur = ref.watch(floatingBottomNavigationBlurProvider);
     final full = layout.visible.length >= maxVisibleHomeTabs;
 
     return Scaffold(
@@ -72,6 +73,19 @@ class NavigationBarSettingsScreen extends ConsumerWidget {
                   value: floatingRaised,
                   onChanged: notifierFloatingRaised(ref),
                 ),
+              if (floating)
+                SwitchListTile.adaptive(
+                  secondary: Icon(
+                    Icons.blur_on,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Text(l10n.settingsFloatingBottomNavigationBlurTitle),
+                  subtitle: Text(
+                    l10n.settingsFloatingBottomNavigationBlurSubtitle,
+                  ),
+                  value: floatingBlur,
+                  onChanged: notifierFloatingBlur(ref),
+                ),
               const Divider(),
             ],
           ),
@@ -103,20 +117,19 @@ class NavigationBarSettingsScreen extends ConsumerWidget {
             subtitle: note == null ? null : Text(note),
             trailing: Switch(
               value: shown,
-              onChanged:
-                  tab == HomeTab.library || (!shown && full)
-                      ? null
-                      : (value) {
-                        AppHaptics.light();
-                        notifier.setLayout(
-                          HomeTabLayout(
-                            layout.order,
-                            value
-                                ? ({...layout.hidden}..remove(tab))
-                                : {...layout.hidden, tab},
-                          ),
-                        );
-                      },
+              onChanged: tab == HomeTab.library || (!shown && full)
+                  ? null
+                  : (value) {
+                      AppHaptics.light();
+                      notifier.setLayout(
+                        HomeTabLayout(
+                          layout.order,
+                          value
+                              ? ({...layout.hidden}..remove(tab))
+                              : {...layout.hidden, tab},
+                        ),
+                      );
+                    },
             ),
           );
         },
@@ -139,6 +152,11 @@ class NavigationBarSettingsScreen extends ConsumerWidget {
     ref
         .read(floatingBottomNavigationRaisedProvider.notifier)
         .setEnabled(enabled);
+  };
+
+  ValueChanged<bool> notifierFloatingBlur(WidgetRef ref) => (enabled) {
+    AppHaptics.light();
+    ref.read(floatingBottomNavigationBlurProvider.notifier).setEnabled(enabled);
   };
 
   /// The tabs whose switch needs a word of explanation.

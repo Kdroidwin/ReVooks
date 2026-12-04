@@ -462,6 +462,38 @@ final floatingBottomNavigationRaisedProvider =
       FloatingBottomNavigationRaisedNotifier.new,
     );
 
+/// Whether the floating bottom navigation uses a translucent gray backdrop.
+class FloatingBottomNavigationBlurNotifier extends Notifier<bool> {
+  bool _hasLoadedPersistedSettings = false;
+
+  @override
+  bool build() => PreloadedAppSettings.initialFloatingBottomNavigationBlur;
+
+  Future<void> loadPersistedSettings() async {
+    if (_hasLoadedPersistedSettings) return;
+    _hasLoadedPersistedSettings = true;
+    final persisted = await ref
+        .read(appSettingsStorageProvider)
+        .loadFloatingBottomNavigationBlur();
+    if (persisted != null) state = persisted;
+  }
+
+  void setEnabled(bool enabled) {
+    state = enabled;
+    PreloadedAppSettings.initialFloatingBottomNavigationBlur = enabled;
+    unawaited(
+      ref
+          .read(appSettingsStorageProvider)
+          .saveFloatingBottomNavigationBlur(enabled),
+    );
+  }
+}
+
+final floatingBottomNavigationBlurProvider =
+    NotifierProvider<FloatingBottomNavigationBlurNotifier, bool>(
+      FloatingBottomNavigationBlurNotifier.new,
+    );
+
 /// Whether the Library hides its Continue reading card. Hidden by default.
 class HideContinueReadingNotifier extends Notifier<bool> {
   bool _hasLoadedPersistedSettings = false;

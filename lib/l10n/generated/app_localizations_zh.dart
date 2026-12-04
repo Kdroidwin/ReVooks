@@ -142,6 +142,14 @@ class AppLocalizationsZh extends AppLocalizations {
       'Adds a distinct surface, outline, and shadow so the bar stands out on dark and AMOLED themes. On by default when floating navigation is enabled.';
 
   @override
+  String get settingsFloatingBottomNavigationBlurTitle =>
+      'Gray blur background';
+
+  @override
+  String get settingsFloatingBottomNavigationBlurSubtitle =>
+      'Blurs the content behind the floating navigation bar and adds a translucent gray tint.';
+
+  @override
   String get settingsHideContinueReadingTitle => '隐藏继续阅读';
 
   @override

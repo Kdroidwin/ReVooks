@@ -345,6 +345,18 @@ abstract class AppLocalizations {
   /// **'Adds a distinct surface, outline, and shadow so the bar stands out on dark and AMOLED themes. On by default when floating navigation is enabled.'**
   String get settingsFloatingBottomNavigationRaisedSubtitle;
 
+  /// Settings title for the translucent gray blur behind the floating bottom navigation bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray blur background'**
+  String get settingsFloatingBottomNavigationBlurTitle;
+
+  /// Explains the optional gray blurred floating navigation appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Blurs the content behind the floating navigation bar and adds a translucent gray tint.'**
+  String get settingsFloatingBottomNavigationBlurSubtitle;
+
   /// Settings title for hiding the Continue reading card above the library grid.
   ///
   /// In en, this message translates to:

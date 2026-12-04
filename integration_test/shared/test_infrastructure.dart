@@ -101,6 +101,14 @@ class InMemoryAppSettingsStorage implements AppSettingsStorage {
   @override
   Future<void> saveHomeTabs(String layoutJson) async => _homeTabs = layoutJson;
 
+  bool? _floatingBottomNavigationBlur;
+  @override
+  Future<bool?> loadFloatingBottomNavigationBlur() async =>
+      _floatingBottomNavigationBlur;
+  @override
+  Future<void> saveFloatingBottomNavigationBlur(bool enabled) async =>
+      _floatingBottomNavigationBlur = enabled;
+
   String? _sentenceTranslationMode;
   @override
   Future<String?> loadSentenceTranslationMode() async =>

@@ -43,6 +43,8 @@
   "settingsFloatingBottomNavigationSubtitle": "Androidのナビゲーションバーを左右に余白のあるカード表示にします。初期設定はオフです。iOSでは既存のLiquid Glassバーを使います。",
   "settingsFloatingBottomNavigationRaisedTitle": "浮き上がりを強調",
   "settingsFloatingBottomNavigationRaisedSubtitle": "ダークやAMOLEDブラックでも見分けやすいよう、背景色・枠線・影を付けます。フローティングバーを有効にしたときは初期設定でオンです。",
+  "settingsFloatingBottomNavigationBlurTitle": "グレーのぼかし背景",
+  "settingsFloatingBottomNavigationBlurSubtitle": "フローティングナビゲーションの背後をぼかし、半透明のグレーを重ねます。",
   "settingsHideContinueReadingTitle": "「続きを読む」を非表示",
   "settingsHideContinueReadingSubtitle": "ライブラリの上にある「続きを読む」カードを隠します。",
   "settingsLibraryCategoryHandlesTitle": "ライブラリラベルの並べ替えハンドルを表示",

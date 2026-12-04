@@ -140,6 +140,13 @@ class AppLocalizationsJa extends AppLocalizations {
       'ダークやAMOLEDブラックでも見分けやすいよう、背景色・枠線・影を付けます。フローティングバーを有効にしたときは初期設定でオンです。';
 
   @override
+  String get settingsFloatingBottomNavigationBlurTitle => 'グレーのぼかし背景';
+
+  @override
+  String get settingsFloatingBottomNavigationBlurSubtitle =>
+      'フローティングナビゲーションの背後をぼかし、半透明のグレーを重ねます。';
+
+  @override
   String get settingsHideContinueReadingTitle => '「続きを読む」を非表示';
 
   @override

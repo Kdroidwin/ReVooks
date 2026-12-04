@@ -1,11 +1,11 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
-import 'core/platform/device_memory.dart';
 import 'core/services/background_work.dart';
 import 'features/ankidroid/presentation/providers/ankidroid_providers.dart';
 import 'features/backup/data/services/staged_full_restore.dart';
@@ -118,6 +118,11 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
     unawaited(
       ref
           .read(floatingBottomNavigationRaisedProvider.notifier)
+          .loadPersistedSettings(),
+    );
+    unawaited(
+      ref
+          .read(floatingBottomNavigationBlurProvider.notifier)
           .loadPersistedSettings(),
     );
     unawaited(
@@ -387,6 +392,9 @@ class _MainShellState extends ConsumerState<_MainShell> {
     final floatingBottomNavigationRaised = ref.watch(
       floatingBottomNavigationRaisedProvider,
     );
+    final floatingBottomNavigationBlur = ref.watch(
+      floatingBottomNavigationBlurProvider,
+    );
 
     // Apply startup screen once after the provider has finished loading
     // the persisted value from SharedPreferences.
@@ -458,7 +466,10 @@ class _MainShellState extends ConsumerState<_MainShell> {
         ],
       ),
       // The glass bar floats over the tabs, which scroll under it.
-      extendBody: showBar && usesGlassTabBar,
+      extendBody:
+          showBar &&
+          (usesGlassTabBar ||
+              (floatingBottomNavigation && floatingBottomNavigationBlur)),
       bottomNavigationBar: !showBar || barInStrip
           ? null
           : usesGlassTabBar
@@ -468,7 +479,9 @@ class _MainShellState extends ConsumerState<_MainShell> {
               top: false,
               minimum: const EdgeInsets.fromLTRB(12, 8, 12, 8),
               child: Material(
-                color: floatingBottomNavigationRaised
+                color: floatingBottomNavigationBlur
+                    ? Colors.transparent
+                    : floatingBottomNavigationRaised
                     ? Theme.of(context).colorScheme.surfaceContainerHigh
                     : Theme.of(context).colorScheme.surface,
                 elevation: floatingBottomNavigationRaised ? 12 : 0,
@@ -483,29 +496,50 @@ class _MainShellState extends ConsumerState<_MainShell> {
                   borderRadius: BorderRadius.circular(28),
                   side: floatingBottomNavigationRaised
                       ? BorderSide(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.outlineVariant.withValues(alpha: 0.82),
+                          color: floatingBottomNavigationBlur
+                              ? Colors.white.withValues(alpha: 0.38)
+                              : Theme.of(context).colorScheme.outlineVariant
+                                    .withValues(alpha: 0.82),
                         )
                       : BorderSide.none,
                 ),
                 clipBehavior: Clip.antiAlias,
-                child: NavigationBar(
-                  selectedIndex: selectedIndex,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                  surfaceTintColor: Colors.transparent,
-                  labelBehavior: navigationBarLabelsVisible
-                      ? null
-                      : NavigationDestinationLabelBehavior.alwaysHide,
-                  onDestinationSelected: (index) => _selectTab(tabs[index]),
-                  destinations: [
-                    for (final tab in tabs)
-                      NavigationDestination(
-                        icon: Icon(tab.icon),
-                        selectedIcon: Icon(tab.selectedIcon),
-                        label: tab.label(l10n),
+                child: Stack(
+                  fit: StackFit.passthrough,
+                  children: [
+                    if (floatingBottomNavigationBlur)
+                      Positioned.fill(
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                          child: ColoredBox(
+                            color: const Color(0xff777777).withValues(
+                              alpha:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? 0.58
+                                  : 0.46,
+                            ),
+                          ),
+                        ),
                       ),
+                    NavigationBar(
+                      selectedIndex: selectedIndex,
+                      backgroundColor: Colors.transparent,
+                      elevation: 0,
+                      surfaceTintColor: Colors.transparent,
+                      labelBehavior: navigationBarLabelsVisible
+                          ? null
+                          : NavigationDestinationLabelBehavior.alwaysHide,
+                      onDestinationSelected: (index) => _selectTab(tabs[index]),
+                      destinations: [
+                        for (final tab in tabs)
+                          NavigationDestination(
+                            icon: Icon(tab.icon),
+                            selectedIcon: Icon(tab.selectedIcon),
+                            label: tab.label(l10n),
+                          ),
+                      ],
+                    ),
                   ],
                 ),
               ),
