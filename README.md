@@ -1,5 +1,7 @@
 # ReVooks
 
+[日本語版 README](README.ja.md)
+
 ReVooks is an open-source reader and personal library for EPUB, text, manga, comics, and PDFs. The Android application ID is `io.kdroidwin.revooks`.
 
 This project is a modified fork of [Mekuru](https://github.com/mostrowski123/mekuru). Existing upstream copyright notices are retained where applicable. ReVooks is an independent fork and is not an official Mekuru release.
@@ -10,6 +12,7 @@ This project is a modified fork of [Mekuru](https://github.com/mostrowski123/mek
 - EPUB settings include two-page spreads for wide screens, pinch zoom for images, image expansion, and a bubble magnifier for text inside illustrations. The EPUB magnifier runs OCR locally: Apple Vision on iOS or the optional on-device OCR model on Android.
 - Read manga, image folders, CBZ/ZIP, CBR/RAR, CB7/7z, LHA/LZH, and PDFs. Manga viewing includes single-page, two-page spread and scrolling modes, page splitting, Lanczos3 resampling, monochrome colorization, and a bubble magnifier.
 - OCR and translation models are optional downloads. They are not bundled in the APK. On-device OCR keeps page images on the device; user-configured external services may handle their own data under their own policies.
+- You can enjoy reading it in traditional Japanese vertical text layout, just like a printed novel.
 
 ## Library and files
 
