@@ -263,7 +263,10 @@ class EpubParser {
 
   /// Parse only metadata from an EPUB without full extraction.
   /// Useful for previewing before committing to import.
-  static Future<EpubMetadata> parseMetadataOnly(String epubPath) async {
+  static Future<EpubMetadata> parseMetadataOnly(
+    String epubPath, {
+    bool inspectVerticalWritingMode = true,
+  }) async {
     final file = File(epubPath);
     if (!await file.exists()) {
       throw FileSystemException('EPUB file not found', epubPath);
@@ -278,7 +281,12 @@ class EpubParser {
     try {
       final archive = _decodeOrThrow(input, epubPath);
 
-      final hasVerticalCss = _sniffVerticalCss(archive);
+      // Thumbnail callers only need OPF metadata. Scanning every chapter to
+      // detect vertical CSS can make a cover preview take as long as opening
+      // the whole book, especially for large EPUB novels.
+      final hasVerticalCss = inspectVerticalWritingMode
+          ? _sniffVerticalCss(archive)
+          : false;
       EpubMetadata fallback() =>
           EpubMetadata(title: fallbackTitle, hasVerticalCss: hasVerticalCss);
 

@@ -12,6 +12,7 @@ class FileBrowserCache {
   static const _maxDirectoryCacheFiles = 500;
   static const _maxThumbnailCacheBytes = 96 * 1024 * 1024;
   static const _maxThumbnailCacheFiles = 4000;
+  static const _maxThumbnailFileBytes = 192 * 1024;
 
   Directory? _directory;
   int _thumbnailWritesSincePrune = 0;
@@ -91,7 +92,7 @@ class FileBrowserCache {
       final file = await _thumbnailFile(entry);
       if (!await file.exists()) return null;
       final length = await file.length();
-      if (length == 0 || length > 128 * 1024) return null;
+      if (length == 0 || length > _maxThumbnailFileBytes) return null;
       final bytes = await file.readAsBytes();
       if (bytes.length < 4 ||
           bytes[0] != 0xff ||
@@ -114,12 +115,15 @@ class FileBrowserCache {
     }
   }
 
-  Future<void> writeThumbnail(
+  Future<bool> writeThumbnail(
     FileBrowserEntryMetadata entry,
     List<int> thumbnailBytes,
   ) async {
     // Only bounded, recompressed JPEG thumbnails are accepted here.
-    if (thumbnailBytes.isEmpty || thumbnailBytes.length > 96 * 1024) return;
+    if (thumbnailBytes.isEmpty ||
+        thumbnailBytes.length > _maxThumbnailFileBytes) {
+      return false;
+    }
     try {
       final file = await _thumbnailFile(entry);
       await file.parent.create(recursive: true);
@@ -133,8 +137,13 @@ class FileBrowserCache {
           _maxThumbnailCacheBytes,
         );
       }
+      // Do not report a preview as loaded until the persistent copy can be
+      // read back. This prevents an in-memory-only image from disappearing
+      // when the user changes folders or restarts the app.
+      return await readThumbnail(entry) != null;
     } catch (_) {
       // Thumbnails are optional; do not interrupt file browsing.
+      return false;
     }
   }
 

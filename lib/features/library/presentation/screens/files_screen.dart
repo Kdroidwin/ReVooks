@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image/image.dart' as img;
 import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/core/database/database_provider.dart' show Book;
@@ -98,15 +99,20 @@ Future<Map<String, Object?>> _scanFileBrowserDirectory(String path) async {
 class _CoverLoadSemaphore {
   _CoverLoadSemaphore(this.limit);
 
-  static const _maxWaiting = 48;
+  static const _maxWaiting = 256;
 
   final int limit;
   int _active = 0;
   final Queue<Completer<void>> _waiting = Queue<Completer<void>>();
 
   Future<T?> withPermit<T>(Future<T> Function() operation) async {
+    while (_active >= limit && _waiting.length >= _maxWaiting) {
+      // Keep requests beyond the bounded queue alive instead of completing
+      // them with null; a FutureBuilder would otherwise retain that miss and
+      // never ask for the same tile again.
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+    }
     if (_active >= limit) {
-      if (_waiting.length >= _maxWaiting) return null;
       final permit = Completer<void>();
       _waiting.addLast(permit);
       await permit.future;
@@ -129,10 +135,12 @@ const _thumbnailSourceMaxBytes = 48 * 1024 * 1024;
 
 Future<Uint8List?> _readEpubCoverBytes(String epubPath) async {
   try {
-    final metadata = await EpubParser.parseMetadataOnly(epubPath);
+    final metadata = await EpubParser.parseMetadataOnly(
+      epubPath,
+      inspectVerticalWritingMode: false,
+    );
     final relativePath = metadata.coverImageRelativePath;
-    if (relativePath != null &&
-        p.extension(relativePath).toLowerCase() != '.svg') {
+    if (relativePath != null) {
       final bytes = await EpubParser.extractCoverImageBytes(
         epubPath,
         relativePath,
@@ -153,24 +161,33 @@ Future<Map<String, Uint8List>?> _readArchiveCover(String archivePath) async {
           !path.split('/').any((part) => part.toLowerCase() == '__macosx'),
     ),
   );
-  for (final imagePath in paths.take(32)) {
-    final bytes = await CbzParser.readImageEntryBytes(
-      archivePath,
-      imagePath,
-      maxBytes: _thumbnailSourceMaxBytes,
-    );
-    if (bytes == null) continue;
-    final thumbnail = _makeCoverThumbnail(bytes);
-    if (thumbnail != null) return {'thumbnail': thumbnail};
+  for (final imagePath in paths.take(128)) {
+    try {
+      final bytes = await CbzParser.readImageEntryBytes(
+        archivePath,
+        imagePath,
+        maxBytes: _thumbnailSourceMaxBytes,
+      );
+      if (bytes == null) continue;
+      final thumbnail = _makeCoverThumbnail(bytes);
+      if (thumbnail != null) return {'thumbnail': thumbnail};
 
-    // The `image` package does not decode AVIF. Pass a bounded AVIF through
-    // to Flutter's platform codec on the UI isolate as a fallback.
-    if (p.extension(imagePath).toLowerCase() == '.avif') {
+      // AVIF is unsupported by `image`; high-resolution images can also exceed
+      // its safe full-decode limit. Let Flutter's platform codec downsample
+      // those bounded sources on the UI isolate.
       final dimensions = readSafeImageDimensionsFromBytes(bytes);
-      if (dimensions != null &&
-          dimensions.width * dimensions.height <= 16000000) {
+      final pixelCount = dimensions == null
+          ? 0
+          : dimensions.width * dimensions.height;
+      final needsPlatformCodec =
+          p.extension(imagePath).toLowerCase() == '.avif' ||
+          pixelCount > 16000000;
+      if (needsPlatformCodec && pixelCount > 0 && pixelCount <= 64000000) {
         return {'source': bytes};
       }
+    } catch (_) {
+      // A damaged or unsupported first page must not hide later candidates.
+      continue;
     }
   }
   return null;
@@ -189,7 +206,7 @@ Uint8List? _encodeCoverThumbnail(img.Image decoded) {
         )
       : decoded;
   final thumbnail = img.encodeJpg(image, quality: 72);
-  if (thumbnail.length <= 96 * 1024) return Uint8List.fromList(thumbnail);
+  if (thumbnail.length <= 192 * 1024) return Uint8List.fromList(thumbnail);
   final imageLongestEdge = image.width > image.height
       ? image.width
       : image.height;
@@ -200,7 +217,17 @@ Uint8List? _encodeCoverThumbnail(img.Image decoded) {
     interpolation: img.Interpolation.average,
   );
   final compact = img.encodeJpg(smaller, quality: 68);
-  return compact.length <= 96 * 1024 ? Uint8List.fromList(compact) : null;
+  if (compact.length <= 192 * 1024) return Uint8List.fromList(compact);
+  final smallest = img.copyResize(
+    image,
+    width: (image.width * 160 / imageLongestEdge).round().clamp(1, 160),
+    height: (image.height * 160 / imageLongestEdge).round().clamp(1, 160),
+    interpolation: img.Interpolation.average,
+  );
+  final smallestJpeg = img.encodeJpg(smallest, quality: 60);
+  return smallestJpeg.length <= 192 * 1024
+      ? Uint8List.fromList(smallestJpeg)
+      : null;
 }
 
 Uint8List? _makeCoverThumbnail(Uint8List bytes) {
@@ -217,6 +244,7 @@ Uint8List? _makeCoverThumbnail(Uint8List bytes) {
 }
 
 Future<Uint8List?> _makeCoverThumbnailFromBytes(Uint8List bytes) async {
+  if (_looksLikeSvg(bytes)) return _makeSvgCoverThumbnail(bytes);
   try {
     final thumbnail = await compute(_makeCoverThumbnail, bytes);
     if (thumbnail != null) return thumbnail;
@@ -226,9 +254,50 @@ Future<Uint8List?> _makeCoverThumbnailFromBytes(Uint8List bytes) async {
   return _makeCoverThumbnailWithPlatformCodec(bytes);
 }
 
+bool _looksLikeSvg(Uint8List bytes) {
+  final prefix = bytes.length > 2048 ? bytes.sublist(0, 2048) : bytes;
+  final text = String.fromCharCodes(prefix).toLowerCase();
+  return text.contains('<svg');
+}
+
+Future<Uint8List?> _makeSvgCoverThumbnail(Uint8List bytes) async {
+  if (bytes.isEmpty || bytes.length > 2 * 1024 * 1024) return null;
+  PictureInfo? pictureInfo;
+  ui.Image? image;
+  try {
+    pictureInfo = await vg.loadPicture(SvgBytesLoader(bytes), null);
+    final size = pictureInfo.size;
+    if (!size.width.isFinite ||
+        !size.height.isFinite ||
+        size.width <= 0 ||
+        size.height <= 0 ||
+        size.width > 10000 ||
+        size.height > 10000) {
+      return null;
+    }
+    final longestEdge = size.width > size.height ? size.width : size.height;
+    final scale = 320 / longestEdge;
+    final width = (size.width * scale).round().clamp(1, 320).toInt();
+    final height = (size.height * scale).round().clamp(1, 320).toInt();
+    image = await pictureInfo.picture.toImage(width, height);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    if (data == null) return null;
+    final png = data.buffer.asUint8List(
+      data.offsetInBytes,
+      data.lengthInBytes,
+    );
+    return compute(_makeCoverThumbnail, png);
+  } catch (_) {
+    return null;
+  } finally {
+    image?.dispose();
+    pictureInfo?.picture.dispose();
+  }
+}
+
 Future<Uint8List?> _makeCoverThumbnailWithPlatformCodec(Uint8List bytes) async {
   final dimensions = readSafeImageDimensionsFromBytes(bytes);
-  if (dimensions == null || dimensions.width * dimensions.height > 16000000) {
+  if (dimensions == null || dimensions.width * dimensions.height > 64000000) {
     return null;
   }
 
@@ -269,7 +338,7 @@ Future<Uint8List?> _makeCoverThumbnailWithPlatformCodec(Uint8List bytes) async {
 }
 
 class _CoverScanBudget {
-  int remaining = 256;
+  int remaining = 512;
 
   bool take() {
     if (remaining <= 0) return false;
@@ -603,20 +672,24 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     int depth = 0,
     required _CoverScanBudget budget,
   }) async {
-    if (depth > 8) return null;
+    if (depth > 16) return null;
     if (entity is Directory) {
       final files = <File>[];
       final directories = <Directory>[];
       var scanned = 0;
-      await for (final child in entity.list(followLinks: false)) {
-        if (p.basename(child.path).startsWith('.')) continue;
-        scanned++;
-        if (child is File && _isCoverSourceFile(child.path)) {
-          files.add(child);
-        } else if (child is Directory) {
-          directories.add(child);
+      try {
+        await for (final child in entity.list(followLinks: false)) {
+          if (p.basename(child.path).startsWith('.')) continue;
+          scanned++;
+          if (child is File && _isCoverSourceFile(child.path)) {
+            files.add(child);
+          } else if (child is Directory) {
+            directories.add(child);
+          }
+          if (scanned >= 2048) break;
         }
-        if (scanned >= 2048) break;
+      } on FileSystemException {
+        // Use any readable entries collected before an inaccessible child.
       }
       int compareByName(FileSystemEntity a, FileSystemEntity b) {
         return p
@@ -628,10 +701,10 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       files.sort(compareByName);
       directories.sort(compareByName);
       final children = <FileSystemEntity>[
-        ...files.take(128),
-        ...directories.take(128),
+        ...files.take(256),
+        ...directories.take(256),
       ];
-      for (final child in children.take(256)) {
+      for (final child in children.take(512)) {
         if (!budget.take()) return null;
         final cover = await _coverFor(child, depth: depth + 1, budget: budget);
         if (cover != null) return cover;
@@ -679,11 +752,14 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       _coverLoads[entry.path] = existing;
       return existing;
     }
+    // Capture the source revision before waiting for the bounded worker so a
+    // preview that starts here can write under its original cache key even if
+    // the user navigates while it is decoding.
+    final metadata = _entryMetadata[entry.path];
     final generation = _folderGeneration;
     final future = _coverSemaphore.withPermit(() async {
       if (!mounted || generation != _folderGeneration) return null;
       try {
-        final metadata = _entryMetadata[entry.path];
         if (metadata != null) {
           final cached = await _browserCache.readThumbnail(metadata);
           if (cached != null) return Uint8List.fromList(cached);
@@ -692,7 +768,12 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
         if (thumbnail != null && metadata != null) {
           // The source key includes its file revision. Finish the persistent
           // write even if the user navigated away while decoding completed.
-          await _browserCache.writeThumbnail(metadata, thumbnail);
+          final saved = await _browserCache.writeThumbnail(metadata, thumbnail);
+          if (!saved) return null;
+        } else if (thumbnail != null) {
+          // Without a stable source revision there is no reliable cache key,
+          // so do not expose a preview that would vanish on the next visit.
+          return null;
         }
         return thumbnail;
       } catch (_) {
