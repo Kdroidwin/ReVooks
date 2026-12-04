@@ -96,7 +96,7 @@ class _MangaPageViewState extends ConsumerState<MangaPageView> {
     final archivePath = widget.linkedArchivePath;
     _linkedArchiveImage = archivePath == null
         ? null
-        : CbzParser.readImageEntryBytes(
+        : CbzParser.readImageEntryBytesInBackground(
             archivePath,
             widget.page.imageFileName,
             maxBytes: 128 * 1024 * 1024,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate' show TransferableTypedData;
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -364,6 +365,17 @@ class _SevenZipArchive {
 /// The archives hold image files (.jpg, .png, etc). This parser extracts the
 /// images, sorts them naturally by filename, and provides metadata
 /// compatible with the manga reader.
+Future<TransferableTypedData?> _readArchiveImageBytesInIsolate(
+  (String, String, int) args,
+) async {
+  final bytes = await CbzParser.readImageEntryBytes(
+    args.$1,
+    args.$2,
+    maxBytes: args.$3,
+  );
+  return bytes == null ? null : TransferableTypedData.fromList([bytes]);
+}
+
 class CbzParser {
   static const Set<String> imageExtensions = {
     '.jpg',
@@ -777,6 +789,22 @@ class CbzParser {
     } finally {
       await input.close();
     }
+  }
+
+  /// Extracts one page away from the UI isolate. Linked archives are read
+  /// directly from their original file; only the requested page bytes cross
+  /// back to the reader, without making an archive or page copy on disk.
+  static Future<Uint8List?> readImageEntryBytesInBackground(
+    String archivePath,
+    String entryPath, {
+    int maxBytes = 16 * 1024 * 1024,
+  }) async {
+    final transferable = await compute(_readArchiveImageBytesInIsolate, (
+      archivePath,
+      entryPath,
+      maxBytes,
+    ), debugLabel: 'read linked comic page');
+    return transferable?.materialize().asUint8List();
   }
 
   /// Reads the first cover candidate. ZIP archives are inspected once and
