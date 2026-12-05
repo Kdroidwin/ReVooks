@@ -42,6 +42,8 @@ const _fileBrowserArchiveExtensions = {
 };
 const _maxFileBrowserEntries = 5000;
 
+enum _FilesFilter { all, folders, books, archives, images, audio }
+
 bool _isCoverSourceFile(String path) {
   final extension = p.extension(path).toLowerCase();
   return CbzParser.isImageFile(path) ||
@@ -385,11 +387,21 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   List<FileSystemEntity> _entries = const [];
   Map<String, FileBrowserEntryMetadata> _entryMetadata = const {};
   bool _loading = false;
+  bool _searchOpen = false;
+  String _searchQuery = '';
+  _FilesFilter _fileFilter = _FilesFilter.all;
+  final _searchController = TextEditingController();
   int _folderGeneration = 0;
   final _browserCache = FileBrowserCache();
   final _coverSemaphore = _CoverLoadSemaphore(1);
   final Map<String, Future<Uint8List?>> _coverLoads = {};
   final Set<String> _adding = {};
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -480,6 +492,9 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     final normalizedPath = Directory(path).path;
     if (resetRoot || _rootPath == null) _rootPath = normalizedPath;
     final rootPath = _rootPath!;
+    _searchController.clear();
+    _searchQuery = '';
+    _searchOpen = false;
     _folderGeneration++;
     _coverLoads.clear();
     setState(() {
@@ -807,11 +822,49 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     );
   }
 
+  List<FileSystemEntity> get _visibleEntries {
+    final query = _searchQuery.trim().toLowerCase();
+    return _entries
+        .where((entry) {
+          if (query.isNotEmpty &&
+              !p.basename(entry.path).toLowerCase().contains(query)) {
+            return false;
+          }
+          if (entry is Directory) {
+            return _fileFilter == _FilesFilter.all ||
+                _fileFilter == _FilesFilter.folders;
+          }
+          if (entry is! File) return false;
+          final extension = p.extension(entry.path).toLowerCase();
+          return switch (_fileFilter) {
+            _FilesFilter.all => true,
+            _FilesFilter.folders => false,
+            _FilesFilter.books =>
+              _bookExtensions.contains(extension) &&
+                  !audioBookExtensions.contains(extension),
+            _FilesFilter.archives => _archiveExtensions.contains(extension),
+            _FilesFilter.images => CbzParser.isImageFile(entry.path),
+            _FilesFilter.audio => audioBookExtensions.contains(extension),
+          };
+        })
+        .toList(growable: false);
+  }
+
+  void _toggleSearch() {
+    if (_searchOpen) {
+      _searchController.clear();
+      _searchQuery = '';
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
+    setState(() => _searchOpen = !_searchOpen);
+  }
+
   @override
   Widget build(BuildContext context) {
     final path = _currentPath;
     final configuredColumns = ref.watch(filesColumnsProvider);
     final theme = Theme.of(context);
+    final visibleEntries = _visibleEntries;
     final hasParent =
         path != null && !p.equals(path, Directory(path).parent.path);
     return PopScope<Object?>(
@@ -830,6 +883,14 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
               : null,
           title: Text(context.l10n.navFiles),
           actions: [
+            if (path != null)
+              IconButton(
+                tooltip: _searchOpen
+                    ? context.l10n.commonCancel
+                    : context.l10n.commonSearch,
+                onPressed: _loading ? null : _toggleSearch,
+                icon: Icon(_searchOpen ? Icons.close : Icons.search),
+              ),
             IconButton(
               tooltip: context.l10n.filesRefresh,
               onPressed: _loading || path == null
@@ -867,10 +928,92 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                       onTap: _chooseDirectory,
                     ),
                   ),
+                  if (_searchOpen)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                      child: TextField(
+                        controller: _searchController,
+                        autofocus: true,
+                        textInputAction: TextInputAction.search,
+                        onChanged: (value) =>
+                            setState(() => _searchQuery = value),
+                        decoration: InputDecoration(
+                          hintText: context.l10n.filesSearchHint,
+                          prefixIcon: const Icon(Icons.search),
+                          suffixIcon: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_searchQuery.isNotEmpty)
+                                IconButton(
+                                  tooltip: context.l10n.commonClearSearch,
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() => _searchQuery = '');
+                                  },
+                                  icon: const Icon(Icons.clear),
+                                ),
+                              PopupMenuButton<_FilesFilter>(
+                                tooltip: context.l10n.filesFilterTitle,
+                                initialValue: _fileFilter,
+                                onSelected: (filter) =>
+                                    setState(() => _fileFilter = filter),
+                                itemBuilder: (context) => [
+                                  CheckedPopupMenuItem(
+                                    value: _FilesFilter.all,
+                                    checked: _fileFilter == _FilesFilter.all,
+                                    child: Text(context.l10n.filesFilterAll),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: _FilesFilter.folders,
+                                    checked:
+                                        _fileFilter == _FilesFilter.folders,
+                                    child: Text(
+                                      context.l10n.filesFilterFolders,
+                                    ),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: _FilesFilter.books,
+                                    checked: _fileFilter == _FilesFilter.books,
+                                    child: Text(context.l10n.filesFilterBooks),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: _FilesFilter.archives,
+                                    checked:
+                                        _fileFilter == _FilesFilter.archives,
+                                    child: Text(
+                                      context.l10n.filesFilterArchives,
+                                    ),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: _FilesFilter.images,
+                                    checked: _fileFilter == _FilesFilter.images,
+                                    child: Text(context.l10n.filesFilterImages),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: _FilesFilter.audio,
+                                    checked: _fileFilter == _FilesFilter.audio,
+                                    child: Text(context.l10n.filesFilterAudio),
+                                  ),
+                                ],
+                                icon: const Icon(Icons.filter_list),
+                              ),
+                            ],
+                          ),
+                          border: const OutlineInputBorder(),
+                          isDense: true,
+                        ),
+                      ),
+                    ),
                   if (_loading) const LinearProgressIndicator(),
                   Expanded(
-                    child: _entries.isEmpty && !_loading
-                        ? Center(child: Text(context.l10n.foldersFolderEmpty))
+                    child: visibleEntries.isEmpty && !_loading
+                        ? Center(
+                            child: Text(
+                              _entries.isEmpty
+                                  ? context.l10n.foldersFolderEmpty
+                                  : context.l10n.filesNoMatches,
+                            ),
+                          )
                         : LayoutBuilder(
                             builder: (context, constraints) {
                               final columns = configuredColumns == 0
@@ -893,9 +1036,9 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                                       mainAxisSpacing: 12,
                                       childAspectRatio: 0.67,
                                     ),
-                                itemCount: _entries.length,
+                                itemCount: visibleEntries.length,
                                 itemBuilder: (context, index) {
-                                  final entry = _entries[index];
+                                  final entry = visibleEntries[index];
                                   final isDirectory = entry is Directory;
                                   final name = p.basename(entry.path);
                                   final busy = _adding.contains(entry.path);
