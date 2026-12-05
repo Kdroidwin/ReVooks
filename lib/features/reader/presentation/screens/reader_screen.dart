@@ -37,6 +37,7 @@ import 'package:mekuru/features/reader/presentation/widgets/bridge_transfer.dart
 import 'package:mekuru/features/reader/presentation/widgets/custom_epub_controller.dart';
 import 'package:mekuru/features/reader/presentation/widgets/custom_epub_viewer.dart';
 import 'package:mekuru/features/reader/presentation/widgets/epub_image_zoom_view.dart';
+import 'package:mekuru/features/reader/presentation/widgets/epub_page_snapshot_zoom_view.dart';
 import 'package:mekuru/features/reader/presentation/widgets/reader_settings/epub_reader_settings_sheet.dart';
 import 'package:mekuru/features/reader/presentation/widgets/reader_settings/reader_settings_sheet_scaffold.dart';
 import 'package:mekuru/features/reader/presentation/widgets/highlights_sheet.dart';
@@ -2070,12 +2071,41 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
 
   void _onContentPinched(double scale) {
     if (!mounted || !scale.isFinite || scale <= 0) return;
+    if (scale >= 1.12) {
+      unawaited(_openEpubPageSnapshotZoom(scale));
+      return;
+    }
     final current = ref.read(readerSettingsProvider).fontSize;
     final next = (current * scale)
         .clamp(kMinReaderFontSize, kMaxReaderFontSize)
         .roundToDouble();
     if ((next - current).abs() < 1) return;
     ref.read(readerSettingsProvider.notifier).setFontSize(next);
+  }
+
+  Future<void> _openEpubPageSnapshotZoom(double initialScale) async {
+    if (_openingImage || !_isEpubLoaded) return;
+    _openingImage = true;
+    try {
+      // Let the final touch frame reach the WebView before capturing it.
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      final bytes = await _epubController.takePageZoomSnapshot();
+      if (!mounted || bytes == null || bytes.isEmpty) return;
+      await Navigator.of(context).push(
+        namedRoute(
+          'epub_page_snapshot_zoom',
+          (_) => EpubPageSnapshotZoomView(
+            bytes: bytes,
+            initialScale: initialScale,
+          ),
+          fullscreenDialog: true,
+        ),
+      );
+    } catch (_) {
+      // The EPUB remains usable if the platform cannot capture this WebView.
+    } finally {
+      _openingImage = false;
+    }
   }
 
   double _novelOverallProgress(double episodeProgress) {

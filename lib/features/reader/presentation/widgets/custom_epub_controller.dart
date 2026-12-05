@@ -85,6 +85,20 @@ class CustomEpubController {
     );
   }
 
+  /// Captures the currently rendered EPUB viewport for a temporary zoom
+  /// overlay. The bytes stay in memory and are never written to disk.
+  Future<Uint8List?> takePageZoomSnapshot() {
+    final webView = _webView;
+    if (webView == null) return Future.value(null);
+    return webView.takeScreenshot(
+      screenshotConfiguration: ScreenshotConfiguration(
+        compressFormat: CompressFormat.JPEG,
+        quality: 94,
+        afterScreenUpdates: true,
+      ),
+    );
+  }
+
   void display({required String cfi}) {
     final escaped = cfi.replaceAll('"', '\\"');
     _eval('toCfi("$escaped")');

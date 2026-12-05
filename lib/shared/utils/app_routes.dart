@@ -54,6 +54,7 @@ const _fullBleedRoutes = {
   'native_novel_reader',
   'audio_book_reader',
   'epub_image_zoom',
+  'epub_page_snapshot_zoom',
 };
 const _readerRoutes = {
   'reader',
