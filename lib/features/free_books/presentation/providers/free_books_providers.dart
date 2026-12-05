@@ -156,8 +156,14 @@ final novelBrowseResultsProvider = FutureProvider.autoDispose
     });
 
 final novelBrowseRankingsProvider = FutureProvider.autoDispose
-    .family<NovelBrowseResults, NovelBrowseSite>((ref, site) {
-      return ref.watch(novelBrowseServiceProvider).rankings(site: site);
+    .family<NovelBrowseResults, (NovelBrowseSite, NovelRankingPeriod)>((
+      ref,
+      request,
+    ) {
+      final (site, period) = request;
+      return ref
+          .watch(novelBrowseServiceProvider)
+          .rankings(site: site, period: period);
     });
 
 /// Where Aozora's card folders live; tests point it at a local server.

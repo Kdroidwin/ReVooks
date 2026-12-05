@@ -3,6 +3,10 @@ import 'package:flutter/foundation.dart';
 /// A public work returned by one of the online novel catalogs.
 enum NovelBrowseSite { narou, kakuyomu }
 
+/// Ranking periods supported by the public Narou API and Kakuyomu pages.
+/// Kakuyomu does not publish a quarterly ranking.
+enum NovelRankingPeriod { daily, weekly, monthly, quarterly, yearly, entire }
+
 extension NovelBrowseSiteInfo on NovelBrowseSite {
   String get label => switch (this) {
     NovelBrowseSite.narou => '小説家になろう',

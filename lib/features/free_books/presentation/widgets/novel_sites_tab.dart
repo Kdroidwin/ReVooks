@@ -26,6 +26,10 @@ class NovelSitesTab extends ConsumerStatefulWidget {
 class _NovelSitesTabState extends ConsumerState<NovelSitesTab> {
   final _controller = TextEditingController();
   NovelBrowseSite _site = NovelBrowseSite.narou;
+  final Map<NovelBrowseSite, NovelRankingPeriod> _rankingPeriods = {
+    NovelBrowseSite.narou: NovelRankingPeriod.daily,
+    NovelBrowseSite.kakuyomu: NovelRankingPeriod.daily,
+  };
   String? _submittedQuery;
 
   @override
@@ -146,8 +150,10 @@ class _NovelSitesTabState extends ConsumerState<NovelSitesTab> {
   }
 
   Widget _buildRanking(AppLocalizations l10n) {
+    final period = _rankingPeriods[_site] ?? NovelRankingPeriod.daily;
+    final request = (_site, period);
     return ref
-        .watch(novelBrowseRankingsProvider(_site))
+        .watch(novelBrowseRankingsProvider(request))
         .when(
           data: (results) => results.works.isEmpty
               ? _Message(
@@ -158,12 +164,42 @@ class _NovelSitesTabState extends ConsumerState<NovelSitesTab> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          l10n.freeBooksNovelRankingTitle,
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
+                      child: Row(
+                        children: [
+                          PopupMenuButton<NovelRankingPeriod>(
+                            tooltip:
+                                l10n.freeBooksNovelRankingChangePeriodTooltip,
+                            initialValue: period,
+                            onSelected: (selected) => setState(
+                              () => _rankingPeriods[_site] = selected,
+                            ),
+                            itemBuilder: (context) => [
+                              for (final option in NovelRankingPeriod.values)
+                                if (_site == NovelBrowseSite.narou ||
+                                    option != NovelRankingPeriod.quarterly)
+                                  PopupMenuItem(
+                                    value: option,
+                                    child: Text(_rankingTitle(l10n, option)),
+                                  ),
+                            ],
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    _rankingTitle(l10n, period),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleSmall,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  const Icon(Icons.arrow_drop_down, size: 20),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     Expanded(child: _workList(results.works, showRank: true)),
@@ -172,10 +208,21 @@ class _NovelSitesTabState extends ConsumerState<NovelSitesTab> {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, _) => _NetworkError(
             message: _errorMessage(error, l10n),
-            onRetry: () => ref.invalidate(novelBrowseRankingsProvider(_site)),
+            onRetry: () => ref.invalidate(novelBrowseRankingsProvider(request)),
           ),
         );
   }
+
+  String _rankingTitle(AppLocalizations l10n, NovelRankingPeriod period) =>
+      switch (period) {
+        NovelRankingPeriod.daily => l10n.freeBooksNovelRankingDailyTitle,
+        NovelRankingPeriod.weekly => l10n.freeBooksNovelRankingWeeklyTitle,
+        NovelRankingPeriod.monthly => l10n.freeBooksNovelRankingMonthlyTitle,
+        NovelRankingPeriod.quarterly =>
+          l10n.freeBooksNovelRankingQuarterlyTitle,
+        NovelRankingPeriod.yearly => l10n.freeBooksNovelRankingYearlyTitle,
+        NovelRankingPeriod.entire => l10n.freeBooksNovelRankingEntireTitle,
+      };
 
   Widget _workList(List<NovelBrowseWork> works, {bool showRank = false}) {
     return ListView.separated(

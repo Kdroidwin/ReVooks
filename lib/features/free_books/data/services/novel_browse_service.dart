@@ -172,17 +172,27 @@ class NovelBrowseService {
     };
   }
 
-  /// Returns the daily public ranking shown before a novel search is entered.
-  /// Narou uses its public Novel API; Kakuyomu uses the same ranking page and
-  /// Apollo data consumed by Novelty.
-  Future<NovelBrowseResults> rankings({required NovelBrowseSite site}) async {
+  /// Returns a public ranking. Narou uses its public Novel API; Kakuyomu uses
+  /// the public ranking page and Apollo data consumed by Novelty.
+  Future<NovelBrowseResults> rankings({
+    required NovelBrowseSite site,
+    required NovelRankingPeriod period,
+  }) async {
     switch (site) {
       case NovelBrowseSite.narou:
+        final order = switch (period) {
+          NovelRankingPeriod.daily => 'dailypoint',
+          NovelRankingPeriod.weekly => 'weeklypoint',
+          NovelRankingPeriod.monthly => 'monthlypoint',
+          NovelRankingPeriod.quarterly => 'quarterpoint',
+          NovelRankingPeriod.yearly => 'yearlypoint',
+          NovelRankingPeriod.entire => 'hyoka',
+        };
         final uri = Uri.https('api.syosetu.com', '/novelapi/api', {
           'out': 'json',
           'lim': '$_pageSize',
           'st': '1',
-          'order': 'dailypoint',
+          'order': order,
           'of': _narouFields,
         });
         final request = http.Request('GET', uri)
@@ -201,7 +211,22 @@ class NovelBrowseService {
         }
         return _parseNarou(utf8.decode(response.bodyBytes));
       case NovelBrowseSite.kakuyomu:
-        final uri = Uri.https('kakuyomu.jp', '/rankings/all/daily', {
+        if (period == NovelRankingPeriod.quarterly) {
+          throw ArgumentError.value(
+            period,
+            'period',
+            'Not available on Kakuyomu',
+          );
+        }
+        final slug = switch (period) {
+          NovelRankingPeriod.daily => 'daily',
+          NovelRankingPeriod.weekly => 'weekly',
+          NovelRankingPeriod.monthly => 'monthly',
+          NovelRankingPeriod.quarterly => throw StateError('unreachable'),
+          NovelRankingPeriod.yearly => 'yearly',
+          NovelRankingPeriod.entire => 'entire',
+        };
+        final uri = Uri.https('kakuyomu.jp', '/rankings/all/$slug', {
           'work_variation': 'long',
         });
         return _parseKakuyomu(await _getKakuyomu(uri), ranking: true);
