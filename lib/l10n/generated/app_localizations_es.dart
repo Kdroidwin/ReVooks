@@ -5261,6 +5261,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ajusta el interlineado original del libro. 1,00 lo conserva.';
 
   @override
+  String get readerPageFormatTitle => 'Usar diseño de página especificado';
+
+  @override
+  String get readerPageFormatSubtitle =>
+      'Configura la cuadrícula de este libro. Se aplica a EPUB reajustable y TXT.';
+
+  @override
+  String get readerPageFormatCharactersPerLine => 'Caracteres por línea';
+
+  @override
+  String get readerPageFormatLinesPerPage => 'Líneas por página';
+
+  @override
+  String get readerPageFormatIndent => 'Sangría (caracteres)';
+
+  @override
   String get readerImageContrastTitle => 'Contraste';
 
   @override

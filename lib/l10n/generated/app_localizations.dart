@@ -8504,6 +8504,36 @@ abstract class AppLocalizations {
   /// **'Adjusts the book’s original spacing. 1.00 keeps it unchanged.'**
   String get readerLineSpacingSubtitle;
 
+  /// Reader quick setting that applies a book-specific character and line grid
+  ///
+  /// In en, this message translates to:
+  /// **'Use specified page layout'**
+  String get readerPageFormatTitle;
+
+  /// Explains the book-specific text grid setting
+  ///
+  /// In en, this message translates to:
+  /// **'Set a character and line grid for this book. Applies to reflowable EPUB and TXT.'**
+  String get readerPageFormatSubtitle;
+
+  /// Reader page format slider for the number of characters on each line
+  ///
+  /// In en, this message translates to:
+  /// **'Characters per line'**
+  String get readerPageFormatCharactersPerLine;
+
+  /// Reader page format slider for the number of lines on each page
+  ///
+  /// In en, this message translates to:
+  /// **'Lines per page'**
+  String get readerPageFormatLinesPerPage;
+
+  /// Reader page format slider for paragraph indentation in characters
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraph indent (characters)'**
+  String get readerPageFormatIndent;
+
   /// Contrast adjustment for reader images.
   ///
   /// In en, this message translates to:

@@ -161,6 +161,46 @@ double mangaCenterTapZoneWidthFromEdgeZoneWidth(double edgeZoneWidthFraction) {
   return 1.0 - (clampedEdgeZoneWidth * 2);
 }
 
+/// Text grid chosen for one book in the reader quick settings.
+///
+/// These values are deliberately kept separate from global reader settings:
+/// different editions can specify different line lengths and page counts.
+class ReaderPageFormat {
+  final bool enabled;
+  final int charactersPerLine;
+  final int linesPerPage;
+  final int indentCharacters;
+
+  const ReaderPageFormat({
+    this.enabled = false,
+    this.charactersPerLine = 40,
+    this.linesPerPage = 18,
+    this.indentCharacters = 1,
+  });
+
+  factory ReaderPageFormat.fromJson(Object? value) {
+    if (value is! Map) return const ReaderPageFormat();
+    int readInt(String key, int fallback, int min, int max) {
+      final raw = value[key];
+      return raw is num ? raw.toInt().clamp(min, max).toInt() : fallback;
+    }
+
+    return ReaderPageFormat(
+      enabled: value['enabled'] == true,
+      charactersPerLine: readInt('charactersPerLine', 40, 10, 100),
+      linesPerPage: readInt('linesPerPage', 18, 6, 60),
+      indentCharacters: readInt('indentCharacters', 1, 0, 4),
+    );
+  }
+
+  Map<String, Object> toJson() => {
+    'enabled': enabled,
+    'charactersPerLine': charactersPerLine,
+    'linesPerPage': linesPerPage,
+    'indentCharacters': indentCharacters,
+  };
+}
+
 /// Reader display and interaction preferences.
 class ReaderSettings {
   final double fontSize;
@@ -330,6 +370,12 @@ class ReaderSettings {
   /// Place the reader action toolbar below the page progress bar.
   final bool toolbarBelowProgress;
 
+  /// Per-book text grid for reflowable EPUB and TXT books.
+  final bool pageFormatEnabled;
+  final int pageFormatCharactersPerLine;
+  final int pageFormatLinesPerPage;
+  final int pageFormatIndentCharacters;
+
   const ReaderSettings({
     this.fontSize = 18,
     this.fontFamily = ReaderFontFamily.book,
@@ -379,6 +425,10 @@ class ReaderSettings {
     this.bluetoothPageTurn = false,
     this.hideDictionaryUnavailableOnTap = true,
     this.toolbarBelowProgress = false,
+    this.pageFormatEnabled = false,
+    this.pageFormatCharactersPerLine = 40,
+    this.pageFormatLinesPerPage = 18,
+    this.pageFormatIndentCharacters = 1,
   });
 
   ReaderSettings copyWith({
@@ -431,6 +481,10 @@ class ReaderSettings {
     bool? bluetoothPageTurn,
     bool? hideDictionaryUnavailableOnTap,
     bool? toolbarBelowProgress,
+    bool? pageFormatEnabled,
+    int? pageFormatCharactersPerLine,
+    int? pageFormatLinesPerPage,
+    int? pageFormatIndentCharacters,
   }) {
     return ReaderSettings(
       fontSize: fontSize ?? this.fontSize,
@@ -491,6 +545,13 @@ class ReaderSettings {
       hideDictionaryUnavailableOnTap:
           hideDictionaryUnavailableOnTap ?? this.hideDictionaryUnavailableOnTap,
       toolbarBelowProgress: toolbarBelowProgress ?? this.toolbarBelowProgress,
+      pageFormatEnabled: pageFormatEnabled ?? this.pageFormatEnabled,
+      pageFormatCharactersPerLine:
+          pageFormatCharactersPerLine ?? this.pageFormatCharactersPerLine,
+      pageFormatLinesPerPage:
+          pageFormatLinesPerPage ?? this.pageFormatLinesPerPage,
+      pageFormatIndentCharacters:
+          pageFormatIndentCharacters ?? this.pageFormatIndentCharacters,
     );
   }
 }

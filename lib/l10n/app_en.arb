@@ -6513,6 +6513,26 @@
   },
   "readerLineSpacingTitle": "Line spacing",
   "readerLineSpacingSubtitle": "Adjusts the book’s original spacing. 1.00 keeps it unchanged.",
+  "readerPageFormatTitle": "Use specified page layout",
+  "@readerPageFormatTitle": {
+    "description": "Reader quick setting that applies a book-specific character and line grid"
+  },
+  "readerPageFormatSubtitle": "Set a character and line grid for this book. Applies to reflowable EPUB and TXT.",
+  "@readerPageFormatSubtitle": {
+    "description": "Explains the book-specific text grid setting"
+  },
+  "readerPageFormatCharactersPerLine": "Characters per line",
+  "@readerPageFormatCharactersPerLine": {
+    "description": "Reader page format slider for the number of characters on each line"
+  },
+  "readerPageFormatLinesPerPage": "Lines per page",
+  "@readerPageFormatLinesPerPage": {
+    "description": "Reader page format slider for the number of lines on each page"
+  },
+  "readerPageFormatIndent": "Paragraph indent (characters)",
+  "@readerPageFormatIndent": {
+    "description": "Reader page format slider for paragraph indentation in characters"
+  },
   "readerImageContrastTitle": "Contrast",
   "readerImageGammaTitle": "Gamma correction",
   "libraryBookRatingTitle": "Star rating",

@@ -5222,6 +5222,22 @@ class AppLocalizationsId extends AppLocalizations {
       'Sesuaikan jarak baris buku. 1,00 mempertahankan nilai asal.';
 
   @override
+  String get readerPageFormatTitle => 'Gunakan tata letak halaman khusus';
+
+  @override
+  String get readerPageFormatSubtitle =>
+      'Atur kisi teks untuk buku ini. Berlaku untuk EPUB reflow dan TXT.';
+
+  @override
+  String get readerPageFormatCharactersPerLine => 'Karakter per baris';
+
+  @override
+  String get readerPageFormatLinesPerPage => 'Baris per halaman';
+
+  @override
+  String get readerPageFormatIndent => 'Indentasi paragraf (karakter)';
+
+  @override
   String get readerImageContrastTitle => 'Kontras';
 
   @override

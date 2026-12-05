@@ -35,6 +35,7 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
   /// Used to persist per-book overrides when the user changes
   /// verticalText or readingDirection.
   int? _currentBookId;
+  Map<int, ReaderPageFormat> _pageFormatOverrides = const {};
 
   /// The current book's native vertical-text default as computed by
   /// [applyBookDefaults] (ignoring any per-book override). `null` when no
@@ -57,9 +58,9 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     }
 
     _hasLoadedPersistedSettings = true;
-    final persistedSettings = await ref
-        .read(readerSettingsStorageProvider)
-        .load();
+    final storage = ref.read(readerSettingsStorageProvider);
+    final persistedSettings = await storage.load();
+    _pageFormatOverrides = await storage.loadPageFormatOverrides();
     if (persistedSettings != null) {
       state = persistedSettings;
       _defaultFuriganaMode = persistedSettings.furiganaMode;
@@ -71,15 +72,21 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
   /// whenever one of the per-book fields (verticalText, readingDirection,
   /// furiganaMode) changed while a book is open.
   void _update(ReaderSettings next) {
-    final perBookFieldChanged =
+    final databaseBookFieldChanged =
         next.verticalText != state.verticalText ||
         next.readingDirection != state.readingDirection ||
         next.furiganaMode != state.furiganaMode;
+    final pageFormatChanged =
+        next.pageFormatEnabled != state.pageFormatEnabled ||
+        next.pageFormatCharactersPerLine != state.pageFormatCharactersPerLine ||
+        next.pageFormatLinesPerPage != state.pageFormatLinesPerPage ||
+        next.pageFormatIndentCharacters != state.pageFormatIndentCharacters;
     state = next;
     _persistSettings();
-    if (perBookFieldChanged) {
+    if (databaseBookFieldChanged) {
       _persistPerBookOverrides();
     }
+    if (pageFormatChanged) _persistPageFormatOverride();
   }
 
   void setFontSize(double size) {
@@ -179,6 +186,26 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
 
   void setLineSpacing(double spacing) {
     _update(state.copyWith(lineSpacing: spacing.clamp(0.7, 2.0).toDouble()));
+  }
+
+  void setPageFormatEnabled(bool enabled) {
+    _update(state.copyWith(pageFormatEnabled: enabled));
+  }
+
+  void setPageFormatCharactersPerLine(int count) {
+    _update(
+      state.copyWith(pageFormatCharactersPerLine: count.clamp(10, 100).toInt()),
+    );
+  }
+
+  void setPageFormatLinesPerPage(int count) {
+    _update(state.copyWith(pageFormatLinesPerPage: count.clamp(6, 60).toInt()));
+  }
+
+  void setPageFormatIndentCharacters(int count) {
+    _update(
+      state.copyWith(pageFormatIndentCharacters: count.clamp(0, 4).toInt()),
+    );
   }
 
   void setImageContrast(double contrast) {
@@ -371,11 +398,16 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     final effectiveFuriganaMode = overrideFuriganaMode != null
         ? furiganaModeFromString(overrideFuriganaMode)
         : _defaultFuriganaMode;
+    final pageFormat = _pageFormatOverrides[bookId] ?? const ReaderPageFormat();
 
     state = state.copyWith(
       verticalText: effectiveVerticalText,
       readingDirection: effectiveDirection,
       furiganaMode: effectiveFuriganaMode,
+      pageFormatEnabled: pageFormat.enabled,
+      pageFormatCharactersPerLine: pageFormat.charactersPerLine,
+      pageFormatLinesPerPage: pageFormat.linesPerPage,
+      pageFormatIndentCharacters: pageFormat.indentCharacters,
     );
   }
 
@@ -411,6 +443,25 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
             readingDirection: state.readingDirection.storageValue,
             furiganaMode: Value(state.furiganaMode.storageValue),
           ),
+    );
+  }
+
+  void _persistPageFormatOverride() {
+    final bookId = _currentBookId;
+    if (bookId == null) return;
+    _pageFormatOverrides = {
+      ..._pageFormatOverrides,
+      bookId: ReaderPageFormat(
+        enabled: state.pageFormatEnabled,
+        charactersPerLine: state.pageFormatCharactersPerLine,
+        linesPerPage: state.pageFormatLinesPerPage,
+        indentCharacters: state.pageFormatIndentCharacters,
+      ),
+    };
+    unawaited(
+      ref
+          .read(readerSettingsStorageProvider)
+          .savePageFormatOverrides(_pageFormatOverrides),
     );
   }
 }

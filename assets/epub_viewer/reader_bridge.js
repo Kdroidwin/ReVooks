@@ -9,6 +9,12 @@ var chapters = [];
 var hasSelection = false;
 var currentMargins = { horizontal: 28, vertical: 28 };
 var _lineSpacingFactor = 1.0;
+var _pageFormat = {
+  enabled: false,
+  charactersPerLine: 40,
+  linesPerPage: 18,
+  indentCharacters: 1
+};
 var _imageContrast = 1.0;
 var _imageGamma = 1.0;
 var _lineSpacingOriginals = new WeakMap();
@@ -357,6 +363,12 @@ function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customC
     callDart('loaded');
   });
 
+  rendition.on('resized', function () {
+    // Recalculate the text grid after rotation, split-view, or a margin
+    // change so the configured character and line counts follow the viewport.
+    _renderedIframeDocs().forEach(applyPageFormatToDoc);
+  });
+
   rendition.on('relocated', function (location) {
     if (!location || !location.start) return;
     _animateRelocatedPage(location);
@@ -513,6 +525,7 @@ function loadBook(cfi, direction, flow, snap, fontSize, foregroundColor, customC
     applyFuriganaStyleToDoc(doc);
     processSectionForFurigana(doc);
     applyLineSpacingToDoc(doc);
+    applyPageFormatToDoc(doc);
     applyImageAdjustmentsToDoc(doc);
     fitImagePage(contents);
 
@@ -2312,6 +2325,69 @@ function setReaderLineSpacing(factor) {
     : 1.0;
   _renderedIframeDocs().forEach(applyLineSpacingToDoc);
   if (rendition && rendition.manager) {
+    rendition.resize();
+  }
+}
+
+function applyPageFormatToDoc(doc) {
+  if (!doc || !doc.documentElement) return;
+  var style = doc.getElementById('revooks-page-format-style');
+  if (!_pageFormat.enabled ||
+      (rendition && rendition._layout &&
+       rendition._layout.name === 'pre-paginated')) {
+    if (style) style.remove();
+    return;
+  }
+
+  if (!style) {
+    style = doc.createElement('style');
+    style.id = 'revooks-page-format-style';
+    (doc.head || doc.documentElement).appendChild(style);
+  }
+
+  var win = doc.defaultView;
+  var body = doc.body || doc.documentElement;
+  var writingMode = win && win.getComputedStyle
+    ? win.getComputedStyle(body).writingMode || ''
+    : '';
+  var vertical = writingMode.indexOf('vertical') === 0 ||
+    writingMode.indexOf('sideways') === 0;
+  var width = Math.max(1, (win && win.innerWidth) ||
+    doc.documentElement.clientWidth || 1);
+  var height = Math.max(1, (win && win.innerHeight) ||
+    doc.documentElement.clientHeight || 1);
+  var charactersExtent = vertical ? height : width;
+  var linesExtent = vertical ? width : height;
+  var fontSize = charactersExtent / _pageFormat.charactersPerLine;
+  var lineHeight = linesExtent / _pageFormat.linesPerPage;
+  var safeFontSize = Math.max(8, Math.min(72, fontSize));
+  var safeLineHeight = Math.max(8, Math.min(120, lineHeight));
+  style.textContent =
+    'html, body {' +
+      'font-size:' + safeFontSize.toFixed(2) + 'px !important;' +
+      'line-height:' + safeLineHeight.toFixed(2) + 'px !important;' +
+    '}' +
+    'p {' +
+      'text-indent:' + _pageFormat.indentCharacters + 'em !important;' +
+      'margin-block-start:0 !important;' +
+      'margin-block-end:0 !important;' +
+    '}';
+}
+
+function setReaderPageFormat(config) {
+  config = config || {};
+  _pageFormat = {
+    enabled: config.enabled === true,
+    charactersPerLine: Math.max(10, Math.min(100,
+      Math.round(Number(config.charactersPerLine) || 40))),
+    linesPerPage: Math.max(6, Math.min(60,
+      Math.round(Number(config.linesPerPage) || 18))),
+    indentCharacters: Math.max(0, Math.min(4,
+      Math.round(Number(config.indentCharacters) || 0)))
+  };
+  _renderedIframeDocs().forEach(applyPageFormatToDoc);
+  if (rendition && rendition.manager) {
+    rendition.manager._stageSize = undefined;
     rendition.resize();
   }
 }

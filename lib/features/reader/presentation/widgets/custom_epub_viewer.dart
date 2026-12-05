@@ -84,6 +84,10 @@ class CustomEpubViewer extends StatefulWidget {
     this.horizontalMargin = 28,
     this.verticalMargin = 28,
     this.lineSpacing = 1,
+    this.pageFormatEnabled = false,
+    this.pageFormatCharactersPerLine = 40,
+    this.pageFormatLinesPerPage = 18,
+    this.pageFormatIndentCharacters = 1,
     this.imageContrast = 1,
     this.imageGamma = 1,
     this.forceHorizontalAxis = false,
@@ -141,6 +145,10 @@ class CustomEpubViewer extends StatefulWidget {
   final int horizontalMargin;
   final int verticalMargin;
   final double lineSpacing;
+  final bool pageFormatEnabled;
+  final int pageFormatCharactersPerLine;
+  final int pageFormatLinesPerPage;
+  final int pageFormatIndentCharacters;
   final double imageContrast;
   final double imageGamma;
   final bool forceHorizontalAxis;
@@ -902,6 +910,9 @@ class _CustomEpubViewerState extends State<CustomEpubViewer> {
 
     await _runJavascript('setExpandEpubImages(${widget.expandEpubImages})');
     await _runJavascript('setReaderLineSpacing(${widget.lineSpacing})');
+    await _runJavascript(
+      'setReaderPageFormat(${jsonEncode({'enabled': widget.pageFormatEnabled, 'charactersPerLine': widget.pageFormatCharactersPerLine, 'linesPerPage': widget.pageFormatLinesPerPage, 'indentCharacters': widget.pageFormatIndentCharacters})})',
+    );
     await _runJavascript(
       'setReaderImageAdjustments('
       '${widget.imageContrast}, ${widget.imageGamma})',

@@ -82,6 +82,45 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
                 }
               : null,
         ),
+        SettingsSwitchRow(
+          icon: Icons.grid_on_outlined,
+          title: l10n.readerPageFormatTitle,
+          subtitle: l10n.readerPageFormatSubtitle,
+          value: settings.pageFormatEnabled,
+          onChanged: notifier.setPageFormatEnabled,
+        ),
+        if (settings.pageFormatEnabled) ...[
+          SettingsSliderRow(
+            label: l10n.readerPageFormatCharactersPerLine,
+            valueLabel: '${settings.pageFormatCharactersPerLine}',
+            value: settings.pageFormatCharactersPerLine.toDouble(),
+            min: 10,
+            max: 100,
+            divisions: 90,
+            onChanged: (value) =>
+                notifier.setPageFormatCharactersPerLine(value.round()),
+          ),
+          SettingsSliderRow(
+            label: l10n.readerPageFormatLinesPerPage,
+            valueLabel: '${settings.pageFormatLinesPerPage}',
+            value: settings.pageFormatLinesPerPage.toDouble(),
+            min: 6,
+            max: 60,
+            divisions: 54,
+            onChanged: (value) =>
+                notifier.setPageFormatLinesPerPage(value.round()),
+          ),
+          SettingsSliderRow(
+            label: l10n.readerPageFormatIndent,
+            valueLabel: '${settings.pageFormatIndentCharacters}',
+            value: settings.pageFormatIndentCharacters.toDouble(),
+            min: 0,
+            max: 4,
+            divisions: 4,
+            onChanged: (value) =>
+                notifier.setPageFormatIndentCharacters(value.round()),
+          ),
+        ],
         if (_isNonNativeDisplayMode(
           settings,
           notifier.nativeVerticalTextForCurrentBook,

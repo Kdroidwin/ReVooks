@@ -5045,6 +5045,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get readerLineSpacingSubtitle => '本の行間を基準に調整します。1.00で元の設定になります。';
 
   @override
+  String get readerPageFormatTitle => '指定の版面で表示';
+
+  @override
+  String get readerPageFormatSubtitle =>
+      'この本だけに適用します。リフローEPUBとTXTを指定した字数・行数に整えます。';
+
+  @override
+  String get readerPageFormatCharactersPerLine => '1行の字数';
+
+  @override
+  String get readerPageFormatLinesPerPage => '1ページの行数';
+
+  @override
+  String get readerPageFormatIndent => '字下げ（字）';
+
+  @override
   String get readerImageContrastTitle => 'コントラスト';
 
   @override

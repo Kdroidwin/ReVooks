@@ -206,6 +206,17 @@ class CustomEpubController {
     _eval('setReaderLineSpacing($factor)');
   }
 
+  void setPageFormat({
+    required bool enabled,
+    required int charactersPerLine,
+    required int linesPerPage,
+    required int indentCharacters,
+  }) {
+    _eval(
+      'setReaderPageFormat(${jsonEncode({'enabled': enabled, 'charactersPerLine': charactersPerLine, 'linesPerPage': linesPerPage, 'indentCharacters': indentCharacters})})',
+    );
+  }
+
   void setImageAdjustments(double contrast, double gamma) {
     _eval('setReaderImageAdjustments($contrast, $gamma)');
   }

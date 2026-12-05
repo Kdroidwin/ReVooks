@@ -4959,6 +4959,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerLineSpacingSubtitle => '按书籍原有行距进行调整。1.00 保持原样。';
 
   @override
+  String get readerPageFormatTitle => '使用指定版式';
+
+  @override
+  String get readerPageFormatSubtitle => '为本书设置字数和行数，适用于可重排 EPUB 和 TXT。';
+
+  @override
+  String get readerPageFormatCharactersPerLine => '每行字数';
+
+  @override
+  String get readerPageFormatLinesPerPage => '每页行数';
+
+  @override
+  String get readerPageFormatIndent => '段落缩进（字）';
+
+  @override
   String get readerImageContrastTitle => '对比度';
 
   @override
@@ -9808,6 +9823,21 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get readerLineSpacingSubtitle => '按书籍原有行距进行调整。1.00 保持原样。';
+
+  @override
+  String get readerPageFormatTitle => '使用指定版式';
+
+  @override
+  String get readerPageFormatSubtitle => '为本书设置字数和行数，适用于可重排 EPUB 和 TXT。';
+
+  @override
+  String get readerPageFormatCharactersPerLine => '每行字数';
+
+  @override
+  String get readerPageFormatLinesPerPage => '每页行数';
+
+  @override
+  String get readerPageFormatIndent => '段落缩进（字）';
 
   @override
   String get readerImageContrastTitle => '对比度';

@@ -465,6 +465,22 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         _epubController.setLineSpacing(next.lineSpacing);
       }
 
+      final pageFormatChanged =
+          previous.pageFormatEnabled != next.pageFormatEnabled ||
+          previous.pageFormatCharactersPerLine !=
+              next.pageFormatCharactersPerLine ||
+          previous.pageFormatLinesPerPage != next.pageFormatLinesPerPage ||
+          previous.pageFormatIndentCharacters !=
+              next.pageFormatIndentCharacters;
+      if (pageFormatChanged && _isEpubLoaded) {
+        _epubController.setPageFormat(
+          enabled: next.pageFormatEnabled,
+          charactersPerLine: next.pageFormatCharactersPerLine,
+          linesPerPage: next.pageFormatLinesPerPage,
+          indentCharacters: next.pageFormatIndentCharacters,
+        );
+      }
+
       if ((previous.imageContrast != next.imageContrast ||
               previous.imageGamma != next.imageGamma) &&
           _isEpubLoaded) {
@@ -603,6 +619,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                               horizontalMargin: settings.horizontalPadding,
                               verticalMargin: settings.verticalPadding,
                               lineSpacing: settings.lineSpacing,
+                              pageFormatEnabled: settings.pageFormatEnabled,
+                              pageFormatCharactersPerLine:
+                                  settings.pageFormatCharactersPerLine,
+                              pageFormatLinesPerPage:
+                                  settings.pageFormatLinesPerPage,
+                              pageFormatIndentCharacters:
+                                  settings.pageFormatIndentCharacters,
                               imageContrast: settings.imageContrast,
                               imageGamma: settings.imageGamma,
                               // When vertical text is disabled, epub.js still reads

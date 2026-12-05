@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:mekuru/features/reader/data/models/reader_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -5,6 +7,13 @@ abstract class ReaderSettingsStorage {
   Future<ReaderSettings?> load();
 
   Future<void> save(ReaderSettings settings);
+
+  Future<Map<int, ReaderPageFormat>> loadPageFormatOverrides() async =>
+      const {};
+
+  Future<void> savePageFormatOverrides(
+    Map<int, ReaderPageFormat> overrides,
+  ) async {}
 }
 
 class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
@@ -59,6 +68,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   static const _hideDictionaryUnavailableOnTapKey =
       'reader.hide_dictionary_unavailable_on_tap';
   static const _toolbarBelowProgressKey = 'reader.toolbar_below_progress';
+  static const _pageFormatOverridesKey = 'reader.page_format_overrides';
 
   /// Every SharedPreferences key this storage reads or writes. The backup
   /// service derives its reader key list from this, so a key added here is
@@ -109,6 +119,7 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _bluetoothPageTurnKey,
     _hideDictionaryUnavailableOnTapKey,
     _toolbarBelowProgressKey,
+    _pageFormatOverridesKey,
   ];
 
   @override
@@ -300,5 +311,40 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     } else {
       await prefs.setDouble(_brightnessKey, brightness);
     }
+  }
+
+  @override
+  Future<Map<int, ReaderPageFormat>> loadPageFormatOverrides() async {
+    final prefs = await SharedPreferences.getInstance();
+    final encoded = prefs.getString(_pageFormatOverridesKey);
+    if (encoded == null || encoded.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(encoded);
+      if (decoded is! Map) return const {};
+      final result = <int, ReaderPageFormat>{};
+      for (final entry in decoded.entries) {
+        final bookId = int.tryParse(entry.key.toString());
+        if (bookId != null && bookId > 0) {
+          result[bookId] = ReaderPageFormat.fromJson(entry.value);
+        }
+      }
+      return result;
+    } on FormatException {
+      return const {};
+    }
+  }
+
+  @override
+  Future<void> savePageFormatOverrides(
+    Map<int, ReaderPageFormat> overrides,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _pageFormatOverridesKey,
+      jsonEncode({
+        for (final entry in overrides.entries)
+          entry.key.toString(): entry.value.toJson(),
+      }),
+    );
   }
 }

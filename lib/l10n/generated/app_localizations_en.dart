@@ -5197,6 +5197,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Adjusts the book’s original spacing. 1.00 keeps it unchanged.';
 
   @override
+  String get readerPageFormatTitle => 'Use specified page layout';
+
+  @override
+  String get readerPageFormatSubtitle =>
+      'Set a character and line grid for this book. Applies to reflowable EPUB and TXT.';
+
+  @override
+  String get readerPageFormatCharactersPerLine => 'Characters per line';
+
+  @override
+  String get readerPageFormatLinesPerPage => 'Lines per page';
+
+  @override
+  String get readerPageFormatIndent => 'Paragraph indent (characters)';
+
+  @override
   String get readerImageContrastTitle => 'Contrast';
 
   @override
