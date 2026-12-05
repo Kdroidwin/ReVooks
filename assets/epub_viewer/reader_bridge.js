@@ -920,6 +920,10 @@ function next() {
         rendition.display(nextItem.href);
       } else {
         console.log('[EPUB_BRIDGE] next() already at last section');
+        // Generated web-novel EPUBs contain one episode, so their final
+        // spine section is the episode boundary. Let Dart advance the
+        // surrounding novel reader; ordinary EPUBs simply ignore this event.
+        callDart('reachedEnd');
       }
     } else {
       console.log('[EPUB_BRIDGE] next() could not get spine item at index=' + start.index);

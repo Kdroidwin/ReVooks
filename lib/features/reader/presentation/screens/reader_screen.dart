@@ -194,7 +194,6 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   bool _seekInFlight = false;
   bool _displayedSeekInFlight = false;
   bool _novelChapterSeekInFlight = false;
-  bool _nativeNovelChapterLastPage = false;
   bool _initialDisplayedProgressApplied = false;
   double? _pendingSeek;
   Timer? _seekSettleFallback;
@@ -665,6 +664,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                   s.expandEpubImages,
                                 );
                               },
+                              onReachedEnd: _onEpubReachedEnd,
                               onChaptersLoaded: (chapters) {
                                 if (!mounted) return;
                                 debugPrint(
@@ -758,18 +758,6 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                     : location.progress.clamp(0.0, 1.0);
                                 final normalizedProgress =
                                     _novelOverallProgress(localProgress);
-                                if (widget.progressFromDisplayedPage) {
-                                  final isLastDisplayedPage =
-                                      displayedPage != null &&
-                                      displayedTotal != null &&
-                                      displayedPage >= 1 &&
-                                      displayedTotal >= 1 &&
-                                      displayedPage >= displayedTotal;
-                                  _nativeNovelChapterLastPage =
-                                      isLastDisplayedPage ||
-                                      localProgress >= 0.995;
-                                }
-
                                 // Only trust progress values after epub.js has
                                 // generated locations; before that, percentage is 0.
                                 if (_locationsReady &&
@@ -2060,27 +2048,34 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       );
       return;
     }
-    final chapterCount = widget.novelEpisodeCount;
-    final chapterIndex = widget.novelEpisodeIndex;
-    final nextChapter = widget.onNovelProgressSeek;
-    if (ref.read(readerSettingsProvider).autoNextNovelChapter &&
-        widget.progressFromDisplayedPage &&
-        chapterCount != null &&
-        chapterIndex != null &&
-        chapterIndex + 1 < chapterCount &&
-        nextChapter != null) {
-      if (_nativeNovelChapterLastPage) {
-        if (_novelChapterSeekInFlight) return;
-        _novelChapterSeekInFlight = true;
-        unawaited(nextChapter(context, chapterIndex + 1, 0.0));
-        return;
-      }
-    }
     debugPrint('[READER] goForward executing');
     if (!ref.read(readerSettingsProvider).scrollView) {
       _sessionTracker.recordPageTurn();
     }
     _epubController.next();
+  }
+
+  /// Called by epub.js only when a forward turn reaches the final spine item.
+  /// This is the authoritative end signal for generated one-episode EPUBs;
+  /// displayed-page metadata can be absent or incomplete for those files.
+  void _onEpubReachedEnd() {
+    if (!mounted ||
+        !ref.read(readerSettingsProvider).autoNextNovelChapter ||
+        !widget.progressFromDisplayedPage ||
+        _novelChapterSeekInFlight) {
+      return;
+    }
+    final chapterCount = widget.novelEpisodeCount;
+    final chapterIndex = widget.novelEpisodeIndex;
+    final nextChapter = widget.onNovelProgressSeek;
+    if (chapterCount == null ||
+        chapterIndex == null ||
+        chapterIndex + 1 >= chapterCount ||
+        nextChapter == null) {
+      return;
+    }
+    _novelChapterSeekInFlight = true;
+    unawaited(nextChapter(context, chapterIndex + 1, 0.0));
   }
 
   void _goBackward() {

@@ -97,6 +97,7 @@ class CustomEpubViewer extends StatefulWidget {
     this.furiganaJlptLevel = 3,
     this.furiganaKnownKanji = const {},
     this.onLoaded,
+    this.onReachedEnd,
     this.onChaptersLoaded,
     this.onRelocated,
     this.onSelection,
@@ -176,6 +177,9 @@ class CustomEpubViewer extends StatefulWidget {
   final Set<int> furiganaKnownKanji;
 
   final VoidCallback? onLoaded;
+
+  /// The EPUB bridge was asked to advance past its final spine section.
+  final VoidCallback? onReachedEnd;
   final ValueChanged<List<EpubChapter>>? onChaptersLoaded;
   final ValueChanged<EpubLocation>? onRelocated;
   final ValueChanged<EpubSelectionData>? onSelection;
@@ -420,6 +424,15 @@ class _CustomEpubViewerState extends State<CustomEpubViewer> {
     controller.addJavaScriptHandler(
       handlerName: 'loaded',
       callback: (_) => widget.onLoaded?.call(),
+    );
+
+    controller.addJavaScriptHandler(
+      handlerName: 'reachedEnd',
+      callback: (_) {
+        if (!_isActiveController(controller)) return null;
+        widget.onReachedEnd?.call();
+        return null;
+      },
     );
 
     controller.addJavaScriptHandler(
