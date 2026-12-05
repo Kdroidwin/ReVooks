@@ -475,6 +475,7 @@ class BookImportNotifier extends Notifier<BookImportState> {
   Future<int> importFiles(
     List<String> filePaths, {
     required String format,
+    String? Function(String path)? titleForPath,
     String? safTreeUri,
     String Function(String path)? formatForPath,
     String? Function(String path)? safTreeUriForPath,
@@ -536,6 +537,7 @@ class BookImportNotifier extends Notifier<BookImportState> {
           final book = await importOne(
             filePath,
             format: fileFormat,
+            title: titleForPath?.call(filePath),
             safTreeUri: safTreeUriForPath?.call(filePath) ?? safTreeUri,
             targetLibraryId: fileTargetLibraryId,
             useActiveLibrary: false,
@@ -627,6 +629,20 @@ class BookImportNotifier extends Notifier<BookImportState> {
                 )
                 .then(explainIfScanned),
             'txt' => repo.importText(filePath),
+            'audio' => repo
+                .addExternalLinkedAudioBook(
+                  filePath,
+                  title: title,
+                  returnExisting: true,
+                )
+                .then((book) {
+                  if (book == null) {
+                    throw UnsupportedError(
+                      'This audiobook file is unavailable.',
+                    );
+                  }
+                  return book;
+                }),
             'manga' || 'manga_saf' => repo.importMangaFromFile(
               filePath,
               safTreeUri: safTreeUri,

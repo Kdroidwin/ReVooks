@@ -111,8 +111,13 @@ class AndroidSafFailure {
 class AndroidSafDocument {
   final String uri;
   final int sizeBytes;
+  final String displayName;
 
-  const AndroidSafDocument({required this.uri, required this.sizeBytes});
+  const AndroidSafDocument({
+    required this.uri,
+    required this.sizeBytes,
+    this.displayName = '',
+  });
 }
 
 /// A file inside a folder the user granted Mekuru access to.
@@ -478,12 +483,25 @@ class AndroidSafService {
       return AndroidSafDocument(
         uri: uri,
         sizeBytes: (result['sizeBytes'] as num?)?.toInt() ?? 0,
+        displayName: result['displayName'] as String? ?? '',
       );
     } on MissingPluginException {
       return null;
     } on PlatformException catch (e) {
       debugPrint('[AndroidSaf] pickDocument failed: $e');
       rethrow;
+    }
+  }
+
+  /// Queries a persisted document's size without reading its contents.
+  static Future<int?> getDocumentSize(String uri) async {
+    try {
+      return await _channel.invokeMethod<int>('getDocumentSize', {'uri': uri});
+    } on MissingPluginException {
+      return null;
+    } on PlatformException catch (e) {
+      _report(AndroidSafFailure.fromPlatformException('getDocumentSize', e));
+      return null;
     }
   }
 

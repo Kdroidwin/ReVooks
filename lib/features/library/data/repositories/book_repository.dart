@@ -17,6 +17,7 @@ import 'package:mekuru/features/backup/data/models/full_backup_manifest.dart';
 import 'package:mekuru/features/library/data/services/epub_manga_converter.dart';
 import 'package:mekuru/features/library/data/services/saf_book_reference.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
+import 'package:mekuru/features/library/data/services/audio_book_formats.dart';
 import 'package:mekuru/features/library/data/services/lanczos3_resize.dart';
 import 'package:mekuru/features/library/data/services/plain_text_epub.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
@@ -632,6 +633,79 @@ class BookRepository {
       book = (await getBookById(id))!;
     }
     return book;
+  }
+
+  /// Adds an audiobook source without copying its media into app storage.
+  /// Android document-picker URIs keep their persisted SAF grant; ordinary
+  /// filesystem paths use the same external reference format as linked EPUBs.
+  Future<Book?> addExternalLinkedAudioBook(
+    String sourcePath, {
+    String? title,
+    bool returnExisting = false,
+  }) async {
+    final isContentUri = AndroidSafService.isContentUri(sourcePath);
+    final normalizedPath = isContentUri
+        ? sourcePath
+        : File(sourcePath).absolute.path;
+    final extension = p.extension(
+      isContentUri ? Uri.parse(sourcePath).path : normalizedPath,
+    ).toLowerCase();
+    if (!audioBookExtensions.contains(extension)) return null;
+    if (!isContentUri && !await File(normalizedPath).exists()) return null;
+    final storedPath = isContentUri
+        ? normalizedPath
+        : ExternalBookReference(path: normalizedPath).encode();
+    final existing = await (_db.select(
+      _db.books,
+    )..where((book) => book.filePath.equals(storedPath))).getSingleOrNull();
+    if (existing != null) return returnExisting ? existing : null;
+    final bookTitle = title?.trim().isNotEmpty == true
+        ? title!.trim()
+        : p.basenameWithoutExtension(
+            isContentUri ? Uri.parse(sourcePath).path : normalizedPath,
+          );
+    final id = await _db
+        .into(_db.books)
+        .insert(
+          BooksCompanion.insert(
+            title: bookTitle,
+            filePath: storedPath,
+            bookType: const Value('audio'),
+          ),
+        );
+    return getBookById(id);
+  }
+
+  /// Adds an audiobook inside a linked SAF folder, retaining the folder
+  /// permission and keeping the large source file in its original location.
+  Future<Book?> addSafLinkedAudioBook({
+    required String treeUri,
+    required String relativePath,
+  }) async {
+    final normalizedPath = _normalizeSafRelativePath(relativePath);
+    if (!audioBookExtensions.contains(
+      p.posix.extension(normalizedPath).toLowerCase(),
+    )) {
+      return null;
+    }
+    final storedPath = SafBookReference(
+      treeUri: treeUri,
+      relativePath: normalizedPath,
+    ).encode();
+    final existing = await (_db.select(
+      _db.books,
+    )..where((book) => book.filePath.equals(storedPath))).getSingleOrNull();
+    if (existing != null) return null;
+    final id = await _db
+        .into(_db.books)
+        .insert(
+          BooksCompanion.insert(
+            title: p.posix.basenameWithoutExtension(normalizedPath),
+            filePath: storedPath,
+            bookType: const Value('audio'),
+          ),
+        );
+    return getBookById(id);
   }
 
   /// Adds a SAF-backed image folder as one manga book. Page metadata stays in
@@ -1804,6 +1878,31 @@ class BookRepository {
     onProgressWritten?.call(bookId);
   }
 
+  /// Saves an audiobook's exact resume point in the existing backup-friendly
+  /// locator and progress columns.
+  Future<void> updateAudioProgress(
+    int bookId, {
+    required int positionMs,
+    required int durationMs,
+  }) async {
+    final safeDurationMs = durationMs.clamp(0, 1 << 62).toInt();
+    final safePositionMs = positionMs
+        .clamp(0, safeDurationMs > 0 ? safeDurationMs : 1 << 62)
+        .toInt();
+    await (_db.update(_db.books)..where((book) => book.id.equals(bookId)))
+        .write(
+          BooksCompanion(
+            lastReadCfi: Value('audio:$safePositionMs'),
+            readProgress: Value(
+              safeDurationMs > 0
+                  ? (safePositionMs / safeDurationMs).clamp(0.0, 1.0)
+                  : 0,
+            ),
+            lastReadAt: Value(DateTime.now()),
+          ),
+        );
+  }
+
   /// Update total pages count.
   Future<void> updateTotalPages(int bookId, int totalPages) =>
       (_db.update(_db.books)..where((t) => t.id.equals(bookId))).write(
@@ -1864,6 +1963,23 @@ class BookRepository {
     'ON CONFLICT(book_id) DO UPDATE SET rating = excluded.rating',
     [bookId, rating.clamp(0, 5).toInt()],
   );
+
+  Future<String> getRatingComment(int bookId) async {
+    final row = await _db
+        .customSelect(
+          'SELECT comment FROM book_ratings WHERE book_id = ?',
+          variables: [Variable.withInt(bookId)],
+        )
+        .getSingleOrNull();
+    return row?.read<String>('comment') ?? '';
+  }
+
+  Future<void> setRatingComment(int bookId, String comment) =>
+      _db.customStatement(
+        'INSERT INTO book_ratings (book_id, rating, comment) VALUES (?, 0, ?) '
+        'ON CONFLICT(book_id) DO UPDATE SET comment = excluded.comment',
+        [bookId, comment.trim()],
+      );
 
   /// Save per-book display overrides (verticalText, readingDirection,
   /// and furiganaMode).
@@ -2095,7 +2211,8 @@ class BookRepository {
     final book = await getBookById(bookId);
     if (book != null &&
         (SafBookReference.decode(book.filePath) != null ||
-            ExternalBookReference.decode(book.filePath) != null)) {
+            ExternalBookReference.decode(book.filePath) != null ||
+            AndroidSafService.isContentUri(book.filePath))) {
       try {
         final supportDirectory = await getApplicationSupportDirectory();
         final linkedCoverDirectory = Directory(
@@ -2110,7 +2227,8 @@ class BookRepository {
     }
     if (book != null &&
         SafBookReference.decode(book.filePath) == null &&
-        ExternalBookReference.decode(book.filePath) == null) {
+        ExternalBookReference.decode(book.filePath) == null &&
+        !AndroidSafService.isContentUri(book.filePath)) {
       // Manga rows store the import dir itself; EPUB rows store its
       // `content/` subdir. The name guard makes it impossible for a
       // malformed row to resolve to the books root — and deletes the
@@ -2173,7 +2291,8 @@ class BookRepository {
       final referenced = <String>{};
       for (final book in books) {
         if (SafBookReference.decode(book.filePath) != null ||
-            ExternalBookReference.decode(book.filePath) != null) {
+            ExternalBookReference.decode(book.filePath) != null ||
+            AndroidSafService.isContentUri(book.filePath)) {
           continue;
         }
         final own = claimedDirNames(book.filePath).toList();

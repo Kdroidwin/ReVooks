@@ -154,6 +154,9 @@ Future<int?> _bookInfoFileSize(
   if (treeUri != null && relativePath != null) {
     return _measureSafBookPath(treeUri, relativePath);
   }
+  if (AndroidSafService.isContentUri(path)) {
+    return AndroidSafService.getDocumentSize(path);
+  }
   return compute(_measureLocalBookPath, path);
 }
 
@@ -944,6 +947,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     icon: const Icon(Icons.photo_library),
                     label: Text(l10n.libraryImportManga),
                   ),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      AppHaptics.light();
+                      _importAudiobook(ref);
+                    },
+                    icon: const Icon(Icons.headphones_outlined),
+                    label: Text(l10n.libraryImportAudiobookTitle),
+                  ),
                   // One tap installs the starter pack; Downloads shows the
                   // progress.
                   OutlinedButton.icon(
@@ -1301,6 +1312,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   _importPdf(ref);
                 },
               ),
+              ListTile(
+                leading: const Icon(Icons.headphones_outlined),
+                title: Text(l10n.libraryImportAudiobookTitle),
+                subtitle: Text(l10n.libraryImportAudiobookSubtitle),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _importAudiobook(ref);
+                },
+              ),
               // One row per enabled Komga/Kavita server. Servers are a source
               // of books, so they live under "+" rather than as library chrome.
               Consumer(
@@ -1475,6 +1495,45 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         .importFiles(filePaths, format: 'pdf');
   }
 
+  /// Registers audiobook media by reference so large recordings stay in their
+  /// original folder. On Android a persisted SAF document grant is used.
+  Future<void> _importAudiobook(WidgetRef ref) async {
+    if (Platform.isAndroid) {
+      final document = await AndroidSafService.pickDocument(
+        mimeTypes: const ['audio/*'],
+      );
+      if (document == null || !mounted) return;
+      await ref
+          .read(bookImportProvider.notifier)
+          .importFiles(
+            [document.uri],
+            format: 'audio',
+            titleForPath: (_) => p.basenameWithoutExtension(
+              document.displayName,
+            ),
+          );
+      return;
+    }
+    final files = await _pickFilePaths(const [
+      'mp3',
+      'm4a',
+      'm4b',
+      'aac',
+      'ogg',
+      'opus',
+      'wav',
+      'flac',
+    ]);
+    if (files.isEmpty || !mounted) return;
+    await ref
+        .read(bookImportProvider.notifier)
+        .importFiles(
+          files,
+          format: 'audio',
+          titleForPath: p.basenameWithoutExtension,
+        );
+  }
+
   /// A CBZ without OCR data says so after import (importOne).
   Future<void> _importCbz(WidgetRef ref) async {
     // The import reads the file's bytes to tell ZIP from RAR, so a .cbr that
@@ -1627,6 +1686,87 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final base = normalized.isEmpty ? documentId : p.posix.basename(normalized);
     return base.isEmpty ? context.l10n.librarySelectedFolder : base;
   }
+}
+
+class _BookRatingCommentEditor extends StatefulWidget {
+  const _BookRatingCommentEditor({
+    super.key,
+    required this.initialText,
+    required this.onSave,
+  });
+
+  final String initialText;
+  final Future<void> Function(String comment) onSave;
+
+  @override
+  State<_BookRatingCommentEditor> createState() =>
+      _BookRatingCommentEditorState();
+}
+
+class _BookRatingCommentEditorState extends State<_BookRatingCommentEditor> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialText,
+  );
+  bool _saving = false;
+
+  Future<void> _save() async {
+    setState(() => _saving = true);
+    try {
+      await widget.onSave(_controller.text);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.libraryRatingCommentFailed),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _controller,
+          minLines: 2,
+          maxLines: 5,
+          maxLength: 2000,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: context.l10n.libraryRatingCommentTitle,
+            hintText: context.l10n.libraryRatingCommentHint,
+            alignLabelWithHint: true,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: FilledButton.tonalIcon(
+            onPressed: _saving ? null : _save,
+            icon: _saving
+                ? const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.save_outlined),
+            label: Text(context.l10n.libraryRatingCommentSave),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// What Delete OCR does for a manga, when the options sheet offers it.
@@ -2006,11 +2146,15 @@ class _BookTileState extends ConsumerState<_BookTile>
     final isSafLinked =
         SafBookReference.decode(book.filePath) != null ||
         ExternalBookReference.decode(book.filePath) != null ||
+        AndroidSafService.isContentUri(book.filePath) ||
         isSafLinkedArchive;
     final lowRamMode = ref.read(lowRamModeProvider);
     final ratingFuture = container
         .read(bookRepositoryProvider)
         .getRating(book.id);
+    final ratingCommentFuture = container
+        .read(bookRepositoryProvider)
+        .getRatingComment(book.id);
     showModalBottomSheet(
       context: context,
       // The sheet can exceed the default max height on small screens
@@ -2045,7 +2189,7 @@ class _BookTileState extends ConsumerState<_BookTile>
                   _showBookBookmarks(context);
                 },
               ),
-              if (book.bookType != 'manga') ...[
+              if (book.bookType != 'manga' && book.bookType != 'audio') ...[
                 ListTile(
                   leading: const Icon(Icons.highlight),
                   title: Text(context.l10n.readerHighlightsTooltip),
@@ -2215,6 +2359,35 @@ class _BookTileState extends ConsumerState<_BookTile>
                   },
                 ),
               ),
+              FutureBuilder<String>(
+                future: ratingCommentFuture,
+                builder: (context, snapshot) {
+                  if (!snapshot.hasData) {
+                    return const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: LinearProgressIndicator(),
+                    );
+                  }
+                  return _BookRatingCommentEditor(
+                    key: ValueKey(book.id),
+                    initialText: snapshot.data!,
+                    onSave: (comment) async {
+                      await container
+                          .read(bookRepositoryProvider)
+                          .setRatingComment(book.id, comment);
+                      if (sheetContext.mounted) {
+                        ScaffoldMessenger.of(sheetContext).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              sheetContext.l10n.libraryRatingCommentSaved,
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                  );
+                },
+              ),
               ListTile(
                 leading: const Icon(Icons.edit_outlined),
                 title: Text(context.l10n.commonRename),
@@ -2326,7 +2499,8 @@ class _BookTileState extends ConsumerState<_BookTile>
       // Copy picked image to the book's storage directory.
       final isLinked =
           SafBookReference.decode(book.filePath) != null ||
-          ExternalBookReference.decode(book.filePath) != null;
+          ExternalBookReference.decode(book.filePath) != null ||
+          AndroidSafService.isContentUri(book.filePath);
       final bookDir = !isLinked
           ? Directory(book.filePath).parent
           : Directory(

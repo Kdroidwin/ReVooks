@@ -197,6 +197,8 @@ class BackupBookEntry {
 
   /// Five-star rating; null in backups predating ratings, which restores keep.
   final int? rating;
+  /// Reader-written review; null in backups predating review comments.
+  final String? ratingComment;
   final List<BackupBookmarkEntry> bookmarks;
   final List<BackupHighlightEntry> highlights;
 
@@ -223,6 +225,7 @@ class BackupBookEntry {
     this.mangaSpreadShift,
     this.favorite,
     this.rating,
+    this.ratingComment,
     required this.bookmarks,
     required this.highlights,
     this.collections = const [],
@@ -248,6 +251,7 @@ class BackupBookEntry {
         mangaSpreadShift: mangaSpreadShift,
         favorite: favorite,
         rating: rating,
+        ratingComment: ratingComment,
         bookmarks: bookmarks,
         highlights: highlights,
         collections: collections,

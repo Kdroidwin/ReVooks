@@ -80,6 +80,7 @@ class MainActivity : FlutterActivity() {
     private var fullBackupRecovered = false
     private val gemmaBridge = GemmaBridge()
     private var readerTtsBridge: ReaderTtsBridge? = null
+    private var audiobookPlayerBridge: AudiobookPlayerBridge? = null
     private var bluetoothReaderChannel: MethodChannel? = null
     private var bluetoothReaderSession: MediaSession? = null
 
@@ -119,6 +120,8 @@ class MainActivity : FlutterActivity() {
         gemmaBridge.dispose()
         readerTtsBridge?.dispose()
         readerTtsBridge = null
+        audiobookPlayerBridge?.dispose()
+        audiobookPlayerBridge = null
         super.onDestroy()
     }
 
@@ -142,6 +145,10 @@ class MainActivity : FlutterActivity() {
         fullBackupBridge.attach(flutterEngine.dartExecutor.binaryMessenger)
         gemmaBridge.attach(flutterEngine.dartExecutor.binaryMessenger)
         readerTtsBridge = ReaderTtsBridge(
+            this,
+            flutterEngine.dartExecutor.binaryMessenger,
+        )
+        audiobookPlayerBridge = AudiobookPlayerBridge(
             this,
             flutterEngine.dartExecutor.binaryMessenger,
         )
@@ -557,6 +564,14 @@ class MainActivity : FlutterActivity() {
                     resolveTreeDocumentUri(Uri.parse(treeUri), relativePath)?.toString()
                 }
             }
+            "getDocumentSize" -> {
+                val uriString = call.argument<String>("uri")
+                if (uriString.isNullOrBlank()) {
+                    result.error("bad_args", "uri is required", null)
+                    return
+                }
+                runIo(result) { documentSize(Uri.parse(uriString)) }
+            }
             "pickDocument" -> {
                 val mimeTypes = call.argument<List<String>>("mimeTypes") ?: emptyList()
                 requestDocument(mimeTypes, result)
@@ -608,7 +623,32 @@ class MainActivity : FlutterActivity() {
             } catch (_: SecurityException) {
                 // Not persistable; the grant still lasts for this process.
             }
-            mapOf("uri" to uri.toString(), "sizeBytes" to documentSize(uri))
+            mapOf(
+                "uri" to uri.toString(),
+                "sizeBytes" to documentSize(uri),
+                "displayName" to documentName(uri),
+            )
+        }
+    }
+
+    private fun documentName(uri: Uri): String {
+        return try {
+            contentResolver.query(
+                uri,
+                arrayOf(OpenableColumns.DISPLAY_NAME),
+                null,
+                null,
+                null,
+            )?.use { cursor ->
+                val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (cursor.moveToFirst() && nameIndex >= 0 && !cursor.isNull(nameIndex)) {
+                    cursor.getString(nameIndex)
+                } else {
+                    null
+                }
+            } ?: uri.lastPathSegment.orEmpty()
+        } catch (_: Exception) {
+            uri.lastPathSegment.orEmpty()
         }
     }
 

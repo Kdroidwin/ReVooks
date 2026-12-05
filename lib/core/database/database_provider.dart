@@ -261,8 +261,14 @@ class AppDatabase extends _$AppDatabase {
         'CREATE TABLE IF NOT EXISTS book_ratings ('
         'book_id INTEGER PRIMARY KEY, '
         'rating INTEGER NOT NULL DEFAULT 0 '
-        'CHECK (rating BETWEEN 0 AND 5))',
+        'CHECK (rating BETWEEN 0 AND 5), '
+        'comment TEXT NOT NULL DEFAULT \'\')',
       );
+      if (!(await _tableColumnNames('book_ratings')).contains('comment')) {
+        await customStatement(
+          "ALTER TABLE book_ratings ADD COLUMN comment TEXT NOT NULL DEFAULT ''",
+        );
+      }
       await _ensureGlossaryFtsIfNeeded();
     },
   );

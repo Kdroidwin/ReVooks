@@ -79,6 +79,13 @@ class BackupService {
               .get())
         row.read<int>('book_id'): row.read<int>('rating').clamp(0, 5).toInt(),
     };
+    final ratingComments = {
+      for (final row
+          in await _db
+              .customSelect('SELECT book_id, comment FROM book_ratings')
+              .get())
+        row.read<int>('book_id'): row.read<String>('comment'),
+    };
     final serverConnections = await _db.select(_db.serverConnections).get();
 
     final allCollections = await _db.select(_db.collections).get();
@@ -131,6 +138,7 @@ class BackupService {
           mangaSpreadShift: book.mangaSpreadShift,
           favorite: book.isFavorite,
           rating: ratings[book.id] ?? 0,
+          ratingComment: ratingComments[book.id] ?? '',
           collections: collectionRefsByBook[book.id] ?? const [],
           serverLink: book.serverConnectionId != null && book.remoteIds != null
               ? BackupServerLink(

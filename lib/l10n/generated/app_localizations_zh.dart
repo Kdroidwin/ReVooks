@@ -4966,6 +4966,65 @@ class AppLocalizationsZh extends AppLocalizations {
   String readerAutoPageTurnSeconds({required int seconds}) {
     return '每 $seconds 秒';
   }
+
+  @override
+  String get libraryImportAudiobookTitle => 'Add audiobook';
+
+  @override
+  String get libraryImportAudiobookSubtitle =>
+      'Add an audio file without copying it into the app.';
+
+  @override
+  String get audioBookPlay => 'Play';
+
+  @override
+  String get audioBookPause => 'Pause';
+
+  @override
+  String audioBookSpeed({required double rate}) {
+    return 'Speed: $rate×';
+  }
+
+  @override
+  String get audioBookBackTenSeconds => 'Back 10 seconds';
+
+  @override
+  String get audioBookForwardThirtySeconds => 'Forward 30 seconds';
+
+  @override
+  String audioBookFailed({required Object details}) {
+    return 'Could not play this audio file: $details';
+  }
+
+  @override
+  String get libraryRatingCommentTitle => 'Reader review';
+
+  @override
+  String get libraryRatingCommentHint => 'Add a note about this book';
+
+  @override
+  String get libraryRatingCommentSave => 'Save review';
+
+  @override
+  String get libraryRatingCommentSaved => 'Review saved';
+
+  @override
+  String get libraryRatingCommentFailed => 'Could not save the review';
+
+  @override
+  String get readerHideDictionaryUnavailableTitle =>
+      'Hide dictionary unavailable notices';
+
+  @override
+  String get readerHideDictionaryUnavailableSubtitle =>
+      'Do not show a message when a page tap cannot open a dictionary.';
+
+  @override
+  String get readerToolbarBelowProgressTitle => 'Toolbar below progress bar';
+
+  @override
+  String get readerToolbarBelowProgressSubtitle =>
+      'Place reader actions underneath the page progress bar.';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

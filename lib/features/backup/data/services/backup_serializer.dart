@@ -264,6 +264,7 @@ class BackupSerializer {
       'mangaSpreadShift': entry.mangaSpreadShift,
       'favorite': entry.favorite,
       'rating': entry.rating,
+      'ratingComment': entry.ratingComment,
       'collections': entry.collections
           .map((c) => {'name': c.name, 'position': c.position})
           .toList(),
@@ -414,6 +415,7 @@ class BackupSerializer {
       mangaSpreadShift: item['mangaSpreadShift'] as bool?,
       favorite: item['favorite'] as bool?,
       rating: item['rating'] as int?,
+      ratingComment: item['ratingComment'] as String?,
       collections: [
         for (final c in item['collections'] as List? ?? const [])
           _decodeCollectionRef(c),

@@ -7,6 +7,7 @@ import 'package:mekuru/features/library/presentation/providers/library_providers
 import 'package:mekuru/features/manga/presentation/screens/manga_reader_screen.dart';
 import 'package:mekuru/features/reader/presentation/screens/reader_screen.dart';
 import 'package:mekuru/features/free_books/presentation/screens/native_novel_reader_screen.dart';
+import 'package:mekuru/features/reader/presentation/screens/audio_book_reader_screen.dart';
 import 'package:mekuru/shared/widgets/glass_tab_bar.dart';
 
 /// The one way to push a screen. Stable route names keep navigation and
@@ -51,9 +52,15 @@ const _fullBleedRoutes = {
   'reader',
   'manga_reader',
   'native_novel_reader',
+  'audio_book_reader',
   'epub_image_zoom',
 };
-const _readerRoutes = {'reader', 'manga_reader', 'native_novel_reader'};
+const _readerRoutes = {
+  'reader',
+  'manga_reader',
+  'native_novel_reader',
+  'audio_book_reader',
+};
 
 /// Opens whichever reader matches the book's type, at [initialCfi] if given.
 /// The route is restorable: when the system kills Mekuru in the background,
@@ -64,6 +71,7 @@ void openBookReader(NavigatorState navigator, Book book, {String? initialCfi}) {
     navigator.restorablePushNamed(switch (book.bookType) {
       'manga' => 'manga_reader',
       'native_novel' => 'native_novel_reader',
+      'audio' => 'audio_book_reader',
       _ => 'reader',
     }, arguments: book.id);
   } finally {
@@ -83,7 +91,8 @@ Route<void>? onGenerateAppRoute(RouteSettings settings) {
   final name = settings.name;
   if (name != 'reader' &&
       name != 'manga_reader' &&
-      name != 'native_novel_reader') {
+      name != 'native_novel_reader' &&
+      name != 'audio_book_reader') {
     return null;
   }
   final reader =
@@ -96,6 +105,8 @@ Widget _readerFor(Book book, {String? initialCfi}) =>
         ? MangaReaderScreen(book: book, initialCfi: initialCfi)
         : book.bookType == 'native_novel'
         ? NativeNovelReaderScreen(book: book, initialCfi: initialCfi)
+        : book.bookType == 'audio'
+        ? AudioBookReaderScreen(book: book)
         : ReaderScreen(book: book, initialCfi: initialCfi);
 
 /// A reader the navigator restored: the book is read again (with the place

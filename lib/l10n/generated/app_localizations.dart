@@ -8521,6 +8521,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every {seconds} sec'**
   String readerAutoPageTurnSeconds({required int seconds});
+
+  /// Action label for adding an audiobook to the library.
+  ///
+  /// In en, this message translates to:
+  /// **'Add audiobook'**
+  String get libraryImportAudiobookTitle;
+
+  /// Explains that audiobook sources are linked rather than copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an audio file without copying it into the app.'**
+  String get libraryImportAudiobookSubtitle;
+
+  /// Audiobook playback button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get audioBookPlay;
+
+  /// Audiobook pause button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get audioBookPause;
+
+  /// Audiobook playback speed label.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed: {rate}×'**
+  String audioBookSpeed({required double rate});
+
+  /// Audiobook control that seeks backward by ten seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 10 seconds'**
+  String get audioBookBackTenSeconds;
+
+  /// Audiobook control that seeks forward by thirty seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 30 seconds'**
+  String get audioBookForwardThirtySeconds;
+
+  /// Error shown when an audiobook cannot be played.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not play this audio file: {details}'**
+  String audioBookFailed({required Object details});
+
+  /// Title for the reader's personal review comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Reader review'**
+  String get libraryRatingCommentTitle;
+
+  /// Hint text for the reader's personal review comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note about this book'**
+  String get libraryRatingCommentHint;
+
+  /// Button label that saves the reader's personal review.
+  ///
+  /// In en, this message translates to:
+  /// **'Save review'**
+  String get libraryRatingCommentSave;
+
+  /// Confirmation after saving the reader's personal review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review saved'**
+  String get libraryRatingCommentSaved;
+
+  /// Error shown when saving the reader's personal review fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the review'**
+  String get libraryRatingCommentFailed;
+
+  /// Settings label for hiding notices when no dictionary is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide dictionary unavailable notices'**
+  String get readerHideDictionaryUnavailableTitle;
+
+  /// Explains the reader option that hides missing-dictionary notices.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not show a message when a page tap cannot open a dictionary.'**
+  String get readerHideDictionaryUnavailableSubtitle;
+
+  /// Settings label for placing reader actions below the progress bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolbar below progress bar'**
+  String get readerToolbarBelowProgressTitle;
+
+  /// Explains the reader toolbar position option.
+  ///
+  /// In en, this message translates to:
+  /// **'Place reader actions underneath the page progress bar.'**
+  String get readerToolbarBelowProgressSubtitle;
 }
 
 class _AppLocalizationsDelegate

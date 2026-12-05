@@ -5054,4 +5054,61 @@ class AppLocalizationsJa extends AppLocalizations {
   String readerAutoPageTurnSeconds({required int seconds}) {
     return '$seconds秒ごと';
   }
+
+  @override
+  String get libraryImportAudiobookTitle => 'オーディオブックを追加';
+
+  @override
+  String get libraryImportAudiobookSubtitle => '音声ファイルをアプリにコピーせず本棚へ追加します。';
+
+  @override
+  String get audioBookPlay => '再生';
+
+  @override
+  String get audioBookPause => '一時停止';
+
+  @override
+  String audioBookSpeed({required double rate}) {
+    return '再生速度: $rate倍';
+  }
+
+  @override
+  String get audioBookBackTenSeconds => '10秒戻る';
+
+  @override
+  String get audioBookForwardThirtySeconds => '30秒進む';
+
+  @override
+  String audioBookFailed({required Object details}) {
+    return '音声を再生できませんでした: $details';
+  }
+
+  @override
+  String get libraryRatingCommentTitle => '読者コメント';
+
+  @override
+  String get libraryRatingCommentHint => 'この本の感想を入力';
+
+  @override
+  String get libraryRatingCommentSave => 'コメントを保存';
+
+  @override
+  String get libraryRatingCommentSaved => 'コメントを保存しました';
+
+  @override
+  String get libraryRatingCommentFailed => 'コメントを保存できませんでした';
+
+  @override
+  String get readerHideDictionaryUnavailableTitle => '辞書がないときの通知を隠す';
+
+  @override
+  String get readerHideDictionaryUnavailableSubtitle =>
+      'ページをタップしても辞書が開けないとき、通知を表示しません。';
+
+  @override
+  String get readerToolbarBelowProgressTitle => '進捗バーの下に操作バーを表示';
+
+  @override
+  String get readerToolbarBelowProgressSubtitle =>
+      'しおりやクイック設定のバーをページ進捗バーの下へ移動します。';
 }

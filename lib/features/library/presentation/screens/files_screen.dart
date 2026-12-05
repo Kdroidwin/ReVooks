@@ -13,6 +13,7 @@ import 'package:image/image.dart' as img;
 import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/core/database/database_provider.dart' show Book;
 import 'package:mekuru/features/library/data/services/file_browser_cache.dart';
+import 'package:mekuru/features/library/data/services/audio_book_formats.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/library/presentation/providers/library_providers.dart';
 import 'package:mekuru/features/settings/presentation/providers/app_settings_providers.dart';
@@ -23,7 +24,12 @@ import 'package:mekuru/shared/utils/app_routes.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _fileBrowserBookExtensions = {'.epub', '.txt', '.pdf'};
+const _fileBrowserBookExtensions = {
+  '.epub',
+  '.txt',
+  '.pdf',
+  ...audioBookExtensions,
+};
 const _fileBrowserArchiveExtensions = {
   '.zip',
   '.cbz',
@@ -40,7 +46,7 @@ bool _isCoverSourceFile(String path) {
   final extension = p.extension(path).toLowerCase();
   return CbzParser.isImageFile(path) ||
       _fileBrowserArchiveExtensions.contains(extension) ||
-      (extension != '.txt' && _fileBrowserBookExtensions.contains(extension));
+      const {'.epub', '.pdf'}.contains(extension);
 }
 
 Future<Map<String, Object?>> _scanFileBrowserDirectory(String path) async {
@@ -367,7 +373,12 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     '.lzh',
     '.lha',
   };
-  static const _bookExtensions = {'.epub', '.txt', '.pdf'};
+  static const _bookExtensions = {
+    '.epub',
+    '.txt',
+    '.pdf',
+    ...audioBookExtensions,
+  };
 
   String? _rootPath;
   String? _currentPath;
@@ -623,6 +634,8 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       } else if (_bookExtensions.contains(ext)) {
         book = switch (ext) {
           '.pdf' => await repo.addExternalLinkedPdf(path),
+          _ when audioBookExtensions.contains(ext) =>
+            await repo.addExternalLinkedAudioBook(path),
           _ => await repo.addExternalLinkedBook(path),
         };
       } else if (_archiveExtensions.contains(ext)) {
@@ -1043,6 +1056,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   IconData _iconFor(String name) => switch (p.extension(name).toLowerCase()) {
     '.epub' || '.txt' => Icons.menu_book_outlined,
     '.pdf' => Icons.picture_as_pdf_outlined,
+    _ when isAudioBookPath(name) => Icons.headphones_outlined,
     '.zip' ||
     '.cbz' ||
     '.rar' ||

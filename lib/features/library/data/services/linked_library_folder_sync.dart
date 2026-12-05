@@ -7,6 +7,7 @@ import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/core/database/database_provider.dart' show Book;
 import 'package:mekuru/features/library/data/models/collection.dart';
 import 'package:mekuru/features/library/data/repositories/book_repository.dart';
+import 'package:mekuru/features/library/data/services/audio_book_formats.dart';
 import 'package:mekuru/features/library/data/repositories/collection_repository.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
 import 'package:path/path.dart' as p;
@@ -152,7 +153,9 @@ class LinkedLibraryFolderSyncService {
     }
     final extension = p.extension(file.path).toLowerCase();
     final Book? book;
-    if (extension == '.epub' || extension == '.txt') {
+    if (audioBookExtensions.contains(extension)) {
+      book = await _books.addExternalLinkedAudioBook(file.path);
+    } else if (extension == '.epub' || extension == '.txt') {
       book = await _books.addExternalLinkedBook(file.path);
     } else if (const {
       '.zip',
@@ -311,13 +314,23 @@ class LinkedLibraryFolderSyncService {
       Book? book;
       try {
         final path = _joinSourcePath(directRoot, relativePath);
-        book =
-            directRoot == null
-                ? await _books.addSafLinkedBook(
+        if (audioBookExtensions.contains(
+          p.posix.extension(relativePath).toLowerCase(),
+        )) {
+          book = directRoot == null
+              ? await _books.addSafLinkedAudioBook(
                   treeUri: folder.treeUri,
                   relativePath: relativePath,
                 )
-                : await _books.addExternalLinkedBook(path);
+              : await _books.addExternalLinkedAudioBook(path);
+        } else {
+          book = directRoot == null
+              ? await _books.addSafLinkedBook(
+                  treeUri: folder.treeUri,
+                  relativePath: relativePath,
+                )
+              : await _books.addExternalLinkedBook(path);
+        }
       } catch (error) {
         firstBookError ??= error;
         debugPrint('[LinkedLibraryFolder] Skipped unreadable book: $error');
@@ -534,7 +547,8 @@ class LinkedLibraryFolderSyncService {
 
   void _addFile(_LinkedFolderNode node, String name, String relativePath) {
     final extension = p.extension(name).toLowerCase();
-    if (extension == '.epub' || extension == '.txt') {
+    if (extension == '.epub' || extension == '.txt' ||
+        audioBookExtensions.contains(extension)) {
       node.documents.add(relativePath);
     } else if (extension == '.pdf') {
       node.pdfs.add(relativePath);
