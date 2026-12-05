@@ -172,6 +172,42 @@ class NovelBrowseService {
     };
   }
 
+  /// Returns the daily public ranking shown before a novel search is entered.
+  /// Narou uses its public Novel API; Kakuyomu uses the same ranking page and
+  /// Apollo data consumed by Novelty.
+  Future<NovelBrowseResults> rankings({required NovelBrowseSite site}) async {
+    switch (site) {
+      case NovelBrowseSite.narou:
+        final uri = Uri.https('api.syosetu.com', '/novelapi/api', {
+          'out': 'json',
+          'lim': '$_pageSize',
+          'st': '1',
+          'order': 'dailypoint',
+          'of': _narouFields,
+        });
+        final request = http.Request('GET', uri)
+          ..headers.addAll({
+            'Accept': 'application/json',
+            'Accept-Language': 'ja,en;q=0.8',
+            'User-Agent': _userAgent,
+          });
+        final response = await sendWithTimeout(
+          _client,
+          request,
+          timeout: _requestTimeout,
+        );
+        if (response.statusCode != 200) {
+          throw NovelBrowseHttpException(response.statusCode);
+        }
+        return _parseNarou(utf8.decode(response.bodyBytes));
+      case NovelBrowseSite.kakuyomu:
+        final uri = Uri.https('kakuyomu.jp', '/rankings/all/daily', {
+          'work_variation': 'long',
+        });
+        return _parseKakuyomu(await _getKakuyomu(uri), ranking: true);
+    }
+  }
+
   void close() {
     if (_ownsClient) _client.close();
   }
@@ -343,6 +379,9 @@ class NovelBrowseService {
         RegExp(r'^/works/[0-9]+$').hasMatch(path) ||
         RegExp(
           r'^/works/[0-9]+/episodes/[0-9]+(/episode_sidebar)?$',
+        ).hasMatch(path) ||
+        RegExp(
+          r'^/rankings/all/(daily|weekly|monthly|yearly|entire)$',
         ).hasMatch(path);
     if (!allowed) throw ArgumentError.value(uri, 'uri');
 
@@ -517,7 +556,7 @@ class NovelBrowseService {
     return NovelBrowseResults(works: works, total: total);
   }
 
-  NovelBrowseResults _parseKakuyomu(String body) {
+  NovelBrowseResults _parseKakuyomu(String body, {bool ranking = false}) {
     final document = html_parser.parse(body);
     final script = document.querySelector('script#__NEXT_DATA__');
     if (script == null) {
@@ -537,17 +576,18 @@ class NovelBrowseService {
     if (rootQuery is! Map) {
       throw const FormatException('カクヨムの検索一覧が不正です');
     }
+    final connectionPrefix = ranking ? 'rankedWorks(' : 'searchWorks(';
     Map? connection;
     for (final entry in rootQuery.entries) {
       if (entry.key is String &&
-          (entry.key as String).startsWith('searchWorks(') &&
+          (entry.key as String).startsWith(connectionPrefix) &&
           entry.value is Map) {
         connection = entry.value as Map;
         break;
       }
     }
     if (connection == null) {
-      throw const FormatException('カクヨムの検索結果がありません');
+      throw FormatException(ranking ? 'カクヨムのランキングがありません' : 'カクヨムの検索結果がありません');
     }
     final total = _intValue(connection['totalCount']) ?? 0;
     final nodes = connection['nodes'];
@@ -589,7 +629,10 @@ class NovelBrowseService {
     if (total > 0 && works.isEmpty) {
       throw const FormatException('カクヨムから作品情報を読み取れません');
     }
-    return NovelBrowseResults(works: works, total: total);
+    return NovelBrowseResults(
+      works: works,
+      total: total > 0 ? total : works.length,
+    );
   }
 
   static int? _intValue(Object? value) => switch (value) {

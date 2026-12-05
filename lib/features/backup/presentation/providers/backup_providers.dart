@@ -448,6 +448,9 @@ class RestoreNotifier extends Notifier<RestoreState> {
     }
     await ref.refresh(autoFocusSearchProvider.notifier).loadPersistedSettings();
     await ref
+        .refresh(showNovelRankingsWhenSearchEmptyProvider.notifier)
+        .loadPersistedSettings();
+    await ref
         .refresh(autoCropWhiteThresholdProvider.notifier)
         .loadPersistedSettings();
     await ref.refresh(ocrServerUrlProvider.notifier).loadPersistedSettings();

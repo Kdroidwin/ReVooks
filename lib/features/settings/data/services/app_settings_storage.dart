@@ -174,6 +174,8 @@ abstract class AppSettingsStorage {
   Future<void> saveTranslationModel(String model);
   Future<bool?> loadAutoFocusSearch();
   Future<void> saveAutoFocusSearch(bool value);
+  Future<bool?> loadShowNovelRankingsWhenSearchEmpty();
+  Future<void> saveShowNovelRankingsWhenSearchEmpty(bool value);
   Future<bool?> loadLowRamMode();
   Future<void> saveLowRamMode(bool value);
   Future<bool?> loadLowRamHintNever();
@@ -312,6 +314,8 @@ class SharedPreferencesAppSettingsStorage implements AppSettingsStorage {
   static const _sentenceTranslationModeKey = 'app.sentence_translation_mode';
   static const _translationModelKey = 'app.translation_model';
   static const _autoFocusSearchKey = 'app.auto_focus_search';
+  static const _showNovelRankingsWhenSearchEmptyKey =
+      'app.show_novel_rankings_when_search_empty';
 
   /// Low RAM mode and its offer belong to the device, not to the library:
   /// left out of [allKeys], and kept by a full restore.
@@ -352,6 +356,7 @@ class SharedPreferencesAppSettingsStorage implements AppSettingsStorage {
     _sentenceTranslationModeKey,
     _translationModelKey,
     _autoFocusSearchKey,
+    _showNovelRankingsWhenSearchEmptyKey,
     _colorThemeKey,
     pureBlackKey,
     _autoCropWhiteThresholdKey,
@@ -603,6 +608,18 @@ class SharedPreferencesAppSettingsStorage implements AppSettingsStorage {
   Future<void> saveAutoFocusSearch(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_autoFocusSearchKey, value);
+  }
+
+  @override
+  Future<bool?> loadShowNovelRankingsWhenSearchEmpty() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_showNovelRankingsWhenSearchEmptyKey);
+  }
+
+  @override
+  Future<void> saveShowNovelRankingsWhenSearchEmpty(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_showNovelRankingsWhenSearchEmptyKey, value);
   }
 
   @override

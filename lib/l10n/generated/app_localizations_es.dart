@@ -1402,6 +1402,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Abrir el teclado al seleccionar la pestaña del diccionario';
 
   @override
+  String get freeBooksNovelRankingsSettingTitle =>
+      'Show rankings when search is empty';
+
+  @override
+  String get freeBooksNovelRankingsSettingSubtitle =>
+      'Show daily Narou and Kakuyomu rankings when no search is active';
+
+  @override
   String settingsAnkiDroidIntegrationTitle({required String app}) {
     return 'Integración con $app';
   }
@@ -4280,6 +4288,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get freeBooksNovelSearchPrompt =>
       'Busca novelas públicas en Narou o Kakuyomu.';
+
+  @override
+  String get freeBooksNovelRankingTitle => 'Daily rankings';
 
   @override
   String get freeBooksNovelNoResults => 'No se encontraron obras.';

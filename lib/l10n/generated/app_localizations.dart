@@ -2439,6 +2439,18 @@ abstract class AppLocalizations {
   /// **'Open keyboard when dictionary tab is selected'**
   String get settingsAutoFocusSearchSubtitle;
 
+  /// Setting that controls whether daily novel rankings appear before a search.
+  ///
+  /// In en, this message translates to:
+  /// **'Show rankings when search is empty'**
+  String get freeBooksNovelRankingsSettingTitle;
+
+  /// Explains the empty-search daily ranking setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Show daily Narou and Kakuyomu rankings when no search is active'**
+  String get freeBooksNovelRankingsSettingSubtitle;
+
   /// Title for the AnkiDroid settings entry.
   ///
   /// In en, this message translates to:
@@ -6910,6 +6922,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search public novels on Narou or Kakuyomu.'**
   String get freeBooksNovelSearchPrompt;
+
+  /// Heading shown above daily web novel rankings before a search.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily rankings'**
+  String get freeBooksNovelRankingTitle;
 
   /// Shown when an online novel catalog has no matches.
   ///

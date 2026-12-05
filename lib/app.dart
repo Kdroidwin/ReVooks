@@ -140,6 +140,11 @@ class _MekuruAppState extends ConsumerState<MekuruApp>
       ref.read(autoFocusSearchProvider.notifier).loadPersistedSettings(),
     );
     unawaited(
+      ref
+          .read(showNovelRankingsWhenSearchEmptyProvider.notifier)
+          .loadPersistedSettings(),
+    );
+    unawaited(
       ref.read(libraryColumnsProvider.notifier).loadPersistedSettings(),
     );
     unawaited(ref.read(filesColumnsProvider.notifier).loadPersistedSettings());

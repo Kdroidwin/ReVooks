@@ -307,6 +307,13 @@ class SettingsSearchDelegate extends SearchDelegate<SettingsSearchEntry?> {
       Icons.keyboard,
     ),
     SettingsSearchEntry(
+      l10n.freeBooksNovelRankingsSettingTitle,
+      l10n.freeBooksTitle,
+      'novel rankings daily search empty なろう カクヨム ランキング',
+      SettingsSearchDestination.settingsHome,
+      Icons.leaderboard_outlined,
+    ),
+    SettingsSearchEntry(
       l10n.settingsWhiteThresholdTitle,
       l10n.settingsReadingTitle,
       'white threshold crop 白 閾値',

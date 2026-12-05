@@ -576,6 +576,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ref.read(autoFocusSearchProvider.notifier).setAutoFocus(value);
             },
           ),
+          SettingsSectionHeader(title: l10n.freeBooksTitle),
+          SwitchListTile(
+            key: _searchKey(l10n.freeBooksNovelRankingsSettingTitle),
+            secondary: Icon(
+              Icons.leaderboard_outlined,
+              color: theme.colorScheme.primary,
+            ),
+            title: Text(l10n.freeBooksNovelRankingsSettingTitle),
+            subtitle: Text(l10n.freeBooksNovelRankingsSettingSubtitle),
+            value: ref.watch(showNovelRankingsWhenSearchEmptyProvider),
+            onChanged: (value) {
+              AppHaptics.light();
+              ref
+                  .read(showNovelRankingsWhenSearchEmptyProvider.notifier)
+                  .setEnabled(value);
+            },
+          ),
           const Divider(),
 
           // ── Vocabulary & Export ──

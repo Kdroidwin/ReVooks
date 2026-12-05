@@ -1326,6 +1326,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAutoFocusSearchSubtitle => '切换到词典页时自动打开键盘';
 
   @override
+  String get freeBooksNovelRankingsSettingTitle =>
+      'Show rankings when search is empty';
+
+  @override
+  String get freeBooksNovelRankingsSettingSubtitle =>
+      'Show daily Narou and Kakuyomu rankings when no search is active';
+
+  @override
   String settingsAnkiDroidIntegrationTitle({required String app}) {
     return '$app 集成';
   }
@@ -4041,6 +4049,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get freeBooksNovelSearchPrompt => '搜索 Narou 或 Kakuyomu 上公开的小说。';
+
+  @override
+  String get freeBooksNovelRankingTitle => 'Daily rankings';
 
   @override
   String get freeBooksNovelNoResults => '未找到作品。';

@@ -1389,6 +1389,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Buka keyboard saat tab kamus dipilih';
 
   @override
+  String get freeBooksNovelRankingsSettingTitle =>
+      'Show rankings when search is empty';
+
+  @override
+  String get freeBooksNovelRankingsSettingSubtitle =>
+      'Show daily Narou and Kakuyomu rankings when no search is active';
+
+  @override
   String settingsAnkiDroidIntegrationTitle({required String app}) {
     return 'Integrasi $app';
   }
@@ -4248,6 +4256,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get freeBooksNovelSearchPrompt =>
       'Cari novel publik di Narou atau Kakuyomu.';
+
+  @override
+  String get freeBooksNovelRankingTitle => 'Daily rankings';
 
   @override
   String get freeBooksNovelNoResults => 'Karya tidak ditemukan.';

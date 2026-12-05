@@ -1338,6 +1338,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsAutoFocusSearchSubtitle => '辞書タブを選んだときにキーボードを表示します';
 
   @override
+  String get freeBooksNovelRankingsSettingTitle => '検索欄が空のときランキングを表示';
+
+  @override
+  String get freeBooksNovelRankingsSettingSubtitle =>
+      '検索していないとき、なろう・カクヨムの日間ランキングを表示します';
+
+  @override
   String settingsAnkiDroidIntegrationTitle({required String app}) {
     return '$app連携';
   }
@@ -4112,6 +4119,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get freeBooksNovelSearchPrompt => 'なろうまたはカクヨムの公開作品を検索できます。';
+
+  @override
+  String get freeBooksNovelRankingTitle => '日間ランキング';
 
   @override
   String get freeBooksNovelNoResults => '作品が見つかりませんでした。';

@@ -8,6 +8,7 @@ import 'package:mekuru/core/database/database_provider.dart';
 import 'package:mekuru/features/free_books/data/models/novel_browse_work.dart';
 import 'package:mekuru/features/free_books/data/services/novel_browse_service.dart';
 import 'package:mekuru/features/free_books/presentation/providers/free_books_providers.dart';
+import 'package:mekuru/features/settings/presentation/providers/app_settings_providers.dart';
 import 'package:mekuru/l10n/generated/app_localizations.dart';
 import 'package:mekuru/l10n/l10n.dart';
 import 'package:mekuru/shared/widgets/glass_tab_bar.dart';
@@ -55,28 +56,29 @@ class _NovelSitesTabState extends ConsumerState<NovelSitesTab> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: ValueListenableBuilder<TextEditingValue>(
             valueListenable: _controller,
-            builder:
-                (context, value, _) => TextField(
-                  controller: _controller,
-                  textInputAction: TextInputAction.search,
-                  onSubmitted: (_) => _search(),
-                  onTapOutside:
-                      (_) => FocusManager.instance.primaryFocus?.unfocus(),
-                  decoration: InputDecoration(
-                    hintText: l10n.freeBooksNovelSearchHint,
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon:
-                        value.text.isEmpty
-                            ? null
-                            : IconButton(
-                              tooltip: l10n.commonClearSearch,
-                              onPressed: _clear,
-                              icon: const Icon(Icons.clear),
-                            ),
-                    border: const OutlineInputBorder(),
-                    isDense: true,
-                  ),
-                ),
+            builder: (context, value, _) => TextField(
+              controller: _controller,
+              textInputAction: TextInputAction.search,
+              onChanged: (_) {
+                setState(() => _submittedQuery = null);
+              },
+              onSubmitted: (_) => _search(),
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
+              decoration: InputDecoration(
+                hintText: l10n.freeBooksNovelSearchHint,
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: value.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: l10n.commonClearSearch,
+                        onPressed: _clear,
+                        icon: const Icon(Icons.clear),
+                      ),
+                border: const OutlineInputBorder(),
+                isDense: true,
+              ),
+            ),
           ),
         ),
         Padding(
@@ -112,52 +114,94 @@ class _NovelSitesTabState extends ConsumerState<NovelSitesTab> {
           ),
         ),
         Expanded(
-          child:
-              query == null
-                  ? _Message(
-                    icon: Icons.travel_explore,
-                    text: l10n.freeBooksNovelSearchPrompt,
-                  )
-                  : ref
-                      .watch(novelBrowseResultsProvider((_site, query)))
-                      .when(
-                        data:
-                            (results) =>
-                                results.works.isEmpty
-                                    ? _Message(
-                                      icon: Icons.menu_book_outlined,
-                                      text: l10n.freeBooksNovelNoResults,
-                                    )
-                                    : ListView.separated(
-                                      padding: EdgeInsets.fromLTRB(
-                                        16,
-                                        4,
-                                        16,
-                                        16 + glassTabBarInset(context),
-                                      ),
-                                      itemCount: results.works.length,
-                                      separatorBuilder:
-                                          (_, _) => const SizedBox(height: 8),
-                                      itemBuilder:
-                                          (context, index) => _NovelTile(
-                                            work: results.works[index],
-                                          ),
-                                    ),
-                        loading:
-                            () => const Center(
-                              child: CircularProgressIndicator(),
-                            ),
-                        error:
-                            (error, _) => _NetworkError(
-                              message: _errorMessage(error, l10n),
-                              onRetry:
-                                  () => ref.invalidate(
-                                    novelBrowseResultsProvider((_site, query)),
-                                  ),
-                            ),
+          child: query == null
+              ? _controller.text.isEmpty &&
+                        ref.watch(showNovelRankingsWhenSearchEmptyProvider)
+                    ? _buildRanking(l10n)
+                    : _Message(
+                        icon: Icons.travel_explore,
+                        text: l10n.freeBooksNovelSearchPrompt,
+                      )
+              : ref
+                    .watch(novelBrowseResultsProvider((_site, query)))
+                    .when(
+                      data: (results) => results.works.isEmpty
+                          ? _Message(
+                              icon: Icons.menu_book_outlined,
+                              text: l10n.freeBooksNovelNoResults,
+                            )
+                          : _workList(results.works),
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+                      error: (error, _) => _NetworkError(
+                        message: _errorMessage(error, l10n),
+                        onRetry: () => ref.invalidate(
+                          novelBrowseResultsProvider((_site, query)),
+                        ),
                       ),
+                    ),
         ),
       ],
+    );
+  }
+
+  Widget _buildRanking(AppLocalizations l10n) {
+    return ref
+        .watch(novelBrowseRankingsProvider(_site))
+        .when(
+          data: (results) => results.works.isEmpty
+              ? _Message(
+                  icon: Icons.leaderboard_outlined,
+                  text: l10n.freeBooksNovelNoResults,
+                )
+              : Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          l10n.freeBooksNovelRankingTitle,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                    ),
+                    Expanded(child: _workList(results.works, showRank: true)),
+                  ],
+                ),
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => _NetworkError(
+            message: _errorMessage(error, l10n),
+            onRetry: () => ref.invalidate(novelBrowseRankingsProvider(_site)),
+          ),
+        );
+  }
+
+  Widget _workList(List<NovelBrowseWork> works, {bool showRank = false}) {
+    return ListView.separated(
+      padding: EdgeInsets.fromLTRB(16, 4, 16, 16 + glassTabBarInset(context)),
+      itemCount: works.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 8),
+      itemBuilder: (context, index) {
+        final tile = _NovelTile(work: works[index]);
+        if (!showRank) return tile;
+        return Row(
+          children: [
+            SizedBox(
+              width: 32,
+              child: Text(
+                '${index + 1}',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Expanded(child: tile),
+          ],
+        );
+      },
     );
   }
 

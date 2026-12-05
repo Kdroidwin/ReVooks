@@ -640,6 +640,37 @@ final autoFocusSearchProvider = NotifierProvider<AutoFocusSearchNotifier, bool>(
   AutoFocusSearchNotifier.new,
 );
 
+/// Controls whether the novel browser shows daily rankings before a search.
+class ShowNovelRankingsWhenSearchEmptyNotifier extends Notifier<bool> {
+  bool _hasLoadedPersistedSettings = false;
+
+  @override
+  bool build() => true;
+
+  Future<void> loadPersistedSettings() async {
+    if (_hasLoadedPersistedSettings) return;
+    _hasLoadedPersistedSettings = true;
+    final persisted = await ref
+        .read(appSettingsStorageProvider)
+        .loadShowNovelRankingsWhenSearchEmpty();
+    if (persisted != null) state = persisted;
+  }
+
+  void setEnabled(bool value) {
+    state = value;
+    unawaited(
+      ref
+          .read(appSettingsStorageProvider)
+          .saveShowNovelRankingsWhenSearchEmpty(value),
+    );
+  }
+}
+
+final showNovelRankingsWhenSearchEmptyProvider =
+    NotifierProvider<ShowNovelRankingsWhenSearchEmptyNotifier, bool>(
+      ShowNovelRankingsWhenSearchEmptyNotifier.new,
+    );
+
 // ──────────────── Library columns ────────────────
 
 /// What the Library Columns setting offers. 0 is Auto: the grid picks by
