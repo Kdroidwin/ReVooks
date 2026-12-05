@@ -15,6 +15,7 @@ import 'package:mekuru/core/database/database_provider.dart' show Book;
 import 'package:mekuru/features/library/data/services/file_browser_cache.dart';
 import 'package:mekuru/features/library/data/services/audio_book_formats.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
+import 'package:mekuru/features/library/data/services/kindle_book_formats.dart';
 import 'package:mekuru/features/library/presentation/providers/library_providers.dart';
 import 'package:mekuru/features/settings/presentation/providers/app_settings_providers.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
@@ -28,6 +29,7 @@ const _fileBrowserBookExtensions = {
   '.epub',
   '.txt',
   '.pdf',
+  ...kindleBookExtensions,
   ...audioBookExtensions,
 };
 const _fileBrowserArchiveExtensions = {
@@ -48,7 +50,8 @@ bool _isCoverSourceFile(String path) {
   final extension = p.extension(path).toLowerCase();
   return CbzParser.isImageFile(path) ||
       _fileBrowserArchiveExtensions.contains(extension) ||
-      const {'.epub', '.pdf'}.contains(extension);
+      const {'.epub', '.pdf'}.contains(extension) ||
+      kindleBookExtensions.contains(extension);
 }
 
 Future<Map<String, Object?>> _scanFileBrowserDirectory(String path) async {
@@ -379,6 +382,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     '.epub',
     '.txt',
     '.pdf',
+    ...kindleBookExtensions,
     ...audioBookExtensions,
   };
 
@@ -752,6 +756,11 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
         }
         // Some EPUBs do not declare a cover, or point to a broken cover asset.
         return await _archiveCoverForPath(entity.path);
+      }
+      if (isKindleBookPath(entity.path)) {
+        final metadata = await readKindleMetadataFromFile(entity.path);
+        final bytes = metadata['coverBytes'] as Uint8List?;
+        return bytes == null ? null : _makeCoverThumbnailFromBytes(bytes);
       }
       if (_archiveExtensions.contains(ext)) {
         return await _archiveCoverForPath(entity.path);
@@ -1197,7 +1206,13 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   }
 
   IconData _iconFor(String name) => switch (p.extension(name).toLowerCase()) {
-    '.epub' || '.txt' => Icons.menu_book_outlined,
+    '.epub' ||
+    '.txt' ||
+    '.mobi' ||
+    '.prc' ||
+    '.azw' ||
+    '.azw3' ||
+    '.kf8' => Icons.menu_book_outlined,
     '.pdf' => Icons.picture_as_pdf_outlined,
     _ when isAudioBookPath(name) => Icons.headphones_outlined,
     '.zip' ||

@@ -1465,7 +1465,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   }
 
   Future<void> _importEpub(BuildContext context, WidgetRef ref) async {
-    final filePaths = await _pickFilePaths(const ['epub', 'txt']);
+    final filePaths = await _pickFilePaths(const [
+      'epub',
+      'txt',
+      'mobi',
+      'prc',
+      'azw',
+      'azw3',
+      'kf8',
+    ]);
     if (filePaths.isEmpty || !context.mounted) return;
 
     final epubPaths = filePaths
@@ -1481,8 +1489,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         .importFiles(
           filePaths,
           format: 'epub',
-          formatForPath: (path) =>
-              p.extension(path).toLowerCase() == '.txt' ? 'txt' : 'epub',
+          formatForPath: (path) => switch (p.extension(path).toLowerCase()) {
+            '.txt' => 'txt',
+            '.mobi' || '.prc' || '.azw' || '.azw3' || '.kf8' => 'kindle',
+            _ => 'epub',
+          },
         );
   }
 

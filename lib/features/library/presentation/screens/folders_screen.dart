@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/features/library/presentation/providers/library_providers.dart';
 import 'package:mekuru/features/library/data/services/linked_library_folder_sync.dart';
+import 'package:mekuru/features/library/data/services/kindle_book_formats.dart';
 import 'package:mekuru/features/library/presentation/widgets/large_epub_import_warning.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
 import 'package:mekuru/l10n/l10n.dart';
@@ -745,6 +746,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
     if (extension == '.epub') return Icons.menu_book_outlined;
     if (extension == '.txt') return Icons.text_snippet_outlined;
     if (extension == '.pdf') return Icons.picture_as_pdf_outlined;
+    if (isKindleBookPath(name)) return Icons.menu_book_outlined;
     if (CbzParser.isImageFile(name)) return Icons.image_outlined;
     return Icons.archive_outlined;
   }
@@ -769,6 +771,11 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
         allowedExtensions: const [
           'epub',
           'txt',
+          'mobi',
+          'prc',
+          'azw',
+          'azw3',
+          'kf8',
           'pdf',
           'zip',
           'cbz',
@@ -815,6 +822,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
       .extension(path)
       .toLowerCase()) {
     '.txt' => 'txt',
+    '.mobi' || '.prc' || '.azw' || '.azw3' || '.kf8' => 'kindle',
     '.pdf' => 'pdf',
     '.zip' ||
     '.cbz' ||
@@ -1148,6 +1156,11 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
   bool _isBookArchive(String name) => const {
     '.epub',
     '.txt',
+    '.mobi',
+    '.prc',
+    '.azw',
+    '.azw3',
+    '.kf8',
     '.pdf',
     '.zip',
     '.cbz',

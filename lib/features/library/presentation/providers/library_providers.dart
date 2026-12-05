@@ -10,6 +10,7 @@ import 'package:mekuru/features/backup/presentation/providers/backup_providers.d
 import 'package:mekuru/features/library/data/repositories/book_repository.dart';
 import 'package:mekuru/features/library/data/repositories/collection_repository.dart';
 import 'package:mekuru/features/library/data/services/linked_library_folder_sync.dart';
+import 'package:mekuru/features/library/data/services/kindle_book_formats.dart';
 import 'package:mekuru/features/manga/presentation/widgets/scanned_pdf_notice.dart';
 import 'package:mekuru/features/settings/data/services/app_settings_storage.dart';
 import 'package:mekuru/features/settings/presentation/providers/app_settings_providers.dart';
@@ -629,6 +630,7 @@ class BookImportNotifier extends Notifier<BookImportState> {
                 )
                 .then(explainIfScanned),
             'txt' => repo.importText(filePath),
+            'kindle' => _importKindleFile(repo, filePath, sourceId),
             'audio' => repo
                 .addExternalLinkedAudioBook(
                   filePath,
@@ -668,6 +670,23 @@ class BookImportNotifier extends Notifier<BookImportState> {
                   : targetLibraryId,
         );
     return book;
+  }
+
+  Future<Book> _importKindleFile(
+    BookRepository repo,
+    String sourcePath,
+    String? sourceId,
+  ) async {
+    final temporaryEpub = await convertKindleFileToTemporaryEpub(sourcePath);
+    try {
+      return await repo.importEpub(temporaryEpub, sourceId: sourceId);
+    } finally {
+      try {
+        await File(temporaryEpub).delete();
+      } catch (_) {
+        // Temporary conversion output can be cleaned by the OS later.
+      }
+    }
   }
 
   /// Check for pending backup data matching this book and apply it.

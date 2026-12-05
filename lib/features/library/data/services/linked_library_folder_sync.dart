@@ -8,6 +8,7 @@ import 'package:mekuru/core/database/database_provider.dart' show Book;
 import 'package:mekuru/features/library/data/models/collection.dart';
 import 'package:mekuru/features/library/data/repositories/book_repository.dart';
 import 'package:mekuru/features/library/data/services/audio_book_formats.dart';
+import 'package:mekuru/features/library/data/services/kindle_book_formats.dart';
 import 'package:mekuru/features/library/data/repositories/collection_repository.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
 import 'package:path/path.dart' as p;
@@ -155,7 +156,9 @@ class LinkedLibraryFolderSyncService {
     final Book? book;
     if (audioBookExtensions.contains(extension)) {
       book = await _books.addExternalLinkedAudioBook(file.path);
-    } else if (extension == '.epub' || extension == '.txt') {
+    } else if (extension == '.epub' ||
+        extension == '.txt' ||
+        kindleBookExtensions.contains(extension)) {
       book = await _books.addExternalLinkedBook(file.path);
     } else if (const {
       '.zip',
@@ -548,6 +551,7 @@ class LinkedLibraryFolderSyncService {
   void _addFile(_LinkedFolderNode node, String name, String relativePath) {
     final extension = p.extension(name).toLowerCase();
     if (extension == '.epub' || extension == '.txt' ||
+        kindleBookExtensions.contains(extension) ||
         audioBookExtensions.contains(extension)) {
       node.documents.add(relativePath);
     } else if (extension == '.pdf') {

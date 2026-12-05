@@ -20,6 +20,7 @@ import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/library/data/services/audio_book_formats.dart';
 import 'package:mekuru/features/library/data/services/lanczos3_resize.dart';
 import 'package:mekuru/features/library/data/services/plain_text_epub.dart';
+import 'package:mekuru/features/library/data/services/kindle_book_formats.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
 import 'package:mekuru/features/manga/data/services/cbz_parser.dart';
 import 'package:mekuru/features/manga/data/services/manga_cbz_export.dart';
@@ -291,6 +292,44 @@ class BookRepository {
     }
   }
 
+  Future<void> _cacheLinkedKindleCoverIfMissing(
+    Book book,
+    String sourcePath,
+  ) async {
+    if (book.coverImagePath != null) return;
+    try {
+      final metadata = await readKindleMetadataFromFile(sourcePath);
+      final bytes = metadata['coverBytes'] as Uint8List?;
+      if (bytes != null) await _storeLinkedCover(book.id, bytes);
+    } catch (error) {
+      debugPrint('[LinkedKindle] Could not cache cover: $error');
+    }
+  }
+
+  Future<void> _cacheSafLinkedKindleCoverIfMissing(
+    Book book,
+    String treeUri,
+    String relativePath,
+  ) async {
+    if (book.coverImagePath != null) return;
+    final uri = await AndroidSafService.getDocumentUriInTree(
+      treeUri,
+      relativePath,
+    );
+    if (uri == null) return;
+    try {
+      final size = await AndroidSafService.getDocumentSize(uri);
+      if (size == null || size > kindleBookMaxBytes) return;
+      final bytes = await AndroidSafService.readBytesFromUri(uri);
+      if (bytes == null) return;
+      final metadata = await readKindleMetadataFromBytes(bytes);
+      final coverBytes = metadata['coverBytes'] as Uint8List?;
+      if (coverBytes != null) await _storeLinkedCover(book.id, coverBytes);
+    } catch (error) {
+      debugPrint('[LinkedKindle] Could not cache SAF cover: $error');
+    }
+  }
+
   Future<void> _cacheLinkedArchiveCoverIfMissing(
     Book book,
     String sourcePath,
@@ -484,9 +523,9 @@ class BookRepository {
     });
   }
 
-  /// Adds an EPUB or TXT file from an Android SAF folder as a live reference.
-  /// The source file remains in the selected folder; only the database row is
-  /// stored in Mekuru. TXT files become temporary EPUBs when opened.
+  /// Adds an EPUB, TXT, or MOBI-derived Kindle file from Android SAF as a live
+  /// reference. The source file remains in its selected folder. TXT and Kindle
+  /// files are converted to temporary EPUBs only while opening the reader.
   Future<Book?> addSafLinkedBook({
     required String treeUri,
     required String relativePath,
@@ -500,20 +539,30 @@ class BookRepository {
       _db.books,
     )..where((t) => t.filePath.equals(storedPath))).getSingleOrNull();
     if (existing != null) {
-      if (existing.coverImagePath == null &&
-          p.posix.extension(normalizedPath).toLowerCase() == '.epub') {
-        await _cacheSafLinkedEpubCoverIfMissing(
-          existing,
-          treeUri,
-          normalizedPath,
-        );
+      if (existing.coverImagePath == null) {
+        final extension = p.posix.extension(normalizedPath).toLowerCase();
+        if (extension == '.epub') {
+          await _cacheSafLinkedEpubCoverIfMissing(
+            existing,
+            treeUri,
+            normalizedPath,
+          );
+        } else if (kindleBookExtensions.contains(extension)) {
+          await _cacheSafLinkedKindleCoverIfMissing(
+            existing,
+            treeUri,
+            normalizedPath,
+          );
+        }
       }
       return null;
     }
 
     Map<String, Object?>? epubMetadata;
+    Map<String, Object?>? kindleMetadata;
     Uint8List? coverBytes;
-    if (p.posix.extension(normalizedPath).toLowerCase() == '.epub') {
+    final extension = p.posix.extension(normalizedPath).toLowerCase();
+    if (extension == '.epub') {
       final uri = await AndroidSafService.getDocumentUriInTree(
         treeUri,
         normalizedPath,
@@ -550,9 +599,29 @@ class BookRepository {
           }
         }
       }
+    } else if (kindleBookExtensions.contains(extension)) {
+      final uri = await AndroidSafService.getDocumentUriInTree(
+        treeUri,
+        normalizedPath,
+      );
+      if (uri != null) {
+        try {
+          final size = await AndroidSafService.getDocumentSize(uri);
+          if (size != null && size <= kindleBookMaxBytes) {
+            final bytes = await AndroidSafService.readBytesFromUri(uri);
+            if (bytes != null) {
+              kindleMetadata = await readKindleMetadataFromBytes(bytes);
+              coverBytes = kindleMetadata['coverBytes'] as Uint8List?;
+            }
+          }
+        } catch (error) {
+          debugPrint('[LinkedKindle] Could not read SAF metadata: $error');
+        }
+      }
     }
     final title =
         (epubMetadata?['title'] as String?) ??
+        (kindleMetadata?['title'] as String?) ??
         p.posix.basenameWithoutExtension(normalizedPath);
     final id = await _db
         .into(_db.books)
@@ -581,17 +650,26 @@ class BookRepository {
   Future<Book?> addExternalLinkedBook(String sourcePath) async {
     final normalizedPath = File(sourcePath).absolute.path;
     final extension = p.extension(normalizedPath).toLowerCase();
-    if (extension != '.epub' && extension != '.txt') return null;
+    if (extension != '.epub' &&
+        extension != '.txt' &&
+        !kindleBookExtensions.contains(extension)) {
+      return null;
+    }
     if (!await File(normalizedPath).exists()) return null;
     final storedPath = ExternalBookReference(path: normalizedPath).encode();
     final existing = await (_db.select(
       _db.books,
     )..where((t) => t.filePath.equals(storedPath))).getSingleOrNull();
     if (existing != null) {
-      await _cacheLinkedEpubCoverIfMissing(existing, normalizedPath);
+      if (kindleBookExtensions.contains(extension)) {
+        await _cacheLinkedKindleCoverIfMissing(existing, normalizedPath);
+      } else {
+        await _cacheLinkedEpubCoverIfMissing(existing, normalizedPath);
+      }
       return null;
     }
     Map<String, Object?>? epubMetadata;
+    Map<String, Object?>? kindleMetadata;
     Uint8List? coverBytes;
     if (extension == '.epub') {
       try {
@@ -607,9 +685,17 @@ class BookRepository {
       } catch (error) {
         debugPrint('[LinkedEPUB] Could not read metadata: $error');
       }
+    } else if (kindleBookExtensions.contains(extension)) {
+      try {
+        kindleMetadata = await readKindleMetadataFromFile(normalizedPath);
+        coverBytes = kindleMetadata['coverBytes'] as Uint8List?;
+      } catch (error) {
+        debugPrint('[LinkedKindle] Could not read metadata: $error');
+      }
     }
     final title =
         (epubMetadata?['title'] as String?) ??
+        (kindleMetadata?['title'] as String?) ??
         p.basenameWithoutExtension(normalizedPath);
     final id = await _db
         .into(_db.books)

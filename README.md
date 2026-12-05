@@ -8,7 +8,7 @@ This project is a modified fork of [Mekuru](https://github.com/mostrowski123/mek
 
 ## Reading
 
-- Read local EPUB and TXT books with vertical or horizontal text, reading direction, pagination or scrolling, chapter navigation, bookmarks, highlights, and saved reading positions.
+- Read reflowable EPUB 2 and EPUB 3, TXT, and DRM-free MOBI/PRC/AZW/AZW3/KF8 books up to 128 MB with vertical or horizontal text, reading direction, pagination or scrolling, chapter navigation, bookmarks, highlights, and saved reading positions. Kindle books are converted to a temporary EPUB for the existing reader; linked originals stay in place. DRM-encrypted files, KFX, Topaz, and Print Replica are not supported.
 - Narou and Kakuyomu can automatically open the next episode at the end of the current one (on by default). Each episode starts its own page-progress bar at 0%.
 - Set a book-specific characters-per-line count, lines-per-page count, and paragraph indent from quick settings. The text grid applies to reflowable EPUB and TXT books; fixed-layout pages keep their authored layout.
 - Adjust typography and layout with font, line spacing, margins, furigana, scroll mode, and optional two-column vertical text. EPUB settings include two-page spreads for wide screens, image expansion, and pinch zoom. Pinching to zoom an EPUB temporarily captures the visible reader viewport in memory; it is not saved as a file and its image cache is evicted when the zoom view closes.
@@ -34,6 +34,7 @@ This project is a modified fork of [Mekuru](https://github.com/mostrowski123/mek
 ## Navigation and personalization
 
 - Search settings by name, choose which tabs appear and their order, and optionally hide navigation labels.
+- Choose the screen or tab shown when the app starts, including the most recently read book.
 - The bottom navigation can float above the content. Optional blur and contrast treatments make it visible over dark themes.
 - Choose app accent colors and reader display themes, and customize the file-browser grid column count.
 

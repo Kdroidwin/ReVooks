@@ -14,6 +14,7 @@ import 'package:local_manga_ocr/local_manga_ocr.dart';
 import 'package:mekuru/core/database/database_provider.dart';
 import 'package:mekuru/features/library/data/services/epub_parser.dart';
 import 'package:mekuru/features/library/data/services/saf_book_reference.dart';
+import 'package:mekuru/features/library/data/services/kindle_book_formats.dart';
 import 'package:mekuru/features/manga/data/models/mokuro_models.dart';
 import 'package:mekuru/features/manga/data/services/vision_page_ocr.dart';
 import 'package:mekuru/features/manga/presentation/providers/local_ocr_providers.dart';
@@ -1015,8 +1016,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       );
       if (safReference != null ||
           (externalReference != null &&
-              p.extension(externalReference.path).toLowerCase() == '.txt')) {
+              (p.extension(externalReference.path).toLowerCase() == '.txt' ||
+                  isKindleBookPath(externalReference.path)))) {
         _linkedEpubTemporaryPath = epubPath;
+      }
+      if (!mounted) {
+        await _deleteLinkedEpubTemporary();
+        return;
       }
 
       final latestBook = await ref

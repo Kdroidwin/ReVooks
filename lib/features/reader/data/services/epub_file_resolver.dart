@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:mekuru/core/platform/android_saf_service.dart';
 import 'package:mekuru/features/library/data/services/plain_text_epub.dart';
+import 'package:mekuru/features/library/data/services/kindle_book_formats.dart';
 import 'package:mekuru/features/library/data/services/saf_book_reference.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -18,6 +19,9 @@ class EpubFileResolver {
 
     if (p.extension(storedPath).toLowerCase() == '.txt') {
       return _convertTextFileToTemporaryEpub(storedPath);
+    }
+    if (isKindleBookPath(storedPath)) {
+      return convertKindleFileToTemporaryEpub(storedPath);
     }
 
     final entityType = await FileSystemEntity.type(storedPath);
@@ -58,6 +62,15 @@ class EpubFileResolver {
       );
     }
     if (extension == '.txt') return _convertTextFileToTemporaryEpub(path);
+    if (isKindleBookPath(path)) {
+      if (await File(path).exists()) {
+        return convertKindleFileToTemporaryEpub(path);
+      }
+      throw FileSystemException(
+        'The linked Kindle book is no longer available.',
+        path,
+      );
+    }
     throw UnsupportedError('Unsupported linked book type');
   }
 
@@ -102,7 +115,8 @@ class EpubFileResolver {
       'linked_book_${DateTime.now().microsecondsSinceEpoch}.epub',
     );
     try {
-      if (p.extension(reference.relativePath).toLowerCase() == '.txt') {
+      final extension = p.extension(reference.relativePath).toLowerCase();
+      if (extension == '.txt') {
         final bytes = await AndroidSafService.readBytesFromUri(uri);
         if (bytes == null) {
           throw FileSystemException(
@@ -114,8 +128,27 @@ class EpubFileResolver {
           buildPlainTextEpub(title: name, sourceBytes: bytes),
           flush: true,
         );
-      } else if (p.extension(reference.relativePath).toLowerCase() == '.epub') {
+      } else if (extension == '.epub') {
         await AndroidSafService.copyUriToFile(uri, outputPath);
+      } else if (isKindleBookPath(reference.relativePath)) {
+        final size = await AndroidSafService.getDocumentSize(uri);
+        if (size != null && size > kindleBookMaxBytes) {
+          throw const FormatException(
+            'Kindle book exceeds the 128 MB size limit.',
+          );
+        }
+        final bytes = await AndroidSafService.readBytesFromUri(uri);
+        if (bytes == null) {
+          throw FileSystemException(
+            'Could not read the linked Kindle book.',
+            reference.relativePath,
+          );
+        }
+        await convertKindleBytesToTemporaryEpub(
+          bytes,
+          sourceName: reference.relativePath,
+          outputPath: outputPath,
+        );
       } else {
         throw UnsupportedError('Unsupported linked book type');
       }
