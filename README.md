@@ -9,6 +9,8 @@ This project is a modified fork of [Mekuru](https://github.com/mostrowski123/mek
 ## Reading
 
 - Read local EPUB and TXT books with vertical or horizontal text, reading direction, pagination or scrolling, chapter navigation, bookmarks, highlights, and saved reading positions.
+- Narou and Kakuyomu can automatically open the next episode at the end of the current one (on by default). Each episode starts its own page-progress bar at 0%.
+- Set a book-specific characters-per-line count, lines-per-page count, and paragraph indent from quick settings. The text grid applies to reflowable EPUB and TXT books; fixed-layout pages keep their authored layout.
 - Adjust typography and layout with font, line spacing, margins, furigana, scroll mode, and optional two-column vertical text. EPUB settings include two-page spreads for wide screens, image expansion, and pinch zoom. Pinching to zoom an EPUB temporarily captures the visible reader viewport in memory; it is not saved as a file and its image cache is evicted when the zoom view closes.
 - The reader offers configurable page-turn transitions (current, fade, or slide), a seek-bar page preview, orientation lock, contrast and gamma controls, and optional auto-scroll or timed auto-turn for EPUB and manga. Timed page turns have an adjustable interval. Manga settings also include single-page, spread, and continuous-scroll layouts, page splitting, and an optional Lanczos3 resampling toggle.
 - On Android, EPUB text can be read aloud with the device's built-in TextToSpeech engine. Available voices and languages depend on the speech engine installed on the device; ReVooks does not bundle an AI speech model.
