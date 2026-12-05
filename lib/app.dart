@@ -517,33 +517,62 @@ class _MainShellState extends ConsumerState<_MainShell> {
                         child: BackdropFilter(
                           filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
                           child: ColoredBox(
-                            color: const Color(0xff777777).withValues(
+                            color: const Color(0xff111111).withValues(
                               alpha:
                                   Theme.of(context).brightness ==
                                       Brightness.dark
-                                  ? 0.58
-                                  : 0.46,
+                                  ? 0.82
+                                  : 0.76,
                             ),
                           ),
                         ),
                       ),
-                    NavigationBar(
-                      selectedIndex: selectedIndex,
-                      backgroundColor: Colors.transparent,
-                      elevation: 0,
-                      surfaceTintColor: Colors.transparent,
-                      labelBehavior: navigationBarLabelsVisible
-                          ? null
-                          : NavigationDestinationLabelBehavior.alwaysHide,
-                      onDestinationSelected: (index) => _selectTab(tabs[index]),
-                      destinations: [
-                        for (final tab in tabs)
-                          NavigationDestination(
-                            icon: Icon(tab.icon),
-                            selectedIcon: Icon(tab.selectedIcon),
-                            label: tab.label(l10n),
-                          ),
-                      ],
+                    NavigationBarTheme(
+                      data: floatingBottomNavigationBlur
+                          ? NavigationBarThemeData(
+                              backgroundColor: Colors.transparent,
+                              indicatorColor: Colors.white.withValues(
+                                alpha: 0.16,
+                              ),
+                              iconTheme: WidgetStateProperty.resolveWith((
+                                states,
+                              ) {
+                                return IconThemeData(
+                                  color: states.contains(WidgetState.selected)
+                                      ? Colors.white
+                                      : Colors.white.withValues(alpha: 0.78),
+                                );
+                              }),
+                              labelTextStyle: WidgetStateProperty.resolveWith((
+                                states,
+                              ) {
+                                return TextStyle(
+                                  color: states.contains(WidgetState.selected)
+                                      ? Colors.white
+                                      : Colors.white.withValues(alpha: 0.78),
+                                );
+                              }),
+                            )
+                          : const NavigationBarThemeData(),
+                      child: NavigationBar(
+                        selectedIndex: selectedIndex,
+                        backgroundColor: Colors.transparent,
+                        elevation: 0,
+                        surfaceTintColor: Colors.transparent,
+                        labelBehavior: navigationBarLabelsVisible
+                            ? null
+                            : NavigationDestinationLabelBehavior.alwaysHide,
+                        onDestinationSelected: (index) =>
+                            _selectTab(tabs[index]),
+                        destinations: [
+                          for (final tab in tabs)
+                            NavigationDestination(
+                              icon: Icon(tab.icon),
+                              selectedIcon: Icon(tab.selectedIcon),
+                              label: tab.label(l10n),
+                            ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
