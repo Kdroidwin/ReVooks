@@ -25,6 +25,45 @@ class AppLocalizationsEs extends AppLocalizations {
   String get filesRefresh => 'Actualizar carpeta';
 
   @override
+  String get filesSearchHint => 'Search this folder';
+
+  @override
+  String get filesFilterTitle => 'Filter files';
+
+  @override
+  String get filesFilterAll => 'All items';
+
+  @override
+  String get filesFilterFolders => 'Folders';
+
+  @override
+  String get filesFilterBooks => 'Books (EPUB, TXT, PDF)';
+
+  @override
+  String get filesFilterArchives => 'Archives (ZIP, RAR, 7Z, etc.)';
+
+  @override
+  String get filesFilterImages => 'Images';
+
+  @override
+  String get filesFilterAudio => 'Audiobooks';
+
+  @override
+  String get filesNoMatches => 'No files match this search.';
+
+  @override
+  String get settingsAppIconTitle => 'App icon';
+
+  @override
+  String get settingsAppIconNew => 'New illustration';
+
+  @override
+  String get settingsAppIconOriginal => 'Original icon';
+
+  @override
+  String get settingsAppIconChangeFailed => 'Could not change the app icon.';
+
+  @override
   String get foldersTitle => 'Biblioteca de carpetas';
 
   @override
@@ -4293,6 +4332,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get freeBooksNovelRankingTitle => 'Daily rankings';
 
   @override
+  String get freeBooksNovelRankingDailyTitle => 'Daily rankings';
+
+  @override
+  String get freeBooksNovelRankingWeeklyTitle => 'Weekly rankings';
+
+  @override
+  String get freeBooksNovelRankingMonthlyTitle => 'Monthly rankings';
+
+  @override
+  String get freeBooksNovelRankingQuarterlyTitle => 'Quarterly rankings';
+
+  @override
+  String get freeBooksNovelRankingYearlyTitle => 'Yearly rankings';
+
+  @override
+  String get freeBooksNovelRankingEntireTitle => 'All-time rankings';
+
+  @override
+  String get freeBooksNovelRankingChangePeriodTooltip =>
+      'Change ranking period';
+
+  @override
   String get freeBooksNovelNoResults => 'No se encontraron obras.';
 
   @override
@@ -5274,6 +5335,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get readerAutoPageTurnSubtitle =>
       'Avanza automáticamente una página o pantalla.';
+
+  @override
+  String get readerAutoNextNovelChapterTitle => 'Auto-open the next chapter';
+
+  @override
+  String get readerAutoNextNovelChapterSubtitle =>
+      'Advance to the next chapter when you turn past the last page on Narou or Kakuyomu.';
 
   @override
   String get readerAutoPageTurnIntervalTitle => 'Intervalo de paso';

@@ -135,6 +135,84 @@ abstract class AppLocalizations {
   /// **'Refresh folder'**
   String get filesRefresh;
 
+  /// Hint displayed in the Files tab search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this folder'**
+  String get filesSearchHint;
+
+  /// Title for the Files tab filter menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter files'**
+  String get filesFilterTitle;
+
+  /// Files tab filter option showing every supported item.
+  ///
+  /// In en, this message translates to:
+  /// **'All items'**
+  String get filesFilterAll;
+
+  /// Files tab filter option showing folders only.
+  ///
+  /// In en, this message translates to:
+  /// **'Folders'**
+  String get filesFilterFolders;
+
+  /// Files tab filter option showing readable book files.
+  ///
+  /// In en, this message translates to:
+  /// **'Books (EPUB, TXT, PDF)'**
+  String get filesFilterBooks;
+
+  /// Files tab filter option showing archive files.
+  ///
+  /// In en, this message translates to:
+  /// **'Archives (ZIP, RAR, 7Z, etc.)'**
+  String get filesFilterArchives;
+
+  /// Files tab filter option showing image files.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get filesFilterImages;
+
+  /// Files tab filter option showing audio files.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobooks'**
+  String get filesFilterAudio;
+
+  /// Empty state shown when Files tab search has no matches.
+  ///
+  /// In en, this message translates to:
+  /// **'No files match this search.'**
+  String get filesNoMatches;
+
+  /// Title for the app icon selection setting.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get settingsAppIconTitle;
+
+  /// Option to use the new app icon illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'New illustration'**
+  String get settingsAppIconNew;
+
+  /// Option to restore the original app icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Original icon'**
+  String get settingsAppIconOriginal;
+
+  /// Error shown if changing the launcher icon fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the app icon.'**
+  String get settingsAppIconChangeFailed;
+
   /// Title for the folder import screen.
   ///
   /// In en, this message translates to:
@@ -6929,6 +7007,48 @@ abstract class AppLocalizations {
   /// **'Daily rankings'**
   String get freeBooksNovelRankingTitle;
 
+  /// Heading for daily novel rankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily rankings'**
+  String get freeBooksNovelRankingDailyTitle;
+
+  /// Heading for weekly novel rankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly rankings'**
+  String get freeBooksNovelRankingWeeklyTitle;
+
+  /// Heading for monthly novel rankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly rankings'**
+  String get freeBooksNovelRankingMonthlyTitle;
+
+  /// Heading for quarterly novel rankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly rankings'**
+  String get freeBooksNovelRankingQuarterlyTitle;
+
+  /// Heading for yearly novel rankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly rankings'**
+  String get freeBooksNovelRankingYearlyTitle;
+
+  /// Heading for all-time novel rankings.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time rankings'**
+  String get freeBooksNovelRankingEntireTitle;
+
+  /// Tooltip for the ranking period selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Change ranking period'**
+  String get freeBooksNovelRankingChangePeriodTooltip;
+
   /// Shown when an online novel catalog has no matches.
   ///
   /// In en, this message translates to:
@@ -8527,6 +8647,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advance by one page or screen automatically.'**
   String get readerAutoPageTurnSubtitle;
+
+  /// Quick reader setting title for moving to the next web novel chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-open the next chapter'**
+  String get readerAutoNextNovelChapterTitle;
+
+  /// Explains automatic chapter advance for Narou and Kakuyomu.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance to the next chapter when you turn past the last page on Narou or Kakuyomu.'**
+  String get readerAutoNextNovelChapterSubtitle;
 
   /// Reader setting: readerAutoPageTurnIntervalTitle.
   ///

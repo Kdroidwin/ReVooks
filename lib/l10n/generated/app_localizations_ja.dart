@@ -24,6 +24,45 @@ class AppLocalizationsJa extends AppLocalizations {
   String get filesRefresh => 'フォルダを更新';
 
   @override
+  String get filesSearchHint => 'このフォルダを検索';
+
+  @override
+  String get filesFilterTitle => 'ファイルを絞り込み';
+
+  @override
+  String get filesFilterAll => 'すべて';
+
+  @override
+  String get filesFilterFolders => 'フォルダ';
+
+  @override
+  String get filesFilterBooks => '書籍（EPUB・TXT・PDF）';
+
+  @override
+  String get filesFilterArchives => '書庫（ZIP・RAR・7Zなど）';
+
+  @override
+  String get filesFilterImages => '画像';
+
+  @override
+  String get filesFilterAudio => 'オーディオブック';
+
+  @override
+  String get filesNoMatches => '一致するファイルがありません。';
+
+  @override
+  String get settingsAppIconTitle => 'アプリアイコン';
+
+  @override
+  String get settingsAppIconNew => '新しいイラスト';
+
+  @override
+  String get settingsAppIconOriginal => '元のアイコン';
+
+  @override
+  String get settingsAppIconChangeFailed => 'アイコンを変更できませんでした。';
+
+  @override
   String get foldersTitle => 'フォルダライブラリ';
 
   @override
@@ -4124,6 +4163,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get freeBooksNovelRankingTitle => '日間ランキング';
 
   @override
+  String get freeBooksNovelRankingDailyTitle => '日間ランキング';
+
+  @override
+  String get freeBooksNovelRankingWeeklyTitle => '週間ランキング';
+
+  @override
+  String get freeBooksNovelRankingMonthlyTitle => '月間ランキング';
+
+  @override
+  String get freeBooksNovelRankingQuarterlyTitle => '四半期ランキング';
+
+  @override
+  String get freeBooksNovelRankingYearlyTitle => '年間ランキング';
+
+  @override
+  String get freeBooksNovelRankingEntireTitle => '累計ランキング';
+
+  @override
+  String get freeBooksNovelRankingChangePeriodTooltip => 'ランキング期間を変更';
+
+  @override
   String get freeBooksNovelNoResults => '作品が見つかりませんでした。';
 
   @override
@@ -5056,6 +5116,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get readerAutoPageTurnSubtitle => '指定した間隔で次のページまたは画面へ進みます。';
+
+  @override
+  String get readerAutoNextNovelChapterTitle => '章末で次の章へ進む';
+
+  @override
+  String get readerAutoNextNovelChapterSubtitle =>
+      'なろう・カクヨムで章末から次へ進むと、次の章を開きます。';
 
   @override
   String get readerAutoPageTurnIntervalTitle => 'めくり間隔';
