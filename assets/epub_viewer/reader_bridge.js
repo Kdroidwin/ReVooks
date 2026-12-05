@@ -893,7 +893,19 @@ function next() {
     ' axis=' + mgrAxis + ' dir=' + mgrDir);
 
   var edges = _scrollView ? scrollEdges() : null;
-  if (edges && !edges.atEnd) {
+  // In a two-page spread, the visible range can start on the penultimate
+  // page while its end is already the final page. Testing only
+  // start.displayed.page below then calls rendition.next(), which has no
+  // next section to show and silently does nothing. epub.js computes atEnd
+  // from the end of the visible range, so use that authoritative boundary.
+  // In scroll mode, still let the current strip reach its physical edge
+  // before advancing the surrounding novel to its next episode.
+  if (rendition.location && rendition.location.atEnd &&
+      (!edges || edges.atEnd)) {
+    console.log('[EPUB_BRIDGE] next() reached end of book');
+    callDart('reachedEnd');
+    return;
+  } else if (edges && !edges.atEnd) {
     console.log('[EPUB_BRIDGE] next() scroll view: one screen forward');
     scrollStrip(screenLength());
   } else if (!edges && currentPage < totalPages) {
