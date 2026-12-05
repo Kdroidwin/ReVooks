@@ -89,6 +89,15 @@ class _NativeNovelReaderScreenState
   Book? _readerBook;
   int? _requestedChapterIndex;
   double? _requestedChapterProgress;
+  int _narouTocPage = 1;
+  bool _narouTocHasMore = false;
+  Future<bool>? _nextNarouTocPageRequest;
+
+  int get _novelEpisodeCount {
+    final declared = _manifest?['episodeCount'];
+    final declaredCount = declared is num ? declared.toInt() : 0;
+    return declaredCount > _episodes.length ? declaredCount : _episodes.length;
+  }
 
   String? get _savedCfi {
     for (final value in [widget.initialCfi, widget.book.lastReadCfi]) {
@@ -152,11 +161,26 @@ class _NativeNovelReaderScreenState
         manifest['episodes'] = episodes
             .map((episode) => episode.toJson())
             .toList();
+        manifest['narouTocPage'] = 1;
         await NativeNovelStorage.writeManifest(widget.book.filePath, manifest);
       }
+      final storedTocPage = manifest['narouTocPage'];
+      _narouTocPage = storedTocPage is int
+          ? storedTocPage.clamp(1, 100000).toInt()
+          : ((episodes.length + 99) ~/ 100).clamp(1, 100000).toInt();
+      final declaredEpisodeCount = manifest['episodeCount'];
+      final declaredCount = declaredEpisodeCount is num
+          ? declaredEpisodeCount.toInt()
+          : 0;
+      _narouTocHasMore =
+          manifest['site'] == 'narou' &&
+          (declaredCount > episodes.length || episodes.length % 100 == 0);
       await ref
           .read(bookRepositoryProvider)
-          .updateTotalPages(widget.book.id, episodes.length);
+          .updateTotalPages(
+            widget.book.id,
+            declaredCount > episodes.length ? declaredCount : episodes.length,
+          );
       if (!mounted) return;
       final savedIndex = manifest['lastEpisodeIndex'];
       final requestedIndex = widget.initialCfi?.startsWith('novel:') ?? false
@@ -269,7 +293,7 @@ class _NativeNovelReaderScreenState
           .updateProgress(
             widget.book.id,
             'novel:$index',
-            progress: _episodes.isNotEmpty ? index / _episodes.length : 0,
+            progress: _novelEpisodeCount > 0 ? index / _novelEpisodeCount : 0,
           );
       if (!mounted) return;
       setState(() {
@@ -312,7 +336,7 @@ class _NativeNovelReaderScreenState
             onShowNativeNovelEpisodes: _showEpisodeList,
             progressFromDisplayedPage: true,
             novelEpisodeIndex: _chapterIndex,
-            novelEpisodeCount: _episodes.length,
+            novelEpisodeCount: _novelEpisodeCount,
             initialDisplayedProgress: displayedProgress,
             onNovelProgressSeek: _seekNovelProgress,
           ),
@@ -340,12 +364,99 @@ class _NativeNovelReaderScreenState
     int episodeIndex,
     double episodeProgress,
   ) async {
-    if (!mounted || !readerContext.mounted || _episodes.isEmpty) return;
-    _requestedChapterIndex = episodeIndex
-        .clamp(0, _episodes.length - 1)
-        .toInt();
+    if (!mounted || !readerContext.mounted || episodeIndex < 0) return;
+    try {
+      if (!await _ensureEpisodeIndex(episodeIndex) ||
+          !mounted ||
+          !readerContext.mounted) {
+        return;
+      }
+    } catch (error) {
+      if (readerContext.mounted) {
+        ScaffoldMessenger.of(readerContext)
+            .showSnackBar(SnackBar(content: Text(_messageForError(error))));
+      }
+      return;
+    }
+    _requestedChapterIndex = episodeIndex;
     _requestedChapterProgress = episodeProgress.clamp(0.0, 1.0).toDouble();
     Navigator.of(readerContext).pop();
+  }
+
+  Future<bool> _ensureEpisodeIndex(int index) async {
+    if (index < _episodes.length) return true;
+    if (_manifest?['site'] != 'narou') return false;
+    while (index >= _episodes.length && _narouTocHasMore) {
+      final previousCount = _episodes.length;
+      if (!await _loadNextNarouTocPage() || _episodes.length <= previousCount) {
+        break;
+      }
+    }
+    return index < _episodes.length;
+  }
+
+  Future<bool> _loadNextNarouTocPage() {
+    final pending = _nextNarouTocPageRequest;
+    if (pending != null) return pending;
+    final request = _fetchNextNarouTocPage();
+    _nextNarouTocPageRequest = request;
+    return request.whenComplete(() {
+      if (identical(_nextNarouTocPageRequest, request)) {
+        _nextNarouTocPageRequest = null;
+      }
+    });
+  }
+
+  Future<bool> _fetchNextNarouTocPage() async {
+    final manifest = _manifest;
+    if (manifest == null || !_narouTocHasMore) return false;
+    final nextPage = _narouTocPage + 1;
+    final fetched = await ref
+        .read(novelBrowseServiceProvider)
+        .fetchNarouTocPage(manifest['workId'] as String, page: nextPage);
+    if (!mounted) return false;
+    if (fetched.isEmpty) {
+      setState(() => _narouTocHasMore = false);
+      return false;
+    }
+
+    final mergedById = <String, _NovelEpisodeRef>{
+      for (final episode in _episodes) episode.id: episode,
+      for (final episode in fetched)
+        episode.id: _NovelEpisodeRef(
+          id: episode.id,
+          title: episode.title,
+          url: episode.url,
+        ),
+    };
+    final mergedEpisodes = mergedById.values.toList()
+      ..sort((a, b) => int.parse(a.id).compareTo(int.parse(b.id)));
+    if (mergedEpisodes.length == _episodes.length) {
+      setState(() {
+        _narouTocPage = nextPage;
+        _narouTocHasMore = false;
+      });
+      return false;
+    }
+
+    _narouTocPage = nextPage;
+    final declared = manifest['episodeCount'];
+    final declaredCount = declared is num ? declared.toInt() : 0;
+    _narouTocHasMore =
+        fetched.length >= 100 || declaredCount > mergedEpisodes.length;
+    manifest['narouTocPage'] = _narouTocPage;
+    manifest['episodeCount'] = declaredCount > mergedEpisodes.length
+        ? declaredCount
+        : mergedEpisodes.length;
+    manifest['episodes'] = mergedEpisodes
+        .map((episode) => episode.toJson())
+        .toList();
+    setState(() => _episodes = mergedEpisodes);
+    await NativeNovelStorage.writeManifest(widget.book.filePath, manifest);
+    await ref
+        .read(bookRepositoryProvider)
+        .updateTotalPages(widget.book.id, _novelEpisodeCount);
+    return true;
   }
 
   Future<void> _showEpisodeList(BuildContext readerContext) async {

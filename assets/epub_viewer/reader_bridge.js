@@ -872,6 +872,18 @@ document.addEventListener('pointerup', function (e) {
 // the section on screen: next() and previous() can still leave it.
 function currentStart() {
   if (!rendition) return null;
+  // `rendition.location` is event-driven and can lag one page behind when a
+  // touch turn lands at the end of a section. Ask the manager for the live
+  // visible range before deciding whether this turn can advance.
+  try {
+    var liveLocation = rendition.currentLocation();
+    if (liveLocation && liveLocation.start) {
+      rendition.location = liveLocation;
+      return liveLocation.start;
+    }
+  } catch (e) {
+    console.warn('[EPUB_BRIDGE] current location refresh failed:', e);
+  }
   if (rendition.location && rendition.location.start) return rendition.location.start;
   var view = rendition.manager && rendition.manager.views.last();
   return view ? { index: view.section.index, cfi: '', displayed: null } : null;
@@ -882,7 +894,7 @@ function next() {
   var start = currentStart();
   if (!start) {
     console.log('[EPUB_BRIDGE] next() called but nothing is displayed yet');
-    return;
+    return false;
   }
   var currentPage = start.displayed ? start.displayed.page : 1;
   var totalPages = start.displayed ? start.displayed.total : 1;
@@ -904,10 +916,11 @@ function next() {
       (!edges || edges.atEnd)) {
     console.log('[EPUB_BRIDGE] next() reached end of book');
     callDart('reachedEnd');
-    return;
+    return true;
   } else if (edges && !edges.atEnd) {
     console.log('[EPUB_BRIDGE] next() scroll view: one screen forward');
     scrollStrip(screenLength());
+    return false;
   } else if (!edges && currentPage < totalPages) {
     // More pages within this section — epub.js scroll-within-section works fine
     console.log('[EPUB_BRIDGE] next() scrolling within section');
@@ -916,6 +929,7 @@ function next() {
       _pageTurnAnimationPending = true;
     }
     rendition.next();
+    return false;
   } else {
     // At last page of section — directly navigate to next spine item
     // This bypasses the broken DefaultViewManager.next() delta comparison
@@ -936,11 +950,13 @@ function next() {
         // spine section is the episode boundary. Let Dart advance the
         // surrounding novel reader; ordinary EPUBs simply ignore this event.
         callDart('reachedEnd');
+        return true;
       }
     } else {
       console.log('[EPUB_BRIDGE] next() could not get spine item at index=' + start.index);
     }
   }
+  return false;
 }
 
 function previous() {

@@ -299,12 +299,25 @@ class NovelBrowseService {
   /// On-demand public episode list, following the same URL and DOM contract
   /// as Novelty. Each work and each chapter is fetched only when opened.
   Future<List<NarouEpisodeRef>> fetchNarouToc(String workId) async {
+    return fetchNarouTocPage(workId, page: 1);
+  }
+
+  /// Narou paginates serial-novel tables of contents in groups of 100. Pages
+  /// after the first are fetched only when the reader reaches the loaded end.
+  Future<List<NarouEpisodeRef>> fetchNarouTocPage(
+    String workId, {
+    required int page,
+  }) async {
     final normalized = workId.toLowerCase();
-    if (!RegExp(r'^n\d{4,}[a-z]{2}$').hasMatch(normalized)) {
+    if (!RegExp(r'^n\d{4,}[a-z]{2}$').hasMatch(normalized) || page < 1) {
       throw ArgumentError.value(workId, 'workId');
     }
     final html = await _getNarou(
-      Uri.https('ncode.syosetu.com', '/$normalized/'),
+      Uri.https(
+        'ncode.syosetu.com',
+        '/$normalized/',
+        page == 1 ? null : {'p': '$page'},
+      ),
     );
     final document = html_parser.parse(html);
     final toc = document.querySelectorAll('.p-eplist__sublist');
@@ -324,7 +337,7 @@ class NovelBrowseService {
       final id = uri.pathSegments.length > 1 ? uri.pathSegments[1] : '1';
       episodes.add(NarouEpisodeRef(id: id, title: title, url: uri));
     }
-    if (episodes.isEmpty) {
+    if (episodes.isEmpty && page == 1) {
       // Short stories have the work page itself as their one episode.
       episodes.add(
         NarouEpisodeRef(
@@ -335,6 +348,9 @@ class NovelBrowseService {
         ),
       );
     }
+    // Episode URLs carry the stable Narou episode number. Use it to keep
+    // order correct even if the site changes the visual order of a page.
+    episodes.sort((a, b) => int.parse(a.id).compareTo(int.parse(b.id)));
     return episodes;
   }
 

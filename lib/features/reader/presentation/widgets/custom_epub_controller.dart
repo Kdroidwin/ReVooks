@@ -43,7 +43,16 @@ class CustomEpubController {
 
   // ── Navigation ──────────────────────────────────────────────────────
 
-  void next() => _eval('next()');
+  Future<bool> next() async {
+    try {
+      final result = await _evaluateJavascript('next()');
+      return result == true || result == 'true' || result == 1;
+    } catch (error) {
+      debugPrint('[EPUB_DART] next-page request failed: $error');
+      return false;
+    }
+  }
+
   void prev() => _eval('previous()');
 
   void setPageTurnAnimation(String animation) {

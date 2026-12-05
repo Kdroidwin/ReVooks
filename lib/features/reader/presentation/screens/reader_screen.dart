@@ -699,9 +699,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                 if (actualProgress != null &&
                                     actualProgress.isFinite) {
                                   setState(() {
-                                    _progress = _novelOverallProgress(
-                                      actualProgress.clamp(0.0, 1.0),
-                                    );
+                                    _progress = actualProgress
+                                        .clamp(0.0, 1.0)
+                                        .toDouble();
                                   });
                                   unawaited(
                                     _persistDisplayedSeekLocation(
@@ -756,8 +756,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                         wholeBookPageProgress != null
                                     ? wholeBookPageProgress
                                     : location.progress.clamp(0.0, 1.0);
-                                final normalizedProgress =
-                                    _novelOverallProgress(localProgress);
+                                final normalizedProgress = localProgress
+                                    .clamp(0.0, 1.0)
+                                    .toDouble();
                                 // Only trust progress values after epub.js has
                                 // generated locations; before that, percentage is 0.
                                 if (_locationsReady &&
@@ -782,7 +783,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                     _progressPersistence.queueSave(
                                       cfi,
                                       _locationsReady
-                                          ? normalizedProgress
+                                          ? _novelOverallProgress(
+                                              normalizedProgress,
+                                            )
                                           : _progress,
                                       href: location.href,
                                       hrefProgression: location.hrefProgression,
@@ -1064,7 +1067,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
             : (file: userFont, family: _nextUserFontFamily());
         _initialCfi = initialCfi;
         _progress = widget.progressFromDisplayedPage
-            ? _novelOverallProgress(0.0)
+            ? 0.0
             : latestBook?.readProgress ?? widget.book.readProgress;
         _viewerEpoch += 1;
       });
@@ -2052,30 +2055,46 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     if (!ref.read(readerSettingsProvider).scrollView) {
       _sessionTracker.recordPageTurn();
     }
-    _epubController.next();
+    unawaited(_advanceEpubAndHandleNovelEnd());
+  }
+
+  Future<void> _advanceEpubAndHandleNovelEnd() async {
+    final reachedEnd = await _epubController.next();
+    if (!mounted || !reachedEnd) return;
+    // The JS bridge also emits this event. The Dart return value is a second
+    // path so an end event cannot be lost if the WebView handler is delayed.
+    _onEpubReachedEnd();
   }
 
   /// Called by epub.js only when a forward turn reaches the final spine item.
   /// This is the authoritative end signal for generated one-episode EPUBs;
   /// displayed-page metadata can be absent or incomplete for those files.
   void _onEpubReachedEnd() {
-    if (!mounted ||
-        !ref.read(readerSettingsProvider).autoNextNovelChapter ||
+    if (!mounted) return;
+    final settings = ref.read(readerSettingsProvider);
+    final chapterCount = widget.novelEpisodeCount;
+    final chapterIndex = widget.novelEpisodeIndex;
+    final nextChapter = widget.onNovelProgressSeek;
+    debugPrint(
+      '[READER] novel end: autoNext=${settings.autoNextNovelChapter} '
+      'episode=${chapterIndex == null ? "?" : chapterIndex + 1}/'
+      '${chapterCount ?? "?"} nativeNovel=${nextChapter != null} '
+      'inFlight=$_novelChapterSeekInFlight',
+    );
+    if (!settings.autoNextNovelChapter ||
         !widget.progressFromDisplayedPage ||
         _novelChapterSeekInFlight) {
       return;
     }
-    final chapterCount = widget.novelEpisodeCount;
-    final chapterIndex = widget.novelEpisodeIndex;
-    final nextChapter = widget.onNovelProgressSeek;
-    if (chapterCount == null ||
-        chapterIndex == null ||
-        chapterIndex + 1 >= chapterCount ||
-        nextChapter == null) {
+    if (chapterIndex == null || chapterIndex < 0 || nextChapter == null) {
       return;
     }
     _novelChapterSeekInFlight = true;
-    unawaited(nextChapter(context, chapterIndex + 1, 0.0));
+    unawaited(
+      nextChapter(context, chapterIndex + 1, 0.0).whenComplete(() {
+        if (mounted) _novelChapterSeekInFlight = false;
+      }),
+    );
   }
 
   void _goBackward() {
@@ -2165,56 +2184,10 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     }
   }
 
-  ({int index, double progress})? _novelSeekTarget(double progress) {
-    final count = widget.novelEpisodeCount;
-    if (!widget.progressFromDisplayedPage || count == null || count <= 0) {
-      return null;
-    }
-    final target = progress.clamp(0.0, 1.0).toDouble();
-    final scaled = target * count;
-    final index = target >= 1
-        ? count - 1
-        : scaled.floor().clamp(0, count - 1).toInt();
-    final local = target >= 1
-        ? 1.0
-        : (scaled - index).clamp(0.0, 1.0).toDouble();
-    return (index: index, progress: local);
-  }
-
   void _seekToProgress(double value) {
     if (!_isEpubLoaded) return;
 
     final target = value.clamp(0.0, 1.0).toDouble();
-    final novelTarget = _novelSeekTarget(target);
-    if (novelTarget != null && widget.novelEpisodeIndex != null) {
-      if (novelTarget.index != widget.novelEpisodeIndex) {
-        if (_novelChapterSeekInFlight) return;
-        final onNovelProgressSeek = widget.onNovelProgressSeek;
-        if (onNovelProgressSeek == null) return;
-        _novelChapterSeekInFlight = true;
-        setState(() => _progress = target);
-        unawaited(
-          onNovelProgressSeek(context, novelTarget.index, novelTarget.progress),
-        );
-        return;
-      }
-
-      // Web-novel page turns are serialized in the JS bridge. Replacing the
-      // target while scrubbing lets it stop the old seek instead of allowing
-      // a stale page turn to pull the slider backwards.
-      _seekInFlight = true;
-      _displayedSeekInFlight = true;
-      setState(() => _progress = target);
-      _seekSettleFallback?.cancel();
-      _seekSettleFallback = Timer(const Duration(seconds: 90), () {
-        _displayedSeekInFlight = false;
-        _onSeekSettled();
-      });
-      _epubController.toDisplayedProgress(novelTarget.progress);
-      _scheduleSeekPreviewCapture(target);
-      return;
-    }
-
     if (_seekInFlight) {
       _pendingSeek = target;
       _scheduleSeekPreviewCapture(target);
