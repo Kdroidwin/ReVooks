@@ -9,18 +9,31 @@ This project is a modified fork of [Mekuru](https://github.com/mostrowski123/mek
 ## Reading
 
 - Read local EPUB and TXT books with vertical or horizontal text, reading direction, pagination or scrolling, chapter navigation, bookmarks, highlights, and saved reading positions.
-- EPUB settings include two-page spreads for wide screens, pinch zoom for images, image expansion, and a bubble magnifier for text inside illustrations. The EPUB magnifier runs OCR locally: Apple Vision on iOS or the optional on-device OCR model on Android.
+- Adjust typography and layout with font, line spacing, margins, furigana, scroll mode, and optional two-column vertical text. EPUB settings include two-page spreads for wide screens, image expansion, and pinch zoom. Pinching to zoom an EPUB temporarily captures the visible reader viewport in memory; it is not saved as a file and its image cache is evicted when the zoom view closes.
+- The reader offers configurable page-turn transitions (current, fade, or slide), a seek-bar page preview, orientation lock, contrast and gamma controls, and optional auto-scroll or timed auto-turn for EPUB and manga. Timed page turns have an adjustable interval. Manga settings also include single-page, spread, and continuous-scroll layouts, page splitting, and an optional Lanczos3 resampling toggle.
+- On Android, EPUB text can be read aloud with the device's built-in TextToSpeech engine. Available voices and languages depend on the speech engine installed on the device; ReVooks does not bundle an AI speech model.
 - Read manga, image folders, CBZ/ZIP, CBR/RAR, CB7/7z, LHA/LZH, and PDFs. Manga viewing includes single-page, two-page spread and scrolling modes, page splitting, Lanczos3 resampling, monochrome colorization, and a bubble magnifier.
+- The EPUB and manga bubble magnifiers recognize text in visible page images on-device. Text recognition is not applied to ordinary EPUB body text.
+- Read linked audiobooks in MP3, M4A, M4B, AAC, OGG, Opus, WAV, or FLAC formats. Playback streams from the selected file location, saves the resume position, and supports seeking and 0.75×–2× playback speed.
 - OCR and translation models are optional downloads. They are not bundled in the APK. On-device OCR keeps page images on the device; user-configured external services may handle their own data under their own policies.
 - You can enjoy reading it in traditional Japanese vertical text layout, just like a printed novel.
 
 ## Library and files
 
 - Organize books into multiple named libraries, collections, and user tags. Search the library by title and tag, reorder books, and move selected books between libraries.
+- Switch libraries with horizontal swipes and reorder their tabs. Add a personal five-star rating and a comment to each book.
+- The Android home-screen library widget shows up to four book covers and titles and opens the library when tapped.
 - The **Files** tab browses device storage in a bookshelf-style view. It can open supported folders and archives and add supported books to a library. Linked-folder registration records a location instead of importing another copy where the format supports direct reading; the original files must remain available at that location.
-- Covers and thumbnails are taken from EPUB metadata, archive contents, or images in a folder when available.
-- Browse and read public works from Aozora Bunko, Tadoku, Narou (Shōsetsuka ni Narō), and Kakuyomu. Narou and Kakuyomu chapters open in ReVooks' reader rather than a WebView, and downloaded works can be added to the library.
+- The Files tab caches directory details and small thumbnails for later visits; browsing and thumbnail generation do not copy the source books. Refresh a folder to scan it again. Its grid column count is configurable.
+- Covers and thumbnails are taken from EPUB metadata, archive contents, or images in a folder when available. A folder of page images can be registered as one book.
+- Browse and read public works from Aozora Bunko, Tadoku, Narou (Shōsetsuka ni Narō), and Kakuyomu. Narou and Kakuyomu chapters open in ReVooks' reader rather than a WebView, and downloaded works can be added to the library. When the novel search field is empty, daily rankings are shown by default; this can be turned off in settings.
 - Connect to self-hosted Komga or Kavita servers to browse libraries and synchronize supported reading progress. Credentials are stored separately from portable backups.
+
+## Navigation and personalization
+
+- Search settings by name, choose which tabs appear and their order, and optionally hide navigation labels.
+- The bottom navigation can float above the content. Optional blur and contrast treatments make it visible over dark themes.
+- Choose app accent colors and reader display themes, and customize the file-browser grid column count.
 
 ## Dictionaries and language tools
 
@@ -31,6 +44,7 @@ This project is a modified fork of [Mekuru](https://github.com/mostrowski123/mek
 
 - **Data backup** exports library records, reading positions, bookmarks, highlights, collections, tags, settings, and other app state. It is suitable for moving app data, not for copying the original files of linked books.
 - **Full backup** also stores ReVooks-managed book files, manga page data, linked manga pages, linked-book custom covers, user fonts, and installed UniDic-lite data. Restore rewrites app storage paths for the destination device.
+- Optional automatic schedules can create reading-data backups and full backups daily or weekly. Full backups use a destination folder selected by the user.
 - Files that remain in a user-selected external folder are not copied into a full backup, except linked manga pages and linked-book custom covers. Keep those original folders available or back them up separately. Downloadable OCR and translation models, server passwords/API keys, and other credentials are not embedded in backups.
 - Full restore replaces ReVooks data on the destination device. It does not modify files outside the app.
 
