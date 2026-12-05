@@ -1,7 +1,7 @@
 name: mekuru
 description: "Japanese EPUB Reader with vertical text and offline Yomitan dictionary."
 publish_to: 'none'
-version: 1.74.3+2
+version: 2.0.0+3
 
 environment:
   sdk: ^3.10.8
