@@ -2361,11 +2361,21 @@ function applyPageFormatToDoc(doc) {
   var fontSize = charactersExtent / _pageFormat.charactersPerLine;
   var lineHeight = linesExtent / _pageFormat.linesPerPage;
   var safeFontSize = Math.max(8, Math.min(72, fontSize));
-  var safeLineHeight = Math.max(8, Math.min(120, lineHeight));
+  // A requested grid can be physically too dense for the available viewport.
+  // Never let the line box become shorter than its glyphs: WebKit then paints
+  // adjacent Japanese lines on top of each other. Keep the requested line
+  // height when possible, but enforce enough leading for the chosen font.
+  var safeLineHeight = Math.max(safeFontSize * 1.2, lineHeight);
+  safeLineHeight = Math.min(120, safeLineHeight);
+  safeFontSize = Math.min(safeFontSize, safeLineHeight / 1.2);
   style.textContent =
-    'html, body {' +
+    'html, body, body *:not(img):not(svg):not(video):not(canvas):not(audio) {' +
       'font-size:' + safeFontSize.toFixed(2) + 'px !important;' +
       'line-height:' + safeLineHeight.toFixed(2) + 'px !important;' +
+    '}' +
+    'body rt, body rp {' +
+      'font-size:50% !important;' +
+      'line-height:0.6 !important;' +
     '}' +
     'p {' +
       'text-indent:' + _pageFormat.indentCharacters + 'em !important;' +
