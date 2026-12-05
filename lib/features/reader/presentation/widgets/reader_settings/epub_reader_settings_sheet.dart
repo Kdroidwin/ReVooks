@@ -22,6 +22,7 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
     super.key,
     required this.bookLanguage,
     required this.ttsActive,
+    this.isNativeNovel = false,
     this.onToggleTts,
     this.onOpenBubbleMagnifier,
     this.onOpenAllSettings,
@@ -31,6 +32,7 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
   final String? bookLanguage;
 
   final ValueListenable<bool> ttsActive;
+  final bool isNativeNovel;
   final VoidCallback? onToggleTts;
   final VoidCallback? onOpenBubbleMagnifier;
 
@@ -311,6 +313,14 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
           value: settings.epubAutoPageTurn,
           onChanged: notifier.setEpubAutoPageTurn,
         ),
+        if (isNativeNovel)
+          SettingsSwitchRow(
+            icon: Icons.auto_stories_outlined,
+            title: l10n.readerAutoNextNovelChapterTitle,
+            subtitle: l10n.readerAutoNextNovelChapterSubtitle,
+            value: settings.autoNextNovelChapter,
+            onChanged: notifier.setAutoNextNovelChapter,
+          ),
         if (settings.epubAutoPageTurn)
           SettingsSliderRow(
             icon: Icons.timer_outlined,

@@ -149,6 +149,10 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     _update(state.copyWith(autoPageTurnIntervalSeconds: seconds.clamp(1, 60)));
   }
 
+  void setAutoNextNovelChapter(bool enabled) {
+    _update(state.copyWith(autoNextNovelChapter: enabled));
+  }
+
   void setPageTurnAnimation(PageTurnAnimation animation) {
     _update(state.copyWith(pageTurnAnimation: animation));
   }

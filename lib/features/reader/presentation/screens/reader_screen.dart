@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart'
     show TargetPlatform, compute, defaultTargetPlatform, setEquals;
 import 'package:flutter/gestures.dart'
@@ -193,6 +194,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   bool _seekInFlight = false;
   bool _displayedSeekInFlight = false;
   bool _novelChapterSeekInFlight = false;
+  bool _nativeNovelChapterLastPage = false;
   bool _initialDisplayedProgressApplied = false;
   double? _pendingSeek;
   Timer? _seekSettleFallback;
@@ -756,6 +758,17 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                                     : location.progress.clamp(0.0, 1.0);
                                 final normalizedProgress =
                                     _novelOverallProgress(localProgress);
+                                if (widget.progressFromDisplayedPage) {
+                                  final isLastDisplayedPage =
+                                      displayedPage != null &&
+                                      displayedTotal != null &&
+                                      displayedPage >= 1 &&
+                                      displayedTotal >= 1 &&
+                                      displayedPage >= displayedTotal;
+                                  _nativeNovelChapterLastPage =
+                                      isLastDisplayedPage ||
+                                      localProgress >= 0.995;
+                                }
 
                                 // Only trust progress values after epub.js has
                                 // generated locations; before that, percentage is 0.
@@ -2047,6 +2060,22 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       );
       return;
     }
+    final chapterCount = widget.novelEpisodeCount;
+    final chapterIndex = widget.novelEpisodeIndex;
+    final nextChapter = widget.onNovelProgressSeek;
+    if (ref.read(readerSettingsProvider).autoNextNovelChapter &&
+        widget.progressFromDisplayedPage &&
+        chapterCount != null &&
+        chapterIndex != null &&
+        chapterIndex + 1 < chapterCount &&
+        nextChapter != null) {
+      if (_nativeNovelChapterLastPage) {
+        if (_novelChapterSeekInFlight) return;
+        _novelChapterSeekInFlight = true;
+        unawaited(nextChapter(context, chapterIndex + 1, 0.0));
+        return;
+      }
+    }
     debugPrint('[READER] goForward executing');
     if (!ref.read(readerSettingsProvider).scrollView) {
       _sessionTracker.recordPageTurn();
@@ -2765,6 +2794,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       builder: (sheetContext) => EpubReaderSettingsSheet(
         bookLanguage: _bookLanguage,
         ttsActive: _ttsActiveNotifier,
+        isNativeNovel: widget.onNovelProgressSeek != null,
         onToggleTts: _toggleTts,
         onOpenBubbleMagnifier: () {
           Navigator.of(sheetContext).pop();

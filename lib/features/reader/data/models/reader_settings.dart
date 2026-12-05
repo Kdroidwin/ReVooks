@@ -200,6 +200,10 @@ class ReaderSettings {
   /// Delay between automatic page turns, in seconds.
   final int autoPageTurnIntervalSeconds;
 
+  /// Move to the next episode when the reader advances past a web-novel
+  /// chapter's last page.
+  final bool autoNextNovelChapter;
+
   final ReaderDirection readingDirection;
   final int horizontalPadding;
   final int verticalPadding;
@@ -338,6 +342,7 @@ class ReaderSettings {
     this.epubAutoPageTurn = false,
     this.mangaAutoPageTurn = false,
     this.autoPageTurnIntervalSeconds = 5,
+    this.autoNextNovelChapter = true,
     this.readingDirection = ReaderDirection.rtl,
     this.horizontalPadding = 28,
     this.verticalPadding = 28,
@@ -389,6 +394,7 @@ class ReaderSettings {
     bool? epubAutoPageTurn,
     bool? mangaAutoPageTurn,
     int? autoPageTurnIntervalSeconds,
+    bool? autoNextNovelChapter,
     ReaderDirection? readingDirection,
     int? horizontalPadding,
     int? verticalPadding,
@@ -441,6 +447,7 @@ class ReaderSettings {
       mangaAutoPageTurn: mangaAutoPageTurn ?? this.mangaAutoPageTurn,
       autoPageTurnIntervalSeconds:
           autoPageTurnIntervalSeconds ?? this.autoPageTurnIntervalSeconds,
+      autoNextNovelChapter: autoNextNovelChapter ?? this.autoNextNovelChapter,
       readingDirection: readingDirection ?? this.readingDirection,
       horizontalPadding: horizontalPadding ?? this.horizontalPadding,
       verticalPadding: verticalPadding ?? this.verticalPadding,
@@ -482,8 +489,7 @@ class ReaderSettings {
       volumeKeyPageTurn: volumeKeyPageTurn ?? this.volumeKeyPageTurn,
       bluetoothPageTurn: bluetoothPageTurn ?? this.bluetoothPageTurn,
       hideDictionaryUnavailableOnTap:
-          hideDictionaryUnavailableOnTap ??
-          this.hideDictionaryUnavailableOnTap,
+          hideDictionaryUnavailableOnTap ?? this.hideDictionaryUnavailableOnTap,
       toolbarBelowProgress: toolbarBelowProgress ?? this.toolbarBelowProgress,
     );
   }
