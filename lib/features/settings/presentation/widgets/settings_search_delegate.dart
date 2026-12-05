@@ -83,6 +83,13 @@ class SettingsSearchDelegate extends SearchDelegate<SettingsSearchEntry?> {
       Icons.palette_outlined,
     ),
     SettingsSearchEntry(
+      l10n.settingsAppIconTitle,
+      l10n.settingsSectionAppearance,
+      'app icon launcher original old アプリアイコン 元に戻す',
+      SettingsSearchDestination.settingsHome,
+      Icons.apps_outlined,
+    ),
+    SettingsSearchEntry(
       l10n.settingsNavBarTitle,
       l10n.settingsSectionGeneral,
       'navigation tabs order label floating blur ナビ タブ',

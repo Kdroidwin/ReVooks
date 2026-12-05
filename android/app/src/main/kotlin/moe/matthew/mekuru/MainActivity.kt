@@ -1,6 +1,7 @@
 package moe.matthew.mekuru
 
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.session.MediaSession
@@ -42,6 +43,7 @@ class MainActivity : FlutterActivity() {
         private const val IMAGE_CONVERT_CHANNEL_NAME = "mekuru/image_convert"
         private const val BLUETOOTH_READER_CHANNEL_NAME = "revooks/bluetooth_reader"
         private const val LIBRARY_WIDGET_CHANNEL_NAME = "revooks/library_widget"
+        private const val APP_ICON_CHANNEL_NAME = "revooks/app_icon"
         private const val REQUEST_OPEN_DOCUMENT_TREE = 7312
         private const val REQUEST_OPEN_DOCUMENT = 7313
 
@@ -140,6 +142,29 @@ class MainActivity : FlutterActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
+    private fun appIconComponent(aliasClass: String) =
+        ComponentName(this, "moe.matthew.mekuru.$aliasClass")
+
+    private fun setAppIconVariant(variant: String) {
+        val newIcon = appIconComponent("LauncherActivity")
+        val originalIcon = appIconComponent("LauncherActivityOriginal")
+        val (enable, disable) = if (variant == "original") {
+            originalIcon to newIcon
+        } else {
+            newIcon to originalIcon
+        }
+        packageManager.setComponentEnabledSetting(
+            enable,
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+            PackageManager.DONT_KILL_APP,
+        )
+        packageManager.setComponentEnabledSetting(
+            disable,
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+            PackageManager.DONT_KILL_APP,
+        )
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         fullBackupBridge.attach(flutterEngine.dartExecutor.binaryMessenger)
@@ -192,6 +217,34 @@ class MainActivity : FlutterActivity() {
                 result.success(null)
             } catch (error: Exception) {
                 result.error("widget_update_failed", error.message, null)
+            }
+        }
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            APP_ICON_CHANNEL_NAME,
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getVariant" -> {
+                    val original = appIconComponent("LauncherActivityOriginal")
+                    val enabled = packageManager.getComponentEnabledSetting(original) ==
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    result.success(if (enabled) "original" else "new")
+                }
+                "setVariant" -> {
+                    val variant = call.argument<String>("variant")
+                    if (variant != "new" && variant != "original") {
+                        result.error("invalid_icon", "Unknown app icon variant", null)
+                    } else {
+                        try {
+                            setAppIconVariant(variant)
+                            result.success(null)
+                        } catch (error: Exception) {
+                            result.error("icon_change_failed", error.message, null)
+                        }
+                    }
+                }
+                else -> result.notImplemented()
             }
         }
 

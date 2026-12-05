@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mekuru/core/config/app_links.dart';
 import 'package:mekuru/features/ankidroid/presentation/providers/ankidroid_providers.dart';
@@ -43,7 +44,10 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  static const _appIconChannel = MethodChannel('revooks/app_icon');
+
   final Map<String, GlobalKey> _searchKeys = {};
+  bool _originalAppIcon = false;
 
   GlobalKey _searchKey(String title) =>
       _searchKeys.putIfAbsent(title, GlobalKey.new);
@@ -51,9 +55,68 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      unawaited(_loadAppIconVariant());
+    }
     unawaited(
       ref.read(libraryCategoryHandlesVisibleProvider.notifier).loadPersisted(),
     );
+  }
+
+  Future<void> _loadAppIconVariant() async {
+    try {
+      final variant = await _appIconChannel.invokeMethod<String>('getVariant');
+      if (mounted) setState(() => _originalAppIcon = variant == 'original');
+    } on PlatformException {
+      // Keep settings usable if the platform can't report the launcher icon.
+    } on MissingPluginException {
+      // This setting is Android-only.
+    }
+  }
+
+  Future<void> _showAppIconPicker() async {
+    final l10n = context.l10n;
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.auto_awesome_outlined),
+              title: Text(l10n.settingsAppIconNew),
+              trailing: !_originalAppIcon ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.of(sheetContext).pop('new'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.history),
+              title: Text(l10n.settingsAppIconOriginal),
+              trailing: _originalAppIcon ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.of(sheetContext).pop('original'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (selected == null || !mounted) return;
+    try {
+      await _appIconChannel.invokeMethod<void>('setVariant', {
+        'variant': selected,
+      });
+      if (mounted) setState(() => _originalAppIcon = selected == 'original');
+    } on PlatformException {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.settingsAppIconChangeFailed)),
+        );
+      }
+    } on MissingPluginException {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.settingsAppIconChangeFailed)),
+        );
+      }
+    }
   }
 
   Future<void> _searchSettings({
@@ -354,6 +417,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               _showColorThemePicker(colorTheme);
             },
           ),
+          if (defaultTargetPlatform == TargetPlatform.android)
+            ListTile(
+              key: _searchKey(l10n.settingsAppIconTitle),
+              leading: Icon(
+                Icons.apps_outlined,
+                color: theme.colorScheme.primary,
+              ),
+              title: Text(l10n.settingsAppIconTitle),
+              subtitle: Text(
+                _originalAppIcon
+                    ? l10n.settingsAppIconOriginal
+                    : l10n.settingsAppIconNew,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                AppHaptics.light();
+                unawaited(_showAppIconPicker());
+              },
+            ),
           ListTile(
             key: _searchKey(l10n.settingsLibraryColumnsTitle),
             leading: Icon(
