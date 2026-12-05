@@ -332,6 +332,20 @@ class EpubReaderSettingsSheet extends ConsumerWidget {
           value: settings.seekPreview,
           onChanged: notifier.setSeekPreview,
         ),
+        SettingsSwitchRow(
+          icon: Icons.translate_outlined,
+          title: l10n.readerHideDictionaryUnavailableTitle,
+          subtitle: l10n.readerHideDictionaryUnavailableSubtitle,
+          value: settings.hideDictionaryUnavailableOnTap,
+          onChanged: notifier.setHideDictionaryUnavailableOnTap,
+        ),
+        SettingsSwitchRow(
+          icon: Icons.vertical_align_bottom,
+          title: l10n.readerToolbarBelowProgressTitle,
+          subtitle: l10n.readerToolbarBelowProgressSubtitle,
+          value: settings.toolbarBelowProgress,
+          onChanged: notifier.setToolbarBelowProgress,
+        ),
         ListTile(
           leading: const Icon(Icons.animation),
           title: Text(l10n.readerPageAnimationTitle),

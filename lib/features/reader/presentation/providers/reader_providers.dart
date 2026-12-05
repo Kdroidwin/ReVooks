@@ -246,6 +246,14 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     _update(state.copyWith(bluetoothPageTurn: enabled));
   }
 
+  void setHideDictionaryUnavailableOnTap(bool enabled) {
+    _update(state.copyWith(hideDictionaryUnavailableOnTap: enabled));
+  }
+
+  void setToolbarBelowProgress(bool enabled) {
+    _update(state.copyWith(toolbarBelowProgress: enabled));
+  }
+
   void setFontFamily(ReaderFontFamily family) {
     _update(state.copyWith(fontFamily: family));
   }

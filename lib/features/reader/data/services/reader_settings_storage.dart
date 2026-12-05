@@ -55,6 +55,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
   static const _orientationKey = 'reader.orientation';
   static const _volumeKeyPageTurnKey = 'reader.volume_key_page_turn';
   static const _bluetoothPageTurnKey = 'reader.bluetooth_page_turn';
+  static const _hideDictionaryUnavailableOnTapKey =
+      'reader.hide_dictionary_unavailable_on_tap';
+  static const _toolbarBelowProgressKey = 'reader.toolbar_below_progress';
 
   /// Every SharedPreferences key this storage reads or writes. The backup
   /// service derives its reader key list from this, so a key added here is
@@ -102,6 +105,8 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
     _orientationKey,
     _volumeKeyPageTurnKey,
     _bluetoothPageTurnKey,
+    _hideDictionaryUnavailableOnTapKey,
+    _toolbarBelowProgressKey,
   ];
 
   @override
@@ -187,6 +192,9 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
         final value => volumeKeyPageTurnFromString(value),
       },
       bluetoothPageTurn: prefs.getBool(_bluetoothPageTurnKey) ?? false,
+      hideDictionaryUnavailableOnTap:
+          prefs.getBool(_hideDictionaryUnavailableOnTapKey) ?? true,
+      toolbarBelowProgress: prefs.getBool(_toolbarBelowProgressKey) ?? false,
     );
   }
 
@@ -270,6 +278,14 @@ class SharedPreferencesReaderSettingsStorage implements ReaderSettingsStorage {
       settings.volumeKeyPageTurn.storageValue,
     );
     await prefs.setBool(_bluetoothPageTurnKey, settings.bluetoothPageTurn);
+    await prefs.setBool(
+      _hideDictionaryUnavailableOnTapKey,
+      settings.hideDictionaryUnavailableOnTap,
+    );
+    await prefs.setBool(
+      _toolbarBelowProgressKey,
+      settings.toolbarBelowProgress,
+    );
     // An absent key means "follow the system brightness".
     final brightness = settings.brightness;
     if (brightness == null) {

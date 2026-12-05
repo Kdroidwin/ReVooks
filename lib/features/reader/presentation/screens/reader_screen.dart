@@ -909,7 +909,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                           context,
                           readerTheme.backgroundColor,
                         ),
-                      if (_showControls && !_isLoading)
+                      if (_showControls &&
+                          !_isLoading &&
+                          !settings.toolbarBelowProgress)
                         Positioned(
                           top: 0,
                           left: 0,
@@ -921,7 +923,19 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                           bottom: 0,
                           left: 0,
                           right: 0,
-                          child: _buildBottomBar(settings),
+                          child: settings.toolbarBelowProgress
+                              ? Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    MediaQuery.removePadding(
+                                      context: context,
+                                      removeBottom: true,
+                                      child: _buildBottomBar(settings),
+                                    ),
+                                    _buildTopBar(atTop: false),
+                                  ],
+                                )
+                              : _buildBottomBar(settings),
                         ),
                       // Highlight speed-dial FAB — appears when text is selected
                       if (_selectionData != null)
@@ -1834,7 +1848,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       );
       // The dictionary is still loading, or failed to load. Surface that
       // instead of leaving the tap looking broken.
-      if (!mecab.isInitialized && mounted) {
+      if (!mecab.isInitialized &&
+          mounted &&
+          !ref.read(readerSettingsProvider).hideDictionaryUnavailableOnTap) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -2470,13 +2486,14 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     });
   }
 
-  Widget _buildTopBar() {
+  Widget _buildTopBar({bool atTop = true}) {
     final l10n = context.l10n;
 
     final bar = ReaderBarScrim(
-      atTop: true,
+      atTop: atTop,
       child: SafeArea(
-        bottom: false,
+        top: atTop,
+        bottom: !atTop,
         child: Row(
           children: [
             IconButton(

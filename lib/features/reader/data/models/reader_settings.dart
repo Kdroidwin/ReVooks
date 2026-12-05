@@ -319,6 +319,13 @@ class ReaderSettings {
   /// Whether Bluetooth media buttons turn pages while a reader is open.
   final bool bluetoothPageTurn;
 
+  /// Hide the reader message shown when a word is tapped without a ready
+  /// dictionary or tokenizer. Enabled by default to keep page taps quiet.
+  final bool hideDictionaryUnavailableOnTap;
+
+  /// Place the reader action toolbar below the page progress bar.
+  final bool toolbarBelowProgress;
+
   const ReaderSettings({
     this.fontSize = 18,
     this.fontFamily = ReaderFontFamily.book,
@@ -365,6 +372,8 @@ class ReaderSettings {
     this.orientation = ReaderOrientation.system,
     this.volumeKeyPageTurn = VolumeKeyPageTurn.off,
     this.bluetoothPageTurn = false,
+    this.hideDictionaryUnavailableOnTap = true,
+    this.toolbarBelowProgress = false,
   });
 
   ReaderSettings copyWith({
@@ -414,6 +423,8 @@ class ReaderSettings {
     ReaderOrientation? orientation,
     VolumeKeyPageTurn? volumeKeyPageTurn,
     bool? bluetoothPageTurn,
+    bool? hideDictionaryUnavailableOnTap,
+    bool? toolbarBelowProgress,
   }) {
     return ReaderSettings(
       fontSize: fontSize ?? this.fontSize,
@@ -470,6 +481,10 @@ class ReaderSettings {
       orientation: orientation ?? this.orientation,
       volumeKeyPageTurn: volumeKeyPageTurn ?? this.volumeKeyPageTurn,
       bluetoothPageTurn: bluetoothPageTurn ?? this.bluetoothPageTurn,
+      hideDictionaryUnavailableOnTap:
+          hideDictionaryUnavailableOnTap ??
+          this.hideDictionaryUnavailableOnTap,
+      toolbarBelowProgress: toolbarBelowProgress ?? this.toolbarBelowProgress,
     );
   }
 }

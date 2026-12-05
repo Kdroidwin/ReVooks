@@ -216,6 +216,20 @@ class SettingsSearchDelegate extends SearchDelegate<SettingsSearchEntry?> {
       Icons.preview_outlined,
     ),
     SettingsSearchEntry(
+      l10n.readerHideDictionaryUnavailableTitle,
+      l10n.settingsReadingTitle,
+      'dictionary unavailable no dictionary notice tap 辞書がない 通知 非表示',
+      SettingsSearchDestination.reading,
+      Icons.notifications_off_outlined,
+    ),
+    SettingsSearchEntry(
+      l10n.readerToolbarBelowProgressTitle,
+      l10n.settingsReadingTitle,
+      'toolbar action bar below progress bottom 操作バー 進捗バー 下',
+      SettingsSearchDestination.reading,
+      Icons.vertical_align_bottom,
+    ),
+    SettingsSearchEntry(
       l10n.readerPageAnimationTitle,
       l10n.settingsReadingTitle,
       'animation fade slide ページ アニメーション',

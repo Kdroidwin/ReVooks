@@ -130,6 +130,24 @@ class MangaReaderSettingsSheet extends ConsumerWidget {
           value: settings.seekPreview,
           onChanged: ref.read(readerSettingsProvider.notifier).setSeekPreview,
         ),
+        SettingsSwitchRow(
+          icon: Icons.translate_outlined,
+          title: l10n.readerHideDictionaryUnavailableTitle,
+          subtitle: l10n.readerHideDictionaryUnavailableSubtitle,
+          value: settings.hideDictionaryUnavailableOnTap,
+          onChanged: ref
+              .read(readerSettingsProvider.notifier)
+              .setHideDictionaryUnavailableOnTap,
+        ),
+        SettingsSwitchRow(
+          icon: Icons.vertical_align_bottom,
+          title: l10n.readerToolbarBelowProgressTitle,
+          subtitle: l10n.readerToolbarBelowProgressSubtitle,
+          value: settings.toolbarBelowProgress,
+          onChanged: ref
+              .read(readerSettingsProvider.notifier)
+              .setToolbarBelowProgress,
+        ),
         ListTile(
           leading: const Icon(Icons.animation),
           title: Text(l10n.readerPageAnimationTitle),

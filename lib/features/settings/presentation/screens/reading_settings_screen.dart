@@ -78,6 +78,20 @@ class _ReadingSettingsScreenState extends ConsumerState<ReadingSettingsScreen> {
               value: settings.bluetoothPageTurn,
               onChanged: notifier.setBluetoothPageTurn,
             ),
+          SettingsSwitchRow(
+            icon: Icons.translate_outlined,
+            title: l10n.readerHideDictionaryUnavailableTitle,
+            subtitle: l10n.readerHideDictionaryUnavailableSubtitle,
+            value: settings.hideDictionaryUnavailableOnTap,
+            onChanged: notifier.setHideDictionaryUnavailableOnTap,
+          ),
+          SettingsSwitchRow(
+            icon: Icons.vertical_align_bottom,
+            title: l10n.readerToolbarBelowProgressTitle,
+            subtitle: l10n.readerToolbarBelowProgressSubtitle,
+            value: settings.toolbarBelowProgress,
+            onChanged: notifier.setToolbarBelowProgress,
+          ),
           const Divider(),
 
           // ── EPUB ──
