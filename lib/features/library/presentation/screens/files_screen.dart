@@ -427,6 +427,12 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
         const storageRoot = '/storage/emulated/0';
         _rootPath = storageRoot;
         restorePath = storageRoot;
+      } else if (Platform.isLinux) {
+        final home = Platform.environment['HOME'];
+        if (home != null && await Directory(home).exists()) {
+          _rootPath = home;
+          restorePath = home;
+        }
       }
       if (restorePath != null && mounted) {
         _currentPath = restorePath;

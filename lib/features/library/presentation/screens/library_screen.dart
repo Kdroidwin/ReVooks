@@ -1634,11 +1634,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     WidgetRef ref,
   ) async {
     final l10n = context.l10n;
-    // Not FilePicker.getDirectoryPath: on iOS a cancelled folder pick leaves
+    // Not FilePicker.getDirectoryPath on iOS: a cancelled folder pick leaves
     // file_picker in folder mode and breaks every later file pick (MEKURU-1Y).
-    final dirPath = await const MethodChannel(
-      'mekuru/ios_files',
-    ).invokeMethod<String>('pickFolder');
+    final dirPath = switch (defaultTargetPlatform) {
+      TargetPlatform.iOS => await const MethodChannel(
+        'mekuru/ios_files',
+      ).invokeMethod<String>('pickFolder'),
+      TargetPlatform.linux => await FilePicker.getDirectoryPath(),
+      _ => await const MethodChannel(
+        'mekuru/ios_files',
+      ).invokeMethod<String>('pickFolder'),
+    };
     if (dirPath == null) return;
 
     final dir = Directory(dirPath);

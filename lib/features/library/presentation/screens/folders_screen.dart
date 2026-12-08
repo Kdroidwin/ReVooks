@@ -28,6 +28,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
   List<LinkedLibraryFolder> _linkedRoots = const [];
   AndroidSafDirectoryAccess? _browserAccess;
   AndroidSafDirectoryAccess? _browserLinkAccess;
+  bool _browserLinkMode = false;
   String? _browserLocalRoot;
   String? _browserRootName;
   String _browserRelativePath = '';
@@ -145,7 +146,10 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
               onTap:
                   busy || _browserLoading
                       ? null
-                      : () => _openFolderBrowser(linkMode: Platform.isAndroid),
+                      : () => _openFolderBrowser(
+                        linkMode:
+                            Platform.isAndroid || Platform.isLinux,
+                      ),
             ),
           ),
           if (_browserRootName != null)
@@ -313,23 +317,23 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
               trailing:
                   entry.isDirectory
                       ? const Icon(Icons.chevron_right)
-                      : (_browserLinkAccess != null
+                      : (_browserLinkMode
                           ? _canLinkBrowserFile(entry)
                           : _canImportBrowserFile(entry))
                       ? IconButton(
                         tooltip:
-                            _browserLinkAccess != null
+                            _browserLinkMode
                                 ? context.l10n.foldersLinkFile
                                 : context.l10n.commonImport,
                         onPressed:
                             busy || _browserLoading
                                 ? null
                                 : () =>
-                                    _browserLinkAccess != null
+                                    _browserLinkMode
                                         ? _linkBrowserEntry(entry)
                                         : _importBrowserEntry(entry),
                         icon: Icon(
-                          _browserLinkAccess != null
+                          _browserLinkMode
                               ? Icons.link
                               : Icons.add_circle_outline,
                         ),
@@ -345,7 +349,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (_browserLinkAccess != null) ...[
+                if (_browserLinkMode) ...[
                   FilledButton.icon(
                     onPressed:
                         busy || _browserLoading
@@ -356,7 +360,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
                   ),
                   const SizedBox(height: 8),
                 ],
-                if (_browserLinkAccess == null)
+                if (!_browserLinkMode)
                   OutlinedButton.icon(
                     onPressed:
                         busy || _browserLoading
@@ -408,6 +412,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
   }
 
   Future<void> _openFolderBrowser({bool linkMode = false}) async {
+    final selectedFolderName = context.l10n.librarySelectedFolder;
     setState(() => _browserLoading = true);
     try {
       if (Platform.isAndroid) {
@@ -416,7 +421,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
         if (access == null) return;
         _browserRootName = _folderNameFromTreeId(
           access.treeDocumentId,
-          fallback: context.l10n.librarySelectedFolder,
+          fallback: selectedFolderName,
         );
         if (linkMode) {
           final directPath = await AndroidSafService.filePathForTree(
@@ -447,11 +452,22 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
         _browserLocalRoot = path;
         _browserRootName = p.basename(p.normalize(path));
         if (_browserRootName!.isEmpty || _browserRootName == p.separator) {
-          _browserRootName = context.l10n.librarySelectedFolder;
+          _browserRootName = selectedFolderName;
+        }
+      } else if (Platform.isLinux) {
+        final path = await FilePicker.getDirectoryPath();
+        if (path == null) return;
+        _browserAccess = null;
+        _browserLinkAccess = null;
+        _browserLocalRoot = path;
+        _browserRootName = p.basename(p.normalize(path));
+        if (_browserRootName!.isEmpty || _browserRootName == p.separator) {
+          _browserRootName = selectedFolderName;
         }
       } else {
         return;
       }
+      _browserLinkMode = linkMode;
       _browserRelativePath = '';
       await _readBrowserDirectory();
     } catch (error) {
@@ -466,7 +482,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
   Future<void> _linkCurrentBrowserFolder() async {
     final access = _browserLinkAccess;
     final rootPath = _browserLocalRoot;
-    if (access == null || rootPath == null) return;
+    if (!_browserLinkMode || rootPath == null) return;
     _beginFolderImport();
     try {
       final sourcePath =
@@ -485,7 +501,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
           .read(linkedLibraryFolderSyncProvider)
           .register(
             LinkedLibraryFolder(
-              treeUri: access.treeUri,
+              treeUri: access?.treeUri ?? Uri.file(sourcePath).toString(),
               rootName: p.basename(sourcePath),
               sourcePath: sourcePath,
               targetLibraryId: selectedLibraryId,
@@ -603,7 +619,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
                 : p.join(_browserRelativePath, entry.name);
       });
       await _loadBrowserDirectory();
-    } else if (_browserLinkAccess != null && _canLinkBrowserFile(entry)) {
+    } else if (_browserLinkMode && _canLinkBrowserFile(entry)) {
       await _linkBrowserEntry(entry);
     } else if (_canImportBrowserFile(entry)) {
       await _importBrowserEntry(entry);
@@ -855,6 +871,11 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
         final sourcePath = await const MethodChannel(
           'mekuru/ios_files',
         ).invokeMethod<String>('pickFolder');
+        if (sourcePath == null) return;
+        localRoot = Directory(sourcePath);
+        rootLibraryName = p.basename(p.normalize(sourcePath));
+      } else if (Platform.isLinux) {
+        final sourcePath = await FilePicker.getDirectoryPath();
         if (sourcePath == null) return;
         localRoot = Directory(sourcePath);
         rootLibraryName = p.basename(p.normalize(sourcePath));
@@ -1199,6 +1220,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
   /// the selection; each chosen folder is staged before opening the next one
   /// so iOS can safely replace its security-scoped folder grant.
   Future<void> _importImageFolders() async {
+    final selectedFolderName = context.l10n.librarySelectedFolder;
     setState(() => _selectingFolders = true);
     Directory? stagingRoot;
     var folderIndex = 0;
@@ -1224,7 +1246,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
           if (androidFolder == null) break;
           folderName = _folderNameFromTreeId(
             androidFolder.treeDocumentId,
-            fallback: context.l10n.librarySelectedFolder,
+            fallback: selectedFolderName,
           );
         } else if (Platform.isIOS) {
           localFolderPath = await const MethodChannel(
@@ -1233,10 +1255,16 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
           if (localFolderPath == null) break;
           folderName = p.basename(p.normalize(localFolderPath));
           if (folderName.isEmpty || folderName == p.separator) {
-            folderName = context.l10n.librarySelectedFolder;
+            folderName = selectedFolderName;
+          }
+        } else if (Platform.isLinux) {
+          localFolderPath = await FilePicker.getDirectoryPath();
+          if (localFolderPath == null) break;
+          folderName = p.basename(p.normalize(localFolderPath));
+          if (folderName.isEmpty || folderName == p.separator) {
+            folderName = selectedFolderName;
           }
         } else {
-          // The folder permission picker is provided for Android and iOS.
           break;
         }
 

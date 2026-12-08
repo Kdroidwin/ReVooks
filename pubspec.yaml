@@ -31,6 +31,11 @@ dependencies:
 
   # Reader rendering (custom epub.js bridge via InAppWebView)
   flutter_inappwebview: ^6.1.5
+  # Linux's federated InAppWebView implementation uses system WPE WebKit.
+  # This local copy is pinned to the stable platform interface so adding Linux
+  # support does not upgrade the Android WebView interface.
+  flutter_inappwebview_linux:
+    path: packages/flutter_inappwebview_linux
 
   # File Handling
   archive: ^4.0.7

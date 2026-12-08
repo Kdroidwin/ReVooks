@@ -257,7 +257,13 @@ class LinkedLibraryFolderSyncService {
     LinkedLibraryFolder folder, {
     void Function(String item)? onProgress,
   }) async {
-    final hasAllFilesAccess = await AndroidSafService.hasAllFilesAccess();
+    // A Linux directory picker returns an ordinary filesystem path, so the
+    // selected Linux directory is directly readable without Android's
+    // global storage permission. Keep Android and iOS permission semantics.
+    final hasAllFilesAccess =
+        folder.sourcePath != null && Platform.isLinux
+            ? true
+            : await AndroidSafService.hasAllFilesAccess();
     if (folder.sourcePath != null && !hasAllFilesAccess) {
       await _stopWatching(folder.key);
       throw StateError(

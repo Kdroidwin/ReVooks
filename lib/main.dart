@@ -191,10 +191,11 @@ Future<void> _runDeferredStartupWarmups() => runOperation(
         step: 'ocr_interrupted',
         action: resetInterruptedIosOcr,
       ),
-      _runStartupWarmup(
-        step: 'workmanager',
-        action: () => Workmanager().initialize(ocrWorkerCallbackDispatcher),
-      ),
+      if (Platform.isAndroid || Platform.isIOS)
+        _runStartupWarmup(
+          step: 'workmanager',
+          action: () => Workmanager().initialize(ocrWorkerCallbackDispatcher),
+        ),
       _runStartupWarmup(
         step: 'exclude_app_data_from_backup',
         action: () async {
