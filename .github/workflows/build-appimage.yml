@@ -1,0 +1,132 @@
+name: Build Linux AppImage
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'assets/**'
+      - 'lib/**'
+      - 'linux/**'
+      - 'packages/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'scripts/**'
+      - '.github/workflows/build-appimage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build x86_64 AppImage
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev libepoxy-dev libsecret-1-dev libwayland-dev \
+            libwpewebkit-1.0-dev libwpe-1.0-dev libwpebackend-fdo-1.0-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.pub-cache
+            .dart_tool
+          key: pub-linux-${{ hashFiles('pubspec.lock') }}
+          restore-keys: pub-linux-
+
+      - name: Install Dart dependencies
+        run: |
+          # Integration tests stay in the repository but are not runtime plugins.
+          # Excluding the test-only plugin avoids generated release registrant issues.
+          sed -i '/integration_test:/,/sdk: flutter/d' pubspec.yaml
+          flutter config --enable-linux-desktop
+          flutter pub get
+
+      - name: Run code generation
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Build Linux release bundle
+        run: flutter build linux --release
+
+      - name: Package AppImage
+        env:
+          APPIMAGE_OUTPUT: ${{ runner.temp }}/ReVooks-2.0.0-linux-x86_64.AppImage
+        run: |
+          set -euo pipefail
+          bundle=build/linux/x64/release/bundle
+          appdir="$RUNNER_TEMP/AppDir"
+          tools="$RUNNER_TEMP/appimage-tools"
+          mkdir -p "$appdir/usr/lib/revooks" "$appdir/usr/share/applications" \
+            "$appdir/usr/share/icons/hicolor/512x512/apps" "$appdir/usr/bin" "$tools" dist
+          cp -a "$bundle"/. "$appdir/usr/lib/revooks/"
+          cp linux/revooks.desktop "$appdir/usr/share/applications/revooks.desktop"
+          cp assets/app_icon/generated/revooks_icon_512.png \
+            "$appdir/usr/share/icons/hicolor/512x512/apps/revooks.png"
+          # The copied launcher runs from usr/bin; mirror Flutter's relative data/lib paths.
+          ln -sfn ../lib/revooks/data "$appdir/usr/bin/data"
+          ln -sfn ../lib/revooks/lib "$appdir/usr/bin/lib"
+
+          curl --fail --location --retry 3 \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage \
+            --output "$tools/linuxdeploy-x86_64.AppImage"
+          echo '36afdc02a991409fc418c110ecc23b1d0e89b792b437551d64a165c585efb0a1  '"$tools/linuxdeploy-x86_64.AppImage" | sha256sum --check --strict
+          chmod +x "$tools/linuxdeploy-x86_64.AppImage"
+
+          curl --fail --location --retry 3 \
+            https://raw.githubusercontent.com/linuxdeploy/linuxdeploy-plugin-gtk/7a3fbc31a9e5075073ff8790f26effbac5f84453/linuxdeploy-plugin-gtk.sh \
+            --output "$tools/linuxdeploy-plugin-gtk"
+          echo 'b0f4cbc684a0103a9651f0955b635eaea0096b3a66c0f5a2c2aa337960375171  '"$tools/linuxdeploy-plugin-gtk" | sha256sum --check --strict
+          chmod +x "$tools/linuxdeploy-plugin-gtk"
+
+          curl --fail --location --retry 3 \
+            https://github.com/linuxdeploy/linuxdeploy-plugin-appimage/releases/download/continuous/linuxdeploy-plugin-appimage-x86_64.AppImage \
+            --output "$tools/linuxdeploy-plugin-appimage"
+          echo '31e9f25d8f6169cd27cf443facf36232f95a47dd890b007adcda375cacc1b098  '"$tools/linuxdeploy-plugin-appimage" | sha256sum --check --strict
+          chmod +x "$tools/linuxdeploy-plugin-appimage"
+
+          export PATH="$tools:$PATH"
+          export APPIMAGE_EXTRACT_AND_RUN=1
+          LDAI_OUTPUT="$APPIMAGE_OUTPUT" \
+            "$tools/linuxdeploy-x86_64.AppImage" \
+              --appdir "$appdir" \
+              --executable "$bundle/revooks" \
+              --desktop-file "$appdir/usr/share/applications/revooks.desktop" \
+              --icon-file "$appdir/usr/share/icons/hicolor/512x512/apps/revooks.png" \
+              --plugin gtk \
+              --output appimage
+          test -s "$APPIMAGE_OUTPUT"
+          chmod +x "$APPIMAGE_OUTPUT"
+          file "$APPIMAGE_OUTPUT"
+          cp "$APPIMAGE_OUTPUT" dist/
+
+      - name: Upload AppImage artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ReVooks-linux-x86_64-${{ github.run_number }}
+          path: dist/ReVooks-2.0.0-linux-x86_64.AppImage
+          if-no-files-found: error
+          retention-days: 14
