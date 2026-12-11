@@ -61,77 +61,102 @@ jobs:
           path: ~/.cache/revooks-wpe/2.50.6
           key: wpe-jammy-2.50.6-v1
 
-      - name: Build WPE WebKit for Linux WebView
+      - name: Check cached WPE WebKit build
+        id: wpe-cache-check
         run: |
           set -euo pipefail
           wpe_prefix="$HOME/.cache/revooks-wpe/2.50.6"
-          export PKG_CONFIG_PATH="$wpe_prefix/lib/pkgconfig:$wpe_prefix/lib/x86_64-linux-gnu/pkgconfig:${PKG_CONFIG_PATH:-}"
+          export PKG_CONFIG_PATH="$wpe_prefix/lib/pkgconfig:$wpe_prefix/lib/x86_64-linux-gnu/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
           export LD_LIBRARY_PATH="$wpe_prefix/lib:$wpe_prefix/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-          if ! test -f "$wpe_prefix/.revooks-build-complete" || \
-             ! pkg-config --exists wpe-webkit-2.0 wpe-platform-2.0 \
-               wpe-platform-headless-2.0 wpe-1.0; then
-            rm -rf "$wpe_prefix"
-            mkdir -p "$wpe_prefix" "$RUNNER_TEMP/wpe-source"
-            cd "$RUNNER_TEMP/wpe-source"
-
-            curl --fail --location --retry 3 \
-              https://wpewebkit.org/releases/libwpe-1.16.3.tar.xz \
-              --output libwpe-1.16.3.tar.xz
-            echo 'c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420  libwpe-1.16.3.tar.xz' | sha256sum --check --strict
-            tar -xf libwpe-1.16.3.tar.xz
-            cmake -S libwpe-1.16.3 -B libwpe-1.16.3/build -G Ninja \
-              -DCMAKE_BUILD_TYPE=Release \
-              -DCMAKE_INSTALL_PREFIX="$wpe_prefix" \
-              -DCMAKE_INSTALL_LIBDIR=lib
-            cmake --build libwpe-1.16.3/build --parallel 2
-            cmake --install libwpe-1.16.3/build
-
-            curl --fail --location --retry 3 \
-              https://wpewebkit.org/releases/wpewebkit-2.50.6.tar.xz \
-              --output wpewebkit-2.50.6.tar.xz
-            echo '8864fd3f6116370d75425f9b1efa48eb188ccf42c92ae9e8aaf2dd51f9f27def  wpewebkit-2.50.6.tar.xz' | sha256sum --check --strict
-            tar -xf wpewebkit-2.50.6.tar.xz
-            cmake -S wpewebkit-2.50.6 -B wpewebkit-2.50.6/build -G Ninja \
-              -DCMAKE_BUILD_TYPE=Release \
-              -DCMAKE_INSTALL_PREFIX="$wpe_prefix" \
-              -DCMAKE_INSTALL_LIBDIR=lib \
-              -DLIBEXEC_INSTALL_DIR:STRING=usr/bin/wpe-processes \
-              -DPORT=WPE \
-              -DENABLE_DOCUMENTATION=OFF \
-              -DENABLE_INTROSPECTION=OFF \
-              -DENABLE_BUBBLEWRAP_SANDBOX=ON \
-              -DENABLE_WEBDRIVER=OFF \
-              -DENABLE_MINIBROWSER=OFF \
-              -DENABLE_VIDEO=ON \
-              -DENABLE_WEB_AUDIO=ON \
-              -DENABLE_SPEECH_SYNTHESIS=OFF \
-              -DUSE_JPEGXL=OFF \
-              -DUSE_LIBBACKTRACE=OFF \
-              -DENABLE_WPE_PLATFORM=ON \
-              -DENABLE_WPE_PLATFORM_HEADLESS=ON
-            cmake --build wpewebkit-2.50.6/build --parallel 2
-            cmake --install wpewebkit-2.50.6/build
-
-            pkg-config --exists wpe-webkit-2.0 wpe-platform-2.0 \
-              wpe-platform-headless-2.0 wpe-1.0
-            touch "$wpe_prefix/.revooks-build-complete"
+          needs_build=true
+          if test -f "$wpe_prefix/.revooks-build-complete" && \
+             pkg-config --exists wpe-webkit-2.0 wpe-platform-2.0 \
+               wpe-platform-headless-2.0 wpe-1.0 && \
+             test -f "$wpe_prefix/share/wpe-webkit-2.0/inspector.gresource"; then
+            needs_build=false
+            for process in WPEWebProcess WPENetworkProcess WPEGPUProcess; do
+              if ! find "$wpe_prefix" -type f -name "$process" -print -quit | grep -q .; then
+                needs_build=true
+              fi
+            done
           fi
-
-          pkg-config --modversion wpe-webkit-2.0 wpe-platform-2.0 \
-            wpe-platform-headless-2.0 wpe-1.0
-          test -f "$wpe_prefix/share/wpe-webkit-2.0/inspector.gresource"
-          strings "$wpe_prefix/lib/libWPEWebKit-2.0.so"* | \
-            grep -F 'usr/bin/wpe-processes' >/dev/null
-          for process in WPEWebProcess WPENetworkProcess WPEGPUProcess; do
-            find "$wpe_prefix" -type f -name "$process" -print -quit | grep -q .
-          done
+          if [[ "$needs_build" == true ]]; then
+            rm -rf "$wpe_prefix"
+          fi
+          echo "needs_build=$needs_build" >> "$GITHUB_OUTPUT"
           {
             echo "WPE_PREFIX=$wpe_prefix"
             echo "PKG_CONFIG_PATH=$PKG_CONFIG_PATH"
             echo "CMAKE_PREFIX_PATH=$wpe_prefix"
             echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
           } >> "$GITHUB_ENV"
+
+      - name: Download and build libwpe
+        if: steps.wpe-cache-check.outputs.needs_build == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$WPE_PREFIX" "$RUNNER_TEMP/wpe-source"
+          cd "$RUNNER_TEMP/wpe-source"
+
+          curl --fail --location --retry 3 \
+            https://wpewebkit.org/releases/libwpe-1.16.3.tar.xz \
+            --output libwpe-1.16.3.tar.xz
+          echo 'c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420  libwpe-1.16.3.tar.xz' | sha256sum --check --strict
+          tar -xf libwpe-1.16.3.tar.xz
+          cmake -S libwpe-1.16.3 -B libwpe-1.16.3/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$WPE_PREFIX" \
+            -DCMAKE_INSTALL_LIBDIR=lib
+          cmake --build libwpe-1.16.3/build --parallel 2
+          cmake --install libwpe-1.16.3/build
+
+      - name: Configure WPE WebKit
+        if: steps.wpe-cache-check.outputs.needs_build == 'true'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/wpe-source"
+          curl --fail --location --retry 3 \
+            https://wpewebkit.org/releases/wpewebkit-2.50.6.tar.xz \
+            --output wpewebkit-2.50.6.tar.xz
+          echo '8864fd3f6116370d75425f9b1efa48eb188ccf42c92ae9e8aaf2dd51f9f27def  wpewebkit-2.50.6.tar.xz' | sha256sum --check --strict
+          tar -xf wpewebkit-2.50.6.tar.xz
+          cmake -S wpewebkit-2.50.6 -B wpewebkit-2.50.6/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$WPE_PREFIX" \
+            -DCMAKE_INSTALL_LIBDIR=lib \
+            -DLIBEXEC_INSTALL_DIR:STRING=usr/bin/wpe-processes \
+            -DPORT=WPE \
+            -DENABLE_DOCUMENTATION=OFF \
+            -DENABLE_INTROSPECTION=OFF \
+            -DENABLE_BUBBLEWRAP_SANDBOX=ON \
+            -DENABLE_WEBDRIVER=OFF \
+            -DENABLE_MINIBROWSER=OFF \
+            -DENABLE_VIDEO=ON \
+            -DENABLE_WEB_AUDIO=ON \
+            -DENABLE_SPEECH_SYNTHESIS=OFF \
+            -DUSE_JPEGXL=OFF \
+            -DUSE_LIBBACKTRACE=OFF \
+            -DENABLE_WPE_PLATFORM=ON \
+            -DENABLE_WPE_PLATFORM_HEADLESS=ON
+
+      - name: Build and verify WPE WebKit
+        if: steps.wpe-cache-check.outputs.needs_build == 'true'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/wpe-source"
+          cmake --build wpewebkit-2.50.6/build --parallel 2
+          cmake --install wpewebkit-2.50.6/build
+
+          pkg-config --modversion wpe-webkit-2.0 wpe-platform-2.0 \
+            wpe-platform-headless-2.0 wpe-1.0
+          test -f "$WPE_PREFIX/share/wpe-webkit-2.0/inspector.gresource"
+          strings "$WPE_PREFIX/lib/libWPEWebKit-2.0.so"* | \
+            grep -F 'usr/bin/wpe-processes' >/dev/null
+          for process in WPEWebProcess WPENetworkProcess WPEGPUProcess; do
+            find "$WPE_PREFIX" -type f -name "$process" -print -quit | grep -q .
+          done
+          touch "$WPE_PREFIX/.revooks-build-complete"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
