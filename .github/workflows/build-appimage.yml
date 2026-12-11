@@ -37,7 +37,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential clang cmake ninja-build meson pkg-config ruby ruby-dev \
+            build-essential gcc-12 g++-12 clang cmake ninja-build meson pkg-config ruby ruby-dev \
             python3 python3-pip gperf unifdef bison flex \
             libgtk-3-dev liblzma-dev libepoxy-dev libsecret-1-dev libwayland-dev \
             libglib2.0-dev libsoup-3.0-dev libssl-dev libgnutls28-dev \
@@ -105,6 +105,8 @@ jobs:
           echo 'c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420  libwpe-1.16.3.tar.xz' | sha256sum --check --strict
           tar -xf libwpe-1.16.3.tar.xz
           cmake -S libwpe-1.16.3 -B libwpe-1.16.3/build -G Ninja \
+            -DCMAKE_C_COMPILER=gcc-12 \
+            -DCMAKE_CXX_COMPILER=g++-12 \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX="$WPE_PREFIX" \
             -DCMAKE_INSTALL_LIBDIR=lib
@@ -129,6 +131,8 @@ jobs:
           cd "$RUNNER_TEMP/wpe-source"
           set +e
           cmake -S wpewebkit-2.50.6 -B wpewebkit-2.50.6/build -G Ninja \
+            -DCMAKE_C_COMPILER=gcc-12 \
+            -DCMAKE_CXX_COMPILER=g++-12 \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX="$WPE_PREFIX" \
             -DCMAKE_INSTALL_LIBDIR=lib \

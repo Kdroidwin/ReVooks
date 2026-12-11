@@ -47,6 +47,16 @@ You can either:
 
 ### Option 2: Build from Source
 
+WPE WebKit 2.50 requires GCC 12.2 or newer. On Ubuntu 22.04, install GCC 12 and
+select it explicitly when configuring both libwpe and WPE WebKit:
+
+```bash
+sudo apt-get install -y gcc-12 g++-12
+cmake -S <source> -B <build> -G Ninja \
+  -DCMAKE_C_COMPILER=gcc-12 \
+  -DCMAKE_CXX_COMPILER=g++-12
+```
+
 #### Prerequisites
 
 Install the **required** build dependencies (optional features are listed separately below):
