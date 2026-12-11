@@ -127,6 +127,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/wpe-source"
+          set +e
           cmake -S wpewebkit-2.50.6 -B wpewebkit-2.50.6/build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX="$WPE_PREFIX" \
@@ -144,7 +145,19 @@ jobs:
             -DUSE_JPEGXL=OFF \
             -DUSE_LIBBACKTRACE=OFF \
             -DENABLE_WPE_PLATFORM=ON \
-            -DENABLE_WPE_PLATFORM_HEADLESS=ON
+            -DENABLE_WPE_PLATFORM_HEADLESS=ON \
+            2>&1 | tee "$RUNNER_TEMP/wpe-cmake-configure.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if ((status != 0)); then
+            while IFS= read -r line || [[ -n "$line" ]]; do
+              line=${line//%/%25}
+              line=${line//$'\r'/%0D}
+              line=${line//:/%3A}
+              printf '::error title=WPE CMake configure::%s\n' "$line"
+            done < <(tail -n 20 "$RUNNER_TEMP/wpe-cmake-configure.log")
+            exit "$status"
+          fi
 
       - name: Build and verify WPE WebKit
         if: steps.wpe-cache-check.outputs.needs_build == 'true'
