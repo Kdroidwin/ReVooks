@@ -51,6 +51,7 @@ jobs:
             gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
             libavif-dev libwoff-dev libopenjp2-7-dev liblcms2-dev \
             libatk1.0-dev libatk-bridge2.0-dev libgbm-dev libdrm-dev \
+            libinput-dev libudev-dev \
             libxslt1-dev libsystemd-dev libmanette-0.2-dev libevdev-dev \
             bubblewrap xdg-dbus-proxy libseccomp-dev libunwind-dev
 
