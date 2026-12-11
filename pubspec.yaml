@@ -24,7 +24,7 @@ dependencies:
   riverpod_annotation: ^4.0.0
 
   # Database (Drift — SQLite-backed, type-safe, isolate support)
-  drift: ^2.33.0
+  drift: ^2.35.3
   sqlite3: ^3.3.1
   sqlite3_flutter_libs: ^0.6.0+eol
   drift_flutter: ^0.3.0
@@ -117,7 +117,7 @@ dev_dependencies:
   path_provider_platform_interface: ^2.1.2
 
   # Code generation
-  drift_dev: ^2.33.0
+  drift_dev: ^2.35.3
   riverpod_generator: ^4.0.0
   build_runner: ^2.4.0
 
