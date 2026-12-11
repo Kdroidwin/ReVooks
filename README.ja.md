@@ -70,6 +70,17 @@ ReVooksには、広告トラッカーやテレメトリー（利用状況の追�
 
 別の`Publish Signed Release`ワークフローは、GitHub ReleaseとGoogle Playへ正式版を公開します。追加で`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`が必要なため、メンテナーのみ実行してください。
 
+### GitHub ActionsでLinux用AppImageを作る
+
+`Build Linux AppImage`ワークフローは、`main`または`master`へのLinuxアプリ関連ファイルのpushで、x86_64 Linux用AppImageを作成します。手動でも実行できます。
+
+1. リポジトリの**Actions**を開き、GitHubから求められた場合はActionsを有効にします。
+2. **Build Linux AppImage**を選び、`main`（または`master`）を指定して**Run workflow**を押します。
+3. 完了した実行結果のArtifactsから`ReVooks-linux-x86_64-…`をダウンロードします。
+4. ダウンロードした`.AppImage`に実行権限を付け（`chmod +x ReVooks-2.0.0-linux-x86_64.AppImage`）、起動します。
+
+この成果物はx86_64 Linux向けです。Ubuntu 22.04上でビルドされ、Flutterデスクトップの実行一式を含みます。システムへのインストールは不要です。ディストリビューションでFUSEエラーが出る場合は、FUSE 2互換パッケージを導入するか、`./ReVooks-2.0.0-linux-x86_64.AppImage --appimage-extract-and-run`で起動してください。
+
 ### ローカルでビルドする
 
 FlutterとAndroid SDKをインストールし、以下を実行してください。
