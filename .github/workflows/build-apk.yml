@@ -120,10 +120,30 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: >
-          flutter build apk --release --flavor play
-          --target-platform android-arm64
-          --build-number=${{ steps.version.outputs.build_number }} --no-pub
+        run: |
+          attempts=0
+          max_attempts=5
+          while ((attempts < max_attempts)); do
+            attempts=$((attempts + 1))
+            set +e
+            flutter build apk --release --flavor play \
+              --target-platform android-arm64 \
+              --build-number=${{ steps.version.outputs.build_number }} --no-pub \
+              2>&1 | tee "$RUNNER_TEMP/flutter-build.log"
+            status=${PIPESTATUS[0]}
+            set -e
+
+            if ((status == 0)); then
+              exit 0
+            fi
+            if ! grep -Eq 'Received status code (429|5[0-9][0-9]) from server|Read timed out|Connection reset' "$RUNNER_TEMP/flutter-build.log" || ((attempts == max_attempts)); then
+              exit "$status"
+            fi
+
+            delay=$((attempts * 30))
+            echo "Transient dependency download error; retrying in ${delay}s (${attempts}/${max_attempts})."
+            sleep "$delay"
+          done
 
       - name: Verify native libraries
         run: >
