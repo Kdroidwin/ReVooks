@@ -111,7 +111,7 @@ jobs:
           cmake --build libwpe-1.16.3/build --parallel 2
           cmake --install libwpe-1.16.3/build
 
-      - name: Configure WPE WebKit
+      - name: Download and verify WPE WebKit
         if: steps.wpe-cache-check.outputs.needs_build == 'true'
         run: |
           set -euo pipefail
@@ -121,6 +121,12 @@ jobs:
             --output wpewebkit-2.50.6.tar.xz
           echo '8864fd3f6116370d75425f9b1efa48eb188ccf42c92ae9e8aaf2dd51f9f27def  wpewebkit-2.50.6.tar.xz' | sha256sum --check --strict
           tar -xf wpewebkit-2.50.6.tar.xz
+
+      - name: Configure WPE WebKit
+        if: steps.wpe-cache-check.outputs.needs_build == 'true'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/wpe-source"
           cmake -S wpewebkit-2.50.6 -B wpewebkit-2.50.6/build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX="$WPE_PREFIX" \
