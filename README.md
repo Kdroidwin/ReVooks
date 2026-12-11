@@ -57,14 +57,30 @@ Library records, reading positions, and settings are kept locally unless a user 
 
 ## Build
 
+### Build a signed APK with GitHub Actions
+
+The `Build Android APK` workflow creates an arm64 release APK signed with the repository's release key. It runs when Android/app source changes are pushed to `main` or `master`, and it can also be started manually:
+
+1. In your fork, open **Actions** and enable workflows if GitHub prompts you.
+2. Select **Build Android APK**, choose `main` (or `master`), and click **Run workflow**.
+3. When the run succeeds, download the `ReVooks-arm64-release-…` artifact from its **Artifacts** section and unzip it.
+4. Install `app-arm64-v8a-play-release.apk` on an arm64 Android device. Allow installation from that file manager or browser if Android asks.
+
+The repository must have these Actions secrets configured: `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, and `RELEASE_KEY_PASSWORD`. They must identify the same keystore used to sign the installed release APK. Keep the keystore and passwords out of the source tree. Forks cannot access the upstream repository's secrets; configure a fork's own signing key, or its APK will not update an installation signed by the upstream key.
+
+The separate `Publish Signed Release` workflow publishes a GitHub release and deploys to Google Play. It also requires `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` and should only be run by a maintainer.
+
+### Build locally
+
 Install Flutter and the Android SDK, then run:
 
 ```sh
 flutter pub get
-flutter build apk --release --flavor play --target-platform android-arm64
+dart run build_runner build --delete-conflicting-outputs
+flutter build apk --release --flavor play --target-platform android-arm64 --split-per-abi
 ```
 
-Release signing files and local SDK paths are intentionally excluded from this repository. Configure your own signing credentials before producing a signed release APK.
+The APK is written to `build/app/outputs/flutter-apk/app-arm64-v8a-play-release.apk`. Set `RELEASE_KEYSTORE_PATH`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, and `RELEASE_KEY_PASSWORD` in the build environment. Release signing files and local SDK paths are intentionally excluded from this repository.
 
 ## License and source
 

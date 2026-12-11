@@ -1,15 +1,6 @@
-name: Build & Release APK
+name: Publish Signed Release
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'lib/**'
-      - 'android/**'
-      - 'assets/**'
-      - 'pubspec.yaml'
-      - 'pubspec.lock'
-      - '.github/workflows/build-release.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
 
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -31,6 +23,31 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check release secrets
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          missing=()
+          for name in \
+            RELEASE_KEYSTORE_BASE64 \
+            RELEASE_KEYSTORE_PASSWORD \
+            RELEASE_KEY_ALIAS \
+            RELEASE_KEY_PASSWORD \
+            GOOGLE_PLAY_SERVICE_ACCOUNT_JSON; do
+            if [[ -z "${!name}" ]]; then
+              missing+=("$name")
+            fi
+          done
+          if ((${#missing[@]})); then
+            printf 'Missing GitHub Actions secrets: %s\n' "${missing[*]}" >&2
+            echo 'Use the Build Android APK workflow for a fork-safe test APK.' >&2
+            exit 1
+          fi
 
       - name: Set up Java 17
         uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
@@ -102,7 +119,7 @@ jobs:
           # Keep Play Store version codes above the last published value.
           # Bump PLAY_VERSION_CODE_FLOOR if a manual Play upload ever skips
           # ahead of this sequence.
-          PLAY_VERSION_CODE_FLOOR=2026030713
+          PLAY_VERSION_CODE_FLOOR=2026121100
           VERSION_CODE="$((PLAY_VERSION_CODE_FLOOR + ${{ github.run_number }}))"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "app_version=$APP_VERSION" >> "$GITHUB_OUTPUT"
@@ -121,10 +138,10 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: flutter build apk --release --no-pub --flavor play --build-number=${{ steps.tag.outputs.version_code }} --target-platform android-arm,android-arm64,android-x64
+        run: flutter build apk --release --no-pub --flavor play --build-number=${{ steps.tag.outputs.version_code }} --target-platform android-arm64
 
       - name: Verify native libraries and manifest in release APK
-        run: python scripts/verify_native_libs.py build/app/outputs/flutter-apk/app-play-release.apk
+        run: python scripts/verify_native_libs.py build/app/outputs/flutter-apk/app-play-release.apk --abis arm64-v8a
 
       - name: Build release App Bundle
         timeout-minutes: 15
@@ -133,10 +150,10 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: flutter build appbundle --release --no-pub --flavor play --build-number=${{ steps.tag.outputs.version_code }} --target-platform android-arm,android-arm64,android-x64
+        run: flutter build appbundle --release --no-pub --flavor play --build-number=${{ steps.tag.outputs.version_code }} --target-platform android-arm64
 
       - name: Verify native libraries and manifest in release App Bundle
-        run: python scripts/verify_native_libs.py build/app/outputs/bundle/playRelease/app-play-release.aab
+        run: python scripts/verify_native_libs.py build/app/outputs/bundle/playRelease/app-play-release.aab --abis arm64-v8a
 
       - name: Build parallel release APK
         timeout-minutes: 15
@@ -149,10 +166,10 @@ jobs:
           flutter build apk --release --no-pub --flavor parallel
           --dart-define=PARALLEL_BUILD=true
           --build-number=${{ steps.tag.outputs.version_code }}
-          --target-platform android-arm,android-arm64,android-x64
+          --target-platform android-arm64
 
       - name: Verify native libraries and manifest in parallel release APK
-        run: python scripts/verify_native_libs.py build/app/outputs/flutter-apk/app-parallel-release.apk
+        run: python scripts/verify_native_libs.py build/app/outputs/flutter-apk/app-parallel-release.apk --abis arm64-v8a
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
@@ -170,7 +187,7 @@ jobs:
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: moe.matthew.mekuru
+          packageName: io.kdroidwin.revooks
           releaseFiles: build/app/outputs/bundle/playRelease/app-play-release.aab
           mappingFile: build/app/outputs/mapping/playRelease/mapping.txt
           tracks: internal

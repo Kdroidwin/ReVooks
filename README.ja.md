@@ -57,14 +57,30 @@ ReVooksには、広告トラッカーやテレメトリー（利用状況の追�
 
 ## ビルド方法
 
-FlutterとAndroid SDKをインストールしたうえで、以下を実行してください。
+### GitHub Actionsで署名済みAPKを作る
+
+`Build Android APK`ワークフローは、リポジトリに登録したリリース鍵で署名したarm64 APKを作成します。`main`または`master`にアプリの変更をpushすると自動実行されます。手動でも実行できます。
+
+1. フォーク先の**Actions**を開き、GitHubから求められた場合はActionsを有効にします。
+2. **Build Android APK**を選び、ブランチに`main`（または`master`）を指定して**Run workflow**を押します。
+3. 実行が成功したら、実行結果の**Artifacts**から`ReVooks-arm64-release-…`をダウンロードして展開します。
+4. 展開した`app-arm64-v8a-play-release.apk`をarm64対応Android端末にインストールします。Androidから確認された場合は、使用したファイル管理アプリやブラウザからのインストールを許可してください。
+
+リポジトリのActions secretsに`RELEASE_KEYSTORE_BASE64`、`RELEASE_KEYSTORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`を登録してください。インストール済みリリース版と同じ署名鍵を設定すると、そのアプリを上書き更新できます。鍵ファイルとパスワードはソースツリーに置かないでください。フォークは元リポジトリのSecretsを参照できないため、フォーク側の鍵で作ったAPKは元の鍵で署名されたアプリを更新できません。
+
+別の`Publish Signed Release`ワークフローは、GitHub ReleaseとGoogle Playへ正式版を公開します。追加で`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`が必要なため、メンテナーのみ実行してください。
+
+### ローカルでビルドする
+
+FlutterとAndroid SDKをインストールし、以下を実行してください。
 
 ```sh
 flutter pub get
-flutter build apk --release --flavor play --target-platform android-arm64
+dart run build_runner build --delete-conflicting-outputs
+flutter build apk --release --flavor play --target-platform android-arm64 --split-per-abi
 ```
 
-リリース署名用ファイルとローカルSDKのパスは、意図的にこのリポジトリから除外されています。署名済みリリースAPKを作成する場合は、自分の署名用認証情報を設定してください。
+APKは`build/app/outputs/flutter-apk/app-arm64-v8a-play-release.apk`に作成されます。ビルド環境に`RELEASE_KEYSTORE_PATH`、`RELEASE_KEYSTORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`を設定してください。リリース署名用ファイルとローカルSDKのパスは、意図的にこのリポジトリから除外されています。
 
 ## ライセンスとソースコード
 
