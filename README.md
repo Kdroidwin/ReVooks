@@ -79,7 +79,7 @@ The `Build Linux AppImage` workflow creates an x86_64 Linux AppImage when Linux 
 3. Download the `ReVooks-linux-x86_64-…` artifact from the completed run.
 4. Make the downloaded `.AppImage` executable (`chmod +x ReVooks-2.0.0-linux-x86_64.AppImage`) and launch it.
 
-The artifact targets x86_64 Linux. It is built on Ubuntu 22.04 and includes the Flutter desktop bundle; AppImage does not install the application into the system. If your distribution reports a FUSE error, install its FUSE 2 compatibility package or try `./ReVooks-2.0.0-linux-x86_64.AppImage --appimage-extract-and-run`.
+The artifact targets x86_64 Linux and is built on Ubuntu 22.04 to keep a broad glibc baseline. The workflow builds the WPE WebKit 2.50.6 backend from the official release archive with checksum verification, then bundles the WebView worker processes and resources with the Flutter desktop app. The first Actions build can take longer because WebKit is built from source; later runs reuse the cached build. AppImage does not install the application into the system. If your distribution reports a FUSE error, install its FUSE 2 compatibility package or try `./ReVooks-2.0.0-linux-x86_64.AppImage --appimage-extract-and-run`.
 
 ### Build locally
 

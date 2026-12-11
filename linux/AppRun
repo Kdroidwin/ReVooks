@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+APPDIR=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)
+export WEBKIT_EXEC_PATH="$APPDIR/usr/bin/wpe-processes"
+export WEBKIT_INSPECTOR_RESOURCES_PATH="$APPDIR/usr/share/wpe-webkit-2.0/inspector.gresource"
+export PATH="$APPDIR/usr/bin:$PATH"
+export LD_LIBRARY_PATH="$APPDIR/usr/bin/lib:$APPDIR/usr/lib/revooks/lib:$APPDIR/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+cd "$APPDIR"
+exec "$APPDIR/usr/bin/revooks" "$@"

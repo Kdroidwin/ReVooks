@@ -25,7 +25,7 @@ jobs:
   build:
     name: Build x86_64 AppImage
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -33,14 +33,105 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install Linux build dependencies
+      - name: Install Linux and WPE build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            clang cmake ninja-build pkg-config \
+            build-essential clang cmake ninja-build meson pkg-config ruby ruby-dev \
+            python3 python3-pip gperf unifdef bison flex \
             libgtk-3-dev liblzma-dev libepoxy-dev libsecret-1-dev libwayland-dev \
-            libwpewebkit-1.0-dev libwpe-1.0-dev libwpebackend-fdo-1.0-dev \
-            libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+            libglib2.0-dev libsoup-3.0-dev libssl-dev libgnutls28-dev \
+            libgcrypt20-dev libtasn1-6-dev \
+            libegl1-mesa-dev libgles2-mesa-dev libxkbcommon-dev \
+            libjpeg-dev libpng-dev libwebp-dev libharfbuzz-dev libharfbuzz-icu0 \
+            libfreetype6-dev libfontconfig1-dev libicu-dev libxml2-dev \
+            libhyphen-dev libenchant-2-dev libsqlite3-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            libgstreamer-plugins-bad1.0-dev gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
+            libavif-dev libwoff-dev libopenjp2-7-dev liblcms2-dev \
+            libatk1.0-dev libatk-bridge2.0-dev libgbm-dev libdrm-dev \
+            libxslt1-dev libsystemd-dev libmanette-0.2-dev libevdev-dev \
+            bubblewrap xdg-dbus-proxy libseccomp-dev libunwind-dev
+
+      - name: Cache WPE WebKit build
+        id: wpe-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/revooks-wpe/2.50.6
+          key: wpe-jammy-2.50.6-v1
+
+      - name: Build WPE WebKit for Linux WebView
+        run: |
+          set -euo pipefail
+          wpe_prefix="$HOME/.cache/revooks-wpe/2.50.6"
+          export PKG_CONFIG_PATH="$wpe_prefix/lib/pkgconfig:$wpe_prefix/lib/x86_64-linux-gnu/pkgconfig:${PKG_CONFIG_PATH:-}"
+          export LD_LIBRARY_PATH="$wpe_prefix/lib:$wpe_prefix/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+          if ! test -f "$wpe_prefix/.revooks-build-complete" || \
+             ! pkg-config --exists wpe-webkit-2.0 wpe-platform-2.0 \
+               wpe-platform-headless-2.0 wpe-1.0; then
+            rm -rf "$wpe_prefix"
+            mkdir -p "$wpe_prefix" "$RUNNER_TEMP/wpe-source"
+            cd "$RUNNER_TEMP/wpe-source"
+
+            curl --fail --location --retry 3 \
+              https://wpewebkit.org/releases/libwpe-1.16.3.tar.xz \
+              --output libwpe-1.16.3.tar.xz
+            echo 'c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420  libwpe-1.16.3.tar.xz' | sha256sum --check --strict
+            tar -xf libwpe-1.16.3.tar.xz
+            cmake -S libwpe-1.16.3 -B libwpe-1.16.3/build -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_INSTALL_PREFIX="$wpe_prefix" \
+              -DCMAKE_INSTALL_LIBDIR=lib
+            cmake --build libwpe-1.16.3/build --parallel 2
+            cmake --install libwpe-1.16.3/build
+
+            curl --fail --location --retry 3 \
+              https://wpewebkit.org/releases/wpewebkit-2.50.6.tar.xz \
+              --output wpewebkit-2.50.6.tar.xz
+            echo '8864fd3f6116370d75425f9b1efa48eb188ccf42c92ae9e8aaf2dd51f9f27def  wpewebkit-2.50.6.tar.xz' | sha256sum --check --strict
+            tar -xf wpewebkit-2.50.6.tar.xz
+            cmake -S wpewebkit-2.50.6 -B wpewebkit-2.50.6/build -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_INSTALL_PREFIX="$wpe_prefix" \
+              -DCMAKE_INSTALL_LIBDIR=lib \
+              -DLIBEXEC_INSTALL_DIR:STRING=usr/bin/wpe-processes \
+              -DPORT=WPE \
+              -DENABLE_DOCUMENTATION=OFF \
+              -DENABLE_INTROSPECTION=OFF \
+              -DENABLE_BUBBLEWRAP_SANDBOX=ON \
+              -DENABLE_WEBDRIVER=OFF \
+              -DENABLE_MINIBROWSER=OFF \
+              -DENABLE_VIDEO=ON \
+              -DENABLE_WEB_AUDIO=ON \
+              -DENABLE_SPEECH_SYNTHESIS=OFF \
+              -DUSE_JPEGXL=OFF \
+              -DUSE_LIBBACKTRACE=OFF \
+              -DENABLE_WPE_PLATFORM=ON \
+              -DENABLE_WPE_PLATFORM_HEADLESS=ON
+            cmake --build wpewebkit-2.50.6/build --parallel 2
+            cmake --install wpewebkit-2.50.6/build
+
+            pkg-config --exists wpe-webkit-2.0 wpe-platform-2.0 \
+              wpe-platform-headless-2.0 wpe-1.0
+            touch "$wpe_prefix/.revooks-build-complete"
+          fi
+
+          pkg-config --modversion wpe-webkit-2.0 wpe-platform-2.0 \
+            wpe-platform-headless-2.0 wpe-1.0
+          test -f "$wpe_prefix/share/wpe-webkit-2.0/inspector.gresource"
+          strings "$wpe_prefix/lib/libWPEWebKit-2.0.so"* | \
+            grep -F 'usr/bin/wpe-processes' >/dev/null
+          for process in WPEWebProcess WPENetworkProcess WPEGPUProcess; do
+            find "$wpe_prefix" -type f -name "$process" -print -quit | grep -q .
+          done
+          {
+            echo "WPE_PREFIX=$wpe_prefix"
+            echo "PKG_CONFIG_PATH=$PKG_CONFIG_PATH"
+            echo "CMAKE_PREFIX_PATH=$wpe_prefix"
+            echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
+          } >> "$GITHUB_ENV"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
@@ -81,14 +172,29 @@ jobs:
           appdir="$RUNNER_TEMP/AppDir"
           tools="$RUNNER_TEMP/appimage-tools"
           mkdir -p "$appdir/usr/lib/revooks" "$appdir/usr/share/applications" \
-            "$appdir/usr/share/icons/hicolor/512x512/apps" "$appdir/usr/bin" "$tools" dist
+            "$appdir/usr/share/icons/hicolor/512x512/apps" "$appdir/usr/bin" \
+            "$appdir/usr/bin/wpe-processes" "$appdir/usr/share" "$tools" dist
           cp -a "$bundle"/. "$appdir/usr/lib/revooks/"
           cp linux/revooks.desktop "$appdir/usr/share/applications/revooks.desktop"
+          cp linux/AppRun "$appdir/AppRun"
+          chmod +x "$appdir/AppRun"
           cp assets/app_icon/generated/revooks_icon_512.png \
             "$appdir/usr/share/icons/hicolor/512x512/apps/revooks.png"
-          # The copied launcher runs from usr/bin; mirror Flutter's relative data/lib paths.
+
+          # Flutter resolves data/ and lib/ beside the launcher in usr/bin.
           ln -sfn ../lib/revooks/data "$appdir/usr/bin/data"
           ln -sfn ../lib/revooks/lib "$appdir/usr/bin/lib"
+
+          for process in WPEWebProcess WPENetworkProcess WPEGPUProcess; do
+            source=$(find "$WPE_PREFIX" -type f -name "$process" -print -quit)
+            test -n "$source"
+            cp "$source" "$appdir/usr/bin/wpe-processes/$process"
+            chmod +x "$appdir/usr/bin/wpe-processes/$process"
+          done
+          cp -a "$WPE_PREFIX/share/wpe-webkit-2.0" \
+            "$appdir/usr/share/wpe-webkit-2.0"
+          cp -L "$(command -v bwrap)" "$appdir/usr/bin/bwrap"
+          cp -L "$(command -v xdg-dbus-proxy)" "$appdir/usr/bin/xdg-dbus-proxy"
 
           curl --fail --location --retry 3 \
             https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage \
@@ -108,12 +214,17 @@ jobs:
           echo '31e9f25d8f6169cd27cf443facf36232f95a47dd890b007adcda375cacc1b098  '"$tools/linuxdeploy-plugin-appimage" | sha256sum --check --strict
           chmod +x "$tools/linuxdeploy-plugin-appimage"
 
-          export PATH="$tools:$PATH"
+          export PATH="$tools:$appdir/usr/bin:$PATH"
           export APPIMAGE_EXTRACT_AND_RUN=1
           LDAI_OUTPUT="$APPIMAGE_OUTPUT" \
             "$tools/linuxdeploy-x86_64.AppImage" \
               --appdir "$appdir" \
               --executable "$bundle/revooks" \
+              --executable "$appdir/usr/bin/wpe-processes/WPEWebProcess" \
+              --executable "$appdir/usr/bin/wpe-processes/WPENetworkProcess" \
+              --executable "$appdir/usr/bin/wpe-processes/WPEGPUProcess" \
+              --executable "$appdir/usr/bin/bwrap" \
+              --executable "$appdir/usr/bin/xdg-dbus-proxy" \
               --desktop-file "$appdir/usr/share/applications/revooks.desktop" \
               --icon-file "$appdir/usr/share/icons/hicolor/512x512/apps/revooks.png" \
               --plugin gtk \
