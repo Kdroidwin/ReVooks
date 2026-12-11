@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ReVooks
+Comment=E-book and manga reader
+Exec=revooks
+Icon=revooks
+Terminal=false
+Categories=Office;Education;
+StartupNotify=true
