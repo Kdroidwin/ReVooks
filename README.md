@@ -70,6 +70,17 @@ The repository must have these Actions secrets configured: `RELEASE_KEYSTORE_BAS
 
 The separate `Publish Signed Release` workflow publishes a GitHub release and deploys to Google Play. It also requires `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` and should only be run by a maintainer.
 
+### Build a Linux AppImage with GitHub Actions
+
+The `Build Linux AppImage` workflow creates an x86_64 Linux AppImage when Linux app files change on `main` or `master`. You can also run it manually:
+
+1. Open **Actions** in the repository and enable workflows if GitHub prompts you.
+2. Select **Build Linux AppImage**, choose `main` (or `master`), and click **Run workflow**.
+3. Download the `ReVooks-linux-x86_64-…` artifact from the completed run.
+4. Make the downloaded `.AppImage` executable (`chmod +x ReVooks-2.0.0-linux-x86_64.AppImage`) and launch it.
+
+The artifact targets x86_64 Linux. It is built on Ubuntu 22.04 and includes the Flutter desktop bundle; AppImage does not install the application into the system. If your distribution reports a FUSE error, install its FUSE 2 compatibility package or try `./ReVooks-2.0.0-linux-x86_64.AppImage --appimage-extract-and-run`.
+
 ### Build locally
 
 Install Flutter and the Android SDK, then run:
